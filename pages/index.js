@@ -1,7 +1,1 @@
-import React from "react";
-
-const Index = () => (
-        <h1>Hello world</h1>
-    );
-
-export default Index;
+export { default } from 'components/pages/home'

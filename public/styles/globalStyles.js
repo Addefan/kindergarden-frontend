@@ -61,16 +61,6 @@ const GlobalStyle = createGlobalStyle`
   h3 {
     font-size: 1.25rem;
   }
-
-  #vg-tooltip-element {
-    display: block;
-    background: ${theme.colors.black};
-    color: white;
-    font-size: 0.8rem;
-    font-family: 'Proxima Nova Rg',serif;
-    opacity: 0.45;
-    transform: translate(-50%, 20%);
-  }
 `;
 
 export default GlobalStyle;

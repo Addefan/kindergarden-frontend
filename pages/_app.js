@@ -4,6 +4,7 @@ import Head from 'next/head';
 import { ThemeProvider } from 'styled-components';
 
 import GlobalStyles from 'public/styles/globalStyles';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import theme from 'public/styles/theme';
 
 class MyApp extends App {
