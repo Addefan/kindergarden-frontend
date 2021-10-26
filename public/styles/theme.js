@@ -1,0 +1,20 @@
+export default {
+    colors: {
+        black: '#000',
+        white: '#fff',
+    },
+    breakpoints: {
+        xs: 320,
+        sm: 576,
+        md: 768,
+        lg: 992,
+        xl: 1200,
+        xxl: 1400,
+    },
+    up: (breakpoint, vertical = false) => `@media all and (min-${vertical ? 'height' : 'width'}: ${breakpoint + 0.02}px)`,
+    down: (breakpoint, vertical = false) => `@media all and (max-${vertical ? 'height' : 'width'}: ${breakpoint}px)`,
+    between: (breakpointMin, breakpointMax, vertical = false) =>
+        `@media (max-${vertical ? 'height' : 'width'}: ${breakpointMax}px) and (min-${
+            vertical ? 'height' : 'width'
+        }: ${breakpointMin + 0.02}px)`,
+};
