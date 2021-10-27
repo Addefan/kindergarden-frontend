@@ -19,9 +19,8 @@
     "web-vitals": "^1.0.1"
   },
   "scripts": {
-    "dev": "next dev",
-    "start": "ESLINT_NO_DEV_ERRORS='true' react-scripts start",
-    "build": "DISABLE_ESLINT_PLUGIN='true' react-scripts build",
+    "start": "next dev",
+    "build": "DISABLE_ESLINT_PLUGIN='true' next build",
     "eject": "react-scripts eject",
     "prepare": "husky install",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx",
