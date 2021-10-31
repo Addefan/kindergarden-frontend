@@ -15,7 +15,7 @@ export const DashboardHeader = () => {
           <Title> Детский сад КФУ &quot;Мы Вместе&quot; </Title>
         </Link>
         <Navbar.Collapse className="justify-content-end">
-          <SearchInput onChange={onChange} placeholder='Поиск по воспитоникам' />
+          <SearchInput onChange={onChange} placeholder='Поиск по воспитанникам' />
           <Navbar.Text>
             <Logout>Выйти </Logout>
           </Navbar.Text>

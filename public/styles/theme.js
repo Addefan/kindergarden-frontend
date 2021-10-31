@@ -6,6 +6,7 @@ export default {
         darkBlue: '#115590',
         lightBlue: '#bfd4e3',
         lightGray: '#f7f7f7',
+        gray: '#838383'
     },
     breakpoints: {
         xs: 320,

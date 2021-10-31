@@ -3,7 +3,7 @@ import { Container, Navbar } from 'react-bootstrap';
 
 export const HeaderContainer = styled(Container)(
   ({ theme: { colors } }) => css`
-    background: ${colors.blue};
+    background: ${colors.darkBlue};
     min-width: 100%;
     height: 4rem;
     padding: 0 2rem;
@@ -15,6 +15,10 @@ export const Title = styled(Navbar.Brand)(
   
     &.navbar-brand {
       color: ${colors.white};
+      
+      &:hover {
+        color: ${colors.white};
+      }
     }
 `)
 

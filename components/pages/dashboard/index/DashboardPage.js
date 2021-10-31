@@ -1,30 +1,17 @@
 import React from 'react';
-import DashboardHeader from '../components/DashboardHeader/DashboardHeader';
+import DashboardHeader from '../components/DashboardHeader';
+import { MainWrapper } from '../../../shared/atoms/MainWrapper/styled';
+import PersonnelComposition from '../components/PersonnelComposition';
+import KidsColumn from '../components/KidsColumn';
 
 const DashboardPage = () => (
   <>
     <DashboardHeader />
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
-    <h1>Dashboard</h1>
+    <MainWrapper>
+      <KidsColumn />
+      <PersonnelComposition />
+    </MainWrapper>
+
 
   </>
   )
