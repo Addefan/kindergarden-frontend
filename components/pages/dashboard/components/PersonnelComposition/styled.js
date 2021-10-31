@@ -27,7 +27,3 @@ export const PersonnelWrapper = styled.div`
   display: flex;
   column-gap: 0.5rem;
 `
-
-export const Wrapper = styled.div`
-  margin-top: 1rem;
-`

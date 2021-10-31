@@ -1,15 +1,15 @@
 import React from 'react';
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import DashboardHeader from '../components/DashboardHeader';
-import { MainWrapper } from '../../../shared/atoms/MainWrapper/styled';
-import PersonnelComposition from '../components/PersonnelComposition';
 import KidsColumn from '../components/KidsColumn';
+import MainContent from '../components/MainContent';
 
 const DashboardPage = () => (
   <>
     <DashboardHeader />
     <MainWrapper>
       <KidsColumn />
-      <PersonnelComposition />
+      <MainContent />
     </MainWrapper>
 
 

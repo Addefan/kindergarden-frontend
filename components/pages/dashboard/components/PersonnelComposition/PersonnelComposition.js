@@ -1,5 +1,5 @@
 import React from 'react';
-import { Title, Name, Count, ItemWrapper, PersonnelWrapper, Wrapper } from './styled';
+import { Title, Name, Count, ItemWrapper, PersonnelWrapper } from './styled';
 
 const personnel = [
   {
@@ -17,7 +17,7 @@ const personnel = [
 ]
 
 const PersonnelComposition = () => (
-  <Wrapper>
+  <>
     <Title>
       Кадровый состав
     </Title>
@@ -29,7 +29,7 @@ const PersonnelComposition = () => (
         </ItemWrapper>
       ))}
     </PersonnelWrapper>
-  </Wrapper>
+  </>
 )
 
 export default PersonnelComposition;
