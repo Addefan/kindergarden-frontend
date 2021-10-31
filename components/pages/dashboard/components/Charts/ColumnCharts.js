@@ -26,7 +26,6 @@ const complexSettings = {
   height: 350,
   type: 'column',
   animation: true,
-  background: theme.colors.lightGray,
   data: [
     {x: "John", value: 10000},
     {x: "Jake", value: 12000},

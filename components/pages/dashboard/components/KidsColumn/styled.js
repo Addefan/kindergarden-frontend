@@ -1,5 +1,8 @@
 import styled from 'styled-components';
 
 export const ColumnWrapper = styled.div`
-  margin-right: 1rem;
+  margin: -2rem 1rem -2rem -2rem;
+  background: #f7f7f7;
+  padding: 1rem;
+  
 `
