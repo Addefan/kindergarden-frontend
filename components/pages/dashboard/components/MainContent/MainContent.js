@@ -16,8 +16,6 @@ const MainContent = () => (
       <PieChart />
     </div>
     <div>
-    </div>
-    <div>
       <BudgetCard title='Внебюджет' sum='130 000 руб.' />
       <BudgetCard title='Благотворительность' sum='190 000 руб.' />
       <Appeal title="Справки и заявления" countLeft={25} subtitleLeft="обращений" countRight={21} subtitleRight="выдано" />

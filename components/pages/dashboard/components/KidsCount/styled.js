@@ -54,9 +54,8 @@ export const KidsNumber = styled.div(
     color: ${colors.darkBlue};
 `);
 
-export const KidsTitle = styled.div(
-  ({ theme: { colors } }) => css`
+export const KidsTitle = styled.div`
     font-size: 0.7rem;
     font-weight: bold;
     text-transform: uppercase;
-`);
+`;
