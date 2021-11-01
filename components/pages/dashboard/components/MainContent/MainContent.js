@@ -1,18 +1,18 @@
 import React from 'react';
 import PersonnelComposition from '../PersonnelComposition';
 import ColumnCharts from '../Charts/ColumnCharts';
-import { ChartsWrapper, TopData } from './styled';
+import { ChartsWrapper, TopData, DataWrapper } from './styled';
 import PieChart from '../Charts/PieChart';
 import BudgetCard from '../BudgetCard/BudgetCard';
 import Appeal from '../Appeal/Appeal';
 import KitchenButton from '../KitchenButton';
-import { Count, ItemWrapper, Name, PersonnelWrapper, Title } from '../PersonnelComposition/styled';
+import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
 
 const MainContent = () => (
   <div>
     <TopData>
       <PersonnelComposition />
-      <div>
+      <DataWrapper>
           <PersonnelWrapper>
             <ItemWrapper>
               <Count> 7 </Count>
@@ -25,7 +25,7 @@ const MainContent = () => (
               <Name> Заявки на поступление </Name>
             </ItemWrapper>
           </PersonnelWrapper>
-      </div>
+      </DataWrapper>
     </TopData>
     <ChartsWrapper>
       <ColumnCharts />

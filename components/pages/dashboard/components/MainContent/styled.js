@@ -11,3 +11,8 @@ export const TopData = styled.div`
 export const ChartsWrapper = styled.div`
   margin: 3rem 2rem;
 `
+
+export const DataWrapper = styled.div`
+  display: flex;
+  column-gap: 1rem;
+`
