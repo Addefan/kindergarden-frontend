@@ -11,9 +11,7 @@ const DashboardPage = () => (
       <KidsColumn />
       <MainContent />
     </MainWrapper>
-
-
   </>
-  )
+)
 
 export default DashboardPage;
