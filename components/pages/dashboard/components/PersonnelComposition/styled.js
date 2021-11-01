@@ -11,6 +11,7 @@ export const ItemWrapper = styled.div(
     flex-direction: column;
     align-items: center;
     padding: 0.5rem;
+    border-radius: 0.5rem;
 `)
 
 export const Count = styled.div`

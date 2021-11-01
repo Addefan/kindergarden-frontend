@@ -1,17 +1,16 @@
 import React from 'react';
-import { ListGroup } from 'react-bootstrap';
-import { StyledCard, StyledHeader, StyledLi } from './styled';
+import { StyledCard, StyledHeader, StyledLi, StyledListGroup } from './styled';
 
 const groupName = ['Название группы 1', 'Название группы 2', 'Название группы 3', 'Название группы 4', 'Название группы 5']
 
 const KidsGroupList = () => (
   <StyledCard>
     <StyledHeader>Группы</StyledHeader>
-    <ListGroup variant="flush">
+    <StyledListGroup variant="flush">
       {groupName.map( name => (
         <StyledLi>{name}</StyledLi>
       ))}
-    </ListGroup>
+    </StyledListGroup>
   </StyledCard>
 )
 

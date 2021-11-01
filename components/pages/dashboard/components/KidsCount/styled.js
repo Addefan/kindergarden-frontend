@@ -45,6 +45,7 @@ export const KidsWrapper = styled.div(
     padding: 2rem 0.5rem;
     flex-direction: column;
     align-items: center;
+    border-radius: 0.6rem;
 `);
 
 export const KidsNumber = styled.div(
@@ -55,7 +56,7 @@ export const KidsNumber = styled.div(
 `);
 
 export const KidsTitle = styled.div`
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: bold;
     text-transform: uppercase;
 `;
