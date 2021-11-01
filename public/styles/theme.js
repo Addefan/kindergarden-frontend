@@ -2,6 +2,11 @@ export default {
     colors: {
         black: '#000',
         white: '#fff',
+        blue: '#155fa0',
+        darkBlue: '#115590',
+        lightBlue: '#bfd4e3',
+        lightGray: '#f7f7f7',
+        gray: '#838383'
     },
     breakpoints: {
         xs: 320,
