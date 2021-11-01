@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyledCard, StyledHeader, StyledLi, StyledListGroup } from './styled';
 
-const groupName = ['Название группы 1', 'Название группы 2', 'Название группы 3', 'Название группы 4', 'Название группы 5']
+const groupName = ['Группа 1 (5 лет)', 'Группа 2 (6 лет)', 'Группа 3 (4 года)', 'Группа 4 (3 года)', 'Группа 3 (1-2 года)']
 
 const KidsGroupList = () => (
   <StyledCard>

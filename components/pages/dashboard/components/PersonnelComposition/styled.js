@@ -25,6 +25,6 @@ export const Name = styled.div`
 `
 
 export const PersonnelWrapper = styled.div`
-  display: flex;
+  display: inline-flex;
   column-gap: 0.5rem;
 `

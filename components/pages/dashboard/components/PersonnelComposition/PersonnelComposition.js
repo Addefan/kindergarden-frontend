@@ -17,7 +17,7 @@ const personnel = [
 ]
 
 const PersonnelComposition = () => (
-  <>
+  <div>
     <Title>
       Кадровый состав
     </Title>
@@ -29,7 +29,7 @@ const PersonnelComposition = () => (
         </ItemWrapper>
       ))}
     </PersonnelWrapper>
-  </>
+  </div>
 )
 
 export default PersonnelComposition;

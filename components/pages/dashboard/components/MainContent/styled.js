@@ -3,6 +3,9 @@ import styled from 'styled-components';
 export const TopData = styled.div`
   width: 100%;
   margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
 `
 
 export const ChartsWrapper = styled.div`
