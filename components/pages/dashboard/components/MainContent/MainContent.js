@@ -4,7 +4,7 @@ import ColumnCharts from '../Charts/ColumnCharts';
 import { ChartsWrapper, TopData, DataWrapper } from './styled';
 import PieChart from '../Charts/PieChart';
 import BudgetCard from '../BudgetCard/BudgetCard';
-import Appeal from '../Appeal/Appeal';
+import Appeal from '../Appeal';
 import KitchenButton from '../KitchenButton';
 import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
 
