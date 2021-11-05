@@ -1,0 +1,122 @@
+import React from 'react';
+
+import { Link, Router } from 'routes';
+import { LOGIN } from 'config/routes';
+
+import { useSignUp } from 'hooks/action/auth';
+import { Form, Button } from 'react-bootstrap';
+import * as Yup from 'yup';
+import { Formik } from 'formik';
+import { FormWrapper } from './styled';
+
+const validationSchema = Yup.object().shape({
+  name: Yup.string()
+    .min(1, "Имя должно содержать не менее 1 символа")
+    .max(100, "Имя не должно быть больше 100 символов")
+    .required("Это обязательное поле"),
+  lastName: Yup.string()
+    .min(1, "Имя должно содержать не менее 1 символа")
+    .max(100, "Имя не должно быть больше 100 символов")
+    .required("Это обязательное поле"),
+  password: Yup.string()
+    .required("Это обязательное поле"),
+  email: Yup.string()
+    .required("Это обязательное поле")
+    .email('Введите корректный адресс')
+});
+
+const SignUpForm = () => {
+  const { signUp } = useSignUp({ onSubmit: () => Router.push(LOGIN.pattern) });
+
+  return (
+    <FormWrapper>
+      <Formik
+        validationSchema={validationSchema}
+        onSubmit={(values) => {
+          signUp(values)
+        }}
+        initialValues={{}}
+      >
+        {({values,
+            errors,
+            touched,
+            handleChange,
+            handleBlur,
+            handleSubmit }) => (
+          <Form onSubmit={handleSubmit}>
+            <h3>Войдите в систему</h3>
+            <Form.Group className="mb-3" controlId="formBasicPassword">
+              <Form.Label>Имя</Form.Label>
+              <Form.Control
+                type='text'
+                name='name'
+                placeholder='Введите имя'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.name}
+                className={touched.name && errors.name ? 'error' : null}
+              />
+              {touched.name && errors.name ? (
+                <div className='error-message'>{errors.name}</div>
+              ): null}
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="formBasicPassword">
+              <Form.Label>Фамилия</Form.Label>
+              <Form.Control
+                type='text'
+                name='lastName'
+                placeholder='Введите фамилию'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.lastName}
+                className={touched.lastName && errors.lastName ? 'error' : null}
+              />
+              {touched.lastName && errors.lastName ? (
+                <div className='error-message'>{errors.lastName}</div>
+              ): null}
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="formBasicEmail">
+              <Form.Label>Электронная почта</Form.Label>
+              <Form.Control
+                type='text'
+                name='email'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.email}
+                placeholder="Введите почту"
+                className={touched.email && errors.email ? "error" : null}
+              />
+              {touched.email && errors.email ? (
+                <div className="error-message">{errors.email}</div>
+              ): null}
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="formBasicPassword">
+              <Form.Label>Пароль</Form.Label>
+              <Form.Control
+                type='password'
+                name='password'
+                placeholder='Введите пароль'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.password}
+                className={touched.password && errors.password ? 'error' : null}
+              />
+              {touched.password && errors.password ? (
+                <div className='error-message'>{errors.password}</div>
+              ): null}
+            </Form.Group>
+            <p>Уже зарегестрированны? {` `}
+              <Link passHref route={LOGIN.name}>
+                Войдите в свой аккаунт!
+              </Link>
+            </p>
+            <Button variant="primary" type="submit">
+              Зарегистрироваться
+            </Button>
+          </Form>
+        )}
+      </Formik>
+  </FormWrapper>
+)}
+
+export default SignUpForm;

@@ -1,4 +1,5 @@
 import React from 'react';
+import withAuthSecurity from 'hocs/withAuthSecurity';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import DashboardHeader from '../components/DashboardHeader';
 import KidsColumn from '../components/KidsColumn';
@@ -14,4 +15,4 @@ const DashboardPage = () => (
   </>
 )
 
-export default DashboardPage;
+export default withAuthSecurity(DashboardPage);
