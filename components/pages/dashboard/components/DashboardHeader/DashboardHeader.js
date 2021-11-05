@@ -1,12 +1,18 @@
-import React from 'react';
-import { Link } from 'routes';
-import { HOME } from 'config/routes';
+import React  from 'react';
+import { Link, Router } from 'routes';
+import { HOME, LOGIN } from 'config/routes';
 import { Navbar } from 'react-bootstrap';
+import { useLogOut } from 'hooks/action/auth';
 import SearchInput from 'components/shared/atoms/SearchInput';
 import { HeaderContainer, Title, StyledNavbar, Logout } from './styled';
 
 export const DashboardHeader = () => {
  const onChange = () => {}
+  const { logout } = useLogOut();
+
+ const onSubmit = () => {
+    Router.push(LOGIN.pattern)
+  }
 
   return (
     <StyledNavbar bg="white" sticky="top">
@@ -17,7 +23,7 @@ export const DashboardHeader = () => {
         <Navbar.Collapse className="justify-content-end">
           <SearchInput onChange={onChange} placeholder='Поиск по воспитанникам' />
           <Navbar.Text>
-            <Logout>Выйти </Logout>
+            <Logout onClick={() => logout({onSubmit})}>Выйти </Logout>
           </Navbar.Text>
         </Navbar.Collapse>
       </HeaderContainer>

@@ -1,0 +1,97 @@
+import { useState, useContext } from 'react';
+import AuthContext from 'contexts/auth-context';
+import useNotifier from '../notifier';
+
+export const useSignUp = ({ onSubmit }) => {
+  const [loading, setLoading] = useState(false);
+  const { setError } = useNotifier();
+
+  const signUp = async ({ name, lastName, email, password }) => {
+    setLoading(true);
+
+    fetch(
+      'http://api-ds.a.uenv.ru/api/v1/users/',
+      {
+        method: 'POST',
+        body: JSON.stringify({ first_name: name, last_name: lastName, email, password }),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+        },
+      }
+    ).then( async response => {
+      if(response.ok) {
+        onSubmit();
+      }
+      else {
+        const data = await response.json();
+        setError(data[Object.keys(data)[0]][0]);
+      }
+      setLoading(false);
+    })
+  };
+
+  return { loading, signUp };
+}
+
+export const useSignIn = ({ onSubmit }) => {
+  const [loading, setLoading] = useState(false);
+  const { setError } = useNotifier();
+  const { login } = useContext(AuthContext);
+
+  const signIn = async ({ email, password }) => {
+    setLoading(true);
+    fetch(
+      'http://api-ds.a.uenv.ru/api/v1/users/login/',
+      {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+        },
+      }
+    ).then( async response => {
+      if(response.ok) {
+        const data = await response.json();
+        const { token } = data;
+        login(token);
+        window.localStorage.setItem('accessToken', token);
+        onSubmit();
+      }
+      else if(response.status === 401) {
+        setError('Неверный логин или пароль, проверьте правильность введенных данных')
+      }
+      else {
+        setError('Что-то пошло не так, попробуйте снова')
+      }
+      setLoading(false);
+    })
+  };
+
+  return { loading, signIn };
+}
+
+export const useLogOut = () => {
+  const { logout: removeToken, token } = useContext(AuthContext);
+
+  const logout = async ({ onSubmit }) => {
+    fetch(
+      'http://api-ds.a.uenv.ru/api/v1/users/logout/',
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+          'Authorization': `Token ${token}`,
+        },
+      }
+    ).then( async () => {
+      window.localStorage.removeItem('accessToken');
+      removeToken();
+      onSubmit();
+    })
+  };
+
+  return { logout };
+}

@@ -6,6 +6,7 @@ import { ThemeProvider } from 'styled-components';
 import GlobalStyles from 'public/styles/globalStyles';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import theme from 'public/styles/theme';
+import { AuthContextProvider } from '../contexts/auth-context';
 
 class MyApp extends App {
     render() {
@@ -17,10 +18,12 @@ class MyApp extends App {
                     <title>Детский Садик КФУ</title>
                 </Head>
                 <ThemeProvider theme={theme}>
+                  <AuthContextProvider>
                     <>
                         <GlobalStyles />
                         <Component {...pageProps} query={query} />
                     </>
+                  </AuthContextProvider>
                 </ThemeProvider>
             </>
         );
