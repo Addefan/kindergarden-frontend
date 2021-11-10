@@ -1,9 +1,5 @@
 import styled, { css } from 'styled-components';
 
-export const Title = styled.h3`
-  font-weight: bold;
-`
-
 export const ItemWrapper = styled.div(
   ({ theme: { colors } }) => css`
     border: 2px solid ${colors.darkBlue};

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Title, Name, Count, ItemWrapper, PersonnelWrapper } from './styled';
+import { Name, Count, ItemWrapper, PersonnelWrapper } from './styled';
 
 const personnel = [
   {
@@ -11,16 +11,17 @@ const personnel = [
     count: 11,
   },
   {
-    name: 'Соторонние лица',
+    name: 'Специалисты',
     count: 9,
+  },
+  {
+    name: 'Волонтёры',
+    count: 5,
   },
 ]
 
 const PersonnelComposition = () => (
   <div>
-    <Title>
-      Кадровый состав
-    </Title>
     <PersonnelWrapper>
       {personnel.map(({ count, name}) => (
         <ItemWrapper>
