@@ -2,6 +2,7 @@ import React from "react";
 import { Button } from 'react-bootstrap';
 import { Link } from 'routes';
 import { LOGIN } from 'config/routes';
+import withAuthSecurity from 'hocs/withAuthSecurity';
 
 const HomePage = () => (
     <>
@@ -14,4 +15,4 @@ const HomePage = () => (
     </>
 );
 
-export default HomePage;
+export default withAuthSecurity(HomePage);
