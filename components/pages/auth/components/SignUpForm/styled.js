@@ -35,3 +35,9 @@ export const FormWrapper = styled.div(
       border: 1px solid ${colors.red};
     }
 `)
+
+export const AuthLink = styled.div(
+  ({ theme: { colors } }) => css`
+    text-decoration: underline;
+    color: ${colors.blue};
+`)

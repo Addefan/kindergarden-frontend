@@ -7,7 +7,7 @@ import * as Yup from 'yup';
 import { Button, Form } from 'react-bootstrap';
 import { Formik } from 'formik';
 import { useSignIn } from 'hooks/action/auth';
-import { FormWrapper } from '../SignUpForm/styled';
+import { AuthLink, FormWrapper } from '../SignUpForm/styled';
 
 const validationSchema = Yup.object().shape({
   password: Yup.string()
@@ -67,9 +67,9 @@ const SignInForm = () => {
                 <div className='error-message'>{errors.password}</div>
               ): null}
           </Form.Group>
-          <p>У вас еще нет аккаунта? {` `}
+          <p>У вас еще нет аккаунта?
             <Link passHref route={SIGN_UP.name}>
-                Зарегистрируйтесь!
+              <AuthLink> Зарегистрируйтесь! </AuthLink>
             </Link>
           </p>
           <Button variant="primary" type="submit">
