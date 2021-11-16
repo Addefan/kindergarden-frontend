@@ -1,13 +1,13 @@
 import React from 'react';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import DashboardHeader from '../components/DashboardHeader';
+import Header from 'components/shared/moleculs/Header';
 import KidsColumn from '../components/KidsColumn';
 import MainContent from '../components/MainContent';
 
 const DashboardPage = () => (
   <>
-    <DashboardHeader />
+    <Header />
     <MainWrapper>
       <KidsColumn />
       <MainContent />

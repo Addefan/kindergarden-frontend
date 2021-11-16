@@ -3,4 +3,5 @@ module.exports = {
     LOGIN: { name: 'login', pattern: '/auth/login', page: 'auth/login' },
     SIGN_UP: { name: 'signup', pattern: '/auth/signup', page: 'auth/signup' },
     DASHBOARD: { name: 'dashboard', pattern: '/dashboard', page: 'Dashboard'},
+    KID: { name: 'kid', pattern: '/kid/:id', page: 'kid/index'},
 };

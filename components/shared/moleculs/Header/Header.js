@@ -6,7 +6,7 @@ import { useLogOut } from 'hooks/action/auth';
 import SearchInput from 'components/shared/atoms/SearchInput';
 import { HeaderContainer, Title, StyledNavbar, Logout } from './styled';
 
-export const DashboardHeader = () => {
+export const Header = () => {
  const onChange = () => {}
   const { logout } = useLogOut();
 
@@ -31,4 +31,4 @@ export const DashboardHeader = () => {
   )
 };
 
-export default DashboardHeader;
+export default Header;
