@@ -36,8 +36,13 @@ export const FormWrapper = styled.div(
     }
 `)
 
-export const AuthLink = styled.div(
+export const AuthLink = styled.span(
   ({ theme: { colors } }) => css`
-    text-decoration: underline;
     color: ${colors.blue};
+    cursor: pointer;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+    
 `)

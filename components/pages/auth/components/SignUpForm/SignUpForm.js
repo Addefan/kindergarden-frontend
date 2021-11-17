@@ -106,6 +106,7 @@ const SignUpForm = () => {
               ): null}
             </Form.Group>
             <p>Уже зарегестрированны?
+              <br />
               <Link passHref route={LOGIN.name}>
                 <AuthLink> Войдите в свой аккаунт! </AuthLink>
               </Link>
