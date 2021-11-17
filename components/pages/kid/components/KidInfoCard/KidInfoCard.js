@@ -10,7 +10,7 @@ const KidInfoCard = () => (
     </StyledImageWrapper>
     <InfoWrapper>
       <KidName>Иванов Никита Николаевич</KidName>
-      <KidDate>Дата рождения: 20.0  5.2017</KidDate>
+      <KidDate>Дата рождения: 20.05.2017</KidDate>
     </InfoWrapper>
   </KidInfoWrapper>
 )
