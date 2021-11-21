@@ -79,7 +79,7 @@ export const useLogOut = () => {
     fetch(
       'http://api-ds.a.uenv.ru/api/v1/users/logout/',
       {
-        method: 'GET',
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'accept': 'application/json',
