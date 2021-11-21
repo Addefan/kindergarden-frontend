@@ -1,19 +1,23 @@
 import React from 'react';
-import AnyChart from 'anychart-react'
-import { ChartWrapper } from 'components/pages/dashboard/components/Charts/styled';
+import { Vega } from 'react-vega';
+import { spec, Title } from './styled';
 
-const VisitGardenChart = ({ data, ttile }) => (
-  <ChartWrapper>
-    <AnyChart
-      title={ttile}
-      id="pieChart"
-      width={350}
-      height={300}
-      type="pie"
-      animation
-      data={data}
+const VisitGardenChart = ({ data, title }) => (
+  <>
+    <Title>{title}</Title>
+    <Vega
+      spec={{
+        // title: {
+        //   text: title,
+        //   fontSize: 18,
+        //   subtitlePadding: 10,
+        // },
+        ...spec(),
+        data: { values: data },
+      }}
+      actions={false}
     />
-  </ChartWrapper>
-)
+  </>
+  );
 
 export default VisitGardenChart;
