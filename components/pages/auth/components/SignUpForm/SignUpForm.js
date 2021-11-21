@@ -108,7 +108,7 @@ const SignUpForm = () => {
             <p>Уже зарегестрированны?
               <br />
               <Link passHref route={LOGIN.name}>
-                <AuthLink> Войдите в свой аккаунт! </AuthLink>
+                <AuthLink>  <br /> Войдите в свой аккаунт! </AuthLink>
               </Link>
             </p>
             <Button variant="primary" type="submit">

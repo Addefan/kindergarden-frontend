@@ -21,6 +21,7 @@ export const FormWrapper = styled.div(
       background: ${colors.blue};
       margin-top: 1rem;
       padding: 0.7rem;
+      border: 1px solid ${colors.blue};
       
       &:hover {
         background: ${colors.darkBlue};
@@ -44,5 +45,4 @@ export const AuthLink = styled.span(
     &:hover {
       text-decoration: underline;
     }
-    
 `)
