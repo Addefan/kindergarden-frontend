@@ -1,5 +1,5 @@
-import theme from '../../../../../public/styles/theme';
 import styled from 'styled-components';
+import theme from 'public/styles/theme';
 
 export const spec = () => ({
   $schema: 'https://vega.github.io/schema/vega-lite/v5.1.1.json',

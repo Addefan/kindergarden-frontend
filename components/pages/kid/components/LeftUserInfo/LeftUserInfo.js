@@ -1,5 +1,5 @@
 import React from 'react';
-import { BlockTitle, LeftColumn, Title, TitleInfo } from './styled';
+import {  LeftColumn, Title, TitleInfo } from './styled';
 import VisitGardenChart from '../dashboard/VisitGardenChart';
 
 const LeftUserInfo = () => (

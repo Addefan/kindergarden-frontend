@@ -25,12 +25,6 @@ export const TitleInfo = styled.span`
   font-weight: bold;
 `
 
-export const BlockTitle = styled.div`
-  font-weight: bold;
-  margin: 1rem 0 0.3rem 0;
-  font-size: 1.1rem;
-`
-
 export const MainContent = styled.div`
   flex-grow: 1;
 `
