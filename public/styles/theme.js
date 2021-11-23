@@ -8,6 +8,7 @@ export default {
         lightGray: '#f7f7f7',
         gray: '#838383',
         red: '#D16684',
+        yellowF5: '#f5d11b',
     },
     breakpoints: {
         xs: 320,
