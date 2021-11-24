@@ -11,15 +11,15 @@ import { FlexDiv } from './dashboards/styled';
 
 const KidsPage = () => {
   const dataVisiting = [
-    { date: 'Aпрель, 2019', value: 59, group: 'Группа 1' },
+    { date: 'Апрель, 2019', value: 59, group: 'Группа 1' },
     { date: 'Mай, 2019', value: 67, group: 'Группа 1' },
     { date: 'Июнь, 2019', value: 30, group: 'Группа 1' },
-    { date: 'Aпрель, 2019', value: 100, group: 'Группа 2' },
+    { date: 'Апрель, 2019', value: 100, group: 'Группа 2' },
     { date: 'Mай, 2019', value: 78, group: 'Группа 2' },
     { date: 'Июнь, 2019', value: 40, group: 'Группа 2' },
-    { date: 'Июнь, 2019', value: 59, group: 'Группа 3' },
-    { date: 'Aпрель, 2019', value: 78, group: 'Группа 3' },
+    { date: 'Апрель, 2019', value: 78, group: 'Группа 3' },
     { date: 'Mай, 2019', value: 30, group: 'Группа 3' },
+    { date: 'Июнь, 2019', value: 59, group: 'Группа 3' },
   ];
 
   return (
