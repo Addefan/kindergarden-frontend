@@ -21,6 +21,7 @@
     "react-chartjs-2": "^3.3.0",
     "react-dom": "^17.0.1",
     "react-scripts": "4.0.3",
+    "react-toastify": "^8.1.0",
     "react-vega": "^7.4.4",
     "styled-components": "^5.3.3",
     "vega": "^5.21.0",

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import useNotifier from 'hooks/notifier'
-import { Toast } from 'react-bootstrap';
+import { Toast, ToastContainer } from 'react-bootstrap';
 import { StyledToast } from './styled';
 
 const Notifier = () => {
@@ -43,9 +43,11 @@ const Notifier = () => {
   return (
     <div ref={wrapperRef}>
       {show &&
-      <StyledToast animation>
-        <Toast.Body>{showingMessage}</Toast.Body>
-      </StyledToast>
+        <ToastContainer style={{ 'margin-top': '7%'}} position='top-center'>
+          <StyledToast animation>
+            <Toast.Body>{showingMessage}</Toast.Body>
+          </StyledToast>
+        </ToastContainer>
       }
     </div>
   );
