@@ -6,10 +6,16 @@ export const FormWrapper = styled.div(
     padding: 4rem;
     border-radius: 0.6rem;
     width: 30rem;
+    max-height: 50rem;
     margin: 0 auto;
     display: flex;
     justify-content: center;
     flex-direction: column;
+
+    form {
+      height: 100%;
+      overflow: scroll;
+    }
     
     h3 {
       font-size: 1.5rem;
