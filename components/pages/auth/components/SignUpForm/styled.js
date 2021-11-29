@@ -41,6 +41,10 @@ export const FormWrapper = styled.div(
     .error {
       border: 1px solid ${colors.red};
     }
+
+    .radio {
+      padding-left: 10px;
+    }
 `)
 
 export const AuthLink = styled.span(

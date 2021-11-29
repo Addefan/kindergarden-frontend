@@ -20,6 +20,9 @@ const validationSchema = Yup.object().shape({
     .required("Это обязательное поле"),
   password: Yup.string()
     .required("Это обязательное поле"),
+  email: Yup.string()
+    .required("Это обязательное поле")
+    .email('Введите корректный адресс'),
   position: Yup.string()
   .min(1, "Поле должно содержать не менее 1 символа")
   .max(100, "Поле не должно быть больше 100 символов")
