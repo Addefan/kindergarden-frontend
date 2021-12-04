@@ -29,7 +29,7 @@ const validationSchema = Yup.object().shape({
   .required("Это обязательное поле"),
 });
 
-const SignUpExpert = () => {
+const SignUpExpert = ({ goBack }) => {
 
   const { signUp } = useSignUp({ onSubmit: () => Router.push(LOGIN.pattern) });
   
@@ -49,6 +49,8 @@ const SignUpExpert = () => {
             handleBlur,
             handleSubmit }) => (
           <Form onSubmit={handleSubmit}>
+            <div className="go-back" onClick={goBack} aria-hidden="true">Назад</div>
+            <br />
             <h3>Регистрация</h3>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Имя</Form.Label>

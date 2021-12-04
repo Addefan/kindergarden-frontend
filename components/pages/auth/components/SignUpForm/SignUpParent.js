@@ -27,7 +27,7 @@ const validationSchema = Yup.object().shape({
     .email('Введите корректный адресс'),
 });
 
-const SignUpParent = () => {
+const SignUpParent = ({ goBack }) => {
   const { signUp } = useSignUp({ onSubmit: () => Router.push(LOGIN.pattern) });
   
   return (
@@ -46,6 +46,8 @@ const SignUpParent = () => {
             handleBlur,
             handleSubmit }) => (
           <Form onSubmit={handleSubmit}>
+            <div className="go-back" onClick={goBack} aria-hidden="true">Назад</div>
+            <br />
             <h3>Регистрация</h3>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Фамилия</Form.Label>
