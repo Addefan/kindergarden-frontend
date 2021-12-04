@@ -20,10 +20,14 @@ const RolesMenu = () => {
         }
     }
 
+    const goBack = () => {
+        setClicked(false);
+    }
+
     return (
         <>
             {clicked ? (
-                <SignUpForm role={role} />
+                <SignUpForm role={role} goBack={goBack} />
             ) : (
                 <FormWrapper>
                     <Button variant="primary" data-role="expert" onClick={onClick}>

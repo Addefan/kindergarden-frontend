@@ -36,8 +36,9 @@ export const FormWrapper = styled.div(
       border: 1px solid ${colors.red};
     }
 
-    .radio {
-      padding-left: 10px;
+    .go-back {
+      color: ${colors.darkBlue};
+      cursor: pointer;
     }
 `)
 
