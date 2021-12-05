@@ -1,0 +1,57 @@
+import styled, { css } from 'styled-components';
+
+export const ColumnItem = styled.div(
+  ({ theme: { colors }, color }) => css`
+    border: 1px solid ${color || colors.vbBlue};
+    background: ${color};
+    height: 3.5rem;
+    max-height: 3.5rem;
+    text-overflow: ellipsis;
+    text-align: center;
+    padding: 0.5rem;
+    cursor: pointer;
+    
+    &:nth-child(even) {
+      border-bottom-style:  dashed;
+      border-top:  1.5px solid ${color || colors.vbBlue};
+    }
+    
+    &:nth-child(odd) {
+      border-top-style:  dashed;
+    }
+    
+    &:first-child {
+      border-top:  2.5px solid ${color || colors.vbBlue};;
+    }
+
+    &:last-child {
+      border-bottom:  2.5px solid ${color || colors.vbBlue};;
+    }
+    
+    .dropdown {
+      width: 100%;
+      height: 100%; 
+    }
+    
+    #dropdown-split-basic {
+      background: ${color || 'white'};
+      border: none;
+      box-shadow: none;
+      
+      &:after {
+        display: none;
+      }
+    }
+`);
+
+export const menuStyle = {
+  minWidth: '4rem',
+  padding: 0
+}
+
+export const menuItemStyle = (color) => ({
+  background: color,
+  height: '2rem',
+  width: '4rem'
+})
+
