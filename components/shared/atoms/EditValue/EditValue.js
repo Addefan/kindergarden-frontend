@@ -8,8 +8,6 @@ const EditValue = ({ initialValue, isEdit, isTextArea, setDataState, data }) => 
     setValue(value);
   };
 
-  console.log(data)
-
   useEffect(() => {
     if(!isEdit && data) {
       setDataState(data?.map(item => item.initialValue === initialValue ? !currentValue ? false : { ...item, initialValue: currentValue } : item).filter(Boolean));

@@ -3,7 +3,7 @@ import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import LevelTableConfig from 'config/LevelTableConfig';
 import Loader from 'components/shared/atoms/Loader';
-import AsideColumn from '../components/AsideColumn/AsideColumn';
+import AsideColumn from 'components/shared/moleculs/AsideColumn';
 import { MainContent } from '../components/LeftUserInfo/styled';
 import LevelSwitcher from '../components/LevelSwitcher';
 import VbMappTable from '../components/VbMappTable/VbMappTable';
