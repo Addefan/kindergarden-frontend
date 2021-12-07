@@ -3,16 +3,16 @@ import { KidInfoWrapper, StyledImageWrapper, StyledImage, InfoWrapper, KidDate, 
 
 const defaultPhotoSrc = `/image/avatar-temporary.svg`;
 
-const KidInfoCard = () => (
+const UserInfoCard = ({ avatar, fullName }) => (
   <KidInfoWrapper>
     <StyledImageWrapper>
-      <StyledImage alt='Avatar' src={defaultPhotoSrc} />
+      <StyledImage alt='Avatar' src={avatar || defaultPhotoSrc} />
     </StyledImageWrapper>
     <InfoWrapper>
-      <KidName>Иванов Никита Николаевич</KidName>
+      <KidName>{fullName || 'Иванов Никита Николаевич'}</KidName>
       <KidDate>Дата рождения: 20.05.2017</KidDate>
     </InfoWrapper>
   </KidInfoWrapper>
 )
 
-export default KidInfoCard;
+export default UserInfoCard;

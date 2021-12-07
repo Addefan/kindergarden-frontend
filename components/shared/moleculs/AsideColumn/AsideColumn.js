@@ -1,5 +1,5 @@
 import React from 'react';
-import { ColumnWrapper } from '../../../dashboard/components/KidsColumn/styled';
+import { ColumnWrapper } from '../../../pages/dashboard/components/KidsColumn/styled';
 import { InfoTitle, InfoWrapper } from './styled';
 
 const AsideColumn = () => (

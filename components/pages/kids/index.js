@@ -1,7 +1,7 @@
 import React from 'react';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import AsideColumn from 'components/pages/kid/components/AsideColumn/AsideColumn';
+import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
 import Cards from '../kid/components/Cards';
 import KidsVisitingChart from './dashboards/KidsVisitingChart';

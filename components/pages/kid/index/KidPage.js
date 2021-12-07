@@ -1,8 +1,8 @@
 import React from 'react';
 import Header from 'components/shared/moleculs/Header';
-import { MainWrapper } from '../../../shared/atoms/MainWrapper/styled';
-import AsideColumn from '../components/AsideColumn/AsideColumn';
-import KidInfoCard from '../components/KidInfoCard/KidInfoCard';
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+import AsideColumn from 'components/shared/moleculs/AsideColumn';
+import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
 import { MainContent, Wrapper } from '../components/LeftUserInfo/styled';
 import LeftUserInfo from '../components/LeftUserInfo/LeftUserInfo';
 import RightUserInfo from '../components/RightUserInfo';
@@ -15,7 +15,7 @@ const KidPage = () => (
       <AsideColumn />
       <MainContent>
         <Cards />
-        <KidInfoCard />
+        <UserInfoCard />
         <Wrapper>
           <LeftUserInfo />
           <RightUserInfo />
