@@ -44,6 +44,34 @@ export const ColumnItem = styled.div(
     }
 `);
 
+export const CircleItem = styled.div`
+  height: 3.5rem;
+  max-height: 3.5rem;
+  text-overflow: ellipsis;
+  text-align: center;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  column-gap: 0.3rem;
+`;
+
+export const CircleWrapper = styled.div`
+  display: inline-block;
+  vertical-align: top;
+  width: 50%;
+  height: 100%;
+`
+
+export const Circle = styled.div(
+  ({ theme: { colors } }) => css`
+    display: block;
+    width: 100%;
+    padding-bottom: 100%;
+    border-radius: 50%;
+    border: 1px solid ${colors.blue};
+`);
+
+
 export const menuStyle = {
   minWidth: '4rem',
   padding: 0
