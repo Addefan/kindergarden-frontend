@@ -10,10 +10,10 @@ export default {
         red: '#D16684',
         yellowF5: '#f5d11b',
         vbBlue: '#99ccff',
-        color1: '#D2B4DE',
-        color2: '#FDEBD0',
-        color3: '#D4E6F1',
-        color4: '#ABEBC6'
+        color1: '#965EBC',
+        color2: '#5BA0E3',
+        color3: '#f5d11b',
+        color4: '#1DB404'
     },
     breakpoints: {
         xs: 320,

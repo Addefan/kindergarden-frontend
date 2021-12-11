@@ -1,15 +1,18 @@
 import styled, { css } from 'styled-components';
 
 export const Wrapper = styled.tr`
-  width: 100%;
   display: flex;
+  overflow: auto;
+  max-height: 80vh;
 `
 
 
 export const Column = styled.div(
   ({ theme: { colors } }) => css`
+    height: 100%;
     flex: 1;
     margin-right: 0.5rem;
+    min-width: 7rem;
     box-shadow: 3px 3px 5px  ${colors.lightBlue};
 `)
 

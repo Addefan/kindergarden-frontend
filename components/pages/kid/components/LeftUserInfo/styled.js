@@ -27,4 +27,5 @@ export const TitleInfo = styled.span`
 
 export const MainContent = styled.div`
   flex-grow: 1;
+  max-width: calc(100% - 14rem);
 `
