@@ -13,7 +13,8 @@ export default {
         color1: '#965EBC',
         color2: '#5BA0E3',
         color3: '#f5d11b',
-        color4: '#1DB404'
+        color4: '#1DB404',
+        green: '#1DB404'
     },
     breakpoints: {
         xs: 320,
