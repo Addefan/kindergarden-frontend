@@ -1,9 +1,11 @@
 import React from 'react';
-import { ColumnWrapper } from '../../../pages/dashboard/components/KidsColumn/styled';
+import { ColumnWrapper } from 'components/pages/dashboard/components/KidsColumn/styled';
+import Calendar from 'components/shared/atoms/Calendar';
 import { InfoTitle, InfoWrapper } from './styled';
 
 const AsideColumn = () => (
   <ColumnWrapper>
+    <Calendar />
     <InfoWrapper>
       <InfoTitle> Список детей по группам </InfoTitle>
     </InfoWrapper>
