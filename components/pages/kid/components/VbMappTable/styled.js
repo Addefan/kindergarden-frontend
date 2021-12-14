@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
 
-export const Wrapper = styled.tr`
+export const Wrapper = styled.div`
   display: flex;
   overflow: auto;
   max-height: 80vh;
