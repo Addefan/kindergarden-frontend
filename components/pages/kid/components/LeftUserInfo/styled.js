@@ -27,5 +27,48 @@ export const TitleInfo = styled.span`
 
 export const MainContent = styled.div`
   flex-grow: 1;
+
+  .timesheets-list-item {
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  td {
+    text-align: center;
+    align-items: center;
+    padding: 0;
+  }
+
+  tr {
+    height: 25px;
+    padding: 0;
+  }
+  
+  .table-name {
+    text-align: left;
+  }
+  
+  .days {
+    table {
+      width: 100%;
+    }
+    td {
+      width: 25px;
+      height: 25px;
+      text-align: center;
+      align-items: center;
+    }
+    .cell {
+      width: 25px;
+      height: 25px;
+      border: 1px solid black;
+      :hover {
+        cursor: pointer;
+        background-color: gray;
+      }
+    }
+  }
+  
   max-width: calc(100% - 14rem);
 `
