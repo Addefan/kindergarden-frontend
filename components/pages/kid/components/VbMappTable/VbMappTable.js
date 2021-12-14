@@ -1,10 +1,10 @@
 import React from 'react';
 import { Wrapper, Column, ColumnItem } from './styled';
 import TableItem from '../TableItem';
-import { Circle, CircleItem, CircleWrapper } from '../TableItem/styled';
+import { CircleItems } from '../TableItem/styled';
+import CircleItem from '../CircleItem';
 
 const count = [ 5, ' ', 4, ' ', 3, ' ', 2, ' ', 1, ' ']
-
 
 const VbMappTable = ({ level }) => (
   <Wrapper>
@@ -18,20 +18,12 @@ const VbMappTable = ({ level }) => (
       <Column>
         <ColumnItem> { item } </ColumnItem>
         {level.id === 4 ? [3,2,1].map(() => count.map(() => <TableItem />)) : count.map(() => <TableItem />)}
-        <CircleItem>
-          <CircleWrapper>
-            <Circle />
-          </CircleWrapper>
-          <CircleWrapper>
-            <Circle />
-          </CircleWrapper>
-          <CircleWrapper>
-            <Circle />
-          </CircleWrapper>
-          <CircleWrapper>
-            <Circle />
-          </CircleWrapper>
-        </CircleItem>
+        <CircleItems>
+          <CircleItem />
+          <CircleItem />
+          <CircleItem />
+          <CircleItem />
+        </CircleItems>
       </Column>)
     }
   </Wrapper>
