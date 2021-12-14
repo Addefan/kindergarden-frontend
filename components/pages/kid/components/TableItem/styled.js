@@ -44,7 +44,7 @@ export const ColumnItem = styled.div(
     }
 `);
 
-export const CircleItem = styled.div`
+export const CircleItems = styled.div`
   height: 3.5rem;
   max-height: 3.5rem;
   text-overflow: ellipsis;
@@ -57,18 +57,31 @@ export const CircleItem = styled.div`
 
 export const CircleWrapper = styled.div`
   display: inline-block;
-  vertical-align: top;
-  width: 50%;
-  height: 100%;
+  //vertical-align: top;
+  //width: 50%;
+  //height: 100%;
 `
 
 export const Circle = styled.div(
-  ({ theme: { colors } }) => css`
-    display: block;
-    width: 100%;
-    padding-bottom: 100%;
-    border-radius: 50%;
-    border: 1px solid ${colors.blue};
+  ({ theme: { colors }, color }) => css`
+     border-radius: 50%;
+     border: 1px solid ${colors.blue};
+     background: ${color || 'none'} ;
+    
+    .dropdown {
+      width: 1.2rem;
+      //height: 100%;
+    }
+
+    #dropdown-split-basic {
+      background: none;
+      border: none;
+      box-shadow: none;
+
+      &:after {
+        display: none;
+      }
+    }
 `);
 
 
