@@ -1,14 +1,14 @@
-import React from 'react';
-import { contextMenuApi } from '../ContextMenu';
+import React, { useState } from 'react';
 import { StyledCell } from '../styled';
 
 const Cell = () => {
-    const props = 'attended';
+
+    const [prop, setProp] = useState('');
 
     const getStatus = () => {
         let status = '';
         
-        switch(props) {
+        switch(prop) {
             case 'attended': {
                 status = '+';
                 break;
@@ -32,14 +32,40 @@ const Cell = () => {
         return status;
     };
 
-    const onCellClick = (ev) => {
-        contextMenuApi.show(ev);
+    const setStatus = () => {
+        switch(prop) {
+            case '': {
+                setProp('attended');
+                break;
+            }
+            case 'attended': {
+                setProp('dayOff');
+                break;
+            }
+            case 'dayOff': {
+                setProp('disrespectful');
+                break;
+            }
+            case 'disrespectful': {
+                setProp('respectfully');
+                break;
+            }
+            case 'respectfully':{
+                setProp('');
+                break;
+            }
+            default: {
+                setProp('');
+            }
+        } 
     }
 
     return (
-        <StyledCell className="cell" onClick={onCellClick}>
-            {getStatus()}
-        </StyledCell>
+        <>
+            <StyledCell className="cell" onClick={() => setStatus()}>
+                {getStatus()}
+            </StyledCell>
+        </>
     )
 }
 

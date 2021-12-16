@@ -18,19 +18,19 @@ const TimesheetPage = () => {
             number: 1,
             name: 'Иван',
             surname: 'Петров',
-            email: '@mdo',
+            email: '0',
         },
         {
             number: 2,
             name: 'Катя',
             surname: 'Маркова',
-            email: '@fat',
+            email: '0',
         },
         {
             number: 3,
             name: 'Гена',
             surname: 'Букин',
-            email: '@twitter',
+            email: '0',
         },
     ];
 
