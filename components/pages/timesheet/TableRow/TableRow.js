@@ -9,7 +9,9 @@ const TableRow = ({ row }) => {
         const arr = [];
         for (start; start <= end; start.setDate(start.getDate() + 1)) {
             arr.push(
-                <Cell key={start} />
+                <>
+                    <Cell key={start} />
+                </>
             );
         }
         return arr;

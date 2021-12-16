@@ -1,12 +1,14 @@
 import styled from 'styled-components';
 
 export const StyledCell = styled.td`
+    width: 25px;
+    height: 25px;
 `;
 
 export const ContextMenuWrapper = styled.div`
-    position: fixed;
-    ${({ transformY, y }) => `${transformY ? 'bottom' : 'top'}: ${y}px;`}
-    left: ${({ left }) => left}px;
+    position: relative;
+    bottom: 10px;
+    left: -10px;
     min-width: 25px;
     background: #FFFFFF;
     box-sizing: border-box;
