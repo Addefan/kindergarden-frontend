@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'routes';
+import withAuthSecurity from 'hocs/withAuthSecurity';
+import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
 import Header from 'components/shared/moleculs/Header';
+
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
-import AsideColumn from '../../shared/moleculs/AsideColumn/AsideColumn';
 import { timesheetsData } from './TimesheetData';
-import { MainWrapper } from '../../shared/atoms/MainWrapper/styled';
 
 const TimesheetsPage = () => {
 
@@ -34,4 +36,4 @@ const TimesheetsPage = () => {
     )
 }
 
-export default TimesheetsPage;
+export default withAuthSecurity(TimesheetsPage);

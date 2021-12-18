@@ -1,8 +1,11 @@
 import React from 'react';
+import withAuthSecurity from 'hocs/withAuthSecurity';
+
 import Header from 'components/shared/moleculs/Header';
-import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
 import AsideColumn from 'components/shared/moleculs/AsideColumn';
+
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
 import EmployeesInfo from './components/EmployeesInfo';
 
@@ -19,4 +22,4 @@ const EmployeesPage = () => (
     </>
   )
 
-export default EmployeesPage;
+export default withAuthSecurity(EmployeesPage);
