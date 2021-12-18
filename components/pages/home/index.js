@@ -1,18 +1,15 @@
-import React from "react";
-import { Button } from 'react-bootstrap';
-import { Link } from 'routes';
-import { LOGIN } from 'config/routes';
+import { useEffect } from "react";
+import { useRouter } from "next/router"
 import withAuthSecurity from 'hocs/withAuthSecurity';
 
-const HomePage = () => (
-    <>
-        <h1>It is Home Page</h1>
-        <Link passHref route={LOGIN.name}>
-            <Button variant="primary" size="lg">
-                Login
-            </Button>
-        </Link>
-    </>
-);
+const HomePage = () => {
+  const router = useRouter()
+
+  useEffect(() => {
+    router.replace("/dashboard")
+  })
+
+  return null
+}
 
 export default withAuthSecurity(HomePage);

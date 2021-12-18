@@ -1,8 +1,11 @@
 import React from 'react';
+import withAuthSecurity from 'hocs/withAuthSecurity';
+
 import Header from 'components/shared/moleculs/Header';
-import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import AsideColumn from 'components/shared/moleculs/AsideColumn';
 import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
+
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent, Wrapper } from '../components/LeftUserInfo/styled';
 import LeftUserInfo from '../components/LeftUserInfo/LeftUserInfo';
 import RightUserInfo from '../components/RightUserInfo';
@@ -25,4 +28,4 @@ const KidPage = () => (
   </>
 )
 
-export default KidPage;
+export default withAuthSecurity(KidPage);

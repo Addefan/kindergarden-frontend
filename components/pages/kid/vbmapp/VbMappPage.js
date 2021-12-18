@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import withAuthSecurity from 'hocs/withAuthSecurity';
+
 import Header from 'components/shared/moleculs/Header';
-import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import LevelTableConfig from 'config/LevelTableConfig';
 import Loader from 'components/shared/atoms/Loader';
 import AsideColumn from 'components/shared/moleculs/AsideColumn';
+
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from '../components/LeftUserInfo/styled';
 import LevelSwitcher from '../components/LevelSwitcher';
 import VbMappTable from '../components/VbMappTable/VbMappTable';
@@ -32,4 +35,4 @@ const VbMapp = () => {
   );
 }
 
-export default VbMapp;
+export default withAuthSecurity(VbMapp) ;

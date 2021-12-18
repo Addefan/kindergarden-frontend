@@ -1,8 +1,11 @@
 import React from 'react';
-import Header from 'components/shared/moleculs/Header';
-import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
+import withAuthSecurity from 'hocs/withAuthSecurity';
+
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+import Header from 'components/shared/moleculs/Header';
+import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
+
 import Cards from '../kid/components/Cards';
 import KidsVisitingChart from './dashboards/KidsVisitingChart';
 import BarChart from './dashboards/BarChart';
@@ -40,4 +43,4 @@ const KidsPage = () => {
   </>
 )};
 
-export default KidsPage;
+export default withAuthSecurity(KidsPage);

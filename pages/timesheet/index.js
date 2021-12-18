@@ -1,1 +1,1 @@
-export { default } from 'components/pages/timesheet/index'
+export { default } from 'components/pages/timesheet'

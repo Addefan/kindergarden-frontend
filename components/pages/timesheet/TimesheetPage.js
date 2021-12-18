@@ -1,9 +1,10 @@
 import React from 'react';
 import { Table } from 'react-bootstrap';
+import withAuthSecurity from 'hocs/withAuthSecurity';
 
 import Header from 'components/shared/moleculs/Header';
-import { MainWrapper } from '../../shared/atoms/MainWrapper/styled';
-import AsideColumn from '../../shared/moleculs/AsideColumn/AsideColumn';
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
 
 import TableHeader from './TableHeader';
@@ -59,4 +60,4 @@ const TimesheetPage = () => {
     )
 }
 
-export default TimesheetPage;
+export default withAuthSecurity(TimesheetPage);
