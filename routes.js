@@ -11,4 +11,5 @@ module.exports = nextRoutes()
     .add(routes.TIMESHEET)
     .add(routes.POLLS)
     .add(routes.VBMAPP)
+    .add(routes.KIDS_GROUPS)
 ;
