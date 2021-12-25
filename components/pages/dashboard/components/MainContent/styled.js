@@ -10,6 +10,7 @@ export const TopData = styled.div`
 
 export const ChartsWrapper = styled.div`
   margin: 3rem 2rem;
+  overflow: auto;
 `
 
 export const DataWrapper = styled.div`

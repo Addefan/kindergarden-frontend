@@ -30,5 +30,6 @@ export const Logout = styled.div(
     cursor: pointer;
     font-weight: bold;
     color: ${colors.white};
+    margin-right: 1rem;
 `);
 
