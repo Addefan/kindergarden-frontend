@@ -1,10 +1,13 @@
 import React from 'react';
+import { Link } from 'routes';
+import { EMPLOYEES_DASHBOARD } from 'config/routes';
 import { Name, Count, ItemWrapper, PersonnelWrapper } from './styled';
 
 const personnel = [
   {
     name: 'Сотрудники',
     count: 23,
+    link: EMPLOYEES_DASHBOARD,
   },
   {
     name: 'Исследователи',
@@ -23,11 +26,18 @@ const personnel = [
 const PersonnelComposition = () => (
   <div>
     <PersonnelWrapper>
-      {personnel.map(({ count, name}) => (
-        <ItemWrapper>
-          <Count> {count} </Count>
-          <Name> {name} </Name>
-        </ItemWrapper>
+      {personnel.map(({ count, name, link}) => (
+        link ?
+          <Link passHref route={link.pattern}>
+            <ItemWrapper isLink={!!link}>
+              <Count> {count} </Count>
+              <Name> {name} </Name>
+            </ItemWrapper>
+          </Link> :
+            <ItemWrapper isLink={!!link}>
+              <Count> {count} </Count>
+              <Name> {name} </Name>
+            </ItemWrapper>
       ))}
     </PersonnelWrapper>
   </div>

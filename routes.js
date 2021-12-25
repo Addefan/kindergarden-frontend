@@ -7,4 +7,6 @@ module.exports = nextRoutes()
     .add(routes.LOGIN)
     .add(routes.DASHBOARD)
     .add(routes.KID)
+    .add(routes.EMPLOYEES_DASHBOARD)
+    .add(routes.TIMESHEET)
 ;
