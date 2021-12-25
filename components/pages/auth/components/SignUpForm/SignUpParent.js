@@ -25,7 +25,7 @@ const validationSchema = Yup.object().shape({
     .oneOf([Yup.ref('password'), null], 'Пароли должны совпадать'),
   email: Yup.string()
     .required("Это обязательное поле")
-    .email('Введите корректный адресс'),
+    .email('Введите корректный адрес'),
 });
 
 
