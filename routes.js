@@ -9,4 +9,6 @@ module.exports = nextRoutes()
     .add(routes.KID)
     .add(routes.EMPLOYEES_DASHBOARD)
     .add(routes.TIMESHEET)
+    .add(routes.POLLS)
+    .add(routes.VBMAPP)
 ;

@@ -6,4 +6,6 @@ module.exports = {
     KID: { name: 'kid', pattern: '/kid/:id', page: 'kid/index'},
     EMPLOYEES_DASHBOARD: { name: 'employees_dashboard', pattern: '/employees/dashboard', page: 'employees/dashboard'},
     TIMESHEET: { name: 'timesheet', pattern: '/timesheet/:id', page: 'timesheet/index'},
+    VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/[id]/vbmapp'},
+    POLLS: { name: 'poll_page', pattern: '/polls', page: 'polls'},
 };

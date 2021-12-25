@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'routes';
-import { TIMESHEET } from 'config/routes';
+import { TIMESHEET, POLLS } from 'config/routes';
 import { ColumnWrapper } from 'components/pages/dashboard/components/KidsColumn/styled';
 import Calendar from 'components/shared/atoms/Calendar';
 import { InfoTitle, InfoWrapper } from './styled';
@@ -22,9 +22,12 @@ const AsideColumn = () => (
     <InfoWrapper>
       <InfoTitle> Специалисты работающие в группе</InfoTitle>
     </InfoWrapper>
-    <InfoWrapper>
-      <InfoTitle> Сетка ООД </InfoTitle>
-    </InfoWrapper>
+    <Link route={POLLS.pattern}>
+      <InfoWrapper>
+        <InfoTitle> Список тестирований </InfoTitle>
+      </InfoWrapper>
+    </Link>
+
     <InfoWrapper>
       <InfoTitle> Исследования по группам </InfoTitle>
     </InfoWrapper>
