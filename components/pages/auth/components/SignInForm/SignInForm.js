@@ -14,7 +14,7 @@ const validationSchema = Yup.object().shape({
     .required("Это обязательное поле"),
   email: Yup.string()
     .required("Это обязательное поле")
-    .email('Введите корректный адресс')
+    .email('Введите корректный адрес')
 });
 
 const SignInForm = () => {
