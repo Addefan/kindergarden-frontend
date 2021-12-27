@@ -18,8 +18,6 @@ const validationSchema = Yup.object().shape({
     .min(1, "Имя должно содержать не менее 1 символа")
     .max(100, "Имя не должно быть больше 100 символов")
     .required("Это обязательное поле"),
-  password: Yup.string()
-    .required("Это обязательное поле"),
   email: Yup.string()
     .required("Это обязательное поле")
     .email('Введите корректный адрес'),
@@ -27,6 +25,10 @@ const validationSchema = Yup.object().shape({
   .min(1, "Поле должно содержать не менее 1 символа")
   .max(100, "Поле не должно быть больше 100 символов")
   .required("Это обязательное поле"),
+  password: Yup.string()
+  .required("Это обязательное поле"),
+  passwordConfirmation: Yup.string()
+  .oneOf([Yup.ref('password'), null], 'Пароли должны совпадать'),
 });
 
 const SignUpExpert = ({ goBack }) => {
@@ -125,6 +127,36 @@ const SignUpExpert = ({ goBack }) => {
               />
               {touched.password && errors.password ? (
                 <div className='error-message'>{errors.password}</div>
+              ): null}
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="formBasicPassword">
+              <Form.Label>Пароль</Form.Label>
+              <Form.Control
+                type='password'
+                name='password'
+                placeholder='Введите пароль'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.password}
+                className={touched.password && errors.password ? 'error' : null}
+              />
+              {touched.password && errors.password ? (
+                <div className='error-message'>{errors.password}</div>
+              ): null}
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="formBasicPasswordConfirmation">
+              <Form.Label>Подтверждение пароля</Form.Label>
+              <Form.Control
+                type='password'
+                name='passwordConfirmation'
+                placeholder='Введите пароль'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.passwordConfirmation}
+                className={touched.passwordConfirmation && errors.passwordConfirmation ? 'error' : null}
+              />
+              {touched.passwordConfirmation && errors.passwordConfirmation ? (
+                <div className='error-message'>{errors.passwordConfirmation}</div>
               ): null}
             </Form.Group>
             <br />

@@ -29,7 +29,7 @@ const validationSchema = Yup.object().shape({
 });
 
 
-const SignUpParent = () => {
+const SignUpParent = ({ goBack }) => {
   const { signUp } = useSignUp({ onSubmit: () => Router.push(LOGIN.pattern) });
   
   return (
@@ -48,105 +48,107 @@ const SignUpParent = () => {
             handleBlur,
             handleSubmit }) => (
           <Form onSubmit={handleSubmit}>
-            <h3>Регистрация</h3>
-            <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Фамилия</Form.Label>
-              <Form.Control
-                type='text'
-                name='lastName'
-                placeholder='Введите фамилию'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.lastName}
-                className={touched.lastName && errors.lastName ? 'error' : null}
-              />
-              {touched.lastName && errors.lastName ? (
-                <div className='error-message'>{errors.lastName}</div>
-              ): null}
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Имя</Form.Label>
-              <Form.Control
-                type='text'
-                name='name'
-                placeholder='Введите имя'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.name}
-                className={touched.name && errors.name ? 'error' : null}
-              />
-              {touched.name && errors.name ? (
-                <div className='error-message'>{errors.name}</div>
-              ): null}
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Отчество (при наличии) </Form.Label>
-              <Form.Control
-                type='text'
-                name='patronymic'
-                placeholder='Введите отчество'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.patronymic}
-                className={touched.patronymic && errors.patronymic ? 'error' : null}
-              />
-              {touched.patronymic && errors.patronymic ? (
-                <div className='error-message'>{errors.patronymic}</div>
-              ): null}
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="formBasicEmail">
-              <Form.Label>Электронная почта</Form.Label>
-              <Form.Control
-                type='text'
-                name='email'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.email}
-                placeholder="Введите почту"
-                className={touched.email && errors.email ? "error" : null}
-              />
-              {touched.email && errors.email ? (
-                <div className="error-message">{errors.email}</div>
-              ): null}
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Пароль</Form.Label>
-              <Form.Control
-                type='password'
-                name='password'
-                placeholder='Введите пароль'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.password}
-                className={touched.password && errors.password ? 'error' : null}
-              />
-              {touched.password && errors.password ? (
-                <div className='error-message'>{errors.password}</div>
-              ): null}
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="formBasicPasswordConfirmation">
-              <Form.Label>Подтверждение пароля</Form.Label>
-              <Form.Control
-                type='password'
-                name='passwordConfirmation'
-                placeholder='Введите пароль'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.passwordConfirmation}
-                className={touched.passwordConfirmation && errors.passwordConfirmation ? 'error' : null}
-              />
-              {touched.passwordConfirmation && errors.passwordConfirmation ? (
-                <div className='error-message'>{errors.passwordConfirmation}</div>
-              ): null}
-            </Form.Group>
-            <p>Уже зарегистрированны?
-              <Link passHref route={LOGIN.name}>
-                <AuthLink>  <br /> Войдите в свой аккаунт! </AuthLink>
-              </Link>
-            </p>
-            <Button variant="primary" type="submit">
-              Зарегистрироваться
-            </Button>
+              <div className="go-back" onClick={goBack} aria-hidden="true">Назад</div>
+              <br/>
+              <h3>Регистрация</h3>
+              <Form.Group className="mb-3" controlId="formBasicPassword">
+                <Form.Label>Фамилия</Form.Label>
+                <Form.Control
+                  type='text'
+                  name='lastName'
+                  placeholder='Введите фамилию'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.lastName}
+                  className={touched.lastName && errors.lastName ? 'error' : null}
+                />
+                {touched.lastName && errors.lastName ? (
+                  <div className='error-message'>{errors.lastName}</div>
+                ): null}
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="formBasicPassword">
+                <Form.Label>Имя</Form.Label>
+                <Form.Control
+                  type='text'
+                  name='name'
+                  placeholder='Введите имя'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.name}
+                  className={touched.name && errors.name ? 'error' : null}
+                />
+                {touched.name && errors.name ? (
+                  <div className='error-message'>{errors.name}</div>
+                ): null}
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="formBasicPassword">
+                <Form.Label>Отчество (при наличии) </Form.Label>
+                <Form.Control
+                  type='text'
+                  name='patronymic'
+                  placeholder='Введите отчество'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.patronymic}
+                  className={touched.patronymic && errors.patronymic ? 'error' : null}
+                />
+                {touched.patronymic && errors.patronymic ? (
+                  <div className='error-message'>{errors.patronymic}</div>
+                ): null}
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="formBasicEmail">
+                <Form.Label>Электронная почта</Form.Label>
+                <Form.Control
+                  type='text'
+                  name='email'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.email}
+                  placeholder="Введите почту"
+                  className={touched.email && errors.email ? "error" : null}
+                />
+                {touched.email && errors.email ? (
+                  <div className="error-message">{errors.email}</div>
+                ): null}
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="formBasicPassword">
+                <Form.Label>Пароль</Form.Label>
+                <Form.Control
+                  type='password'
+                  name='password'
+                  placeholder='Введите пароль'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.password}
+                  className={touched.password && errors.password ? 'error' : null}
+                />
+                {touched.password && errors.password ? (
+                  <div className='error-message'>{errors.password}</div>
+                ): null}
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="formBasicPasswordConfirmation">
+                <Form.Label>Подтверждение пароля</Form.Label>
+                <Form.Control
+                  type='password'
+                  name='passwordConfirmation'
+                  placeholder='Введите пароль'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.passwordConfirmation}
+                  className={touched.passwordConfirmation && errors.passwordConfirmation ? 'error' : null}
+                />
+                {touched.passwordConfirmation && errors.passwordConfirmation ? (
+                  <div className='error-message'>{errors.passwordConfirmation}</div>
+                ): null}
+              </Form.Group>
+              <p>Уже зарегистрированны?
+                <Link passHref route={LOGIN.name}>
+                  <AuthLink>  <br /> Войдите в свой аккаунт! </AuthLink>
+                </Link>
+              </p>
+              <Button variant="primary" type="submit">
+                Зарегистрироваться
+              </Button>
           </Form>
         )}
       </Formik>
