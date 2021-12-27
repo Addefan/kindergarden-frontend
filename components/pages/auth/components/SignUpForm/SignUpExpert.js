@@ -25,6 +25,8 @@ const validationSchema = Yup.object().shape({
   .min(1, "Поле должно содержать не менее 1 символа")
   .max(100, "Поле не должно быть больше 100 символов")
   .required("Это обязательное поле"),
+  code: Yup.string()
+  .required("Это обязательное поле"),
   password: Yup.string()
   .required("Это обязательное поле"),
   passwordConfirmation: Yup.string()
@@ -114,15 +116,15 @@ const SignUpExpert = ({ goBack }) => {
                 <div className='error-message'>{errors.position}</div>
               ): null}
             </Form.Group>
-            <Form.Group className="mb-3" controlId="formBasicPassword">
+            <Form.Group className="mb-3" controlId="formBasicCode">
               <Form.Label>Код</Form.Label>
               <Form.Control
-                type='password'
-                name='password'
+                type='code'
+                name='code'
                 placeholder='Введите код'
                 onChange={handleChange}
                 onBlur={handleBlur}
-                value={values.password}
+                value={values.code}
                 className={touched.password && errors.password ? 'error' : null}
               />
               {touched.password && errors.password ? (

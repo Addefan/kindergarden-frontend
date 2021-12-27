@@ -21,7 +21,7 @@ const SignInForm = () => {
   const { signIn } = useSignIn({onSubmit: () => Router.push(DASHBOARD.pattern)});
 
   return (
-    <FormWrapper>
+    <FormWrapper className="roles">
       <Formik
         validationSchema={validationSchema}
         onSubmit={(values) => {
