@@ -7,9 +7,6 @@ export const FormWrapper = styled.div(
     border-radius: 0.6rem;
     width: 30rem;
     margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
 
     h3 {
       font-size: 1.5rem;
@@ -39,6 +36,16 @@ export const FormWrapper = styled.div(
     .go-back {
       color: ${colors.darkBlue};
       cursor: pointer;
+    }
+
+    &.roles { 
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50% , -50% );
     }
 `)
 

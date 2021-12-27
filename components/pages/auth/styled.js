@@ -4,8 +4,7 @@ export const AuthWrapper = styled.div(
   ({ theme: { colors } }) => css`
     background: ${colors.blue};
     height: 100vh;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
+    padding: 50px 0;
+    overflow: scroll;
     position: relative;
 `)

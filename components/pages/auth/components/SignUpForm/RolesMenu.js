@@ -29,7 +29,7 @@ const RolesMenu = () => {
             {clicked ? (
                 <SignUpForm role={role} goBack={goBack} />
             ) : (
-                <FormWrapper>
+                <FormWrapper className="roles">
                     <Button variant="primary" data-role="expert" onClick={onClick}>
                         Я специалист
                     </Button>
