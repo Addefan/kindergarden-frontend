@@ -15,7 +15,7 @@ const ResultTables = () => (
           <TableData>30.04.2001</TableData>
         </TableRow>
         <TableRow>
-          <HeaderItem>Возраст на моент тестирования</HeaderItem>
+          <HeaderItem>Возраст на момент тестирования</HeaderItem>
           <SmallHeaderItem>1</SmallHeaderItem>
           <TableData>5 лет</TableData>
           <SmallHeaderItem>2</SmallHeaderItem>
