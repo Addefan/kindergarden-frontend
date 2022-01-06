@@ -35,9 +35,6 @@ export const spec = () => ({
           },
         },
         y: {
-          scale: {
-            domain: [0, 100],
-          },
           field: 'value',
           type: 'quantitative',
           axis: {

@@ -3,10 +3,10 @@ import { ColumnWrapper } from './styled';
 import KidsCount from '../KidsCount';
 import KidsGroupList from '../KidsGroupList';
 
-const KidsColumn = () => (
+const KidsColumn = ({ groups }) => (
     <ColumnWrapper>
-      <KidsCount />
-      <KidsGroupList />
+      <KidsCount groups={groups} />
+      <KidsGroupList groups={groups}/>
     </ColumnWrapper>
   )
 
