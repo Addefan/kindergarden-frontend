@@ -84,6 +84,7 @@ export const useChild = ({ id }) => {
           individualAttended: individualAttended?.data?.total,
           individualNotAttended: individualNotAttended?.data?.total,
         });
+
       } catch (error) {
         setIsError(true);
       }

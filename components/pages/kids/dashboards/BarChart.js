@@ -1,32 +1,38 @@
 import React from 'react'
 import { Bar } from 'react-chartjs-2'
 import theme from 'public/styles/theme';
+import moment from 'moment';
+import months from 'config/months';
+
 import { BarChartWrapper, Title } from './styled';
 
-const BarChart = () => (
+const BarChart = ({ data }) => {
+  const month1 = moment().subtract(1, 'months').month() + 1;
+  let chartValues = {};
+
+  data.forEach(val => {
+    const name = val.group;
+    if(chartValues[name]){
+      chartValues = {...chartValues, [name]: [...chartValues[name], val.value]}
+    }
+    else chartValues = {...chartValues, [name]: [val.value]}
+  });
+
+  const colors = [theme.colors.lightBlue, 'rgba(54, 162, 235, 1)', theme.colors.yellowF5, theme.colors.green, theme.colors.lightGray, theme.colors.red];
+
+  let datasets = [];
+  Object.keys(chartValues).forEach((item, i ) => {
+    datasets = [...datasets, {label: item, data: chartValues[item], backgroundColor: colors[i] }]
+  });
+
+  return (
     <div>
       <Title>Посещаемость воспитанников</Title>
       <BarChartWrapper>
         <Bar
           data={{
-            labels: ['Сентябрь', 'Октябрь', 'Ноябрь'],
-            datasets: [
-              {
-                label: 'Группа 1',
-                data: [3, 52, 67],
-                backgroundColor: theme.colors.lightBlue,
-              },
-              {
-                label: 'Группа 2',
-                data: [37, 44, 3],
-                backgroundColor: 'rgba(54, 162, 235, 1)',
-              },
-              {
-                label: 'Группа 3',
-                data: [67, 88, 67],
-                backgroundColor: theme.colors.yellowF5,
-              },
-            ],
+            labels: [months[month1 - 2], months[month1 - 1], months[month1]],
+            datasets,
           }}
           height={370}
           width={100}
@@ -51,5 +57,6 @@ const BarChart = () => (
       </BarChartWrapper>
     </div>
   )
+}
 
 export default BarChart

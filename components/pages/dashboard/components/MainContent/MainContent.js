@@ -12,19 +12,7 @@ import Appeal from '../Appeal';
 import KitchenButton from '../KitchenButton';
 import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
 
-const dataVisiting = [
-  { date: 'Апрель, 2019', value: 59, group: 'Группа 1' },
-  { date: 'Mай, 2019', value: 67, group: 'Группа 1' },
-  { date: 'Июнь, 2019', value: 30, group: 'Группа 1' },
-  { date: 'Апрель, 2019', value: 100, group: 'Группа 2' },
-  { date: 'Mай, 2019', value: 78, group: 'Группа 2' },
-  { date: 'Июнь, 2019', value: 40, group: 'Группа 2' },
-  { date: 'Апрель, 2019', value: 78, group: 'Группа 3' },
-  { date: 'Mай, 2019', value: 30, group: 'Группа 3' },
-  { date: 'Июнь, 2019', value: 59, group: 'Группа 3' },
-];
-
-const MainContent = () => (
+const MainContent = ({ data, allData }) => (
   <div>
     <TopData>
       <PersonnelComposition />
@@ -45,11 +33,11 @@ const MainContent = () => (
     </TopData>
     <ChartsWrapper>
       <FlexDiv>
-        <BarChart />
+        <BarChart data={data} />
         <PollsChart />
       </FlexDiv>
-      <KidsVisitingChart title="2020 - 2021 уч.год" data={dataVisiting}/>
-      <KidsVisitingChart title="2019 - 2020 уч.год" data={dataVisiting}/>
+      <KidsVisitingChart title="2020 - 2021 уч.год" data={data}/>
+      <KidsVisitingChart title="Данные по всем группам" data={allData}/>
     </ChartsWrapper>
     <div>
       <BudgetCard title='Внебюджет' sum='130 000 руб.' />
