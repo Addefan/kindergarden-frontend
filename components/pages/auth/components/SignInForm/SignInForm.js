@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Link, Router } from 'routes';
-import { SIGN_UP, DASHBOARD } from 'config/routes';
+import { SIGN_UP, PARENTS_PAGE } from 'config/routes';
 import * as Yup from 'yup';
 
 import { Button, Form } from 'react-bootstrap';
@@ -18,7 +18,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const SignInForm = () => {
-  const { signIn } = useSignIn({onSubmit: () => Router.push(DASHBOARD.pattern)});
+  const { signIn } = useSignIn({onSubmit: () => Router.push(PARENTS_PAGE.pattern)});
 
   return (
     <FormWrapper className="roles">
