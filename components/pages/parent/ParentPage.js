@@ -8,7 +8,7 @@ import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
 import Loader from 'components/shared/atoms/Loader';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 
-import { MainContent } from '../components/LeftUserInfo/styled';
+import { MainContent } from '../kid/components/LeftUserInfo/styled';
 import ParentInfo from './ParentInfo';
 
 const ParentPage = ({ query }) => {
