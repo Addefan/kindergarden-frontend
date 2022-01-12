@@ -14,7 +14,8 @@ import RightUserInfo from '../components/RightUserInfo';
 import Cards from '../components/Cards/Cards';
 
 const KidPage = ({ query }) => {
-  const { child, isLoading } = useChild({id: query.id});
+  const { id } = query;
+  const { child, isLoading } = useChild({ id });
   const { last_name, first_name, patronymic, birthdate} = child;
   const fullName = patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name  } ${last_name}`;
 
@@ -30,7 +31,7 @@ const KidPage = ({ query }) => {
               <UserInfoCard fullName={fullName} birthdate={birthdate} />
               <Wrapper>
                 <LeftUserInfo child={child} />
-                <RightUserInfo />
+                <RightUserInfo id={id} />
               </Wrapper>
             </>
           }
