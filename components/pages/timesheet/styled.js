@@ -48,3 +48,12 @@ export const Action = styled.div`
         background-color: #f4f4f4;
     }
 `;
+
+export const SelectsWrapper = styled.div`
+    display: flex;
+    max-width: 300px;
+`;
+
+export const ConfirmButton = styled.button`
+    margin-top: 24px;
+`;

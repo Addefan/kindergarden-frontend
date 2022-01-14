@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'routes';
+import { Form } from 'react-bootstrap';
+import DatePicker from 'react-datepicker';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import { useGroupVisits } from 'hooks/state/timesheet';
 
@@ -8,28 +9,14 @@ import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
-
-import { timesheetsData } from './TimesheetData';
+import { SelectsWrapper, ConfirmButton } from '../timesheet/styled';
 
 const TimesheetsPage = () => {
     const { data, isLoading } = useGroupVisits();
+    
+    const { groups } = data;
 
-    console.log(data);
-
-    if (isLoading) return <Loader />
-
-    const timesheetList = timesheetsData.map((timesheet) => {
-        const { id } = timesheet;
-        return (
-        <Link 
-            href={{
-                pathname: `/timesheet/${id}`,
-            }}
-        >
-            <div className="timesheets-list-item">{timesheet.date.getFullYear()}г. {timesheet.date.toLocaleString('ru-RU', { month: 'long'})}</div>
-        </Link>
-    )});
-
+    if (isLoading || Object.keys(data).length === 0) return <Loader />
 
     return (
         <>
@@ -37,7 +24,23 @@ const TimesheetsPage = () => {
             <MainWrapper>
                 <AsideColumn />
                 <MainContent>
-                    {timesheetList}
+                    <SelectsWrapper>
+                        <Form onSubmit={() => console.log('submit')}>
+                            <Form.Select aria-label="groups" style={{ margin: '24px 0' }}>
+                                <option>Выберите группу</option>
+                                {groups.map((group) => (
+                                    <option key={group.id} value={group.id}>{group.name}</option>   
+                                ))}
+                            </Form.Select>  
+                            <DatePicker
+                                dateFormat="MMMM yyyy"
+                                showMonthYearPicker
+                                selected={new Date()}
+                                onChange={() => console.log('Hello')}
+                            />
+                            <ConfirmButton variant="primary" type="submit"> Показать </ConfirmButton>
+                        </Form>
+                    </SelectsWrapper>
                 </MainContent>
             </MainWrapper>
         </>

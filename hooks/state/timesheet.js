@@ -1,40 +1,53 @@
-import { useEffect, useState, useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 
 export const useGroupVisits = () => {
-    const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/`;
-    const [data, setData] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [isError, setIsError] = useState(false);
-    const { getToken } = useContext(AuthContext);
+  const url = 'http://api-ds.a.uenv.ru/api/v1/groups/';
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/`;
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken } = useContext(AuthContext);
 
-    useEffect(() => {
-        const fetchData = async () => {
-            setIsError(false);
-            setIsLoading(true);
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
 
-            try {
-                const res = await axios({
-                    method: 'GET',
-                    url,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'accept': 'application/json',
-                        'Authorization': `Token ${getToken()}`,
-                    }
-                });
+      try {
+        const resultGroups = await axios({
+          method: 'get',
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          }
+        });
 
-                setData(res?.data?.results);
-            } catch (error) {
-                setIsError(true);
+        const resultGroupVisits = await axios({
+            method: 'get',
+            url: urlVisits,
+            headers: {
+                'Content-Type': 'application/json',
+                'accept': 'application/json',
+                'Authorization': `Token ${getToken()}`,
             }
+        });
 
-            setIsLoading(false);
-        };
+        setData({ 
+            groups: resultGroups?.data?.results, 
+            groupVisits: resultGroupVisits?.data?.results });
+      } catch (error) {
+        setIsError(true);
+      }
 
-        fetchData();
-    }, []);
+      setIsLoading(false);
+    };
 
-    return { data, isLoading, isError };
-}
+    fetchData();
+  }, [url]);
+
+  return { data, isLoading, isError };
+};
