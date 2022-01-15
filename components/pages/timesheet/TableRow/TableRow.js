@@ -1,9 +1,9 @@
 import React from 'react';
 import Cell from './Cell';
 
-const TableRow = ({ row }) => {
+const TableRow = ({ row, counter }) => {
 
-    const { number, name, email } = row;
+    const { first_name, last_name } = row;
 
     const cells = (start, end) => {
         const arr = [];
@@ -17,11 +17,10 @@ const TableRow = ({ row }) => {
         return arr;
     }
 
-
     return (
         <tr>
-            <td>{number}</td>
-            <td className="table-name">{name}</td>
+            <td>{counter}</td>
+            <td className="table-name">{first_name} {last_name}</td>
             <td className="days">
                 <div>
                     <table>
@@ -31,7 +30,7 @@ const TableRow = ({ row }) => {
                     </table>
                 </div>
             </td>
-            <td>{email}</td>
+            <td>0</td>
             <td>0</td>
         </tr>
     )

@@ -5,41 +5,27 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
+import Loader from 'components/shared/atoms/Loader';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
+import { useGroupByNameAndDate } from '../../../hooks/state/timesheet';
 
 import TableHeader from './TableHeader';
 import TableRow from './TableRow';
 
-import { getData } from '../timesheets/TimesheetData';
 
 const TimesheetPage = () => {
 
-    const testData = [
-        {
-            number: 1,
-            name: 'Иван',
-            surname: 'Петров',
-            email: '0',
-        },
-        {
-            number: 2,
-            name: 'Катя',
-            surname: 'Маркова',
-            email: '0',
-        },
-        {
-            number: 3,
-            name: 'Гена',
-            surname: 'Букин',
-            email: '0',
-        },
-    ];
+    const urlParams = new URLSearchParams(window.location.search);
+    const groupId = urlParams.get('id');
+    const { data, isLoading } = useGroupByNameAndDate(groupId);
+    if (isLoading || Object.keys(data).length === 0) return <Loader />;
 
-    const rows = testData.map((row) => <TableRow row={row} />);
-
-    const data = getData(1);
-
-    const { date } = data;
+    const { children } = data;
+    let counter = 0;
+    const rows = children.map((child) => {
+        counter += 1;
+        return <TableRow key={child.id} counter={counter} row={child} />
+    });
 
     return (
         <>
@@ -48,7 +34,7 @@ const TimesheetPage = () => {
                 <AsideColumn />
                 <MainContent>
                     <Table bordered variant="light">
-                        <TableHeader date={date} />
+                        <TableHeader date={new Date()} />
                         <tbody>
                             {rows}
                         </tbody>
