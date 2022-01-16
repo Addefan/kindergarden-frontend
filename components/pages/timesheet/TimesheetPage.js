@@ -20,6 +20,7 @@ const TimesheetPage = () => {
     const year = urlParams.get('year');
     const month = urlParams.get('month');
     const { data, isLoading } = useGroupByNameAndDate(groupId, year, month);
+    
     if (isLoading || Object.keys(data).length === 0) return <Loader />;
 
     const { children } = data;
@@ -42,7 +43,7 @@ const TimesheetPage = () => {
                 <AsideColumn />
                 <MainContent>
                     <Table bordered variant="light">
-                        <TableHeader date={new Date()} />
+                        <TableHeader date={new Date(year, month, 1)} />
                         <tbody>
                             {rows}
                         </tbody>

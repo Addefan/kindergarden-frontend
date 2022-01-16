@@ -80,7 +80,7 @@ const TimesheetsPage = () => {
                                         name="date"
                                         type="date"
                                     />
-                                    <ConfirmButton variant="primary" type="submit"> Показать </ConfirmButton>
+                                    <ConfirmButton variant="primary" type="submit" disabled={typeof values.group === 'undefined' || typeof values.date === 'undefined' }> Показать </ConfirmButton>
                                 </Form>
                         )}
                         </Formik>

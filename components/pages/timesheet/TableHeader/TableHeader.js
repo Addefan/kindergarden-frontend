@@ -18,7 +18,7 @@ const TableHeader = ({ date }) => {
             <tr>
                 <td rowSpan="2">№</td>
                 <td rowSpan="2">Фамилия, имя ребенка</td>
-                <td>{date.toLocaleString('ru-RU', { month: 'long'})} 2021г.</td>
+                <td>{date.toLocaleString('ru-RU', { month: 'long', year: 'numeric'})}</td>
                 <td colSpan="2">Кол-во рабочих дней</td>
             </tr>
             <tr>
