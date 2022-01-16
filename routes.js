@@ -12,7 +12,7 @@ module.exports = nextRoutes()
     .add(routes.PARENT_PROFILE)
     .add(routes.TIMESHEET)
     .add(routes.POLLS)
-    .add(routes.VBMAPP)
     .add(routes.KIDS_GROUPS)
     .add(routes.EMPLOYEES_PROFILE)
+    .add(routes.VBMAPP)
 ;

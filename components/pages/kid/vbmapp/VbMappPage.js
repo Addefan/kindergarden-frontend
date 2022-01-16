@@ -7,19 +7,67 @@ import Loader from 'components/shared/atoms/Loader';
 import AsideColumn from 'components/shared/moleculs/AsideColumn';
 
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import { MainContent } from '../components/LeftUserInfo/styled';
+import { useCreateVbmappInfo, useSaveColor, useSaveVbmappData } from 'hooks/action/vbmapp';
+import { useVbMappChild, useVbMappData } from 'hooks/state/vbmapp';
+import moment from 'moment';
+import theme from 'public/styles/theme';
+import { MainContent, StartEndButton } from '../components/LeftUserInfo/styled';
 import LevelSwitcher from '../components/LevelSwitcher';
 import VbMappTable from '../components/VbMappTable/VbMappTable';
 import ResultTables from '../components/ResultTables/ResultTables';
 
-const VbMapp = () => {
+const VbMapp = ({ query }) => {
+  const { id } = query;
+  const [data, setData] = useState(LevelTableConfig);
+  const [color, setColor] = useState(theme.colors.color1);
+  const [dataWithColors, setDataWithColors] = useState([]);
+
   const [activeLevel, setActiveLevel] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [isStarting, setIsStarting] = useState(false);
+  const [currentVbMapp, setCurrentVbMapp] = useState(null);
+
+  const { child } = useVbMappChild({ id });
+  const { vbmappData, vbmapps, isLoading } = useVbMappData({ child_id: id });
+
+  const onSubmit = (i) => {
+    setIsStarting(!isStarting);
+    setCurrentVbMapp(i);
+  }
+
+  console.log(dataWithColors, vbmapps)
+
+  const { createVbMappInfo } = useCreateVbmappInfo({ onSubmit });
+  const { saveVbmappData } = useSaveVbmappData({ onSubmit });
+  const { saveColor } = useSaveColor();
 
   useEffect(() => {
     setLoading(true);
     setTimeout(() => setLoading(false), 500);
   }, [activeLevel]);
+
+  useEffect(() => {
+    if(vbmappData !== {} && vbmappData !== {}){
+
+      let newData = {};
+      Object.keys(vbmappData).forEach(levelItem => {
+        newData = {
+          ...newData,
+          [levelItem]: vbmappData[levelItem].map(item => ({
+            ...item,
+            color: vbmapps[Object.keys(vbmapps).find(i => vbmapps[i].id === item.vbmapp)]?.color
+          })),
+        };
+      });
+      setDataWithColors(newData);
+
+    }
+  }, [vbmappData]);
+
+  const onSubmitAnswer = () => {
+    saveVbmappData({data, vbmapp: currentVbMapp?.id});
+    saveColor({color, vbmapp: currentVbMapp})
+  }
 
   return (
     <>
@@ -27,7 +75,16 @@ const VbMapp = () => {
       <MainWrapper>
         <AsideColumn />
         <MainContent>
-          {activeLevel === 'res' ? <ResultTables /> : loading ? <Loader /> : <VbMappTable level={LevelTableConfig[activeLevel]} />}
+          {activeLevel === 'res' ? <ResultTables child={child} vbmapps={vbmapps} /> : (loading || isLoading) ? <Loader /> : <VbMappTable vbmappData={dataWithColors[`level${activeLevel + 1}`]} data={data} setData={setData} color={color} setColor={setColor} levelNumber={activeLevel} level={data[activeLevel]} />}
+          {!isStarting && activeLevel !== 'res'  ?
+            <StartEndButton onClick={() => createVbMappInfo({ child_id: id, color: '#111111', age: moment().diff(child?.birthdate, 'years') })} type="submit">
+              Начать тестирование
+            </StartEndButton>
+            : activeLevel !== 'res' && (
+            <StartEndButton onClick={onSubmitAnswer} type="submit">
+              Завершить тестирование
+            </StartEndButton>
+          )}
         </MainContent>
       </MainWrapper>
       <LevelSwitcher activeLevel={activeLevel} setActiveLevel={setActiveLevel} />

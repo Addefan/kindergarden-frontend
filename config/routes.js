@@ -10,6 +10,6 @@ module.exports = {
     PARENT_PROFILE: { name: 'parent', pattern: '/parent/:id', page: '/parent/index'},
     PARENTS_PAGE: { name: 'parents', pattern: '/parents', page: '/parents' },
     TIMESHEET: { name: 'timesheet', pattern: '/timesheet/:id', page: 'timesheet/index'},
-    VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/[id]/vbmapp'},
+    VBMAPP: { name: 'vbmapp', pattern: '/kid/vbmapp/:id', page: 'kid/vbmapp/[id]'},
     POLLS: { name: 'poll_page', pattern: '/polls', page: 'polls'},
 };
