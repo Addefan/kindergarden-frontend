@@ -126,8 +126,6 @@ export const useIndividualVisits = (groupId, childId, year, month) => {
             }
         });
 
-        console.log(resultIndividualVisits);
-
         setData({ 
             individualVisits: resultIndividualVisits?.data?.results });
       } catch (error) {
@@ -143,17 +141,17 @@ export const useIndividualVisits = (groupId, childId, year, month) => {
   return { data, isLoading, isError };
 };
 
-
 export const useCreateVisit = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
-  const createVisit = async ({ date, status, child, course}) => {
+
+  const createVisit = async (date, status, child, course) => {
     setLoading(true);
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/individualVisits/',
+      `http://api-ds.a.uenv.ru/api/v1/users/individualVisits/`,
       {
-        method: 'POST',
-        body: JSON.stringify({ date, status, child, course }),
+        method: 'post',
+        body: JSON.stringify({ date, status, child, course: parseInt(course, 10)}),
         headers: {
           'Content-Type': 'application/json',
           'accept': 'application/json',
@@ -163,11 +161,6 @@ export const useCreateVisit = ({ onSubmit }) => {
     ).then( async response => {
       if(response.ok) {
         onSubmit();
-        console.log(response);
-      }
-      else {
-        const data = await response.json();
-        console.log(data);
       }
       setLoading(false);
     })
@@ -175,3 +168,4 @@ export const useCreateVisit = ({ onSubmit }) => {
 
   return { loading, createVisit };
 }
+

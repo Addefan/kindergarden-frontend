@@ -1,37 +1,41 @@
 import React, { useState } from 'react';
-// import { useCreateVisit } from '../../../../hooks/state/timesheet';
+import { useCreateVisit } from '../../../../hooks/state/timesheet';
 import { StyledCell } from '../styled';
 
-const Cell = ({ date, statusCell }) => {
+const Cell = ({ child, course, date, statusCell }) => {
 
     const [prop, setProp] = useState(typeof statusCell[date] !== 'undefined' ? statusCell[date] : '');
+    const { createVisit } = useCreateVisit({ onSubmit: () => { console.log('Heeell')}});
 
     const setStatus = () => {
+        let res = '';
         switch(prop) {
             case '': {
-                setProp('+');
+                res = '+';
                 break;
             }
             case '+': {
-                setProp('Б');
+                res = 'Б';
                 break;
             }
             case 'Б': {
-                setProp('НП');
+                res = 'НП';
                 break;
             }
             case 'НП': {
-                setProp('УП');
+                res = 'УП';
                 break;
             }
             case 'УП':{
-                setProp('');
+                res = '';
                 break;
             }
             default: {
-                setProp('');
+                res = '';
             }
-        } 
+        }
+        setProp(res);
+        createVisit(date, res, child, course);
     }
 
     return (

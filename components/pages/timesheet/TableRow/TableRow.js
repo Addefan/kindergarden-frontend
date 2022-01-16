@@ -33,7 +33,13 @@ const TableRow = ({ row, counter, year, month }) => {
             const cellDate = moment(start).format('YYYY-MM-DD');
             arr.push(
                 <>
-                    <Cell key={start} date={cellDate} statusCell={cellsStatus} />
+                    <Cell 
+                        key={start} 
+                        child={id} 
+                        course={groupId} 
+                        date={cellDate} 
+                        statusCell={cellsStatus} 
+                    />
                 </>
             );
         }
