@@ -103,8 +103,8 @@ export const useGroupByNameAndDate = (groupId, year, month) => {
 };
 
 
-export const useIndividualVisits = (childId) => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${1}&year=2022&month=01&child=${childId}`;
+export const useIndividualVisits = (groupId, childId, year, month) => {
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${groupId}&year=${year}&month=${month}&child=${childId}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);

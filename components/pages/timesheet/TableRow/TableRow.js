@@ -1,16 +1,39 @@
 import React from 'react';
+import moment from 'moment';
+import Loader from 'components/shared/atoms/Loader';
 import Cell from './Cell';
 
-const TableRow = ({ row, counter }) => {
+import { useIndividualVisits } from '../../../../hooks/state/timesheet';
 
-    const { first_name, last_name } = row;
+
+const getCellsStatus = (individualVisits) => (
+    individualVisits.reduce((result, visit) => {
+        const key = visit.date;
+        result[key] = visit.status;
+        return result;
+    }, {})
+)
+
+const TableRow = ({ row, counter, year, month }) => {
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const groupId = urlParams.get('id');
+    const { id, first_name, last_name } = row;
+    const { data, isLoading } = useIndividualVisits(groupId, id, year, month);
+
+    const { individualVisits } = data;
+
+    if (isLoading || typeof individualVisits === 'undefined') return <Loader />
+
+    const cellsStatus = getCellsStatus(individualVisits);
 
     const cells = (start, end) => {
         const arr = [];
         for (start; start <= end; start.setDate(start.getDate() + 1)) {
+            const cellDate = moment(start).format('YYYY-MM-DD');
             arr.push(
                 <>
-                    <Cell key={start} />
+                    <Cell key={start} date={cellDate} statusCell={cellsStatus} />
                 </>
             );
         }
@@ -25,7 +48,7 @@ const TableRow = ({ row, counter }) => {
                 <div>
                     <table>
                         <tr>
-                            {cells(new Date('12.01.2021'), new Date('12.31.2021'))}
+                            {cells(new Date(year, month, 1), new Date(year, month, 31))}
                         </tr>
                     </table>
                 </div>

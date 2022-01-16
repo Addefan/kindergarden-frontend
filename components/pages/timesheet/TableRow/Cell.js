@@ -1,56 +1,30 @@
 import React, { useState } from 'react';
+// import { useCreateVisit } from '../../../../hooks/state/timesheet';
 import { StyledCell } from '../styled';
 
-const Cell = () => {
+const Cell = ({ date, statusCell }) => {
 
-    const [prop, setProp] = useState('');
-
-    const getStatus = () => {
-        let status = '';
-        
-        switch(prop) {
-            case 'attended': {
-                status = '+';
-                break;
-            }
-            case 'dayOff': {
-                status = 'Б';
-                break;
-            }
-            case 'disrespectful': {
-                status = 'НП';
-                break;
-            }
-            case 'respectfully': {
-                status = 'УП';
-                break;
-            }
-            default: {
-                return status;
-            }
-        }
-        return status;
-    };
+    const [prop, setProp] = useState(typeof statusCell[date] !== 'undefined' ? statusCell[date] : '');
 
     const setStatus = () => {
         switch(prop) {
             case '': {
-                setProp('attended');
+                setProp('+');
                 break;
             }
-            case 'attended': {
-                setProp('dayOff');
+            case '+': {
+                setProp('Б');
                 break;
             }
-            case 'dayOff': {
-                setProp('disrespectful');
+            case 'Б': {
+                setProp('НП');
                 break;
             }
-            case 'disrespectful': {
-                setProp('respectfully');
+            case 'НП': {
+                setProp('УП');
                 break;
             }
-            case 'respectfully':{
+            case 'УП':{
                 setProp('');
                 break;
             }
@@ -63,7 +37,7 @@ const Cell = () => {
     return (
         <>
             <StyledCell className="cell" onClick={() => setStatus()}>
-                {getStatus()}
+                {prop}
             </StyledCell>
         </>
     )

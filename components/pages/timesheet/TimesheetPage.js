@@ -20,7 +20,7 @@ const TimesheetPage = () => {
     const year = urlParams.get('year');
     const month = urlParams.get('month');
     const { data, isLoading } = useGroupByNameAndDate(groupId, year, month);
-    
+
     if (isLoading || Object.keys(data).length === 0) return <Loader />;
 
     const { children } = data;
@@ -31,7 +31,9 @@ const TimesheetPage = () => {
             <TableRow 
                 key={child.id} 
                 counter={counter} 
-                row={child} 
+                row={child}
+                year={year}
+                month={month}
             />
         );
     });
