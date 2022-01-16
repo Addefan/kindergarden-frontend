@@ -12,7 +12,16 @@ const getCellsStatus = (individualVisits) => (
         result[key] = visit.status;
         return result;
     }, {})
-)
+);
+
+const getCountVisits = (individualVisits) => {
+    let count = 0;
+    individualVisits.map((visit) => {
+        if (visit.status === '+') count += 1;
+        return count;
+    });
+    return count;
+}
 
 const TableRow = ({ row, counter, year, month }) => {
 
@@ -26,6 +35,8 @@ const TableRow = ({ row, counter, year, month }) => {
     if (isLoading || typeof individualVisits === 'undefined') return <Loader />
 
     const cellsStatus = getCellsStatus(individualVisits);
+    const countVisits = getCountVisits(individualVisits);
+    const countNonVisits = moment(`${year}-${month}`, "YYYY-MM").daysInMonth() - countVisits;
 
     const cells = (start, end) => {
         const arr = [];
@@ -54,13 +65,13 @@ const TableRow = ({ row, counter, year, month }) => {
                 <div>
                     <table>
                         <tr>
-                            {cells(new Date(year, month, 1), new Date(year, month, 31))}
+                            {cells(new Date(`${year}-${month}-01`), new Date(`${year}-${month}-31`))}
                         </tr>
                     </table>
                 </div>
             </td>
-            <td>0</td>
-            <td>0</td>
+            <td>{countNonVisits}</td>
+            <td>{countVisits}</td>
         </tr>
     )
 }

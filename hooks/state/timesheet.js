@@ -54,7 +54,7 @@ export const useGroupVisits = () => {
 
 export const useGroupByNameAndDate = (groupId, year, month) => {
   const url = `http://api-ds.a.uenv.ru/api/v1/groups/?id=${groupId}`;
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${groupId}&year=${year}&month=${month}`;
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${groupId}&date__year=${year}&date__month=${month}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -104,7 +104,7 @@ export const useGroupByNameAndDate = (groupId, year, month) => {
 
 
 export const useIndividualVisits = (groupId, childId, year, month) => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${groupId}&year=${year}&month=${month}&child=${childId}`;
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${groupId}&date__year=${year}&date__month=${month}&child=${childId}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);

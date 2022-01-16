@@ -38,9 +38,10 @@ const TimesheetsPage = () => {
     if (isLoading || Object.keys(data).length === 0) return <Loader />;
 
     const handleGetTimesheet = (values) => {
+        const month = ("0".concat(values.date.getMonth() + 1)).slice(-2)
         Router.push({
             pathname: '/timesheet',
-            search: `?id=${values.group}&year=${values.date.getFullYear()}&month=${values.date.getMonth()}`,
+            search: `?id=${values.group}&year=${values.date.getFullYear()}&month=${month}`,
             state: { detail: values }
         });
     }

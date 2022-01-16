@@ -45,7 +45,7 @@ const TimesheetPage = () => {
                 <AsideColumn />
                 <MainContent>
                     <Table bordered variant="light">
-                        <TableHeader date={new Date(year, month, 1)} />
+                        <TableHeader date={new Date(`${year}-${month}-01`)} />
                         <tbody>
                             {rows}
                         </tbody>

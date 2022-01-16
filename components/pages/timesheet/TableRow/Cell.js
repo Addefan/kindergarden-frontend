@@ -5,7 +5,7 @@ import { StyledCell } from '../styled';
 const Cell = ({ child, course, date, statusCell }) => {
 
     const [prop, setProp] = useState(typeof statusCell[date] !== 'undefined' ? statusCell[date] : '');
-    const { createVisit } = useCreateVisit({ onSubmit: () => { console.log('Heeell')}});
+    const { createVisit } = useCreateVisit({ onSubmit: () => {}});
 
     const setStatus = () => {
         let res = '';
