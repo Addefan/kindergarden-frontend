@@ -17,14 +17,22 @@ const TimesheetPage = () => {
 
     const urlParams = new URLSearchParams(window.location.search);
     const groupId = urlParams.get('id');
-    const { data, isLoading } = useGroupByNameAndDate(groupId);
+    const year = urlParams.get('year');
+    const month = urlParams.get('month');
+    const { data, isLoading } = useGroupByNameAndDate(groupId, year, month);
     if (isLoading || Object.keys(data).length === 0) return <Loader />;
 
     const { children } = data;
     let counter = 0;
     const rows = children.map((child) => {
         counter += 1;
-        return <TableRow key={child.id} counter={counter} row={child} />
+        return ( 
+            <TableRow 
+                key={child.id} 
+                counter={counter} 
+                row={child} 
+            />
+        );
     });
 
     return (
