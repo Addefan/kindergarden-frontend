@@ -7,6 +7,8 @@ module.exports = {
     KIDS_GROUPS: { name: 'kids_groups', pattern: '/kids/groups', page: 'kids/groups'},
     EMPLOYEES_DASHBOARD: { name: 'employees_dashboard', pattern: '/employees/dashboard', page: 'employees/dashboard'},
     EMPLOYEES_PROFILE: { name: 'employees_profile', pattern: '/employees/:id', page: 'employees/[id]'},
+    PARENT_PROFILE: { name: 'parent', pattern: '/parent/:id', page: '/parent/index'},
+    PARENTS_PAGE: { name: 'parents', pattern: '/parents', page: '/parents' },
     TIMESHEET: { name: 'timesheet', pattern: '/timesheet/:id', page: 'timesheet/index'},
     VBMAPP: { name: 'vbmapp', pattern: '/kid/vbmapp/:id', page: 'kid/vbmapp/[id]'},
     POLLS: { name: 'poll_page', pattern: '/polls', page: 'polls'},

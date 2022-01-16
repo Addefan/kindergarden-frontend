@@ -1,69 +1,47 @@
 import React, { useState } from 'react';
+import { useCreateVisit } from '../../../../hooks/state/timesheet';
 import { StyledCell } from '../styled';
 
-const Cell = () => {
+const Cell = ({ child, course, date, statusCell }) => {
 
-    const [prop, setProp] = useState('');
-
-    const getStatus = () => {
-        let status = '';
-        
-        switch(prop) {
-            case 'attended': {
-                status = '+';
-                break;
-            }
-            case 'dayOff': {
-                status = 'Б';
-                break;
-            }
-            case 'disrespectful': {
-                status = 'НП';
-                break;
-            }
-            case 'respectfully': {
-                status = 'УП';
-                break;
-            }
-            default: {
-                return status;
-            }
-        }
-        return status;
-    };
+    const [prop, setProp] = useState(typeof statusCell[date] !== 'undefined' ? statusCell[date] : '');
+    const { createVisit } = useCreateVisit({ onSubmit: () => {}});
 
     const setStatus = () => {
+        let res = '';
         switch(prop) {
             case '': {
-                setProp('attended');
+                res = '+';
                 break;
             }
-            case 'attended': {
-                setProp('dayOff');
+            case '+': {
+                res = 'Б';
                 break;
             }
-            case 'dayOff': {
-                setProp('disrespectful');
+            case 'Б': {
+                res = 'НП';
                 break;
             }
-            case 'disrespectful': {
-                setProp('respectfully');
+            case 'НП': {
+                res = 'УП';
                 break;
             }
-            case 'respectfully':{
-                setProp('');
+            case 'УП':{
+                res = '';
                 break;
             }
             default: {
-                setProp('');
+                res = '';
             }
-        } 
+        }
+        setProp(res);
+        createVisit(date, res, child, course);
     }
 
     return (
         <>
             <StyledCell className="cell" onClick={() => setStatus()}>
-                {getStatus()}
+                {prop}
             </StyledCell>
         </>
     )

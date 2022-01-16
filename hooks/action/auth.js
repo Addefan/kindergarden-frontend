@@ -54,8 +54,9 @@ export const useSignIn = ({ onSubmit }) => {
     ).then( async response => {
       if(response.ok) {
         const data = await response.json();
-        const { token } = data;
+        const { token, user_id } = data;
         login(token);
+        window.localStorage.setItem('user_id', user_id);
         window.localStorage.setItem('accessToken', token);
         onSubmit();
       }

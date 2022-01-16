@@ -1,6 +1,6 @@
 import React  from 'react';
 import { Link, Router } from 'routes';
-import { HOME, LOGIN, EMPLOYEES_PROFILE } from 'config/routes';
+import { HOME, LOGIN, PARENTS_PAGE } from 'config/routes';
 import { Navbar } from 'react-bootstrap';
 import { useLogOut } from 'hooks/action/auth';
 import SearchInput from 'components/shared/atoms/SearchInput';
@@ -14,6 +14,7 @@ export const Header = () => {
     Router.push(LOGIN.pattern)
   }
 
+  // TODO EMLOYEES-PROFILE
   return (
     <StyledNavbar bg="white" sticky="top">
       <HeaderContainer>
@@ -23,7 +24,7 @@ export const Header = () => {
         <Navbar.Collapse className="justify-content-end">
           <SearchInput onChange={onChange} placeholder='Поиск по воспитанникам' />
           <Navbar.Text>
-            <Link passHref route={EMPLOYEES_PROFILE.name} params={{ id: 23}}>
+            <Link passHref route={PARENTS_PAGE.name}>
               <Logout>Личный кабинет </Logout>
             </Link>
           </Navbar.Text>

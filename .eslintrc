@@ -51,6 +51,7 @@
     "no-nested-ternary": "off",
     "react-hooks/exhaustive-deps": "warn",
     "import/prefer-default-export": 0,
+    "import/no-unresolved": "off",
     "import/extensions": [
       "error",
       {

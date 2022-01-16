@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'routes';
-import { TIMESHEET, POLLS, KIDS_GROUPS } from 'config/routes';
+import { POLLS, KIDS_GROUPS } from 'config/routes';
 import { ColumnWrapper } from 'components/pages/dashboard/components/KidsColumn/styled';
 import Calendar from 'components/shared/atoms/Calendar';
 import { InfoTitle, InfoWrapper } from './styled';
@@ -13,7 +13,7 @@ const AsideColumn = () => (
         <InfoTitle> Список детей по группам </InfoTitle>
       </InfoWrapper>
     </Link>
-    <Link passHref route={TIMESHEET.name} params={{ id: 10}}>
+    <Link passHref route='/timesheets'>
       <InfoWrapper>
         <InfoTitle> Табель посещаемости </InfoTitle>
       </InfoWrapper>

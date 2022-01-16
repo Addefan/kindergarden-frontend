@@ -5,41 +5,41 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
+import Loader from 'components/shared/atoms/Loader';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
+import { useGroupByNameAndDate } from '../../../hooks/state/timesheet';
 
 import TableHeader from './TableHeader';
 import TableRow from './TableRow';
 
-import { getData } from '../timesheets/TimesheetData';
 
 const TimesheetPage = () => {
 
-    const testData = [
-        {
-            number: 1,
-            name: 'Иван',
-            surname: 'Петров',
-            email: '0',
-        },
-        {
-            number: 2,
-            name: 'Катя',
-            surname: 'Маркова',
-            email: '0',
-        },
-        {
-            number: 3,
-            name: 'Гена',
-            surname: 'Букин',
-            email: '0',
-        },
-    ];
+    const urlParams = new URLSearchParams(window.location.search);
+    const groupId = urlParams.get('id');
+    const year = urlParams.get('year');
+    const month = urlParams.get('month');
+    const { data, isLoading } = useGroupByNameAndDate(groupId, year, month);
 
-    const rows = testData.map((row) => <TableRow row={row} />);
+    const { children } = data;
+    let counter = 0;
+    let rows = [];
 
-    const data = getData(1);
-
-    const { date } = data;
+    if (typeof children !== 'undefined') {
+        rows = children.map((child) => {
+            counter += 1;
+            return ( 
+                <TableRow 
+                    key={child.id} 
+                    counter={counter} 
+                    row={child}
+                    year={year}
+                    month={month}
+                />
+            );
+        });
+    }
+    
 
     return (
         <>
@@ -47,12 +47,16 @@ const TimesheetPage = () => {
             <MainWrapper id="main">
                 <AsideColumn />
                 <MainContent>
-                    <Table bordered variant="light">
-                        <TableHeader date={date} />
-                        <tbody>
-                            {rows}
-                        </tbody>
-                    </Table>
+                    {isLoading || Object.keys(data).length === 0 ? (
+                        <Loader />
+                    ) : (
+                        <Table bordered variant="light">
+                            <TableHeader date={new Date(`${year}-${month}-01`)} />
+                            <tbody>
+                                {rows}
+                            </tbody>
+                        </Table>
+                    )}
                 </MainContent>
             </MainWrapper>
             
