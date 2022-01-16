@@ -1,3 +1,4 @@
+import { Button } from 'react-bootstrap';
 import styled from 'styled-components';
 
 export const StyledCell = styled.td`
@@ -52,8 +53,18 @@ export const Action = styled.div`
 export const SelectsWrapper = styled.div`
     display: flex;
     max-width: 300px;
+
+    form {
+        width: 100%;
+        .react-datepicker__input-container input {
+            display: block;
+            width: 100%;
+            color: #212529;
+            padding: 6px 36px 6px 12px;
+        }
+    }   
 `;
 
-export const ConfirmButton = styled.button`
+export const ConfirmButton = styled(Button)`
     margin-top: 24px;
 `;

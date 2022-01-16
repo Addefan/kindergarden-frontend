@@ -23,6 +23,7 @@ const DatePickerField = ({ ...props }) => {
         dateFormat="MMMM yyyy"
         showMonthYearPicker
         selected={(field.value && new Date(field.value)) || null}
+        placeholderText="Выберите месяц"
         onChange={(val) => {
           setFieldValue(field.name, val);
         }}
@@ -81,7 +82,14 @@ const TimesheetsPage = () => {
                                         name="date"
                                         type="date"
                                     />
-                                    <ConfirmButton variant="primary" type="submit" disabled={typeof values.group === 'undefined' || typeof values.date === 'undefined' }> Показать </ConfirmButton>
+                                    <ConfirmButton 
+                                        variant="primary" 
+                                        type="submit" 
+                                        className="btn btn-primary" 
+                                        disabled={typeof values.group === 'undefined' || typeof values.date === 'undefined' }
+                                    > 
+                                        Показать 
+                                    </ConfirmButton>
                                 </Form>
                         )}
                         </Formik>
