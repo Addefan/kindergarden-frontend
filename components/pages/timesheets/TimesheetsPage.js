@@ -36,8 +36,6 @@ const TimesheetsPage = () => {
     
     const { groups } = data;
 
-    if (isLoading || Object.keys(data).length === 0) return <Loader />;
-
     const handleGetTimesheet = (values) => {
         const month = ("0".concat(values.date.getMonth() + 1)).slice(-2)
         Router.push({
@@ -53,47 +51,51 @@ const TimesheetsPage = () => {
             <MainWrapper>
                 <AsideColumn />
                 <MainContent>
-                    <SelectsWrapper>
-                        <Formik
-                         onSubmit={(values) => {
-                            handleGetTimesheet(values);
-                          }}
-                          initialValues={{}}>
-                        {({
-                            values,
-                            handleChange,
-                            handleSubmit }) => (
-                                <Form onSubmit={handleSubmit}>
-                                    <Form.Select
-                                        id="group"
-                                        name="group"
-                                        aria-label="groups" 
-                                        style={{ margin: '24px 0' }}
-                                        value={values.group}
-                                        onChange={handleChange}
-                                    >
-                                        <option>Выберите группу</option>
-                                        {groups.map((group) => (
-                                            <option key={group.id} value={group.id}>{group.name}</option>   
-                                        ))}
-                                    </Form.Select>
-                                    <DatePickerField
-                                        id="date"
-                                        name="date"
-                                        type="date"
-                                    />
-                                    <ConfirmButton 
-                                        variant="primary" 
-                                        type="submit" 
-                                        className="btn btn-primary" 
-                                        disabled={typeof values.group === 'undefined' || typeof values.date === 'undefined' }
-                                    > 
-                                        Показать 
-                                    </ConfirmButton>
-                                </Form>
-                        )}
-                        </Formik>
-                    </SelectsWrapper>
+                    {isLoading || Object.keys(data).length === 0 ? (
+                        <Loader />
+                    ) : (
+                        <SelectsWrapper>
+                            <Formik
+                            onSubmit={(values) => {
+                                handleGetTimesheet(values);
+                            }}
+                            initialValues={{}}>
+                            {({
+                                values,
+                                handleChange,
+                                handleSubmit }) => (
+                                    <Form onSubmit={handleSubmit}>
+                                        <Form.Select
+                                            id="group"
+                                            name="group"
+                                            aria-label="groups" 
+                                            style={{ margin: '24px 0' }}
+                                            value={values.group}
+                                            onChange={handleChange}
+                                        >
+                                            <option>Выберите группу</option>
+                                            {groups.map((group) => (
+                                                <option key={group.id} value={group.id}>{group.name}</option>   
+                                            ))}
+                                        </Form.Select>
+                                        <DatePickerField
+                                            id="date"
+                                            name="date"
+                                            type="date"
+                                        />
+                                        <ConfirmButton 
+                                            variant="primary" 
+                                            type="submit" 
+                                            className="btn btn-primary" 
+                                            disabled={typeof values.group === 'undefined' || typeof values.date === 'undefined' }
+                                        > 
+                                            Показать 
+                                        </ConfirmButton>
+                                    </Form>
+                            )}
+                            </Formik>
+                        </SelectsWrapper>
+                    )}
                 </MainContent>
             </MainWrapper>
         </>

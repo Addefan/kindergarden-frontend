@@ -21,22 +21,25 @@ const TimesheetPage = () => {
     const month = urlParams.get('month');
     const { data, isLoading } = useGroupByNameAndDate(groupId, year, month);
 
-    if (isLoading || Object.keys(data).length === 0) return <Loader />;
-
     const { children } = data;
     let counter = 0;
-    const rows = children.map((child) => {
-        counter += 1;
-        return ( 
-            <TableRow 
-                key={child.id} 
-                counter={counter} 
-                row={child}
-                year={year}
-                month={month}
-            />
-        );
-    });
+    let rows = [];
+
+    if (typeof children !== 'undefined') {
+        rows = children.map((child) => {
+            counter += 1;
+            return ( 
+                <TableRow 
+                    key={child.id} 
+                    counter={counter} 
+                    row={child}
+                    year={year}
+                    month={month}
+                />
+            );
+        });
+    }
+    
 
     return (
         <>
@@ -44,12 +47,16 @@ const TimesheetPage = () => {
             <MainWrapper id="main">
                 <AsideColumn />
                 <MainContent>
-                    <Table bordered variant="light">
-                        <TableHeader date={new Date(`${year}-${month}-01`)} />
-                        <tbody>
-                            {rows}
-                        </tbody>
-                    </Table>
+                    {isLoading || Object.keys(data).length === 0 ? (
+                        <Loader />
+                    ) : (
+                        <Table bordered variant="light">
+                            <TableHeader date={new Date(`${year}-${month}-01`)} />
+                            <tbody>
+                                {rows}
+                            </tbody>
+                        </Table>
+                    )}
                 </MainContent>
             </MainWrapper>
             
