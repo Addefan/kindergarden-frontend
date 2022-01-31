@@ -148,7 +148,7 @@ export const useCreateVisit = ({ onSubmit }) => {
   const createVisit = async (date, status, child, course) => {
     setLoading(true);
     fetch(
-      `http://api-ds.a.uenv.ru/api/v1/users/individualVisits/`,
+      `http://api-ds.a.uenv.ru/api/v1/individualVisits/`,
       {
         method: 'post',
         body: JSON.stringify({ date, status, child, course: parseInt(course, 10)}),
