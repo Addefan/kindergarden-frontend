@@ -18,11 +18,11 @@ const LeftUserInfo = ({ child }) => {
         <Title> Анализ посещаемости </Title>
 
         {(!!attended || !!notAttended) ?
-          <VisitGardenChart title="Табель посещаемости Десткого сада" data={[{category: "Посетеил", value: attended}, {category: "Пропущено", value: notAttended}]}/> :
+          <VisitGardenChart title="Табель посещаемости Десткого сада" data={[{category: "Посетил", value: attended}, {category: "Пропущено", value: notAttended}]}/> :
           "У нас нет данных"
         }
         {(!!individualNotAttended || !!individualNotAttended) &&
-          <VisitGardenChart title="Табель посещаемости индивидуальных занятий" data={[{category: "Посетеил", value: individualAttended}, {category: "Пропущено", value: individualNotAttended}]}/>
+          <VisitGardenChart title="Табель посещаемости индивидуальных занятий" data={[{category: "Посетил", value: individualAttended}, {category: "Пропущено", value: individualNotAttended}]}/>
         }
         <Title> Акеты и опросы для родителей </Title>
         Здесь буду отображаться доступные для родителя анкеты и опросы
