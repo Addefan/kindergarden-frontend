@@ -14,7 +14,7 @@ const RightUserInfo = ({ id }) => (
       >
         <PollTitle> Пройти Vbmapp тестирование </PollTitle>
       </Link>
-      <Title> Тренинг развития  </Title>
+      <Title> Трекинг развития  </Title>
       <Title> Дневник достижений </Title>
       <Title> Индивидуальная программа развития </Title>
       <Title> Цифровой портрет выпускника </Title>
