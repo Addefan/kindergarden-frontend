@@ -3,7 +3,7 @@ import { Router } from 'routes';
 import { Form } from 'react-bootstrap';
 import DatePicker from 'react-datepicker';
 import withAuthSecurity from 'hocs/withAuthSecurity';
-import { useGroupVisits } from 'hooks/state/timesheet';
+import { useGroups } from 'hooks/state/timesheet';
 import { Formik, useField, useFormikContext } from 'formik';
 
 import Loader from 'components/shared/atoms/Loader';
@@ -32,7 +32,7 @@ const DatePickerField = ({ ...props }) => {
   };
 
 const TimesheetsPage = () => {
-    const { data, isLoading } = useGroupVisits();
+    const { data, isLoading } = useGroups();
     
     const { groups } = data;
 
