@@ -34,6 +34,38 @@ export const useSignUp = ({ onSubmit }) => {
   return { loading, signUp };
 }
 
+export const useSignUpExpert = ({ onSubmit }) => {
+  const [loading, setLoading] = useState(false);
+  const { setError } = useNotifier();
+
+  const signUp = async ({ name, lastName, code, email, password }) => {
+    setLoading(true);
+
+    fetch(
+      'http://api-ds.a.uenv.ru/api/v1/users/',
+      {
+        method: 'POST',
+        body: JSON.stringify({ first_name: name, last_name: lastName, code, email, password }),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+        },
+      }
+    ).then( async response => {
+      if(response.ok) {
+        onSubmit();
+      }
+      else {
+        const data = await response.json();
+        setError(data[Object.keys(data)[0]][0]);
+      }
+      setLoading(false);
+    })
+  };
+
+  return { loading, signUp };
+}
+
 export const useSignIn = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
   const { setError } = useNotifier();

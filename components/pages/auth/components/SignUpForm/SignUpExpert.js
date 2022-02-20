@@ -3,7 +3,7 @@ import React from 'react';
 import { Link, Router } from 'routes';
 import { LOGIN } from 'config/routes';
 
-import { useSignUp } from 'hooks/action/auth';
+import { useSignUpExpert } from 'hooks/action/auth';
 import { Form, Button } from 'react-bootstrap';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
@@ -35,7 +35,7 @@ const validationSchema = Yup.object().shape({
 
 const SignUpExpert = ({ goBack }) => {
 
-  const { signUp } = useSignUp({ onSubmit: () => Router.push(LOGIN.pattern) });
+  const { signUp } = useSignUpExpert({ onSubmit: () => Router.push(LOGIN.pattern) });
   
   return (
     <FormWrapper>
