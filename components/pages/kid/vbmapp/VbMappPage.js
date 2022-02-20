@@ -35,8 +35,6 @@ const VbMapp = ({ query }) => {
     setCurrentVbMapp(i);
   }
 
-  console.log(dataWithColors, vbmapps)
-
   const { createVbMappInfo } = useCreateVbmappInfo({ onSubmit });
   const { saveVbmappData } = useSaveVbmappData({ onSubmit });
   const { saveColor } = useSaveColor();

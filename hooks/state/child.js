@@ -8,7 +8,6 @@ export const useChild = ({ id }) => {
   const urlApplication = `http://api-ds.a.uenv.ru/api/v1/children/application/`;
   const urlVisiting = `http://api-ds.a.uenv.ru/api/v1/groupVisits/count/`;
   const urlIndividualVisiting = `http://api-ds.a.uenv.ru/api/v1/individualVisits/count/`;
-  const urlParent = 'http://api-ds.a.uenv.ru/api/v1/parents/';
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -68,22 +67,18 @@ export const useChild = ({ id }) => {
           headers,
         });
 
-        const parent = await axios({
-          method: 'get',
-          url: urlParent,
-          params: { user: result?.data?.user },
-          headers,
-        });
+        console.log(result)
 
         setData({
           ...result?.data,
-          parent: parent?.data?.results,
+          parent: result?.data?.user?.parent_set,
           application: application?.data?.results,
           attended: attended?.data?.total,
           notAttended: notAttended?.data?.total,
           individualAttended: individualAttended?.data?.total,
           individualNotAttended: individualNotAttended?.data?.total,
         });
+
 
       } catch (error) {
         setIsError(true);
