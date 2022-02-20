@@ -1,20 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import withAuthSecurity from 'hocs/withAuthSecurity';
-
-import Header from 'components/shared/moleculs/Header';
 import LevelTableConfig from 'config/LevelTableConfig';
-import Loader from 'components/shared/atoms/Loader';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
+import theme from 'public/styles/theme';
+import moment from 'moment';
 
-import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+import withAuthSecurity from 'hocs/withAuthSecurity';
+import withRoutesRules from 'hocs/withRoutesRules';
+
 import { useCreateVbmappInfo, useSaveColor, useSaveVbmappData } from 'hooks/action/vbmapp';
 import { useVbMappChild, useVbMappData } from 'hooks/state/vbmapp';
-import moment from 'moment';
-import theme from 'public/styles/theme';
-import { MainContent, StartEndButton } from '../components/LeftUserInfo/styled';
+
+import Header from 'components/shared/moleculs/Header';
+import Loader from 'components/shared/atoms/Loader';
+import AsideColumn from 'components/shared/moleculs/AsideColumn';
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+
 import LevelSwitcher from '../components/LevelSwitcher';
 import VbMappTable from '../components/VbMappTable/VbMappTable';
 import ResultTables from '../components/ResultTables/ResultTables';
+import { MainContent, StartEndButton } from '../components/LeftUserInfo/styled';
 
 const VbMapp = ({ query }) => {
   const { id } = query;
@@ -90,4 +93,4 @@ const VbMapp = ({ query }) => {
   );
 }
 
-export default withAuthSecurity(VbMapp) ;
+export default withRoutesRules(withAuthSecurity(VbMapp));
