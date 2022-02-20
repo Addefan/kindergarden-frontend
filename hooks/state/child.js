@@ -67,8 +67,6 @@ export const useChild = ({ id }) => {
           headers,
         });
 
-        console.log(result)
-
         setData({
           ...result?.data,
           parent: result?.data?.user?.parent_set,

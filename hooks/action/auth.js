@@ -86,10 +86,11 @@ export const useSignIn = ({ onSubmit }) => {
     ).then( async response => {
       if(response.ok) {
         const data = await response.json();
-        const { token, user_id } = data;
+        const { token, user_id, role } = data;
         login(token);
         window.localStorage.setItem('user_id', user_id);
         window.localStorage.setItem('accessToken', token);
+        window.localStorage.setItem('role', role);
         onSubmit();
       }
       else if(response.status === 401) {
