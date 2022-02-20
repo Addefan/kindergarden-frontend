@@ -1,34 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import LineInfoCard from 'components/shared/moleculs/LineInfoCard/LineInfoCard';
+import isEmpty from 'lodash/isEmpty';
+import { useUpdateParent } from 'hooks/action/parent';
 
 
 const ParentInfo = ({ parent }) => {
-    const { child, work_company, work_position } = parent;
-    const { address_official, address_real } = child;
+    const { child, work_company, work_position, address_official, address_real, phone, id  } = parent;
+    const [parentState, setParentState] = useState(parent)
+    const [updateParent] = useUpdateParent({ id });
 
     const childValues = [
         {
             name: 'ФИО',
-            initialValue: child ? child.patronymic ? `${child.last_name} ${child.first_name} ${child.patronymic}` : `${child.first_name  } ${child.last_name}` : '',
+            initialValue: !isEmpty(child)  ? child[0].patronymic ? `${child[0].last_name} ${child[0].first_name} ${child[0].patronymic}` : `${child[0].first_name  } ${child[0].last_name}` : '',
           },
           {
             name: 'Дата Рождения',
-            initialValue: '20.02.2001',
+            initialValue: child?.birthdate,
           },
-          {
-            name: 'Свидетельство о рождении',
-            initialValue: '1873687139г192830193',
-          }
     ];
 
     const addressValues = [
         {
             name: 'Адрес регистрации по месту жительства',
             initialValue: address_official || 'Не указано',
+            key: 'address_official',
           },
           {
             name: 'Адрес места фактического проживания',
             initialValue: address_real || 'Не указано',
+            key: 'address_real',
           },
     ];
 
@@ -36,30 +37,34 @@ const ParentInfo = ({ parent }) => {
         {
             name: 'Место работы',
             initialValue: work_company || 'Не указано',
+            key: 'work_company'
           },
           {
             name: 'Должность',
             initialValue: work_position || 'Не указано',
+            key: 'work_position'
           },
     ];
 
     const contactsValues = [
         {
             name: 'Номер телефона',
-            initialValue: '8(982)-795-32-39',
+            initialValue: phone,
+            key: 'phone'
           },
           {
             name: 'Адрес электорнной почты',
             initialValue: 'test@test.com',
+            key: 'fullName'
           },
     ];
 
     return (
         <>
-        <LineInfoCard title="Ребенок" data={childValues} />
-        <LineInfoCard title="Адрес" data={addressValues} />
-        <LineInfoCard title="Работа" data={workValues} />
-        <LineInfoCard title="Контакты" data={contactsValues} />
+        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Ребенок" data={childValues} isNotEdit />
+        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Адрес" data={addressValues} />
+        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Работа" data={workValues} />
+        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Контакты" data={contactsValues} />
         </>
     )
 }

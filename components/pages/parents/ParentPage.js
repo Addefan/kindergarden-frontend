@@ -4,11 +4,10 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 
 import Header from 'components/shared/moleculs/Header';
 import AsideColumn from 'components/shared/moleculs/AsideColumn';
-// import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 
+import { PARENT_PROFILE } from 'config/routes';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
-// import ParentInfo from './ParentInfo';
 
 import { RoleButton } from './styled';
 
@@ -19,18 +18,10 @@ const ParentPage = () => (
         <AsideColumn />
         <MainContent>
             <>
-            <Link 
-              href={{
-                  pathname: `/parent`,
-              }}
-            >
+            <Link route={PARENT_PROFILE.name} params={{name: 'mother'}}>
               <RoleButton>Данные матери</RoleButton>
             </Link>
-            <Link 
-              href={{
-                  pathname: `/parent`,
-              }}
-            >
+            <Link route={PARENT_PROFILE.name} params={{name: 'father'}}>
               <RoleButton>Данные отца</RoleButton>
             </Link>
             </>
@@ -38,30 +29,5 @@ const ParentPage = () => (
       </MainWrapper>
     </>
   );
-
-
-  // const parent = data.parents[0];
-
-  // const { first_name, last_name, patronymic } = parent;
-  // const fullName = patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name  } ${last_name}`;
-  
-  // console.log(parent);
-
-  // return (
-  //   <>
-  //     <Header />
-  //     <MainWrapper>
-  //       <AsideColumn />
-  //       <MainContent>
-  //         {(isLoading || !first_name) ? <Loader /> : 
-  //           <>
-  //             <UserInfoCard avatar='/image/img.png' fullName={fullName} />
-  //             <ParentInfo parent={parent} />
-  //           </>
-  //         }
-  //       </MainContent>
-  //     </MainWrapper>
-  //   </>
-  // );
 
 export default withAuthSecurity(ParentPage);
