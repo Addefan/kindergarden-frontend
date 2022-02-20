@@ -2,9 +2,8 @@ import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 
-export const useGroupVisits = () => {
-  const url = 'http://api-ds.a.uenv.ru/api/v1/groups/';
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/`;
+export const useGroups = () => {
+  const url = `http://api-ds.a.uenv.ru/api/v1/groups/`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -16,19 +15,9 @@ export const useGroupVisits = () => {
       setIsLoading(true);
 
       try {
-        const resultGroups = await axios({
-          method: 'get',
-          url,
-          headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
-        });
-
-        const resultIndividualVisits = await axios({
+        const result = await axios({
             method: 'get',
-            url: urlVisits,
+            url,
             headers: {
                 'Content-Type': 'application/json',
                 'accept': 'application/json',
@@ -37,8 +26,8 @@ export const useGroupVisits = () => {
         });
 
         setData({ 
-            groups: resultGroups?.data?.results, 
-            individualVisits: resultIndividualVisits?.data?.results });
+            groups: result?.data?.results
+        });
       } catch (error) {
         setIsError(true);
       }
@@ -50,11 +39,11 @@ export const useGroupVisits = () => {
   }, [url]);
 
   return { data, isLoading, isError };
-};
+}
+
 
 export const useGroupByNameAndDate = (groupId, year, month) => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/groups/?id=${groupId}`;
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${groupId}&date__year=${year}&date__month=${month}`;
+  const url = `http://api-ds.a.uenv.ru/api/v1/groups/?id=${groupId}&date__year=${year}&date__month=${month}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -76,19 +65,9 @@ export const useGroupByNameAndDate = (groupId, year, month) => {
           }
         });
 
-        const resultIndividualVisits = await axios({
-            method: 'get',
-            url: urlVisits,
-            headers: {
-                'Content-Type': 'application/json',
-                'accept': 'application/json',
-                'Authorization': `Token ${getToken()}`,
-            }
-        });
-
         setData({ 
             children: resultChildren?.data?.results[0].child_set, 
-            individualVisits: resultIndividualVisits?.data?.results });
+        });
       } catch (error) {
         setIsError(true);
       }
@@ -102,9 +81,8 @@ export const useGroupByNameAndDate = (groupId, year, month) => {
   return { data, isLoading, isError };
 };
 
-
-export const useIndividualVisits = (groupId, childId, year, month) => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/?course=${groupId}&date__year=${year}&date__month=${month}&child=${childId}`;
+export const useGroupVisits = (groupId, childId, year, month) => {
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child=${childId}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -116,7 +94,7 @@ export const useIndividualVisits = (groupId, childId, year, month) => {
       setIsLoading(true);
 
       try {
-        const resultIndividualVisits = await axios({
+        const resultVisits = await axios({
             method: 'get',
             url: urlVisits,
             headers: {
@@ -127,7 +105,7 @@ export const useIndividualVisits = (groupId, childId, year, month) => {
         });
 
         setData({ 
-            individualVisits: resultIndividualVisits?.data?.results });
+            groupVisits: resultVisits?.data?.results });
       } catch (error) {
         setIsError(true);
       }
@@ -146,12 +124,13 @@ export const useCreateVisit = ({ onSubmit }) => {
   const { getToken } = useContext(AuthContext);
 
   const createVisit = async (date, status, child, course) => {
+    console.log(date, status, child, course);
     setLoading(true);
     fetch(
-      `http://api-ds.a.uenv.ru/api/v1/individualVisits/`,
+      `http://api-ds.a.uenv.ru/api/v1/groupVisits/`,
       {
         method: 'post',
-        body: JSON.stringify({ date, status, child, course: parseInt(course, 10)}),
+        body: JSON.stringify({ date, status, child, group: parseInt(course, 10)}),
         headers: {
           'Content-Type': 'application/json',
           'accept': 'application/json',

@@ -3,20 +3,20 @@ import moment from 'moment';
 import Loader from 'components/shared/atoms/Loader';
 import Cell from './Cell';
 
-import { useIndividualVisits } from '../../../../hooks/state/timesheet';
+import { useGroupVisits } from '../../../../hooks/state/timesheet';
 
 
-const getCellsStatus = (individualVisits) => (
-    individualVisits.reduce((result, visit) => {
+const getCellsStatus = (groupVisits) => (
+    groupVisits.reduce((result, visit) => {
         const key = visit.date;
         result[key] = visit.status;
         return result;
     }, {})
 );
 
-const getCountVisits = (individualVisits) => {
+const getCountVisits = (groupVisits) => {
     let count = 0;
-    individualVisits.map((visit) => {
+    groupVisits.map((visit) => {
         if (visit.status === '+') count += 1;
         return count;
     });
@@ -28,14 +28,14 @@ const TableRow = ({ row, counter, year, month }) => {
     const urlParams = new URLSearchParams(window.location.search);
     const groupId = urlParams.get('id');
     const { id, first_name, last_name } = row;
-    const { data, isLoading } = useIndividualVisits(groupId, id, year, month);
+    const { data, isLoading } = useGroupVisits(groupId, id, year, month);
 
-    const { individualVisits } = data;
+    const { groupVisits } = data;
 
-    if (isLoading || typeof individualVisits === 'undefined') return <Loader />
+    if (isLoading || typeof groupVisits === 'undefined') return <Loader />
 
-    const cellsStatus = getCellsStatus(individualVisits);
-    const countVisits = getCountVisits(individualVisits);
+    const cellsStatus = getCellsStatus(groupVisits);
+    const countVisits = getCountVisits(groupVisits);
     const countNonVisits = moment(`${year}-${month}`, "YYYY-MM").daysInMonth() - countVisits;
 
     const cells = (start, end) => {
