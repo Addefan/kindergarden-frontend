@@ -14,7 +14,7 @@ const UserInfoCard = ({ avatar, fullName, birthdate }) => {
       </StyledImageWrapper>
       <InfoWrapper>
         <KidName>{fullName || 'Иванов Никита Николаевич'}</KidName>
-        <KidDate>Дата рождения: {dateString}</KidDate>
+        {birthdate && <KidDate>Дата рождения: {dateString}</KidDate>}
       </InfoWrapper>
     </KidInfoWrapper>
   )

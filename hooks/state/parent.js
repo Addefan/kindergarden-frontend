@@ -55,10 +55,10 @@ export const useCreateParent = () => {
 
 
 export const useParent = ({ id }) => {
-    const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/`;
+    const urlChild = `http://api-ds.a.uenv.ru/api/v1/children`;
     const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/`;
 
-    const [data, setData] = useState({});
+    const [data, setData] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isError, setIsError] = useState(false);
     const { getToken } = useContext(AuthContext);
@@ -77,6 +77,7 @@ export const useParent = ({ id }) => {
             const child = await axios({
               method: 'get',
               url: urlChild,
+              params: { user: id },
               headers,
             });
 
@@ -87,10 +88,9 @@ export const useParent = ({ id }) => {
               headers,
             });
 
-            setData({
-              parents: parent?.data.results,
-              child: child?.data.results,
-            });
+            setData(
+              parent?.data.results.map(item => ({...item, child: child?.data.results})),
+            );
     
           } catch (error) {
             setIsError(true);
@@ -101,5 +101,5 @@ export const useParent = ({ id }) => {
         fetchData();
       }, [urlParent]);
     
-      return { data, isLoading, isError };
+      return { parents: data, isLoading, isError };
 }

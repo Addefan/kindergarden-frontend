@@ -1,48 +1,56 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import { useParent } from 'hooks/state/parent';
 
 import Header from 'components/shared/moleculs/Header';
 import AsideColumn from 'components/shared/moleculs/AsideColumn';
 import Loader from 'components/shared/atoms/Loader';
-// import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 
+import isEmpty from 'lodash/isEmpty';
+import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
-// import { useCreateParent } from '../../../hooks/state/parent';
-// import ParentInfo from './ParentInfo';
+import ParentInfo from './ParentInfo';
+import ParentForm from './components/ParantForm';
 
-const Parent = () => {
-    const { data, isLoading } = useParent({ id: 1 });
-    // const { createParent } = useCreateParent();
 
-    if (isLoading) return <Loader />;
+const Parent = ({ query }) => {
+  const [loading, setLoading] = useState(true);
+  const [currentParent, setCurrentParent] = useState({});
+  const userId = localStorage.getItem("user_id");
+  const { parents, isLoading } = useParent({ id: userId });
+  const { name } = query;
 
-    const { parents } = data;
-   
-    // const parent = data.parents[0];
-    // const { first_name, last_name, patronymic } = parent;
-    // const fullName = patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name  } ${last_name}`;
+  useEffect(() => {
+    const parent = name === 'mother' ? parents.find(({role}) => role === 'Мать') : parents.find(({role}) => role === 'Отец');
+    if(parent) setCurrentParent(parent)
+    if(!isLoading) setLoading(false)
+  }, [parents]);
 
-    return (
-        <>
-          <Header />
-          <MainWrapper>
-            <AsideColumn />
-            <MainContent>
-              {parents && parents.length === 0 ? (
-                <>Тут должна быть форма</>
-              ) : (
-                <>
-                  Hello
-                  {/* <UserInfoCard avatar='/image/img.png' fullName={fullName} />
-                  <ParentInfo parent={parent} /> */}
-                </>
-              )}
-            </MainContent>
-          </MainWrapper>
-        </>
-      );
+  const { first_name, last_name, patronymic } = currentParent;
+  const fullName = patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name  } ${last_name}`;
+
+return (
+  <>
+    <Header />
+    <MainWrapper>
+      <AsideColumn />
+      <MainContent>
+        {isLoading && <Loader />}
+        {!isLoading && !loading &&  (isEmpty(currentParent)  ? (
+          <>
+            <ParentForm role={name === 'mother' ? 'Мать' : 'Отец'} />
+          </>
+          ) : (
+          <>
+             <UserInfoCard avatar='/image/img.png' fullName={fullName} />
+             <ParentInfo parent={currentParent} />
+          </>
+        ))}
+      </MainContent>
+    </MainWrapper>
+  </>
+);
 }
 
 export default withAuthSecurity(Parent);

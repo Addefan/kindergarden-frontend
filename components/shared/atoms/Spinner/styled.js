@@ -10,7 +10,7 @@ const spinnerFade = keyframes`
 `;
 
 export const StyledSpinner = styled.div(
-  ({ customStyles }) => css`
+  ({ customStyles, theme: { colors } }) => css`
     font-size: 4.5rem;
     position: relative;
     display: inline-block;
@@ -26,7 +26,7 @@ export const StyledSpinner = styled.div(
       width: 0.06em;
       height: 0.2em;
       border-radius: 0.0555em;
-      background-color: transparent;
+      background-color: ${colors.darkBlue};
       transform-origin: center -0.2222em;
       animation: ${spinnerFade} 1s infinite linear;
     }

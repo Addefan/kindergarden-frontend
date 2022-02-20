@@ -3,16 +3,16 @@ import EditLink from 'components/shared/atoms/EditLink';
 import EditValue from 'components/shared/atoms/EditValue';
 import { SubTitle, Text, Title, StyledButton } from './styled';
 
-const LineInfoCard = ({ data, title }) => {
+const LineInfoCard = ({ data, title, state = {}, setState = () => {}, isNotEdit, action }) => {
   const [isEditState, setIsEditState] = useState(false);
 
   return (
     <>
       <Title> {title} </Title>
-      <EditLink onClick={setIsEditState} />
+      {!isNotEdit && <EditLink onClick={setIsEditState} />}
       {
-        data.map(({ name, initialValue }) => (
-            <Text><SubTitle> {name}: </SubTitle> <EditValue initialValue={initialValue} isEdit={isEditState} /> </Text>
+        data.map(({ name, initialValue, key }) => (
+            <Text><SubTitle> {name}: </SubTitle> <EditValue action={action} valueKey={key} state={state} setState={setState} initialValue={initialValue} isEdit={isEditState} /> </Text>
         ))
       }
       {isEditState && <StyledButton onClick={() => setIsEditState(false)}> Сохранить </StyledButton>}

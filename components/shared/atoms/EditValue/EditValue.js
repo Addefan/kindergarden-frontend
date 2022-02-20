@@ -1,16 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { StyledInput, StyledTextarea } from './styled';
 
-const EditValue = ({ initialValue, isEdit, isTextArea, setDataState, data }) => {
+const EditValue = ({ initialValue, isEdit, isTextArea, setState, state, valueKey, action }) => {
   const [currentValue, setValue] = useState(initialValue);
   const handleChange = event => {
     const { value } = event?.target;
     setValue(value);
   };
 
-  useEffect(() => {
-    if(!isEdit && data) {
-      setDataState(data?.map(item => item.initialValue === initialValue ? !currentValue ? false : { ...item, initialValue: currentValue } : item).filter(Boolean));
+  useEffect(async () => {
+    if(initialValue !== currentValue) {
+      if(valueKey) {
+        setState({...state, [valueKey]: currentValue});
+        await action({...state, [valueKey]: currentValue})
+      }
     }
   }, [isEdit]);
 
