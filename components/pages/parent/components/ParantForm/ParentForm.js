@@ -12,8 +12,6 @@ const validationSchema = Yup.object().shape({
     .required("Это обязательное поле"),
   last_name: Yup.string()
     .required("Это обязательное поле"),
-  patronymic: Yup.string()
-    .required("Это обязательное поле"),
   work_company: Yup.string()
     .required("Это обязательное поле"),
   work_position: Yup.string()
@@ -32,16 +30,27 @@ const validationSchema = Yup.object().shape({
 const ParentForm = ({ role }) => {
   const [createParent] = useCreateParent();
 
+  const initialValue = {
+    first_name: '',
+    last_name: '',
+    work_company: '',
+    work_position: '',
+    phone: ''    ,
+    address_official: '',
+    address_real: '',
+  }
+
   return(
     <>
       <Title>В системе нет данных о родителе, пожалуйста заполните форму ниже</Title>
       <FormWrapper className="roles">
         <Formik
+          enableReinitialize
           validationSchema={validationSchema}
           onSubmit={(values) => {
             createParent({ ...values, role }).then(() =>  Router.push(PARENTS_PAGE.pattern))
           }}
-          initialValues={{}}
+          initialValues={initialValue}
         >
           {({values,
               errors,

@@ -61,10 +61,10 @@ const ParentInfo = ({ parent }) => {
 
     return (
         <>
-        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Ребенок" data={childValues} isNotEdit />
-        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Адрес" data={addressValues} />
-        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Работа" data={workValues} />
-        <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Контакты" data={contactsValues} />
+            <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Ребенок" data={childValues} isNotEdit />
+            <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Адрес" data={addressValues} />
+            <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Работа" data={workValues} />
+            <LineInfoCard action={updateParent} state={parentState} setState={setParentState} title="Контакты" data={contactsValues} />
         </>
     )
 }
