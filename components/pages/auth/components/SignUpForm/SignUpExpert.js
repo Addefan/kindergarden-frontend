@@ -21,10 +21,6 @@ const validationSchema = Yup.object().shape({
   email: Yup.string()
     .required("Это обязательное поле")
     .email('Введите корректный адрес'),
-  position: Yup.string()
-  .min(1, "Поле должно содержать не менее 1 символа")
-  .max(100, "Поле не должно быть больше 100 символов")
-  .required("Это обязательное поле"),
   code: Yup.string()
   .required("Это обязательное поле"),
   password: Yup.string()
@@ -99,21 +95,6 @@ const SignUpExpert = ({ goBack }) => {
               />
               {touched.email && errors.email ? (
                 <div className="error-message">{errors.email}</div>
-              ): null}
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Должность</Form.Label>
-              <Form.Control
-                type='text'
-                name='position'
-                placeholder='Введите должность'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.position}
-                className={touched.position && errors.position ? 'error' : null}
-              />
-              {touched.position && errors.position ? (
-                <div className='error-message'>{errors.position}</div>
               ): null}
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicCode">
