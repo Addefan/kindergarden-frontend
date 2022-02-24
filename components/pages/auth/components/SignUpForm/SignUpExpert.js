@@ -7,6 +7,7 @@ import { useSignUpExpert } from 'hooks/action/auth';
 import { Form, Button } from 'react-bootstrap';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
+import CustomAlert from '../../../../shared/atoms/CustomAlert';
 import { AuthLink, FormWrapper } from './styled';
 
 const validationSchema = Yup.object().shape({
@@ -148,6 +149,7 @@ const SignUpExpert = ({ goBack }) => {
                 <AuthLink>  <br /> Войдите в свой аккаунт! </AuthLink>
               </Link>
             </p>
+            <CustomAlert />
             <Button variant="primary" type="submit">
               Зарегистрироваться
             </Button>

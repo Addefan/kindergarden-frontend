@@ -1,6 +1,7 @@
 import { useState, useContext } from 'react';
 import AuthContext from 'contexts/auth-context';
 import useNotifier from '../notifier';
+import useAlert from '../alert';
 
 export const useSignUp = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
@@ -10,7 +11,7 @@ export const useSignUp = ({ onSubmit }) => {
     setLoading(true);
 
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/users/',
+      'http://api-ds.a.uenv.ru/api/v1/auth/signup/',
       {
         method: 'POST',
         body: JSON.stringify({ first_name: name, last_name: lastName, email, password }),
@@ -36,13 +37,13 @@ export const useSignUp = ({ onSubmit }) => {
 
 export const useSignUpExpert = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
-  const { setError } = useNotifier();
+  const { setError } = useAlert();
 
   const signUp = async ({ name, lastName, code, email, password }) => {
     setLoading(true);
 
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/users/',
+      'http://api-ds.a.uenv.ru/api/v1/auth/signup/',
       {
         method: 'POST',
         body: JSON.stringify({ first_name: name, last_name: lastName, code, email, password }),
@@ -74,7 +75,7 @@ export const useSignIn = ({ onSubmit }) => {
   const signIn = async ({ email, password }) => {
     setLoading(true);
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/users/login/',
+      'http://api-ds.a.uenv.ru/api/v1/auth/login/',
       {
         method: 'POST',
         body: JSON.stringify({ email, password }),
@@ -111,7 +112,7 @@ export const useLogOut = () => {
 
   const logout = async ({ onSubmit }) => {
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/users/logout/',
+      'http://api-ds.a.uenv.ru/api/v1/auth/logout/',
       {
         method: 'POST',
         headers: {
