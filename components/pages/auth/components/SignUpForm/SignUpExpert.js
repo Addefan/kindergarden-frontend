@@ -32,7 +32,11 @@ const validationSchema = Yup.object().shape({
 
 const SignUpExpert = ({ goBack }) => {
 
-  const { signUp } = useSignUpExpert({ onSubmit: () => Router.push(LOGIN.pattern) });
+  const { signUp } = useSignUpExpert({ onSubmit: () => Router.push({
+      pathname: LOGIN.pattern,
+      query: { auth: true }
+    }) 
+  });
   
   return (
     <FormWrapper>
