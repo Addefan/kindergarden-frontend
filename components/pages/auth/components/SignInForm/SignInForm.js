@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { Link, Router } from 'routes';
+import { useRouter } from 'next/router'
 import { SIGN_UP, PARENTS_PAGE } from 'config/routes';
 import * as Yup from 'yup';
 
@@ -8,6 +9,7 @@ import { Button, Form } from 'react-bootstrap';
 import { Formik } from 'formik';
 import { useSignIn } from 'hooks/action/auth';
 import { AuthLink, FormWrapper } from '../SignUpForm/styled';
+import useNotifier from '../../../../../hooks/notifier';
 
 const validationSchema = Yup.object().shape({
   password: Yup.string()
@@ -19,6 +21,15 @@ const validationSchema = Yup.object().shape({
 
 const SignInForm = () => {
   const { signIn } = useSignIn({onSubmit: () => Router.push(PARENTS_PAGE.pattern)});
+
+  const router = useRouter();
+  const { setError } = useNotifier();
+
+  useEffect(() => {
+    if (router && router.query && router.query.auth) {
+      setError('Вы зарегистрированы! Теперь Вы можете войти в систему');
+    }
+  }, []);
 
   return (
     <FormWrapper className="roles">
