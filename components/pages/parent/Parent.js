@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import withAuthSecurity from 'hocs/withAuthSecurity';
+import withRoutesRules from 'hocs/withRoutesRules';
 import { useParent } from 'hooks/state/parent';
 
 import Header from 'components/shared/moleculs/Header';
@@ -53,4 +54,4 @@ return (
 );
 }
 
-export default withAuthSecurity(Parent);
+export default withRoutesRules(withAuthSecurity(Parent));

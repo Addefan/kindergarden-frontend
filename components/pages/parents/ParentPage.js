@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'routes';
 import withAuthSecurity from 'hocs/withAuthSecurity';
+import withRoutesRules from 'hocs/withRoutesRules';
 
 import Header from 'components/shared/moleculs/Header';
 import AsideColumn from 'components/shared/moleculs/AsideColumn';
@@ -30,4 +31,4 @@ const ParentPage = () => (
     </>
   );
 
-export default withAuthSecurity(ParentPage);
+export default withRoutesRules(withAuthSecurity(ParentPage));
