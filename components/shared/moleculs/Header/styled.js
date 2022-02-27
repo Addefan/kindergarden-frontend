@@ -19,6 +19,14 @@ export const Title = styled(Navbar.Brand)(
       &:hover {
         color: ${colors.white};
       }
+
+      &:active {
+        color: ${colors.white};
+      }
+
+      &:visited {
+        color: ${colors.white};
+      }
     }
 `)
 

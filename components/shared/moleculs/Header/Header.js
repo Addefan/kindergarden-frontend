@@ -1,6 +1,6 @@
 import React  from 'react';
 import { Link, Router } from 'routes';
-import { HOME, LOGIN, PARENTS_PAGE } from 'config/routes';
+import { DASHBOARD, LOGIN, PARENTS_PAGE } from 'config/routes';
 import { Navbar } from 'react-bootstrap';
 import { useLogOut } from 'hooks/action/auth';
 import SearchInput from 'components/shared/atoms/SearchInput';
@@ -14,11 +14,13 @@ export const Header = () => {
     Router.push(LOGIN.pattern)
   }
 
-  // TODO EMLOYEES-PROFILE
+  const role = localStorage.getItem("role");
+  const redirectUrl = role === 'parent' ? PARENTS_PAGE.pattern : DASHBOARD.pattern;
+
   return (
     <StyledNavbar bg="white" sticky="top">
       <HeaderContainer>
-        <Link passHref route={HOME.pattern}>
+        <Link passHref route={redirectUrl}>
           <Title> Детский сад КФУ &quot;Мы Вместе&quot; </Title>
         </Link>
         <Navbar.Collapse className="justify-content-end">
