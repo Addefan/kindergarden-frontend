@@ -28,7 +28,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const ParentForm = ({ role }) => {
-  const [createParent] = useCreateParent();
+  const [createParent] = useCreateParent({ onSubmit: () =>  Router.push(PARENTS_PAGE.pattern)});
 
   const initialValue = {
     first_name: '',
@@ -48,7 +48,7 @@ const ParentForm = ({ role }) => {
           enableReinitialize
           validationSchema={validationSchema}
           onSubmit={(values) => {
-            createParent({ ...values, role }).then(() =>  Router.push(PARENTS_PAGE.pattern))
+            createParent({ ...values, role })
           }}
           initialValues={initialValue}
         >

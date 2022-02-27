@@ -1,10 +1,12 @@
 import { useContext, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
+import useNotifier from '../notifier';
 
-export const useCreateParent = () => {
+export const useCreateParent = ({ onSubmit }) => {
   const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
+  const { setError } = useNotifier();
 
   const updateParent = async ({ work_company, work_position, phone, address_official, address_real, role, first_name, last_name, patronymic }) => {
     setLoading(true);
@@ -21,8 +23,12 @@ export const useCreateParent = () => {
         },
       }
     ).then( async response => {
-      if(!response.ok) {
+      if(response.ok) {
+        onSubmit()
+      }
+      else {
         const data = await response.json();
+        setError(data);
         console.log(data)
       }
       setLoading(false);

@@ -2,6 +2,8 @@ import { useState, useContext } from 'react';
 import AuthContext from 'contexts/auth-context';
 import useNotifier from '../notifier';
 import useAlert from '../alert';
+import { Router } from '../../routes';
+import { PARENTS_PAGE, EMPLOYEES_PROFILE } from '../../config/routes';
 
 export const useSignUp = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
@@ -67,7 +69,7 @@ export const useSignUpExpert = ({ onSubmit }) => {
   return { loading, signUp };
 }
 
-export const useSignIn = ({ onSubmit }) => {
+export const useSignIn = () => {
   const [loading, setLoading] = useState(false);
   const { setError } = useNotifier();
   const { login } = useContext(AuthContext);
@@ -92,7 +94,10 @@ export const useSignIn = ({ onSubmit }) => {
         window.localStorage.setItem('user_id', user_id);
         window.localStorage.setItem('accessToken', token);
         window.localStorage.setItem('role', role);
-        onSubmit();
+        if(role === "parent" ) Router.push(PARENTS_PAGE.pattern);
+        else Router.push(EMPLOYEES_PROFILE.name, { id: user_id })
+
+        ;
       }
       else if(response.status === 401) {
         setError('Неверный логин или пароль, проверьте правильность введенных данных')
