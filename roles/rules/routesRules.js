@@ -1,4 +1,4 @@
-import { VBMAPP, PARENTS_PAGE, DASHBOARD, PARENT_PROFILE } from 'config/routes';
+import { VBMAPP, PARENTS_PAGE, DASHBOARD, PARENT_PROFILE, TIMESHEET, TIMESHEETS } from 'config/routes';
 import * as pages from 'config/routes';
 
 const defaultPage = DASHBOARD.pattern;
@@ -12,15 +12,21 @@ const [
   VISIT_VBMAPP,
   VISIT_PARENTS_PAGE,
   VISIT_PARENT_PROFILE,
+  VISIT_TIMESHEET,
+  VISIT_TIMESHEETS,
 ] = [
   VBMAPP,
   PARENTS_PAGE,
-  PARENT_PROFILE
+  PARENT_PROFILE,
+  TIMESHEET,
+  TIMESHEETS,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
 
 
 const employeeVisitRules = [
-  VISIT_VBMAPP
+  VISIT_VBMAPP,
+  VISIT_TIMESHEET,
+  VISIT_TIMESHEETS
 ];
 
 const parentVisitRules = [

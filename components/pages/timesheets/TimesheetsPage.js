@@ -3,6 +3,7 @@ import { Router } from 'routes';
 import { Form } from 'react-bootstrap';
 import DatePicker from 'react-datepicker';
 import withAuthSecurity from 'hocs/withAuthSecurity';
+import withRoutesRules from 'hocs/withRoutesRules';
 import { useGroups } from 'hooks/state/timesheet';
 import { Formik, useField, useFormikContext } from 'formik';
 
@@ -102,4 +103,4 @@ const TimesheetsPage = () => {
     )
 }
 
-export default withAuthSecurity(TimesheetsPage);
+export default withRoutesRules(withAuthSecurity(TimesheetsPage));
