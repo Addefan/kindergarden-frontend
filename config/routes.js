@@ -9,7 +9,8 @@ module.exports = {
     EMPLOYEES_PROFILE: { name: 'employees_profile', pattern: '/employees/:id', page: 'employees/[id]'},
     PARENT_PROFILE: { name: 'parent', pattern: '/parent/:name', page: 'parent/name'},
     PARENTS_PAGE: { name: 'parents', pattern: '/parents', page: '/parents' },
-    TIMESHEET: { name: 'timesheet', pattern: '/timesheet/:id', page: 'timesheet/index'},
+    TIMESHEET: { name: 'timesheet', pattern: '/timesheet', page: 'timesheet'},
+    TIMESHEETS: { name: 'timesheets', pattern: '/timesheets', page: 'timesheets'},
     VBMAPP: { name: 'vbmapp', pattern: '/kid/vbmapp/:id', page: 'kid/vbmapp/[id]'},
     POLLS: { name: 'poll_page', pattern: '/polls', page: 'polls'},
 };

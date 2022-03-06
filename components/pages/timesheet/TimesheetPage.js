@@ -1,6 +1,7 @@
 import React from 'react';
 import { Table } from 'react-bootstrap';
 import withAuthSecurity from 'hocs/withAuthSecurity';
+import withRoutesRules from 'hocs/withRoutesRules';
 
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
@@ -64,4 +65,4 @@ const TimesheetPage = () => {
     )
 }
 
-export default withAuthSecurity(TimesheetPage);
+export default withRoutesRules(withAuthSecurity(TimesheetPage));
