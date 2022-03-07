@@ -1,6 +1,6 @@
 import React  from 'react';
 import { Link, Router } from 'routes';
-import { DASHBOARD, LOGIN, PARENTS_PAGE } from 'config/routes';
+import { LOGIN, PARENTS_PAGE, EMPLOYEES_PROFILE } from 'config/routes';
 import { Navbar } from 'react-bootstrap';
 import { useLogOut } from 'hooks/action/auth';
 import SearchInput from 'components/shared/atoms/SearchInput';
@@ -15,7 +15,7 @@ export const Header = () => {
   }
 
   const role = localStorage.getItem("role");
-  const redirectUrl = role === 'parent' ? PARENTS_PAGE.pattern : DASHBOARD.pattern;
+  const redirectUrl = role === 'parent' ? PARENTS_PAGE.pattern : EMPLOYEES_PROFILE.pattern;
 
   return (
     <StyledNavbar bg="white" sticky="top">
@@ -26,7 +26,7 @@ export const Header = () => {
         <Navbar.Collapse className="justify-content-end">
           <SearchInput onChange={onChange} placeholder='Поиск по воспитанникам' />
           <Navbar.Text>
-            <Link passHref route={PARENTS_PAGE.name}>
+            <Link passHref route={redirectUrl}>
               <Logout>Личный кабинет </Logout>
             </Link>
           </Navbar.Text>

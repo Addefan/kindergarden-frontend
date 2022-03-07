@@ -23,12 +23,11 @@ const SignInForm = () => {
   const { signIn } = useSignIn();
 
   const router = useRouter();
-  const { setError } = useNotifier();
+  const { setSuccess } = useNotifier();
 
   useEffect(() => {
     if (router && router.query && router.query.auth) {
-      // TODO: create method setSuccess()
-      setError('Вы зарегистрированы! Теперь Вы можете войти в систему');
+      setSuccess('Вы зарегистрированы! Теперь Вы можете войти в систему');
     }
   }, []);
 
