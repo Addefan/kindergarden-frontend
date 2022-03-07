@@ -94,10 +94,11 @@ export const useSignIn = () => {
         window.localStorage.setItem('user_id', user_id);
         window.localStorage.setItem('accessToken', token);
         window.localStorage.setItem('role', role);
-        if(role === "parent" ) Router.push(PARENTS_PAGE.pattern);
-        else Router.push(EMPLOYEES_PROFILE.name, { id: user_id })
-
-        ;
+        if (role === "parent" ) { 
+           Router.push(PARENTS_PAGE.pattern) 
+        } else { 
+          Router.push(EMPLOYEES_PROFILE.pattern)
+        }
       }
       else if(response.status === 401) {
         setError('Неверный логин или пароль, проверьте правильность введенных данных')

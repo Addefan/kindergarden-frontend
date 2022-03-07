@@ -1,5 +1,6 @@
 import React from 'react';
 import withAuthSecurity from 'hocs/withAuthSecurity';
+import withRoutesRules from 'hocs/withRoutesRules';
 
 import Header from 'components/shared/moleculs/Header';
 import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
@@ -135,4 +136,4 @@ const EmployeesPage = () => (
     </>
   )
 
-export default withAuthSecurity(EmployeesPage);
+export default withRoutesRules(withAuthSecurity(EmployeesPage));
