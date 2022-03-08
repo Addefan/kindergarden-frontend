@@ -31,7 +31,7 @@ const SignInForm = () => {
     }
 
     if (router && router.query && router.query.confirm) {
-      setError('Ваша почта успешно подтверждена!');
+      setSuccess('Ваша почта успешно подтверждена!');
     }
   }, []);
 
