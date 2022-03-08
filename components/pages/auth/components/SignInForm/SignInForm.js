@@ -30,6 +30,10 @@ const SignInForm = () => {
       // TODO: create method setSuccess()
       setError('Вы зарегистрированы! Теперь Вы можете войти в систему');
     }
+
+    if (router && router.query && router.query.confirm) {
+      setError('Ваша почта успешно подтверждена!');
+    }
   }, []);
 
   return (
