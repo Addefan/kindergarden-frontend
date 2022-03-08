@@ -3,7 +3,7 @@ import AuthContext from 'contexts/auth-context';
 import useNotifier from '../notifier';
 import useAlert from '../alert';
 import { Router } from '../../routes';
-import { PARENTS_PAGE, EMPLOYEES_PROFILE } from '../../config/routes';
+import { PARENTS_PAGE, EMPLOYEES_PROFILE, LOGIN } from '../../config/routes';
 
 export const useSignUp = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
@@ -135,4 +135,34 @@ export const useLogOut = () => {
   };
 
   return { logout };
+}
+
+
+
+export const useCheckConfirmCode = () => {
+
+  const check = async ( confirm_code ) => {
+    fetch(
+      'http://api-ds.a.uenv.ru/api/v1/auth/confirm/',
+      {
+        method: 'POST',
+        body: JSON.stringify({ confirm_code }),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+
+        },
+      }
+    ).then( async (response) => {
+      if(response.status === 200) {
+        Router.push({
+          pathname: LOGIN.pattern,
+          query: { confirm: true }
+        });
+      }
+      else Router.push(LOGIN.pattern);
+    })
+  };
+
+  return { check };
 }

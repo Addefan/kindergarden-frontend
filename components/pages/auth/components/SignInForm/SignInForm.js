@@ -29,6 +29,10 @@ const SignInForm = () => {
     if (router && router.query && router.query.auth) {
       setSuccess('Вы зарегистрированы! Теперь Вы можете войти в систему');
     }
+
+    if (router && router.query && router.query.confirm) {
+      setError('Ваша почта успешно подтверждена!');
+    }
   }, []);
 
   return (

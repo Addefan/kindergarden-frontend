@@ -13,4 +13,5 @@ module.exports = {
     TIMESHEETS: { name: 'timesheets', pattern: '/timesheets', page: 'timesheets'},
     VBMAPP: { name: 'vbmapp', pattern: '/kid/vbmapp/:id', page: 'kid/vbmapp/[id]'},
     POLLS: { name: 'poll_page', pattern: '/polls', page: 'polls'},
+    CONFIRM: { name: 'confirm_page', pattern: '/confirm/:code', page: 'confirm/[code]'},
 };
