@@ -17,11 +17,12 @@ const getCellsStatus = (groupVisits) => (
 const getCountVisits = (groupVisits) => {
     let count = 0;
     groupVisits.map((visit) => {
-        if (visit.status === '+') count += 1;
+        if (visit.status === '') count += 1;
         return count;
     });
     return count;
 }
+
 
 const TableRow = ({ row, counter, year, month }) => {
 
@@ -30,7 +31,12 @@ const TableRow = ({ row, counter, year, month }) => {
     const { id, first_name, last_name } = row;
     const { data, isLoading } = useGroupVisits(groupId, id, year, month);
 
-    const { groupVisits } = data;
+    const { groupVisits, holidays } = data;
+
+    const checkIsHolidayDate = (date) => {
+        const res = holidays.find((holiday) => holiday.date === date);
+        return typeof res !== 'undefined';
+    }
 
     if (isLoading || typeof groupVisits === 'undefined') return <Loader />
 
@@ -42,6 +48,8 @@ const TableRow = ({ row, counter, year, month }) => {
         const arr = [];
         for (start; start <= end; start.setDate(start.getDate() + 1)) {
             const cellDate = moment(start).format('YYYY-MM-DD');
+            const isHoliday = checkIsHolidayDate(cellDate);
+
             arr.push(
                 <>
                     <Cell 
@@ -49,7 +57,8 @@ const TableRow = ({ row, counter, year, month }) => {
                         child={id} 
                         course={groupId} 
                         date={cellDate} 
-                        statusCell={cellsStatus} 
+                        statusCell={cellsStatus}
+                        disabled={isHoliday}
                     />
                 </>
             );
