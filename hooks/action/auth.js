@@ -101,7 +101,8 @@ export const useSignIn = () => {
         }
       }
       else if(response.status === 401) {
-        setError('Неверный логин или пароль, проверьте правильность введенных данных')
+        const details = await response.json();
+        setError(details.detail)
       }
       else {
         setError('Что-то пошло не так, попробуйте снова')
