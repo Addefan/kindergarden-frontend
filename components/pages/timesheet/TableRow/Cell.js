@@ -2,32 +2,25 @@ import React, { useState } from 'react';
 import { useCreateVisit } from '../../../../hooks/state/timesheet';
 import { StyledCell } from '../styled';
 
-const Cell = ({ child, course, date, statusCell }) => {
+const Cell = ({ child, course, date, statusCell, disabled }) => {
 
     const [prop, setProp] = useState(typeof statusCell[date] !== 'undefined' ? statusCell[date] : '');
     const { createVisit } = useCreateVisit({ onSubmit: () => {}});
 
     const setStatus = () => {
+        if (disabled) {
+            // TODO add alert
+            console.log('Holiday');
+            return;
+        }
         let res = '';
         switch(prop) {
             case '': {
-                res = '+';
+                res = 'НУ';
                 break;
             }
-            case '+': {
-                res = 'Б';
-                break;
-            }
-            case 'Б': {
-                res = 'НП';
-                break;
-            }
-            case 'НП': {
-                res = 'УП';
-                break;
-            }
-            case 'УП':{
-                res = '';
+            case 'НУ': {
+                res = 'НЯ';
                 break;
             }
             default: {
@@ -40,8 +33,8 @@ const Cell = ({ child, course, date, statusCell }) => {
 
     return (
         <>
-            <StyledCell className="cell" onClick={() => setStatus()}>
-                {prop}
+            <StyledCell className="cell" onClick={() => setStatus()} disabled={disabled}>
+                {disabled ? '' : prop}
             </StyledCell>
         </>
     )

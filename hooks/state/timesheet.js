@@ -82,7 +82,7 @@ export const useGroupByNameAndDate = (groupId, year, month) => {
 };
 
 export const useGroupVisits = (groupId, childId, year, month) => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child=${childId}`;
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child_group=${groupId}&child=${childId}&date__year=${year}&date__month=${month}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -105,7 +105,9 @@ export const useGroupVisits = (groupId, childId, year, month) => {
         });
 
         setData({ 
-            groupVisits: resultVisits?.data?.results });
+            groupVisits: resultVisits?.data?.results,
+            holidays: resultVisits?.data?.holidays,
+        });
       } catch (error) {
         setIsError(true);
       }
@@ -124,7 +126,6 @@ export const useCreateVisit = ({ onSubmit }) => {
   const { getToken } = useContext(AuthContext);
 
   const createVisit = async (date, status, child, course) => {
-    console.log(date, status, child, course);
     setLoading(true);
     fetch(
       `http://api-ds.a.uenv.ru/api/v1/groupVisits/`,
@@ -147,4 +148,3 @@ export const useCreateVisit = ({ onSubmit }) => {
 
   return { loading, createVisit };
 }
-
