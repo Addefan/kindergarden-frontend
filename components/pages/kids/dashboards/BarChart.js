@@ -8,6 +8,8 @@ import { BarChartWrapper, Title } from './styled';
 
 const BarChart = ({ data }) => {
   const month1 = moment().subtract(1, 'months').month() + 1;
+  const month2 = moment().subtract(2, 'months').month() + 1;
+  const month3 = moment().subtract(3, 'months').month() + 1;
   let chartValues = {};
 
   data.forEach(val => {
@@ -31,7 +33,7 @@ const BarChart = ({ data }) => {
       <BarChartWrapper>
         <Bar
           data={{
-            labels: [months[month1 - 2], months[month1 - 1], months[month1]],
+            labels: [months[month3], months[month2], months[month1]],
             datasets,
           }}
           height={370}
