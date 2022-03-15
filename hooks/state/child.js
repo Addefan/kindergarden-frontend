@@ -42,28 +42,28 @@ export const useChild = ({ id }) => {
         const attended = await axios({
           method: 'get',
           url: urlVisiting,
-          params: { child: id, status: '+' },
+          params: { child: id, status: '' },
           headers,
         });
 
         const notAttended = await axios({
           method: 'get',
           url: urlVisiting,
-          params: { child: id, status: 'УП' },
+          params: { child: id, status: 'НУ' },
           headers,
         });
 
         const individualAttended = await axios({
           method: 'get',
           url: urlIndividualVisiting,
-          params: { child: id, status: '+' },
+          params: { child: id, status: '' },
           headers,
         });
 
         const individualNotAttended = await axios({
           method: 'get',
           url: urlIndividualVisiting,
-          params: { child: id, status: 'УП' },
+          params: { child: id, status: 'НУ' },
           headers,
         });
 
