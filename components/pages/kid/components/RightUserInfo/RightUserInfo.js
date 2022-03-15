@@ -1,10 +1,9 @@
 import React from 'react';
 import { VBMAPP } from 'config/routes';
-import { PollTitle } from 'components/pages/dashboard/polls/styled';
 import { Link } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
-import { LeftColumn, Title } from './styled';
+import { LeftColumn, Title, VbmappLink } from './styled';
 
 const RightUserInfo = ({ id }) => {
   const isShowVbmappButton = userHasAccess({role: window.localStorage.getItem('role')}, showVbmappButton);
@@ -18,7 +17,7 @@ const RightUserInfo = ({ id }) => {
             route={VBMAPP.name}
             params={{ id }}
           >
-            <PollTitle> Пройти Vbmapp тестирование </PollTitle>
+            <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
           </Link>
         }
         <Title> Трекинг развития  </Title>
