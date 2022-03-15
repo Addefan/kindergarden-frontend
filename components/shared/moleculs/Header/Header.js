@@ -1,13 +1,12 @@
 import React  from 'react';
 import { Link } from 'routes';
-import { PARENTS_PAGE, EMPLOYEES_PROFILE, KIDS_GROUPS } from 'config/routes';
+import { KIDS_GROUPS, PROFILE } from 'config/routes';
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
 
-  const role = localStorage.getItem("role");
-  const redirectUrl = role === 'parent' ? PARENTS_PAGE.pattern : EMPLOYEES_PROFILE.pattern;
+  const redirectUrl = PROFILE.name;
 
   return (
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg">
@@ -39,7 +38,7 @@ export const Header = () => {
             </ul>
             <ul className="navbar-nav d-flex">
                 <li className="nav-item">
-                  <Link passHref route={redirectUrl}>
+                  <Link route={redirectUrl}>
                     <a className="nav-link d-flex align-items-center">
                       <Person width={20} height={20} style={{ marginRight: '10px'}} /> 
                       Гвоздев Н.А.

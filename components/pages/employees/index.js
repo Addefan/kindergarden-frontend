@@ -10,7 +10,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
 import EmployeesInfo from './components/EmployeesInfo';
 
-const EmployeeInfo = [
+export const EmployeeInfo = [
   {
     type: 'line',
     title: 'Должность',
