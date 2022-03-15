@@ -14,4 +14,6 @@ module.exports = {
     VBMAPP: { name: 'vbmapp', pattern: '/kid/vbmapp/:id', page: 'kid/vbmapp/[id]'},
     POLLS: { name: 'poll_page', pattern: '/polls', page: 'polls'},
     CONFIRM: { name: 'confirm_page', pattern: '/confirm/:code', page: 'confirm/[code]'},
+    PROFILE: { name: 'profile', pattern: '/profile', page: 'profile/index'},
+    PROFILE_PARENT: { name: 'profile_parent', pattern: '/profile/:name', page: 'parent/name'},
 };

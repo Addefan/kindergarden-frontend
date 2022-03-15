@@ -4,7 +4,7 @@ import { KidInfoWrapper, StyledImageWrapper, StyledImage, InfoWrapper, KidDate, 
 
 const defaultPhotoSrc = `/image/avatar-temporary.svg`;
 
-const UserInfoCard = ({ avatar, fullName, birthdate }) => {
+const UserInfoCard = ({ avatar, fullName, birthdate, roleName }) => {
   const dateString = moment(birthdate).format('DD.MM.YYYY');
 
   return (
@@ -14,6 +14,7 @@ const UserInfoCard = ({ avatar, fullName, birthdate }) => {
       </StyledImageWrapper>
       <InfoWrapper>
         <KidName>{fullName || 'Иванов Никита Николаевич'}</KidName>
+        <KidDate>{roleName}</KidDate>
         {birthdate && <KidDate>Дата рождения: {dateString}</KidDate>}
       </InfoWrapper>
     </KidInfoWrapper>
