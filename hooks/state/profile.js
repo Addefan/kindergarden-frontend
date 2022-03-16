@@ -1,0 +1,47 @@
+import { useContext, useEffect, useState } from 'react';
+import axios from 'axios';
+import AuthContext from 'contexts/auth-context';
+
+export const useProfile = () => {
+
+  const urlProfile = `http://api-ds.a.uenv.ru/api/v1/profile/`;
+
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      const headers = {
+        'Content-Type': 'application/json',
+        'accept': 'application/json',
+        'Authorization': `Token ${getToken()}`,
+      }
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url: urlProfile,
+          headers,
+        });
+
+        setData({
+          ...result?.data,
+        });
+
+
+      } catch (error) {
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlProfile]);
+
+  return { profile: data, isLoading, isError };
+};
