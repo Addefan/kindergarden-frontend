@@ -27,7 +27,7 @@ const SignInForm = () => {
 
   useEffect(() => {
     if (router && router.query && router.query.auth) {
-      setSuccess('Вы зарегистрированы! Теперь Вы можете войти в систему');
+      setSuccess('На Вашу почту отправлено письмо со ссылкой для подтверждения. Перейдите по ней для продолжения работы');
     }
 
     if (router && router.query && router.query.confirm) {

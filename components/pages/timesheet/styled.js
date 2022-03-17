@@ -4,6 +4,7 @@ import styled from 'styled-components';
 export const StyledCell = styled.td`
     width: 25px;
     height: 25px;
+    background-color: ${({ disabled }) => disabled ? 'gray' : 'inherit'};
 `;
 
 export const ContextMenuWrapper = styled.div`

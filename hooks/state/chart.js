@@ -2,14 +2,15 @@ import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import moment from 'moment';
 import AuthContext from 'contexts/auth-context';
-import months from '../../config/months';
+import months from 'config/months';
 
-export const useVisiting = () => {
+export const useDashboardData = () => {
 
-  const urlVisiting = `http://api-ds.a.uenv.ru/api/v1/groupVisits/count/`;
   const url = 'http://api-ds.a.uenv.ru/api/v1/groups/';
+  const urlDashboard = 'http://api-ds.a.uenv.ru/api/v1/dashboard/'
 
   const [data, setData] = useState([]);
+  const [allData, setAllData] = useState([]);
   const [groups, setGroups] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -30,57 +31,44 @@ export const useVisiting = () => {
         const result = await axios({
           method: 'get',
           url,
-          headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+          headers,
         });
 
         setGroups(result?.data?.results);
 
-        let res = [];
+        const visiting = await axios({
+          method: 'get',
+          url: urlDashboard,
+          headers,
+        });
+
+        let preparedData = [];
 
         const month3 = moment().subtract(3, 'months').month() + 1;
 
-        await result?.data?.results?.map(async ({ id, name }) => {
-          const visit = await axios({
-            method: 'get',
-            params: { child__group: id, date__month: month3 },
-            url:  urlVisiting,
-            headers,
-          });
-
-          res = [...res, {date: months[month3], value: visit?.data?.total, group: name } ];
+        await visiting?.data?.visits.forEach((item) => {
+          preparedData = [...preparedData, {date: months[month3], value: item?.two_months_before, group: item?.group?.name } ];
         });
 
         const month2 = moment().subtract(2, 'months').month() + 1;
 
-        await result?.data?.results?.map(async ({ id, name }) => {
-          const visit = await axios({
-            method: 'get',
-            params: { child__group: id, date__month: month2 },
-            url:  urlVisiting,
-            headers,
-          });
-
-          res = [...res, {date: months[month2], value: visit?.data?.total, group: name } ];
+        await visiting?.data?.visits.forEach((item) => {
+          preparedData = [...preparedData, {date: months[month2], value: item?.prev, group: item?.group?.name } ];
         });
 
         const month1 = moment().subtract(1, 'months').month() + 1;
 
-        await result?.data?.results?.map(async ({ id, name }) => {
-          const visit = await axios({
-            method: 'get',
-            params: { child__group: id, date__month: month1 },
-            url:  urlVisiting,
-            headers,
-          });
-
-          res = [...res, {date: months[month1], value: visit?.data?.total, group: name } ];
-          setData(res);
+        await visiting?.data?.visits.forEach((item) => {
+          preparedData = [...preparedData, {date: months[month1], value: item?.current, group: item?.group?.name } ];
         });
 
+        await setAllData([
+          { date: months[month3], value: visiting?.data?.total?.visits?.two_months_before, group: 'Все группы' },
+          { date: months[month2], value: visiting?.data?.total?.visits?.prev, group: 'Все группы' },
+          { date: months[month1], value: visiting?.data?.total?.visits?.current, group: 'Все группы' },
+          ]);
+
+        setData(preparedData);
 
       } catch (error) {
         setIsError(true);
@@ -91,76 +79,5 @@ export const useVisiting = () => {
     fetchData();
   }, [url]);
 
-  return { data, groups, isLoading, isError };
+  return { data, groups, isLoading, isError, allData };
 };
-
-export const useAllVisiting = () => {
-
-  const urlVisiting = `http://api-ds.a.uenv.ru/api/v1/groupVisits/count/`;
-
-  const [data, setData] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      setIsError(false);
-      setIsLoading(true);
-
-      const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
-      }
-
-      try {
-        let res = [];
-
-        const month3 = moment().subtract(3, 'months').month() + 1;
-
-        const visit = await axios({
-          method: 'get',
-          params: { date__month: month3 },
-          url:  urlVisiting,
-          headers,
-        });
-
-        res = [...res, {date: months[month3], value: visit?.data?.total, group: "Все группы" } ];
-
-        const month2 = moment().subtract(2, 'months').month() + 1;
-
-
-        const visit2 = await axios({
-          method: 'get',
-          params: {  date__month: month2 },
-          url:  urlVisiting,
-          headers,
-        });
-
-        res = [...res, {date: months[month2], value: visit2?.data?.total, group: "Все группы" } ];
-
-        const month1 = moment().subtract(1, 'months').month() + 1;
-
-        const visit1 = await axios({
-          method: 'get',
-          params: { date__month: month1 },
-          url:  urlVisiting,
-          headers,
-        });
-
-        res = [...res, {date: months[month1], value: visit1?.data?.total, group: "Все группы" } ];
-        setData(res);
-
-      } catch (error) {
-        setIsError(true);
-      }
-      setIsLoading(false);
-    };
-
-    fetchData();
-  }, [urlVisiting]);
-
-  return { data, isLoading, isError };
-};
-

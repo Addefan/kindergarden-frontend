@@ -1,13 +1,12 @@
 import React  from 'react';
 import { Link } from 'routes';
-import { PARENTS_PAGE, EMPLOYEES_PROFILE, KIDS_GROUPS } from 'config/routes';
+import { PROFILE, GROUPS, KIDS_GROUPS } from 'config/routes';
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
 
-  const role = localStorage.getItem("role");
-  const redirectUrl = role === 'parent' ? PARENTS_PAGE.pattern : EMPLOYEES_PROFILE.pattern;
+  const redirectUrl = PROFILE.name;
 
   return (
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg">
@@ -21,7 +20,7 @@ export const Header = () => {
         </button>
         <div className="collapse navbar-collapse"  id="navbarColor02">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-              <Link passHref route={KIDS_GROUPS.pattern}>
+              <Link passHref route={GROUPS.pattern}>
                 <li className="nav-item">
                   <a className="nav-link">Группы</a>
                 </li>

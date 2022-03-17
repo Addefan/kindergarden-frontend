@@ -44,7 +44,7 @@ return (
           </>
           ) : (
           <>
-             <UserInfoCard avatar='/image/img.png' fullName={fullName} />
+             <UserInfoCard roleName="Родитель" avatar='/image/img.png' fullName={fullName} />
              <ParentInfo parent={currentParent} />
           </>
         ))}

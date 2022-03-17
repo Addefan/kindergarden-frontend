@@ -30,3 +30,12 @@ export const BlockTitle = styled.div`
   margin: 1rem 0 0.3rem 0;
   font-size: 1.1rem;
 `
+
+export const VbmappLink = styled.div`
+  font-size: 1.4rem;
+  cursor: pointer;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+`
