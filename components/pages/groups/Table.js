@@ -54,7 +54,7 @@ const Table = ({ data, selectedMonth, searchChild }) => {
             <td>{index + 1}</td>
             <td className="table-name">
               <Link route={KID.name} passHref params={{ id: child.id }} target='_blank'>
-                <a target="_blank" rel="noreferrer">{child.first_name} {child.last_name}</a>
+                <a rel="noreferrer" style={{ color: 'rgb(17, 85, 144)' }}>{child.first_name} {child.last_name}</a>
               </Link>
             </td>
             {Array.from({ length: daysCount }, (_, day) => {

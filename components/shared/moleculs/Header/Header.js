@@ -41,25 +41,25 @@ export const Header = () => {
               {isShowGroupsButton && (
                 <li className="nav-item">
                   <Link passHref route={GROUPS.pattern}>
-                    <a className="nav-link" target="_blank" rel="noreferrer">Группы</a>
+                    <a className="nav-link" rel="noreferrer">Группы</a>
                   </Link>
                 </li>
               )}
               <li className="nav-item">
                 <Link passHref route={KIDS_GROUPS.pattern}>
-                    <a className="nav-link" target="_blank" rel="noreferrer">Аналитика</a>
+                    <a className="nav-link" rel="noreferrer">Аналитика</a>
                 </Link>
               </li>
               <li className="nav-item">
                 <Link passHref route={KIDS_GROUPS.pattern}>
-                  <a className="nav-link" target="_blank" rel="noreferrer">Управление</a>
+                  <a className="nav-link" rel="noreferrer">Управление</a>
                 </Link>
               </li>
             </ul>
             <ul className="navbar-nav d-flex">
                 <li className="nav-item">
                   <Link passHref route={redirectUrl}>
-                    <a className="nav-link d-flex align-items-center" target="_blank" rel="noreferrer">
+                    <a className="nav-link d-flex align-items-center" rel="noreferrer">
                       <Person width={20} height={20} style={{ marginRight: '10px'}} /> 
                         {user}
                     </a>

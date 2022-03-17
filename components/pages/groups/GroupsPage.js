@@ -9,6 +9,7 @@ import Loader from 'components/shared/atoms/Loader';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
+import { Calendar, Search } from '@styled-icons/bootstrap';
 import Table from './Table';
 
 import { dateRange } from './utils';
@@ -67,13 +68,13 @@ const GroupsPage = () => {
               </div>
               <div className="input-group me-2 input-group-search">
                 <b className="input-group-text">
-                  <i className="bi bi-search" />
+                  <Search width={16} height={16} /> 
                 </b>
                 <input onChange={handleChangeSearch} type="text" className="form-control" placeholder="Поиск по детям" style={{ minWidth: '400px' }} />
               </div>
               <div className="input-group">
                 <label className="input-group-text" htmlFor="month">
-                  <i className="bi bi-calendar" />
+                  <Calendar width={16} height={16} />
                 </label>
                 <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
                   {range.map((date) => {
