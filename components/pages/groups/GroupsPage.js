@@ -8,7 +8,6 @@ import { useGroups } from 'hooks/state/groups';
 import Loader from 'components/shared/atoms/Loader';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
 import { Calendar, Search } from '@styled-icons/bootstrap';
 import Table from './Table';
 
@@ -54,47 +53,45 @@ const GroupsPage = () => {
     <>
       <Header />
       <MainWrapper>
-        <MainContent>
-          <div className="container-fluid">
-            <div className="btn-toolbar mb-3 mt-2">
-              <div className="input-group me-2" role="group" aria-label="First group">
-                <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
-                <select className="form-select" id="group" onChange={handleChangeGroup}>
-                  <option value="">Не выбрано</option>
-                  {groups.map((group) => (
-                    <option value={group.id}>{group.name}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="input-group me-2 input-group-search">
-                <b className="input-group-text">
-                  <Search width={16} height={16} /> 
-                </b>
-                <input onChange={handleChangeSearch} type="text" className="form-control" placeholder="Поиск по детям" style={{ minWidth: '400px' }} />
-              </div>
-              <div className="input-group">
-                <label className="input-group-text" htmlFor="month">
-                  <Calendar width={16} height={16} />
-                </label>
-                <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
-                  {range.map((date) => {
-                    const dateStr = new Date(date).toLocaleDateString('ru', dateOptions);
-                      return (
-                        <option value={date} selected={currentDateStr.substring(0, 7) === date.substring(0, 7)}>{dateStr[0].toUpperCase()}{dateStr.slice(1)}</option>
-                      )
-                  })}
-                </select>
-              </div>
+        <div className="container-fluid">
+          <div className="btn-toolbar mb-3 mt-2">
+            <div className="input-group me-2" role="group" aria-label="First group">
+              <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
+              <select className="form-select" id="group" onChange={handleChangeGroup}>
+                <option value="">Не выбрано</option>
+                {groups.map((group) => (
+                  <option value={group.id}>{group.name}</option>
+                ))}
+              </select>
             </div>
-            {selectedGroup && selectedMonth && (
-              <Table data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} /> 
-            )}
-            <p><b>Пояснение:</b> для установки отметки НУ нажмите один раз, для установки отметки НЯ нажмите два раза.</p>
-            <p>
-              <b>Специалисты, работающие в группе:</b> Иванова Наталья Григорьевна, Никифорова Евгения Павловна
-            </p>
+            <div className="input-group me-2 input-group-search">
+              <b className="input-group-text">
+                <Search width={16} height={16} /> 
+              </b>
+              <input onChange={handleChangeSearch} type="text" className="form-control" placeholder="Поиск по детям" style={{ minWidth: '400px' }} />
+            </div>
+            <div className="input-group">
+              <label className="input-group-text" htmlFor="month">
+                <Calendar width={16} height={16} />
+              </label>
+              <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
+                {range.map((date) => {
+                  const dateStr = new Date(date).toLocaleDateString('ru', dateOptions);
+                    return (
+                      <option value={date} selected={currentDateStr.substring(0, 7) === date.substring(0, 7)}>{dateStr[0].toUpperCase()}{dateStr.slice(1)}</option>
+                    )
+                })}
+              </select>
+            </div>
           </div>
-        </MainContent>
+          {selectedGroup && selectedMonth && (
+            <Table data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} /> 
+          )}
+          <p><b>Пояснение:</b> для установки отметки НУ нажмите один раз, для установки отметки НЯ нажмите два раза.</p>
+          <p>
+            <b>Специалисты, работающие в группе:</b> Иванова Наталья Григорьевна, Никифорова Евгения Павловна
+          </p>
+        </div>
       </MainWrapper>
     </>
   )
