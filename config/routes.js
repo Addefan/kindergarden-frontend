@@ -13,6 +13,7 @@ module.exports = {
     TIMESHEETS: { name: 'timesheets', pattern: '/timesheets', page: 'timesheets'},
     VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/vbmapp/[id]'},
     CONFIRM: { name: 'confirm_page', pattern: '/confirm/:code', page: 'confirm/[code]'},
+    GROUPS: { name: 'groups', pattern: '/groups', page: '/groups'},
     PROFILE: { name: 'profile', pattern: '/profile', page: 'profile/index'},
     PROFILE_PARENT: { name: 'profile_parent', pattern: '/profile/:name', page: 'parent/name'},
 };
