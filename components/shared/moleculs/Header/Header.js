@@ -1,12 +1,25 @@
 import React  from 'react';
 import { Link } from 'routes';
 import { PROFILE, GROUPS, KIDS_GROUPS } from 'config/routes';
+import { useProfile } from 'hooks/state/profile';
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
 
   const redirectUrl = PROFILE.name;
+
+  const { profile, isLoading } = useProfile();
+
+  // TODO move outside
+  const user = profile && !isLoading ? 
+  `${profile?.last_name 
+    && profile?.last_name[0].toUpperCase() + profile?.last_name.slice(1)}
+    ${profile?.first_name 
+    && `${profile?.first_name[0].toUpperCase()}.`}
+    ${profile?.patronymic 
+      && `${profile?.patronymic[0].toUpperCase()}.`}
+  ` : '';
 
   return (
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg">
@@ -20,28 +33,28 @@ export const Header = () => {
         </button>
         <div className="collapse navbar-collapse"  id="navbarColor02">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-              <Link passHref route={GROUPS.pattern}>
-                <li className="nav-item">
-                  <a className="nav-link">Группы</a>
-                </li>
-              </Link>
-              <Link passHref route={KIDS_GROUPS.pattern}>
-                <li className="nav-item">
-                  <a className="nav-link">Аналитика</a>
-                </li>
-              </Link>
-              <Link passHref route={KIDS_GROUPS.pattern}>
-                <li className="nav-item">
-                  <a className="nav-link">Управление</a>
-                </li>
-              </Link>
+              <li className="nav-item">
+                <Link passHref route={GROUPS.pattern}>
+                  <a className="nav-link" target="_blank" rel="noreferrer">Группы</a>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link passHref route={KIDS_GROUPS.pattern}>
+                    <a className="nav-link" target="_blank" rel="noreferrer">Аналитика</a>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link passHref route={KIDS_GROUPS.pattern}>
+                  <a className="nav-link" target="_blank" rel="noreferrer">Управление</a>
+                </Link>
+              </li>
             </ul>
             <ul className="navbar-nav d-flex">
                 <li className="nav-item">
-                  <Link route={redirectUrl}>
-                    <a className="nav-link d-flex align-items-center">
+                  <Link passHref route={redirectUrl}>
+                    <a className="nav-link d-flex align-items-center" target="_blank" rel="noreferrer">
                       <Person width={20} height={20} style={{ marginRight: '10px'}} /> 
-                      Гвоздев Н.А.
+                        {user}
                     </a>
                   </Link>
                 </li>
