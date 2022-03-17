@@ -2,10 +2,15 @@ import React  from 'react';
 import { Link } from 'routes';
 import { PROFILE, GROUPS, KIDS_GROUPS } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
+import userHasAccess from 'roles/userHasAccess';
+import { showGroupsButton } from 'roles/rules/pages';
+
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
+
+  const isShowGroupsButton = userHasAccess({role: window.localStorage.getItem('role')}, showGroupsButton);
 
   const redirectUrl = PROFILE.name;
 
@@ -33,11 +38,13 @@ export const Header = () => {
         </button>
         <div className="collapse navbar-collapse"  id="navbarColor02">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-              <li className="nav-item">
-                <Link passHref route={GROUPS.pattern}>
-                  <a className="nav-link" target="_blank" rel="noreferrer">Группы</a>
-                </Link>
-              </li>
+              {isShowGroupsButton && (
+                <li className="nav-item">
+                  <Link passHref route={GROUPS.pattern}>
+                    <a className="nav-link" target="_blank" rel="noreferrer">Группы</a>
+                  </Link>
+                </li>
+              )}
               <li className="nav-item">
                 <Link passHref route={KIDS_GROUPS.pattern}>
                     <a className="nav-link" target="_blank" rel="noreferrer">Аналитика</a>
