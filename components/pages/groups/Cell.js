@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { useState } from 'react';
 import { useCreateVisit } from 'hooks/state/groups';
 import styled from 'styled-components';
 import { Tooltip, OverlayTrigger } from 'react-bootstrap';
@@ -15,6 +15,7 @@ const StyledCell = styled.td`
     background-color: #94e8ff;
   }
 `;
+
 
 export const Cell = ({ childId, status, groupId, date, disabled = false }) => {
   const [prop, setProp] = useState(status);
