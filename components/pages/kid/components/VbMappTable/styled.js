@@ -3,9 +3,9 @@ import styled, { css } from 'styled-components';
 export const Wrapper = styled.div`
   display: flex;
   overflow: auto;
-  max-height: 80vh;
+  max-width: 95%;
 `
-
+    
 
 export const Column = styled.div(
   ({ theme: { colors } }) => css`
