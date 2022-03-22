@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 
 import { Link, Router } from 'routes';
 import { LOGIN } from 'config/routes';
@@ -7,7 +7,8 @@ import { useSignUpExpert } from 'hooks/action/auth';
 import { Form, Button } from 'react-bootstrap';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
-import CustomAlert from '../../../../shared/atoms/CustomAlert';
+import Loader from "components/shared/atoms/Loader";
+import CustomAlert from 'components/shared/atoms/CustomAlert';
 import { AuthLink, FormWrapper } from './styled';
 
 const validationSchema = Yup.object().shape({
@@ -31,6 +32,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const SignUpExpert = ({ goBack }) => {
+  const [loading, setLoading] = useState(false);
 
   const { signUp } = useSignUpExpert({ onSubmit: () => Router.push({
       pathname: LOGIN.pattern,
@@ -39,10 +41,14 @@ const SignUpExpert = ({ goBack }) => {
   });
   
   return (
-    <FormWrapper>
+    <FormWrapper isSubmitting={loading}>
       <Formik
         validationSchema={validationSchema}
-        onSubmit={(values) => {
+        onSubmit={async (values) => {
+          setLoading(true);
+          setTimeout(async () => {
+            setLoading(false);
+          }, 500);
           signUp(values)
         }}
         initialValues={{}}
@@ -57,6 +63,9 @@ const SignUpExpert = ({ goBack }) => {
             <div className="go-back" onClick={goBack} aria-hidden="true">Назад</div>
             <br />
             <h3>Регистрация</h3>
+
+            {loading && <Loader />}
+
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Имя</Form.Label>
               <Form.Control

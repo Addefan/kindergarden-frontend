@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components';
 
 export const FormWrapper = styled.div(
-  ({ theme: { colors } }) => css`
+  ({ theme: { colors }, isSubmitting }) => css`
     background: ${colors.white};
     padding: 4rem;
     border-radius: 0.6rem;
@@ -19,10 +19,15 @@ export const FormWrapper = styled.div(
       margin-top: 1rem;
       padding: 0.7rem;
       border: 1px solid ${colors.blue};
+      opacity: ${isSubmitting ? 0.5 : 1};
       
       &:hover {
         background: ${colors.darkBlue};
       }
+    }
+    
+    input {
+      background: ${isSubmitting ? colors.lightGray : colors.white};
     }
     
     .error-message {

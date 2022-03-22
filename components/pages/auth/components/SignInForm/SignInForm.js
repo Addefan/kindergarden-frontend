@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, {useEffect, useState} from 'react';
 
 import { Link } from 'routes';
 import { useRouter } from 'next/router'
@@ -9,6 +9,7 @@ import { Button, Form } from 'react-bootstrap';
 import { Formik } from 'formik';
 import { useSignIn } from 'hooks/action/auth';
 import useNotifier from 'hooks/notifier';
+import Loader from "components/shared/atoms/Loader";
 import { AuthLink, FormWrapper } from '../SignUpForm/styled';
 
 const validationSchema = Yup.object().shape({
@@ -20,6 +21,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const SignInForm = () => {
+  const [loading, setLoading] = useState(false);
   const { signIn } = useSignIn();
 
   const router = useRouter();
@@ -36,22 +38,29 @@ const SignInForm = () => {
   }, []);
 
   return (
-    <FormWrapper className="roles">
+    <FormWrapper isSubmitting={loading} className="roles">
       <Formik
         validationSchema={validationSchema}
-        onSubmit={(values) => {
-          signIn(values)
+        onSubmit={async (values) => {
+          setLoading(true);
+          setTimeout(async () => {
+              setLoading(false);
+          }, 700);
+          await signIn(values);
         }}
         initialValues={{}}
       >
         {({values,
-             errors,
+             errors ,
              touched,
              handleChange,
              handleBlur,
              handleSubmit }) => (
         <Form onSubmit={handleSubmit}>
           <h3>Войдите в систему</h3>
+
+          {loading && <Loader />}
+
           <Form.Group className="mb-3" controlId="formBasicEmail">
             <Form.Label>Электронная почта</Form.Label>
             <Form.Control
