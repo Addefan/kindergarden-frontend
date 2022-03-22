@@ -5,7 +5,6 @@ export const Wrapper = styled.div`
   overflow: auto;
   max-width: 95%;
 `
-    
 
 export const Column = styled.div(
   ({ theme: { colors } }) => css`

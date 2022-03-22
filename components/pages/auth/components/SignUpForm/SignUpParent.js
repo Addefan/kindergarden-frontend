@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 
 import { Link, Router } from 'routes';
 import { LOGIN } from 'config/routes';
@@ -8,6 +8,7 @@ import { Form, Button } from 'react-bootstrap';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
 import { AuthLink, FormWrapper } from './styled';
+import Loader from "../../../../shared/atoms/Loader";
 
 
 const validationSchema = Yup.object().shape({
@@ -30,16 +31,22 @@ const validationSchema = Yup.object().shape({
 
 
 const SignUpParent = ({ goBack }) => {
+  const [loading, setLoading] = useState(false);
+
   const { signUp } = useSignUp({ onSubmit: () => Router.push({
     pathname: LOGIN.pattern,
     query: { auth: true }}),
   });
   
   return (
-    <FormWrapper>
+    <FormWrapper isSubmitting={loading}>
       <Formik
         validationSchema={validationSchema}
-        onSubmit={(values) => {
+        onSubmit={async (values) => {
+          setLoading(true);
+          setTimeout(async () => {
+              setLoading(false);
+          }, 700);
           signUp(values)
         }}
         initialValues={{}}
@@ -54,6 +61,9 @@ const SignUpParent = ({ goBack }) => {
               <div className="go-back" onClick={goBack} aria-hidden="true">Назад</div>
               <br/>
               <h3>Регистрация</h3>
+
+              {loading && <Loader />}
+
               <Form.Group className="mb-3" controlId="formBasicPassword">
                 <Form.Label>Фамилия</Form.Label>
                 <Form.Control

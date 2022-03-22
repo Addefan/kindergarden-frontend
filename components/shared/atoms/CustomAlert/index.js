@@ -39,7 +39,6 @@ const CustomAlert = () => {
         };
     }, [show, toggleDropdown]);
 
-    console.log(message, variant);
     return (
         <div ref={wrapperRef} style={{ position: 'absolute', transform: 'translateY(-100%)'}}>
         {show &&
