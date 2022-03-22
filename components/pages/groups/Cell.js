@@ -24,7 +24,6 @@ export const Cell = ({ childId, status, groupId, date, disabled = false }) => {
   const setStatus = () => {
     if (disabled) {
       // TODO add alert
-      console.log('Holiday');
       return;
     }
     let newStatus = '';

@@ -2,7 +2,7 @@ import React from 'react';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 
 import { useDashboardData } from 'hooks/state/chart';
-import { useGroups } from 'hooks/state/timesheet';
+import { useGroups } from 'hooks/state/groups';
 
 import Loader from 'components/shared/atoms/Loader';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
@@ -20,7 +20,7 @@ const DashboardPage = () => {
       <MainWrapper>
         {(isLoading || loading) ? <Loader /> :
           <>
-            <KidsColumn groups={groups?.groups || []} />
+            <KidsColumn groups={groups || []} />
             <MainContent allData={allData} data={data} />
           </>
         }
