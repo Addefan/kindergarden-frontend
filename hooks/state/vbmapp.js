@@ -9,7 +9,7 @@ export const useVbMappChild = ({ id }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -34,6 +34,7 @@ export const useVbMappChild = ({ id }) => {
         });
 
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
       setIsLoading(false);
@@ -52,7 +53,7 @@ export const useInfoVbMapp = ({ id }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -78,6 +79,7 @@ export const useInfoVbMapp = ({ id }) => {
         });
 
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
       setIsLoading(false);
@@ -100,7 +102,7 @@ export const useVbMappData = ({ child_id }) => {
   const [infoData, setInfoData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -154,6 +156,7 @@ export const useVbMappData = ({ child_id }) => {
         });
 
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
       setIsLoading(false);

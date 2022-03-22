@@ -14,7 +14,7 @@ export const useDashboardData = () => {
   const [groups, setGroups] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -71,6 +71,7 @@ export const useDashboardData = () => {
         setData(preparedData);
 
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
       setIsLoading(false);
