@@ -7,7 +7,7 @@ export const useGroups = () => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,6 +29,7 @@ export const useGroups = () => {
             groups: result?.data?.results
         });
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
 
@@ -47,7 +48,7 @@ export const useGroupByNameAndDate = (groupId, year, month) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -69,6 +70,7 @@ export const useGroupByNameAndDate = (groupId, year, month) => {
             children: resultChildren?.data?.results[0].child_set, 
         });
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
 
@@ -86,7 +88,7 @@ export const useGroupVisits = (groupId, childId, year, month) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -109,6 +111,7 @@ export const useGroupVisits = (groupId, childId, year, month) => {
             holidays: resultVisits?.data?.holidays,
         });
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
 

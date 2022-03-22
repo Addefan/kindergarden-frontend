@@ -133,8 +133,6 @@ export const useSaveColor = () => {
   const saveColor = async ({ color, vbmapp }) => {
     setLoading(true);
 
-    console.log(vbmapp)
-
     fetch(
       `http://api-ds.a.uenv.ru/api/v1/vbmapps/${  vbmapp?.id  }/`,
       {

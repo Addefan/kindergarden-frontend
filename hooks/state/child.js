@@ -12,7 +12,7 @@ export const useChild = ({ id }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -79,6 +79,7 @@ export const useChild = ({ id }) => {
 
 
       } catch (error) {
+        invalidTokenHandler(error.response.status)
         setIsError(true);
       }
       setIsLoading(false);

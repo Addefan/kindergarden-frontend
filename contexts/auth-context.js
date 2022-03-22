@@ -1,4 +1,6 @@
 import React, { createContext, useMemo, useState } from 'react';
+import { Router } from 'routes';
+import {LOGIN} from "../config/routes";
 
 const AuthContext = createContext({
   token: '',
@@ -20,6 +22,14 @@ export const AuthContextProvider = (props) => {
     setToken(null);
   };
 
+  const invalidTokenHandler = (status) => {
+    if(status === 401) {
+      window.localStorage.removeItem('accessToken');
+      Router.push(LOGIN.pattern);
+      logoutHandler();
+    }
+  }
+
   const getToken = () => window.localStorage.getItem('accessToken');
 
   const contextValue =useMemo(() => ({
@@ -27,6 +37,7 @@ export const AuthContextProvider = (props) => {
     isLoggedIn: userIsLogIn,
     login: loginHandler,
     logout: logoutHandler,
+    invalidTokenHandler,
     getToken,
   }), [userIsLogIn, loginHandler, logoutHandler]);
 
