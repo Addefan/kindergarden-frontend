@@ -1,10 +1,9 @@
 import { EMPLOYEE, HEAD, PARENT, ADMIN, SUPER_USER } from '../rolesMap';
 import { employeeVisitRules, parentVisitRules } from './routesRules';
-import { showGroupsButton, showTimesheetButton, showVbmappButton } from './pages';
+import { showGroupsButton, showVbmappButton } from './pages';
 
-// TODO: delete showTimesheetButton
 export default {
-  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showTimesheetButton, showGroupsButton],
+  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton],
   [PARENT]: [...parentVisitRules],
   [HEAD]: [],
   [ADMIN]: [],
