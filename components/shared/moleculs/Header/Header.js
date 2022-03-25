@@ -27,7 +27,7 @@ export const Header = () => {
   ` : '';
 
   return (
-    <StyledNavbar className="navbar navbar-dark navbar-expand-lg">
+    <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
       <HeaderContainer className="container-fluid">
       <Link passHref route={redirectUrl}>
         <Title className="navbar-brand">Детский сад КФУ</Title>

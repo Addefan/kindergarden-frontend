@@ -10,7 +10,7 @@ import Notifier from 'components/shared/atoms/Notifier/Notifier';
 import Loader from 'components/shared/atoms/Loader';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import { Calendar, Search } from '@styled-icons/bootstrap';
+import { Calendar, Search, PrinterFill } from '@styled-icons/bootstrap';
 import Table from './Table';
 
 import { dateRange } from './utils';
@@ -60,6 +60,10 @@ const GroupsPage = () => {
     setSearchChild(event.target.value);
   }
 
+  const handlePrint = () => {
+    window.print();
+  }
+
   if (isLoading || typeof groups === 'undefined') return <Loader />;
 
   return (
@@ -83,7 +87,7 @@ const GroupsPage = () => {
               </b>
               <input onChange={handleChangeSearch} type="text" className="form-control" placeholder="Поиск по детям" style={{ minWidth: '400px' }} />
             </div>
-            <div className="input-group">
+            <div className="input-group me-2">
               <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
               </label>
@@ -96,6 +100,19 @@ const GroupsPage = () => {
                 })}
               </select>
             </div>
+            <div className="input-group">
+              <button 
+                id="print-button" 
+                type="button" 
+                className="btn btn-outline-secondary btn-print" 
+                onClick={handlePrint} 
+                disabled={!selectedGroup}
+              >
+                <PrinterFill className="me-2" width={16} height={16} /> 
+                Печать
+              </button>
+            </div>
+
           </div>
           {selectedGroup && (
             <Table data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} /> 

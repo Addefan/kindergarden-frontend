@@ -61,6 +61,17 @@ const GlobalStyle = createGlobalStyle`
   h3 {
     font-size: 1.25rem;
   }
+
+  @page { size: landscape; }
+
+  @media print {
+    .btn-print,
+    .input-group-search,
+    .header,
+    .disabled-date {
+      display: none;
+    }
+  }
 `;
 
 export default GlobalStyle;
