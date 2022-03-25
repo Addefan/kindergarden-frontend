@@ -4,6 +4,8 @@ import moment from 'moment';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
 import { useGroups } from 'hooks/state/groups';
+import NotifierProvider from 'contexts/NotifierContext';
+import Notifier from 'components/shared/atoms/Notifier/Notifier';
 
 import Loader from 'components/shared/atoms/Loader';
 import Header from 'components/shared/moleculs/Header';
@@ -61,7 +63,7 @@ const GroupsPage = () => {
   if (isLoading || typeof groups === 'undefined') return <Loader />;
 
   return (
-    <>
+    <NotifierProvider>
       <Header />
       <MainWrapper>
         <div className="container-fluid">
@@ -104,7 +106,8 @@ const GroupsPage = () => {
           </p>
         </div>
       </MainWrapper>
-    </>
+      <Notifier />
+    </NotifierProvider>
   )
 }
 

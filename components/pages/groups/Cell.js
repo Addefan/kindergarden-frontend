@@ -16,7 +16,6 @@ const StyledCell = styled.td`
   }
 `;
 
-
 export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true }) => {
   const [prop, setProp] = useState(status);
   const { createVisit } = useCreateVisit({ onSubmit: () => {}});

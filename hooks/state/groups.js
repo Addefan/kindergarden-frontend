@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
+import useNotifier from '../notifier';
 
 export const useGroups = () => {
   const url = 'http://api-ds.a.uenv.ru/api/v1/groups/';
@@ -39,7 +40,6 @@ export const useGroups = () => {
 
   return { data, isLoading, isError };
 };
-
 
 export const useGroupVisits = (groupId, year, month) => {
   const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child_group=${groupId}&date__year=${year}&date__month=${month}`;
@@ -84,6 +84,7 @@ export const useGroupVisits = (groupId, year, month) => {
 
 export const useCreateVisit = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
+  const { setError } = useNotifier();
   const { getToken } = useContext(AuthContext);
 
   const createVisit = async (date, status, child, course) => {
@@ -102,6 +103,9 @@ export const useCreateVisit = ({ onSubmit }) => {
     ).then( async response => {
       if(response.ok) {
         onSubmit();
+      } else {
+        const data = await response.json();
+        setError(data[Object.keys(data)[0]][0]);
       }
       setLoading(false);
     })
