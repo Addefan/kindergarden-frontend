@@ -17,12 +17,12 @@ const StyledCell = styled.td`
 `;
 
 
-export const Cell = ({ childId, status, groupId, date, disabled = false }) => {
+export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true }) => {
   const [prop, setProp] = useState(status);
   const { createVisit } = useCreateVisit({ onSubmit: () => {}});
 
   const setStatus = () => {
-    if (disabled) {
+    if (isHoliday || !isExist) {
       // TODO add alert
       return;
     }
@@ -46,14 +46,14 @@ export const Cell = ({ childId, status, groupId, date, disabled = false }) => {
 
   return (
     <>
-      {disabled ? (
+      {isHoliday || !isExist ? (
         <OverlayTrigger
           key="top"
           placement="top"
           delay={{ show: 250, hide: 400 }}
           overlay = {
             <Tooltip id="tooltip-top">
-              Выходной.
+              {isHoliday ? 'Выходной' : 'Нет обучения'}
             </Tooltip>
           }
         >

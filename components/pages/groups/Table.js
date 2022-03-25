@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import moment from 'moment';
 import { Link } from 'routes';
 import { KID } from 'config/routes';
@@ -6,10 +6,10 @@ import { useGroupVisits } from 'hooks/state/groups';
 import { Cell } from './Cell';
 
 const Table = ({ data, selectedMonth, searchChild }) => {
-  const date = new Date(selectedMonth);
-  const daysCount = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(); // TODO: get from month 
+  const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
+  const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
 
-  const { child_set } = data;
+  const { child_set, created_at, graduated_at } = data;
   const [filterChildren, setFilterChildren] = useState(child_set);
 
   useEffect(() => {
@@ -62,8 +62,10 @@ const Table = ({ data, selectedMonth, searchChild }) => {
               const cellDate = moment(newDate).format('YYYY-MM-DD');
               const cellStatus = getStatus(cellDate, child.id);
               const isHoliday = checkIsHolidayDate(cellDate);
+              const isExist = cellDate < graduated_at && cellDate > created_at;
+
               return (
-                <Cell childId={child.id} groupId={data.id} date={cellDate} status={cellStatus} disabled={isHoliday} /> 
+                <Cell childId={child.id} groupId={data.id} date={cellDate} status={cellStatus} isExist={isExist} isHoliday={isHoliday} /> 
               )
             })}
             <td>27</td>
