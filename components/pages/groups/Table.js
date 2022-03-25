@@ -42,7 +42,15 @@ const Table = ({ data, selectedMonth, searchChild }) => {
         <tr>
           <th>№</th>
           <th>Фамилия, имя ребенка</th>
-          {Array.from({ length: daysCount }, (_, index) => <th>{index + 1}</th> )}
+          {Array.from({ length: daysCount }, (_, index) => {
+            const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
+            const cellDate = moment(newDate).format('YYYY-MM-DD');
+            const isExist = cellDate < graduated_at && cellDate > created_at;
+            const isHoliday = checkIsHolidayDate(cellDate);
+            return (
+              <th className={isHoliday || !isExist ? "disabled-date" : ''}>{index + 1}</th> 
+            );
+          })}
           <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
           <th style={{ writingMode: 'vertical-rl' }}>Посещение</th>
         </tr>
@@ -79,7 +87,15 @@ const Table = ({ data, selectedMonth, searchChild }) => {
           <td className="table-name">
           Сумма
           </td>
-          {Array.from({ length: daysCount }, () => <td className="mark-cell">&nbsp;</td> )}
+          {Array.from({ length: daysCount }, (_, index) => {
+             const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
+             const cellDate = moment(newDate).format('YYYY-MM-DD');
+             const isExist = cellDate < graduated_at && cellDate > created_at;
+             const isHoliday = checkIsHolidayDate(cellDate);
+            return (
+              <td className={`mark-cell ${!isExist || isHoliday ? 'disabled-date' : ''}`}>&nbsp;</td> 
+            )
+          })}
           <td/>
           <td/>
         </tr>
