@@ -35,7 +35,18 @@ const GroupsPage = () => {
   const [searchChild, setSearchChild] = useState('');
 
   const handleChangeGroup = (event) => {
+
     const newGroup = groups.find((group) => group.id === +event.target.value);
+   
+    const { created_at, graduated_at } = newGroup;
+    range = dateRange(created_at, graduated_at);
+    const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
+    if (!range.includes(selectedStr)) {
+      setSelectedMonth(created_at);
+    } else if (range.includes(currentDateStr)) {
+      setSelectedMonth(currentDateStr);
+    }
+
     setSelectedGroup(newGroup);
   }
 
@@ -78,13 +89,13 @@ const GroupsPage = () => {
                 {range.map((date) => {
                   const dateStr = new Date(date).toLocaleDateString('ru', dateOptions);
                     return (
-                      <option value={date} selected={currentDateStr.substring(0, 7) === date.substring(0, 7)}>{dateStr[0].toUpperCase()}{dateStr.slice(1)}</option>
+                      <option value={date} selected={selectedMonth.substring(0, 7) === date.substring(0, 7)}>{dateStr[0].toUpperCase()}{dateStr.slice(1)}</option>
                     )
                 })}
               </select>
             </div>
           </div>
-          {selectedGroup && selectedMonth && (
+          {selectedGroup && (
             <Table data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} /> 
           )}
           <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
