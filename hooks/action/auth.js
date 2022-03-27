@@ -1,6 +1,6 @@
 import { useState, useContext } from 'react';
 import { Router } from 'routes';
-import { PARENTS_PAGE, EMPLOYEES_PROFILE, LOGIN } from 'config/routes';
+import {PARENTS_PAGE, EMPLOYEES_PROFILE, LOGIN, DASHBOARD, PROFILE} from 'config/routes';
 import AuthContext from 'contexts/auth-context';
 import useNotifier from '../notifier';
 import useAlert from '../alert';
@@ -94,10 +94,18 @@ export const useSignIn = () => {
         window.localStorage.setItem('user_id', user_id);
         window.localStorage.setItem('accessToken', token);
         window.localStorage.setItem('role', role);
-        if (role === "parent" ) { 
-           Router.push(PARENTS_PAGE.pattern) 
-        } else { 
-          Router.push(EMPLOYEES_PROFILE.pattern)
+        switch(role) {
+          case "parent": {
+            Router.push(PARENTS_PAGE.pattern) ;
+            break;
+          }
+          case "superuser" : {
+            Router.push(DASHBOARD.pattern);
+            break;
+          }
+          default: {
+            Router.push(PROFILE.pattern);
+          }
         }
       }
       else if(response.status === 401) {
