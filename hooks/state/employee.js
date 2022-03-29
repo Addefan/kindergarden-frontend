@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
+import isEmpty from 'lodash/isEmpty';
 import axios from 'axios';
 
 export const useSpecialist = () => {
@@ -9,6 +10,7 @@ export const useSpecialist = () => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
+  const [hasData, setHasData] = useState(true);
   const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
@@ -37,6 +39,7 @@ export const useSpecialist = () => {
 
       } catch (error) {
         invalidTokenHandler(error.response.status)
+        setHasData(false)
         setIsError(true);
       }
       setIsLoading(false);
@@ -45,5 +48,5 @@ export const useSpecialist = () => {
     fetchData();
   }, [urlSpecialist]);
 
-  return { specialist: data, isLoading, isError };
+  return { specialist: data, isLoading, isError, hasData };
 };

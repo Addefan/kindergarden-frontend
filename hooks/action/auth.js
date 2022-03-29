@@ -1,7 +1,8 @@
 import { useState, useContext } from 'react';
-import { Router } from 'routes';
-import {PARENTS_PAGE, EMPLOYEES_PROFILE, LOGIN, DASHBOARD, PROFILE} from 'config/routes';
+
+import {PARENTS_PAGE, LOGIN, DASHBOARD, PROFILE} from 'config/routes';
 import AuthContext from 'contexts/auth-context';
+import { Router } from 'routes';
 import useNotifier from '../notifier';
 import useAlert from '../alert';
 

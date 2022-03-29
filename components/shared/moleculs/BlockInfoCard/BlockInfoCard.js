@@ -3,7 +3,7 @@ import EditLink from 'components/shared/atoms/EditLink';
 import EditValue from 'components/shared/atoms/EditValue';
 import { Title, StyledButton, FlexItem, FlexWrapper, SmallFlexItem} from './styled';
 
-const BlockInfoCard = ({ data, title }) => {
+const BlockInfoCard = ({ data, title, canEdit = true }) => {
   const [isEditState, setIsEditState] = useState(false);
   const [dataState, setDataState] = useState(data);
 
@@ -14,9 +14,9 @@ const BlockInfoCard = ({ data, title }) => {
   return (
     <>
       <Title> {title} </Title>
-      <EditLink onClick={setIsEditState} />
+      {canEdit && <EditLink onClick={setIsEditState} />}
       {
-        dataState.map(({ date, initialValue }) => (
+        dataState?.map(({ date, initialValue }) => (
           <FlexWrapper>
           <SmallFlexItem> <EditValue data={dataState} setDataState={setDataState} isEdit={isEditState} initialValue={date} />  </SmallFlexItem>
           <FlexItem>
