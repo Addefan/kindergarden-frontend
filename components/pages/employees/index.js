@@ -10,18 +10,18 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
 import EmployeesInfo from './components/EmployeesInfo';
 
-export const EmployeeInfo = [
+export const EmployeeInfo = (specialist) => [
   {
     type: 'line',
     title: 'Должность',
     values: [
       {
         name: 'Должность',
-        initialValue: 'Заведующий',
+        initialValue: specialist.position,
       },
       {
         name: 'Категория сотрудника',
-        initialValue: 'Административный работник',
+        initialValue: specialist.employee_category || '-',
       }
     ]
   },
@@ -30,34 +30,34 @@ export const EmployeeInfo = [
     title: 'Высшее образование',
     values: [
       {
-        date: '2003',
-        initialValue: 'ГОУ ВПО МСГИ, Логопедия, учитель-логопед',
+        date: specialist.university_year,
+        initialValue: specialist.university_organization,
       },
-      {
-        date: '1999',
-        initialValue: 'КГУ им. В.И. Ульянова-Ленина, Филология: русский язык и литература, филолог. преподаватель по специальности',
+      specialist.additional_organization && {
+        date: specialist.additional_year,
+        initialValue: specialist.additional_organization,
       }
-    ]
+    ].filter(Boolean)
   },
   {
     type: 'block',
     title: 'Профессиональная переподготовка',
     values: [
       {
-        date: '2020',
-        initialValue: 'ГАОУ ДПО «Институт развития образования Республики Татарстан», «Педагогика и методика дополнительного образования»',
+        date: specialist.retraining_year,
+        initialValue: specialist.retraining_organization,
       },
-    ]
+    ].filter(Boolean)
   },
   {
     type: 'block',
     title: 'Курсы повышения квалификации',
     values: [
       {
-        date: '4.11.2020',
-        initialValue: 'Приволжский межрегиональный центр повышения квалификации и профессиональной переподготовки работников образования института психологии и образования Казанского (Приволжского) Федерального Университета, "Методическое обеспечение профессиональной успешности педагогов ДОО в реализации основной образовательной программы дошкольного образования"',
+        date: specialist.qualification_gt64_date,
+        initialValue: specialist.qualification_gt64_organization,
       },
-    ]
+    ].filter(Boolean)
   },
   {
     type: 'line',
@@ -65,15 +65,15 @@ export const EmployeeInfo = [
     values: [
       {
         name: 'Категория',
-        initialValue: 'Высшая',
+        initialValue: specialist.category_category,
       },
       {
         name: 'Год присвоения',
-        initialValue: '2018',
+        initialValue: specialist.category_year,
       },
       {
         name: 'Подтверждающий документ: ',
-        initialValue: 'Приказ МОиНРТ от 27.12.2018г  № под -1984/18 ',
+        initialValue: specialist.category_proof,
       }
     ]
   },
@@ -83,45 +83,39 @@ export const EmployeeInfo = [
     values: [
       {
         name: 'Общий стаж',
-        initialValue: 'с 01.12.1993 (26 лет)',
+        initialValue: specialist.overall_exp_date_from ? `с ${specialist.overall_exp_date_from} (${specialist.overall_exp_years_count} года)` : "Нет данных",
       },
       {
         name: 'Профильный педагогический стаж',
-        initialValue: 'с 01.12.1993 (13 лет) ',
+        initialValue: specialist.profile_exp_date_from ? `с ${specialist.profile_exp_date_from} (${specialist.profile_exp_years_count} года)` : "Нет данных",
       },
       {
         name: 'Стаж в данной должности',
-        initialValue: 'с 01.09.2020 (2 года)',
+        initialValue: specialist.current_position_exp_date_from ? `с ${specialist.current_position_exp_date_from} (${specialist.current_position_exp_years_count} года)` : "Нет данных",
       },
       {
         name: 'Непрерывный стаж в КФУ',
-        initialValue: 'с 01.12.1993 (13 лет)',
+        initialValue: specialist.kpfu_exp_date_from ? `с ${specialist.kpfu_exp_date_from} (${specialist.kpfu_exp_years_count} года)` : "Нет данных",
       },
       {
         name: 'Научно-педагогический стаж стаж',
-        initialValue: 'с 01.12.1993 (13 лет)',
+        initialValue: specialist.science_exp_date_from ? `с ${specialist.science_exp_date_from} (${specialist.science_exp_years_count} года)` : "Нет данных",
       },
       {
         name: 'Выслуга лет',
-        initialValue: '13 лет',
+        initialValue: specialist.current_organization_exp_years_count ? `${specialist.current_organization_exp_years_count}` : "Нет данных",
       }
     ]
   },
   {
     type: 'block',
     title: 'Результативность работы',
-    values: [
-      {
-        date: '2018',
-          initialValue: 'Участие в конференции: Дефицитарность речевых возможностей школьников с бисенсорными нарушениями: альтернативные методы коррекции / И.А.Нигматуллина //Эволюция слепоглухоты и что из этого следует: сборник материалов Четвертой Международной научно-практической конференции.-М.:ИНФА-М. -2018.-С.68-69 tezisy_Nigmatullina_I.A..pdf',
-        },
-      {
-        date: '2018',
-        initialValue: ' Статья: Оценка базовых навыков у детей дошкольного возраста с расстройствами аутистического спектра с помощью методики VB-MAPP / И.А.Нигматуллина , Н.С.Борисова , А.С.Фролова // Аутизм и нарушения развития. - 2021. - Том 19. - № 1 (70). - C. 25—33.statya.pdf',
-      }
-    ]
+    values: specialist?.results_set?.map((item) => ({
+      date: item.year,
+      initialValue: item.type,
+    }))
   },
-]
+].filter(Boolean)
 
 const EmployeesPage = () => (
     <>

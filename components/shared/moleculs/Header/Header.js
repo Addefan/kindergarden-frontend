@@ -10,7 +10,7 @@ import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
 
-  const isShowGroupsButton = userHasAccess({role: window.localStorage.getItem('role')}, showGroupsButton);
+  const isShowGroupsButton = typeof window !== 'undefined' ? userHasAccess({role: window.localStorage.getItem('role')}, showGroupsButton) : false;
 
   const redirectUrl = PROFILE.name;
 

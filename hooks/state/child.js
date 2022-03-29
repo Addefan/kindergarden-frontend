@@ -7,7 +7,7 @@ export const useChild = ({ id }) => {
   const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/${  id  }/`;
   const urlApplication = `http://api-ds.a.uenv.ru/api/v1/children/application/`;
   const urlVisiting = `http://api-ds.a.uenv.ru/api/v1/groupVisits/count/`;
-  const urlIndividualVisiting = `http://api-ds.a.uenv.ru/api/v1/individualVisits/count/`;
+    const urlIndividualVisiting = `http://api-ds.a.uenv.ru/api/v1/individualVisits/count/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
