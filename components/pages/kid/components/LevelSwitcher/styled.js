@@ -6,6 +6,15 @@ export const Wrapper = styled.div(
     bottom: 0;
     padding-left: 15rem;
     background: ${colors.darkBlue};
+    display: flex;
+    align-items: center;
+    
+    .form-select {
+      width: 15rem;
+      margin-left: 1rem;
+      pointer-events: all;
+    }
+    
 `);
 
 export const LevelButton = styled.button(
@@ -20,4 +29,15 @@ export const LevelButton = styled.button(
     &:hover {                                        
       background: ${colors.blue};                    
     }                                                     
+`);
+
+export const Tooltip = styled.div(
+  ({ theme: { colors } }) => css`                                                                      
+    width: 20rem;
+    border-radius: 5px;
+    margin-left: 1rem;
+    padding: 0.5rem;
+    color: ${colors.darkBlue};    
+    background: ${colors.white};
+    
 `);

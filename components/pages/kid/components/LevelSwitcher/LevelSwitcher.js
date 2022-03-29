@@ -1,6 +1,6 @@
-import React from 'react';
-import { ButtonGroup } from 'react-bootstrap';
-import { LevelButton, Wrapper } from './styled';
+import React, { useEffect } from 'react';
+import {ButtonGroup, OverlayTrigger} from 'react-bootstrap';
+import { LevelButton, Wrapper, Tooltip } from './styled';
 
 const levelButtons = [
   {name: 0, label: 'Уровень 1'},
@@ -10,16 +10,52 @@ const levelButtons = [
   {name: 'res', label: 'Результат'},
 ]
 
-const LevelSwitcher = ({ activeLevel, setActiveLevel }) => (
-  <Wrapper>
-    <ButtonGroup aria-label="Basic example">
-      {levelButtons.map(({name, label}) =>
-        <LevelButton onClick={() => setActiveLevel(name)} isActive={activeLevel === name}>
-          { label }
-        </LevelButton>
-      )}
-    </ButtonGroup>
-  </Wrapper>
-);
+const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, isStarting }) => {
+  useEffect(() => {
+    if (isStarting) setCurrentDate(null)
+  }, [isStarting]);
+
+  const renderTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Чтобы посмотреть предыдущие результаты, завершите тестирование
+    </Tooltip>
+  );
+
+  return (
+    <Wrapper>
+      <ButtonGroup aria-label="Basic example">
+        {levelButtons.map(({name, label}) =>
+          <LevelButton onClick={() => setActiveLevel(name)} isActive={activeLevel === name}>
+            { label }
+          </LevelButton>
+        )}
+      </ButtonGroup>
+        <div style={{position: "relative", zIndex: 10000}}>
+          {isStarting && <OverlayTrigger
+            placement="right"
+            delay={{show: 250, hide: 400}}
+            overlay={renderTooltip}
+          >
+            <div style={{
+              position: "absolute",
+              top: "0",
+              left: "0",
+              width: "100%",
+              height: "100%",
+              cursor: "not-allowed",
+              zIndex: 2
+            }}/>
+          </OverlayTrigger>
+          }
+          <select disabled={isStarting} className="form-select" id="group" onChange={(item) => {item.target.value === "Выберите дату" ? setCurrentDate(null) : setCurrentDate(item.target.value)}}>
+            <option value={undefined}>Выберите дату</option>
+            {Object.values(vbmapps).map(({test_date, id}) => (
+              <option value={id}>{test_date}</option>
+            ))}
+          </select>
+        </div>
+    </Wrapper>
+  );
+}
 
 export default LevelSwitcher;

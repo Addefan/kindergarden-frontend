@@ -24,6 +24,7 @@ const VbMapp = ({ query }) => {
   const [data, setData] = useState(LevelTableConfig);
   const [color, setColor] = useState(theme.colors.color1);
   const [dataWithColors, setDataWithColors] = useState([]);
+  const [currentDate, setCurrentDate] = useState(null);
 
   const [activeLevel, setActiveLevel] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -31,7 +32,13 @@ const VbMapp = ({ query }) => {
   const [currentVbMapp, setCurrentVbMapp] = useState(null);
 
   const { child } = useVbMappChild({ id });
-  const { vbmappData, vbmapps, isLoading } = useVbMappData({ child_id: id });
+  const { vbmappData, vbmapps, isLoading } = useVbMappData({ child_id: id, id: currentDate });
+
+  const [optionState, setOptionState] = useState({});
+
+  useEffect(() => {
+    if (Object.values(vbmapps).length > 1) setOptionState(vbmapps)
+  }, [vbmapps]);
 
   const onSubmit = (i) => {
     setIsStarting(!isStarting);
@@ -76,9 +83,9 @@ const VbMapp = ({ query }) => {
       <MainWrapper>
         <AsideColumn />
         <MainContent>
-          {activeLevel === 'res' ? <ResultTables child={child} vbmapps={vbmapps} /> : (loading || isLoading) ? <Loader /> : <VbMappTable vbmappData={dataWithColors[`level${activeLevel + 1}`]} data={data} setData={setData} color={color} setColor={setColor} levelNumber={activeLevel} level={data[activeLevel]} />}
+          {activeLevel === 'res' ? <ResultTables child={child} vbmapps={optionState} /> : (loading || isLoading) ? <Loader /> : <VbMappTable vbmappData={dataWithColors[`level${activeLevel + 1}`]} data={data} setData={setData} color={color} setColor={setColor} levelNumber={activeLevel} level={data[activeLevel]} />}
           {!isStarting && activeLevel !== 'res'  ?
-            <StartEndButton onClick={() => createVbMappInfo({ child_id: id, color: '#111111', age: moment().diff(child?.birthdate, 'years') })} type="submit">
+            <StartEndButton onClick={() => createVbMappInfo({ child_id: id, color: '#965EBC', age: moment().diff(child?.birthdate, 'years') })} type="submit">
               Начать тестирование
             </StartEndButton>
             : activeLevel !== 'res' && (
@@ -88,7 +95,7 @@ const VbMapp = ({ query }) => {
           )}
         </MainContent>
       </MainWrapper>
-      <LevelSwitcher activeLevel={activeLevel} setActiveLevel={setActiveLevel} />
+      <LevelSwitcher isStarting={isStarting} setCurrentDate={setCurrentDate} vbmapps={optionState} activeLevel={activeLevel} setActiveLevel={setActiveLevel} />
     </>
   );
 }

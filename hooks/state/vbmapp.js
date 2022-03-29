@@ -91,7 +91,7 @@ export const useInfoVbMapp = ({ id }) => {
   return { vbmapps: data, isLoading, isError };
 };
 
-export const useVbMappData = ({ child_id }) => {
+export const useVbMappData = ({ child_id, id }) => {
 
   const urlLvl1 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/1/'
   const urlLvl2 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/2/'
@@ -120,7 +120,7 @@ export const useVbMappData = ({ child_id }) => {
         const result = await axios({
           method: 'get',
           url,
-          params: {child: child_id},
+          params: {child: child_id, id },
           headers,
         });
 
@@ -163,7 +163,7 @@ export const useVbMappData = ({ child_id }) => {
     };
 
     fetchData();
-  }, [child_id]);
+  }, [child_id, id]);
 
   return { vbmappData: data, vbmapps: infoData, isLoading, isError };
 };
