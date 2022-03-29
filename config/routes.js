@@ -9,7 +9,7 @@ module.exports = {
     // EMPLOYEES_PROFILE: { name: 'employees_profile', pattern: '/employees/:id', page: 'employees/[id]'},
     PARENT_PROFILE: { name: 'parent', pattern: '/parent/:name', page: 'parent/name'},
     PARENTS_PAGE: { name: 'parents', pattern: '/parents', page: '/parents' },
-    VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/vbmapp/[id]'},
+    VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/[id]/vbmapp'},
     CONFIRM: { name: 'confirm_page', pattern: '/confirm/:code', page: 'confirm/[code]'},
     GROUPS: { name: 'groups', pattern: '/groups', page: '/groups'},
     PROFILE: { name: 'profile', pattern: '/profile', page: 'profile/index'},
