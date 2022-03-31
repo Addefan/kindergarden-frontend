@@ -26,12 +26,18 @@ const GroupsPage = () => {
   const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
 
   let range = [currentDateStr];
+  let specStr = '';
   const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
 
   if (selectedGroup) {
-    const { created_at, graduated_at } = selectedGroup;
+    const { created_at, graduated_at, specialists } = selectedGroup;
     
     range = dateRange(created_at, graduated_at);
+
+    specStr = specialists.map((spec) => {
+      const { first_name, last_name, patronymic } = spec.user;
+      return patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name} ${last_name}`;
+    }).join(', ');
   }
 
   const [searchChild, setSearchChild] = useState('');
@@ -115,12 +121,17 @@ const GroupsPage = () => {
 
           </div>
           {selectedGroup && (
+            <>
             <Table data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} /> 
+         
+            <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
+            {specStr && (
+              <p>
+                <b>Специалисты, работающие в группе:</b> {specStr}
+              </p>
+            )}
+            </>
           )}
-          <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
-          <p>
-            <b>Специалисты, работающие в группе:</b> Иванова Наталья Григорьевна, Никифорова Евгения Павловна
-          </p>
         </div>
       </MainWrapper>
       <Notifier />
