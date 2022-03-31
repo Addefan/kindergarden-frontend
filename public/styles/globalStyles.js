@@ -11,6 +11,7 @@ const GlobalStyle = createGlobalStyle`
   html,
   body {
     height: 100%;
+    -webkit-print-color-adjust: exact !important;
   }
 
   html {
@@ -67,8 +68,7 @@ const GlobalStyle = createGlobalStyle`
   @media print {
     .btn-print,
     .input-group-search,
-    .header,
-    .disabled-date {
+    .header {
       display: none;
     }
   }
