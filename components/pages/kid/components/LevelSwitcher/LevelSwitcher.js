@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import moment from 'moment';
 import {ButtonGroup, OverlayTrigger} from 'react-bootstrap';
 import { LevelButton, Wrapper, Tooltip } from './styled';
 
@@ -49,9 +50,12 @@ const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, i
           }
           <select disabled={isStarting} className="form-select" id="group" onChange={(item) => {item.target.value === "Выберите дату" ? setCurrentDate(null) : setCurrentDate(item.target.value)}}>
             <option value={undefined}>Выберите дату</option>
-            {Object.values(vbmapps).map(({test_date, id}) => (
-              <option value={id}>{test_date}</option>
-            ))}
+            {Object.values(vbmapps).map(({test_date, id}) => {
+              const date = moment(new Date(test_date)).format("DD.MM.YYYY");
+              return (
+                <option value={id}>{date}</option>
+              )
+            })}
           </select>
         </div>
     </Wrapper>
