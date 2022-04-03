@@ -1,16 +1,19 @@
 import React  from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, KIDS_GROUPS } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
-import { showGroupsButton } from 'roles/rules/pages';
+import { showGroupsButton, showAdministrationButton, showAnalyticsButton } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
 
-  const isShowGroupsButton = typeof window !== 'undefined' ? userHasAccess({role: window.localStorage.getItem('role')}, showGroupsButton) : false;
+  const isShowGroupsButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showGroupsButton) : false;
+  const isShowAdministrationButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showAdministrationButton) : false;
+  const isShowAnalyticsButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showAnalyticsButton) : false;
+
 
   const redirectUrl = PROFILE.name;
 
@@ -45,16 +48,20 @@ export const Header = () => {
                   </Link>
                 </li>
               )}
-              <li className="nav-item">
-                <Link passHref route={KIDS_GROUPS.pattern}>
+              {isShowAnalyticsButton &&
+                <li className="nav-item">
+                  <Link passHref route={DASHBOARD.pattern}>
                     <a className="nav-link" rel="noreferrer">Аналитика</a>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link passHref route={KIDS_GROUPS.pattern}>
-                  <a className="nav-link" rel="noreferrer">Управление</a>
-                </Link>
-              </li>
+                  </Link>
+                </li>
+              }
+              {isShowAdministrationButton &&
+                <li className="nav-item">
+                  <Link passHref route="http://api-ds.a.uenv.ru/admin/">
+                    <a className="nav-link" rel="noreferrer">Управление</a>
+                  </Link>
+                </li>
+              }
             </ul>
             <ul className="navbar-nav d-flex">
                 <li className="nav-item">
