@@ -4,6 +4,7 @@
   "dependencies": {
     "@bootstrap-styled/provider": "^2.0.3",
     "@bootstrap-styled/v4": "^3.4.0",
+    "@sentry/browser": "^6.19.3",
     "@styled-icons/bootstrap": "^10.34.0",
     "@testing-library/jest-dom": "^5.11.9",
     "@testing-library/react": "^11.2.5",
