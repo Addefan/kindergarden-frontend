@@ -12,6 +12,8 @@ const GlobalStyle = createGlobalStyle`
   body {
     height: 100%;
     -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact;
   }
 
   html {
