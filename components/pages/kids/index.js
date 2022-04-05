@@ -4,7 +4,6 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import Header from 'components/shared/moleculs/Header';
-import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
 
 import Cards from '../kid/components/Cards';
 import KidsVisitingChart from './dashboards/KidsVisitingChart';
@@ -29,7 +28,6 @@ const KidsPage = () => {
   <>
     <Header />
     <MainWrapper>
-      <AsideColumn />
       <MainContent>
         <Cards />
         <FlexDiv>

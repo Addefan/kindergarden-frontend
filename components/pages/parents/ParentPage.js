@@ -4,7 +4,6 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
 
 import Header from 'components/shared/moleculs/Header';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 
 import { PARENT_PROFILE } from 'config/routes';
@@ -16,7 +15,6 @@ const ParentPage = () => (
       <>
       <Header />
       <MainWrapper>
-        <AsideColumn />
         <MainContent>
             <>
             <Link route={PARENT_PROFILE.name} params={{name: 'mother'}}>

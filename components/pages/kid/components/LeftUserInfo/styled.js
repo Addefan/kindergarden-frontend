@@ -42,6 +42,7 @@ export const TitleInfo = styled.span`
 
 export const MainContent = styled.div`
   flex-grow: 1;
+  margin: 0 3rem;
 
   .timesheets-list-item {
     margin-top: 1.5rem;

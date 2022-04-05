@@ -3,7 +3,6 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 
 import { useChild } from 'hooks/state/child';
 import Header from 'components/shared/moleculs/Header';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
 import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
 
 import Loader from 'components/shared/atoms/Loader';
@@ -23,7 +22,6 @@ const KidPage = ({ query }) => {
     <>
       <Header />
       <MainWrapper>
-        <AsideColumn />
         <MainContent>
           {(isLoading || !last_name) ? <Loader /> :
             <>

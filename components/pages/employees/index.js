@@ -5,7 +5,6 @@ import withRoutesRules from 'hocs/withRoutesRules';
 
 import Header from 'components/shared/moleculs/Header';
 import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
 
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
@@ -122,7 +121,6 @@ const EmployeesPage = () => (
     <>
       <Header />
       <MainWrapper>
-        <AsideColumn />
         <MainContent>
           <UserInfoCard avatar='/image/img.png' fullName='Нигматуллина Ирина Александровна' />
           <EmployeesInfo data={EmployeeInfo} />

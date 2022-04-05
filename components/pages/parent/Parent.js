@@ -4,7 +4,6 @@ import withRoutesRules from 'hocs/withRoutesRules';
 import { useParent } from 'hooks/state/parent';
 
 import Header from 'components/shared/moleculs/Header';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
 import Loader from 'components/shared/atoms/Loader';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 
@@ -35,7 +34,6 @@ return (
   <>
     <Header />
     <MainWrapper>
-      <AsideColumn />
       <MainContent>
         {isLoading && <Loader />}
         {!isLoading && !loading &&  (isEmpty(currentParent)  ? (
