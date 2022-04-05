@@ -3,7 +3,6 @@ import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 
 export const useVbMappChild = ({ id }) => {
-
   const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/${  id  }/`;
 
   const [data, setData] = useState({});
@@ -40,7 +39,7 @@ export const useVbMappChild = ({ id }) => {
       setIsLoading(false);
     };
 
-    fetchData();
+    if(id) fetchData();
   }, [urlChild]);
 
   return { child: data, isLoading, isError };
