@@ -1,4 +1,5 @@
 import React from 'react';
+import plural from 'plural-ru'
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
 
@@ -99,11 +100,11 @@ export const EmployeeInfo = (specialist) => [
       },
       {
         name: 'Научно-педагогический стаж стаж',
-        initialValue: specialist.science_exp_date_from ? `с ${specialist.science_exp_date_from} (${specialist.science_exp_years_count} года)` : "Нет данных",
+        initialValue: specialist.science_exp_date_from ? `с ${specialist.science_exp_date_from} (${plural(specialist.science_exp_years_count, '%d год', '%d года', '%d лет')})` : "Нет данных",
       },
       {
         name: 'Выслуга лет',
-        initialValue: specialist.current_organization_exp_years_count ? `${specialist.current_organization_exp_years_count}` : "Нет данных",
+        initialValue: specialist.current_organization_exp_years_count ? `${plural(specialist.current_organization_exp_years_count , '%d год', '%d года', '%d лет')}` : "Нет данных",
       }
     ]
   },
