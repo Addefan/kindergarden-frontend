@@ -1,12 +1,30 @@
 import { useEffect } from "react";
-import { useRouter } from "next/router"
 import withAuthSecurity from 'hocs/withAuthSecurity';
+import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
+import { Router } from "routes";
+import { DASHBOARD, GROUPS, PARENTS_PAGE, PROFILE } from "config/routes";
 
 const HomePage = () => {
-  const router = useRouter()
+  const role = localStorage.getItem("role");
 
   useEffect(() => {
-    router.replace("/dashboard")
+    switch(role) {
+      case PARENT: {
+        Router.push(PARENTS_PAGE.pattern) ;
+        break;
+      }
+      case SUPER_USER : {
+        Router.push(DASHBOARD.pattern);
+        break;
+      }
+      case EMPLOYEE : {
+        Router.push(GROUPS.pattern);
+        break;
+      }
+      default: {
+        Router.push(PROFILE.pattern);
+      }
+    }
   })
 
   return null

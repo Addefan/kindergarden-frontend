@@ -1,6 +1,6 @@
 import { useState, useContext } from 'react';
-
-import {PARENTS_PAGE, LOGIN, DASHBOARD, PROFILE} from 'config/routes';
+import { PARENTS_PAGE, LOGIN, DASHBOARD, PROFILE, GROUPS } from 'config/routes';
+import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 import AuthContext from 'contexts/auth-context';
 import { Router } from 'routes';
 import useNotifier from '../notifier';
@@ -96,12 +96,16 @@ export const useSignIn = () => {
         window.localStorage.setItem('accessToken', token);
         window.localStorage.setItem('role', role);
         switch(role) {
-          case "parent": {
+          case PARENT: {
             Router.push(PARENTS_PAGE.pattern) ;
             break;
           }
-          case "superuser" : {
+          case SUPER_USER : {
             Router.push(DASHBOARD.pattern);
+            break;
+          }
+          case EMPLOYEE : {
+            Router.push(GROUPS.pattern);
             break;
           }
           default: {
