@@ -34,10 +34,14 @@ const parentVisitRules = [
   VISIT_PARENT_PROFILE
 ]
 
+const superUserVisitRules = [
+  VISIT_GROUPS
+];
 
 export {
   employeeVisitRules,
   defaultPage,
   getVisitRuleFromPattern,
   parentVisitRules,
+  superUserVisitRules,
 };

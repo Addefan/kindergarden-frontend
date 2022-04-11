@@ -14,7 +14,7 @@ const Table = ({ data, selectedMonth, searchChild }) => {
 
   useEffect(() => {
     if (searchChild !== '') {
-      const findChild = child_set.find((child) => `${child.first_name} ${child.last_name}`.includes(searchChild))
+      const findChild = child_set.find((child) => `${child.first_name} ${child.last_name}`.toLowerCase().indexOf(searchChild.toLowerCase()) !== -1);
       if (findChild) setFilterChildren([findChild]);
     } else {
       setFilterChildren(child_set);
