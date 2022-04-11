@@ -1,5 +1,5 @@
 import { EMPLOYEE, HEAD, PARENT, ADMIN, SUPER_USER } from '../rolesMap';
-import { employeeVisitRules, parentVisitRules } from './routesRules';
+import { employeeVisitRules, parentVisitRules, superUserVisitRules } from './routesRules';
 
 import { showGroupsButton, showVbmappButton, showAdministrationButton, showAnalyticsButton } from './pages';
 
@@ -8,5 +8,5 @@ export default {
   [PARENT]: [...parentVisitRules],
   [HEAD]: [],
   [ADMIN]: [],
-  [SUPER_USER]: [showAdministrationButton, showAnalyticsButton]
+  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton]
 }
