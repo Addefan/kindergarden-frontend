@@ -16,4 +16,7 @@ module.exports = nextRoutes()
   .add(routes.PROFILE)
   .add(routes.PROFILE_PARENT)
   .add(routes.PROFILE_EDIT)
+  .add(routes.GROUPS)
+  .add(routes.SHOW_HOMEWORK)
+  .add(routes.EDIT_HOMEWORK)
 ;

@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import moment from 'moment';
 import { Link } from 'routes';
-import { KID } from 'config/routes';
+import { KID, SHOW_HOMEWORK } from 'config/routes';
 import { useGroupVisits } from 'hooks/state/groups';
 import { Cell } from './Cell';
+import { LinkTh } from "./styled";
 
-const Table = ({ data, selectedMonth, searchChild }) => {
+const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
   const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
 
@@ -36,13 +37,25 @@ const Table = ({ data, selectedMonth, searchChild }) => {
     return typeof res !== 'undefined' ? res.status : '';
   }
 
+  const getDate = (day) => {
+    const newDay = new Date(date);
+    newDay.setDate(day);
+    return newDay.toISOString().split('T')[0];
+  }
+
   return (
     <table className="table table-light table-bordered">
       <thead>
         <tr>
           <th>№</th>
           <th>Фамилия, имя ребенка</th>
-          {Array.from({ length: daysCount }, (_, index) => <th>{index + 1}</th> )}
+          {Array.from({ length: daysCount }, (_, index) =>
+            <Link route={SHOW_HOMEWORK.name} params={{ group: defaultGroup, date: getDate(index + 1) }}>
+              <LinkTh>
+                {index + 1}
+              </LinkTh>
+            </Link>
+          )}
           <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
           <th style={{ writingMode: 'vertical-rl' }}>Посещение</th>
         </tr>
