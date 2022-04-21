@@ -15,11 +15,13 @@ import ParentForm from './components/ParantForm';
 
 
 const Parent = ({ query }) => {
+  const { name } = query;
+  const userId = localStorage.getItem("user_id");
+
   const [loading, setLoading] = useState(true);
   const [currentParent, setCurrentParent] = useState({});
-  const userId = localStorage.getItem("user_id");
+
   const { parents, isLoading } = useParent({ id: userId });
-  const { name } = query;
 
   useEffect(() => {
     const parent = name === 'mother' ? parents.find(({role}) => role === 'Мать') : parents.find(({role}) => role === 'Отец');

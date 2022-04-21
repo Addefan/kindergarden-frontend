@@ -11,8 +11,10 @@ module.exports = {
     PARENTS_PAGE: { name: 'parents', pattern: '/parents', page: '/parents' },
     VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/[id]/vbmapp'},
     CONFIRM: { name: 'confirm_page', pattern: '/confirm/:code', page: 'confirm/[code]'},
-    GROUPS: { name: 'groups', pattern: '/groups', page: '/groups'},
+    GROUPS: { name: 'groups', pattern: '/groups', page: 'groups'},
     PROFILE: { name: 'profile', pattern: '/profile', page: 'profile/index'},
     PROFILE_EDIT: { name: 'editProfile', pattern: '/profile/edit', page: 'profile/edit'},
     PROFILE_PARENT: { name: 'profile_parent', pattern: '/profile/:name', page: 'parent/name'},
+    SHOW_HOMEWORK: {name: 'show_homework', pattern: '/groups/homework', page: 'groups/homework'},
+    EDIT_HOMEWORK: {name: 'edit_homework', pattern: '/groups/homework/edit', page: 'groups/homework/edit'}
 };
