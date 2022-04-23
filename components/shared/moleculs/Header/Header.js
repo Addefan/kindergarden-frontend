@@ -1,4 +1,6 @@
-import React  from 'react';
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+import React, { useRef, useEffect }  from 'react';
 import { Link } from 'routes';
 import { PROFILE, GROUPS, DASHBOARD } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
@@ -29,6 +31,20 @@ export const Header = () => {
       && `${profile?.patronymic[0].toUpperCase()}.`}
   ` : '';
 
+  const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem("accessToken") : '';
+  const navRef = useRef(null);
+
+  useEffect(() => {
+    const onClick = (e) => {
+      if (navRef.current.contains(e.target)) {
+        const form = document.getElementById("form-token");
+        if (form) form.submit();
+      }
+    }
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   return (
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
       <HeaderContainer className="container-fluid">
@@ -57,9 +73,10 @@ export const Header = () => {
               }
               {isShowAdministrationButton &&
                 <li className="nav-item">
-                  <Link passHref route="http://api-ds.a.uenv.ru/admin/">
-                    <a className="nav-link" rel="noreferrer">Управление</a>
-                  </Link>
+                  <form method="post" action="http://api-ds.a.uenv.ru/admin/autologin/">
+                    <input type="hidden" name="token" value={accessToken} />
+                    <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>Управление</button>
+                  </form>
                 </li>
               }
             </ul>
