@@ -3,12 +3,12 @@ import { Link } from 'routes';
 import { EDIT_HOMEWORK } from 'config/routes';
 import { Pen } from '@styled-icons/bootstrap';
 import ChildrenSearch from "components/shared/atoms/ChildrenSearch";
-import { Button, FileName, TaskBody, TaskTitle } from './styled';
+import {Button, FileName, FileWrapper, TaskBody, TaskTitle} from './styled';
 import Table from '../Tabel';
 
 const Task = ({ selectedGroup, task, query }) => {
   const [searchChild, setSearchChild] = useState("");
-  const { title, description, grouptaskmark_set } = task;
+  const { title, description, grouptaskmark_set: grouptaskmarkSet, taskfile_set: taskfileSet } = task;
 
   const handleChangeSearch = (event) => {
     setSearchChild(event.target.value);
@@ -24,9 +24,12 @@ const Task = ({ selectedGroup, task, query }) => {
         </Button>
       </Link>
       <TaskBody> {description} </TaskBody>
-      <FileName> Файлы: </FileName>
+      <FileWrapper>
+        <FileName> Файлы: </FileName>
+        {taskfileSet.map(({ file }) => <a href={file} className="btn btn-sm btn-outline-secondary">{file.split('/').at(-1)}</a> ) }
+      </FileWrapper>
       <ChildrenSearch handleChangeSearch={handleChangeSearch} />
-      {selectedGroup && <Table data={selectedGroup} marks={grouptaskmark_set} defaultGroup={2} searchChild={searchChild} />}
+      {selectedGroup && <Table data={selectedGroup} marks={grouptaskmarkSet} defaultGroup={2} searchChild={searchChild} />}
     </div>
   )
 }
