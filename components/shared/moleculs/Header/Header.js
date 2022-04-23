@@ -1,6 +1,4 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-import React, { useRef, useEffect }  from 'react';
+import React from 'react';
 import { Link } from 'routes';
 import { PROFILE, GROUPS, DASHBOARD } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
@@ -32,18 +30,6 @@ export const Header = () => {
   ` : '';
 
   const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem("accessToken") : '';
-  const navRef = useRef(null);
-
-  useEffect(() => {
-    const onClick = (e) => {
-      if (navRef.current.contains(e.target)) {
-        const form = document.getElementById("form-token");
-        if (form) form.submit();
-      }
-    }
-    document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
-  }, []);
 
   return (
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
