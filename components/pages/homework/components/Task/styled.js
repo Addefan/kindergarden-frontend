@@ -11,6 +11,12 @@ export const FileName = styled.span`
   margin-bottom: 1rem;
 `;
 
+export const FileWrapper = styled.div`
+  a {
+    margin-left: 0.5rem;
+  }
+`;
+
 export const TaskBody = styled.div`
   margin: 1.5rem 0 1rem;
 `
