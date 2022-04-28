@@ -9,7 +9,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 
 import isEmpty from 'lodash/isEmpty';
 import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
-import { MainContent } from '../kid/components/LeftUserInfo/styled';
+import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
 import ParentInfo from './ParentInfo';
 import ParentForm from './components/ParantForm';
 

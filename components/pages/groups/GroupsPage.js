@@ -14,9 +14,9 @@ import Header from 'components/shared/moleculs/Header';
 import ChildrenSearch from 'components/shared/atoms/ChildrenSearch';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
+import { dateRange } from 'config/utils';
 import Table from './Table';
 
-import { dateRange } from './utils';
 
 const dateOptions = { month: 'long', year: 'numeric' };
 
