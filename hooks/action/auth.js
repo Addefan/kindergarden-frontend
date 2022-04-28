@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react';
-import { PARENTS_PAGE, LOGIN, DASHBOARD, PROFILE, GROUPS } from 'config/routes';
+import { PARENTS_KIDS, LOGIN, DASHBOARD, PROFILE, GROUPS } from 'config/routes';
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 import AuthContext from 'contexts/auth-context';
 import { Router } from 'routes';
@@ -97,7 +97,7 @@ export const useSignIn = () => {
         window.localStorage.setItem('role', role);
         switch(role) {
           case PARENT: {
-            Router.push(PARENTS_PAGE.pattern) ;
+            Router.push(PARENTS_KIDS.pattern) ;
             break;
           }
           case SUPER_USER : {

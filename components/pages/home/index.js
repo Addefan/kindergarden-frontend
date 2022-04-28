@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 import { Router } from "routes";
-import { DASHBOARD, GROUPS, PARENTS_PAGE, PROFILE } from "config/routes";
+import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
 
 const HomePage = () => {
   const role = localStorage.getItem("role");
@@ -10,7 +10,7 @@ const HomePage = () => {
   useEffect(() => {
     switch(role) {
       case PARENT: {
-        Router.push(PARENTS_PAGE.pattern) ;
+        Router.push(PARENTS_KIDS.pattern) ;
         break;
       }
       case SUPER_USER : {

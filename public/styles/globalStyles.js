@@ -74,6 +74,14 @@ const GlobalStyle = createGlobalStyle`
       display: none;
     }
   }
+
+  .text-danger {
+    background-color: red;
+  }
+
+  .text-warning {
+    background-color: orange;
+  }
 `;
 
 export default GlobalStyle;
