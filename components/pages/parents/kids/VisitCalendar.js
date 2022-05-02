@@ -1,9 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import moment from 'moment';
+import { Router } from 'routes';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import { useGroupVisits } from 'hooks/state/groups';
 import { useTasks } from 'hooks/state/homework';
+import { PARENT_HOMEWORK } from 'config/routes';
 import Loader from "components/shared/atoms/Loader";
 
 import '@fullcalendar/common/main.css'
@@ -43,10 +45,11 @@ const VisitCalendar = ({ child, group }) => {
   const getTasks = () => {
     if (typeof tasks !== 'undefined') {
       
-      return tasks.map((task) => 
+      return tasks.map(({ title, date, id }) =>
         ({
-          title: `ДЗ: ${task.title}`,
-          start: task.date,
+          title: `ДЗ: ${title}`,
+          start: date,
+          taskId: id,
         })
       )
     }
@@ -56,14 +59,22 @@ const VisitCalendar = ({ child, group }) => {
   const events = [...getEvents(), ...getTasks()];
 
   if (isLoading || tasksLoading) return <Loader />
+
+  const onEventClick = (event) => {
+    event.jsEvent.preventDefault();
+    // eslint-disable-next-line no-underscore-dangle
+    const currentEventProps = event.event._def.extendedProps;
+    Router.pushRoute(PARENT_HOMEWORK.name, { id: currentEventProps.taskId, childId: child?.id  });
+  }
   
   return (
     <FullCalendar
       plugins={[ dayGridPlugin ]}
       events={events}
+      eventClick={onEventClick}
       initialView="dayGridMonth"
       datesSet={(dateInfo) => {
-        setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD')) 
+        setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
     }}
     />
   );

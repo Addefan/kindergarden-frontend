@@ -4,8 +4,10 @@ import AuthContext from "contexts/auth-context";
 import axios from "axios";
 
 export const useCreateTask = ({ onSubmit, date, group }) => {
-  const urlEmployee = `http://api-ds.a.uenv.ru/api/v1/groupTasks/`;
   const [loading, setLoading] = useState(false);
+
+  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/`;
+  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
   const { getToken } = useContext(AuthContext);
 
   const headers = {
@@ -23,12 +25,12 @@ export const useCreateTask = ({ onSubmit, date, group }) => {
       const fd = new FormData();
       fd.append('file', file);
       // eslint-disable-next-line no-await-in-loop
-      const response = await axios.post('http://api-ds.a.uenv.ru/api/v1/taskFiles/', fd, { headers });
+      const response = await axios.post(fileUrl, fd, { headers });
       taskfile_set = [...taskfile_set, response.data.id];
     }
 
     fetch(
-      urlEmployee,
+      url,
       {
         method: 'POST',
         body: JSON.stringify({ ...taskData, date, group, taskfile_set }),
@@ -48,8 +50,10 @@ export const useCreateTask = ({ onSubmit, date, group }) => {
 }
 
 export const useUpdateTask = ({ onSubmit, date, group, id }) => {
-  const urlEmployee = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${id}/`;
   const [loading, setLoading] = useState(false);
+
+  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${id}/`;
+  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
   const { getToken } = useContext(AuthContext);
 
   const headers = {
@@ -70,12 +74,12 @@ export const useUpdateTask = ({ onSubmit, date, group, id }) => {
       const fd = new FormData();
       fd.append('file', file);
       // eslint-disable-next-line no-await-in-loop
-      const response = await axios.post('http://api-ds.a.uenv.ru/api/v1/taskFiles/', fd, { headers });
+      const response = await axios.post(fileUrl, fd, { headers });
       taskfile_set = [...taskfile_set, response.data.id];
     }
 
     fetch(
-      urlEmployee,
+      url,
       {
         method: 'PUT',
         body: JSON.stringify({ ...taskData, date, group, taskfile_set: [...filesIds, ...taskfile_set] }),
@@ -92,4 +96,38 @@ export const useUpdateTask = ({ onSubmit, date, group, id }) => {
   };
 
   return [updateTask, loading];
+}
+
+export const useCreateMart = ({ childId, taskId, onSubmit }) => {
+  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${taskId}/setMark/`;
+  const [loading, setLoading] = useState(false);
+  const { getToken } = useContext(AuthContext);
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'accept': 'application/json',
+    'Authorization': `Token ${getToken()}`,
+  };
+
+  const createMark = async (markData) => {
+    setLoading(true);
+
+    fetch(
+      url,
+      {
+        method: 'POST',
+        body: JSON.stringify({ ...markData, child: +childId, task: taskId }),
+        headers,
+      }
+    ).then( async response => {
+      if(!response.ok) {
+        const data = await response.json();
+        console.log(data)
+      }
+      else onSubmit();
+      setLoading(false);
+    })
+  };
+
+  return [createMark, loading];
 }

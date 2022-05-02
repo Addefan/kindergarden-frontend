@@ -3,7 +3,7 @@ import { Link } from 'routes';
 import { KID } from 'config/routes';
 import { SmallColumn, TableWrapper} from "./styled";
 
-const Table = ({ data, searchChild, }) => {
+const Table = ({ data, searchChild, marks }) => {
   const { child_set } = data;
   const [filterChildren, setFilterChildren] = useState(child_set);
 
@@ -30,21 +30,25 @@ const Table = ({ data, searchChild, }) => {
         </thead>
 
         <tbody>
-          {filterChildren.map((child, index) => (
-            <tr>
-              <td>{index + 1}</td>
-              <td className="table-name">
-                <Link route={KID.name} passHref params={{ id: child.id }} target='_blank'>
-                  <a rel="noreferrer" style={{ color: 'rgb(17, 85, 144)' }}>{child.first_name} {child.last_name}</a>
-                </Link>
-              </td>
-              <td className="table-name">
-                не сдано
-              </td>
-              <td className="table-name" />
-              <td className="table-name" />
-            </tr>
-          ))}
+          {filterChildren.map(({ id, first_name, last_name }, index) => {
+            const mark = marks.find(({ child }) => child === id);
+
+            return (
+              <tr>
+                <td>{index + 1}</td>
+                <td className="table-name">
+                  <Link route={KID.name} passHref params={{ id }} target='_blank'>
+                    <a rel="noreferrer" style={{ color: 'rgb(17, 85, 144)' }}>{first_name} {last_name}</a>
+                  </Link>
+                </td>
+                <td className="table-name">
+                  не сдано
+                </td>
+                <td className="table-name"> {mark?.mark || ""} </td>
+                <td className="table-name"> {mark?.commentary || ""} </td>
+              </tr>
+            )
+          })}
           </tbody>
       </table>
     </TableWrapper>
