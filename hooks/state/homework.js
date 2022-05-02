@@ -36,10 +36,49 @@ export const useTask = ({ date, group }) => {
     };
 
     fetchData();
-  }, [date, group]);
+  }, [date, group, id]);
 
   return { tasks: data, isLoading, isError };
 };
+
+export const useTaskById = ({ id, refetchTask }) => {
+  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${id}`;
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          }
+        });
+
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+
+      setIsLoading(false);
+    };
+
+    if(id) fetchData();
+  }, [ id, refetchTask ]);
+
+  return { task: data, isLoading, isError };
+};
+
 
 export const useTasks = ({ group, year, month }) => {
   const url = 'http://api-ds.a.uenv.ru/api/v1/groupTasks/';

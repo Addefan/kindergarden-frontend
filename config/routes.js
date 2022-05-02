@@ -17,5 +17,6 @@ module.exports = {
     PROFILE_EDIT: { name: 'editProfile', pattern: '/profile/edit', page: 'profile/edit'},
     PROFILE_PARENT: { name: 'profile_parent', pattern: '/profile/:name', page: 'parent/name'},
     SHOW_HOMEWORK: {name: 'show_homework', pattern: '/groups/homework', page: 'groups/homework'},
-    EDIT_HOMEWORK: {name: 'edit_homework', pattern: '/groups/homework/edit', page: 'groups/homework/edit'}
+    EDIT_HOMEWORK: {name: 'edit_homework', pattern: '/groups/homework/edit', page: 'groups/homework/edit'},
+    PARENT_HOMEWORK: {name: 'parent_homework', pattern: '/parents/kids/homework/:id', page: 'kid/[id]/homework'}
 };

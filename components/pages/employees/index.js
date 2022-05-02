@@ -103,7 +103,7 @@ export const EmployeeInfo = (specialist) => [
       },
       {
         name: 'Выслуга лет',
-        initialValue: specialist.current_organization_exp_years_count ? `${plural(specialist.current_organization_exp_years_count , '%d год', '%d года', '%d лет')}` : "Нет данных",
+        initialValue: specialist.current_organization_exp_years_count ? `${plural(specialist.current_organization_exp_years_count, '%d год', '%d года', '%d лет')}` : "Нет данных",
       }
     ]
   },
