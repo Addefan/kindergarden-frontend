@@ -3,7 +3,7 @@ import moment from 'moment';
 import { Router } from 'routes';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
-import { useGroupVisits } from 'hooks/state/groups';
+import { useChildGroupVisits } from 'hooks/state/groups';
 import { useTasks } from 'hooks/state/homework';
 import { PARENT_HOMEWORK } from 'config/routes';
 
@@ -16,7 +16,7 @@ const VisitCalendar = ({ child, group }) => {
 
   const formatDate = useMemo(() => moment(currentDate, 'YYYY-MM-DD').toDate(), [currentDate]);
 
-  const { data: visits } = useGroupVisits(child.id, formatDate.getFullYear(), formatDate.getMonth() + 1);
+  const { data: visits } = useChildGroupVisits(child.id, formatDate.getFullYear(), formatDate.getMonth() + 1);
   const { tasks } = useTasks({ group: group.id, year: formatDate.getFullYear(), month: formatDate.getMonth() + 1 });
 
   const getEvents = () => {
@@ -61,7 +61,9 @@ const VisitCalendar = ({ child, group }) => {
     event.jsEvent.preventDefault();
     // eslint-disable-next-line no-underscore-dangle
     const currentEventProps = event.event._def.extendedProps;
-    Router.pushRoute(PARENT_HOMEWORK.name, { id: currentEventProps.taskId, childId: child?.id  });
+    if (currentEventProps.taskId) {
+      Router.pushRoute(PARENT_HOMEWORK.name, { id: currentEventProps.taskId, childId: child?.id  });
+    }
   }
 
   return (
