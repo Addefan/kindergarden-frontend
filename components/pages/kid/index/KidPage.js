@@ -10,7 +10,6 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent, Wrapper } from '../components/LeftUserInfo/styled';
 import LeftUserInfo from '../components/LeftUserInfo/LeftUserInfo';
 import RightUserInfo from '../components/RightUserInfo';
-import Cards from '../components/Cards/Cards';
 
 const KidPage = ({ query }) => {
   const { id } = query;
@@ -25,7 +24,6 @@ const KidPage = ({ query }) => {
         <MainContent>
           {(isLoading || !last_name) ? <Loader /> :
             <>
-              <Cards />
               <UserInfoCard fullName={fullName} birthdate={birthdate} />
               <Wrapper>
                 <LeftUserInfo child={child} />
