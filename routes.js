@@ -20,4 +20,6 @@ module.exports = nextRoutes()
   .add(routes.EDIT_HOMEWORK)
   .add(routes.PARENT_HOMEWORK)
   .add(routes.PARENTS_KIDS)
+  .add(routes.PARENTS_EDIT)
+  .add(routes.CHILD_PROFILE)
 ;

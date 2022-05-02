@@ -1,0 +1,71 @@
+import React from "react";
+import clsx from "clsx";
+import { Link } from 'routes';
+import isEmpty from 'lodash/isEmpty';
+
+import { useChildById } from "hooks/state/child";
+import { getFullName } from "utils/getFullName";
+
+import Header from "components/shared/moleculs/Header";
+import { CHILD_PROFILE } from "config/routes";
+import ChildForm from "./ChildForm";
+import { Title } from "./styled";
+import CertificateForm from "./CertificateForm";
+import AnamnesisForm from "./AnamnesisForm";
+
+const childTabs = {
+  INFO: "info",
+  CERTIFICATE: "certificate",
+  ANAMNESIS: "anamnesis",
+}
+
+const ChildInfoPage = ({ query }) => {
+  const { id, view } = query;
+  const { child } = useChildById({ id });
+
+  const renderContent = () => {
+    switch(view) {
+      case childTabs.INFO: {
+        return <ChildForm child={child} /> ;
+      }
+      case childTabs.CERTIFICATE : {
+        return <CertificateForm />;
+      }
+      case childTabs.ANAMNESIS : {
+        return <AnamnesisForm />;
+      }
+      default:
+        return <></>
+    }
+  }
+
+  return(
+    <>
+      <Header />
+      <div className="container">
+        <Title>{getFullName(child)}</Title>
+
+        <ul className="nav nav-pills nav-justified mb-2">
+          <li className="nav-item">
+            <Link route={CHILD_PROFILE.name} params={{ id, view: childTabs.INFO }}>
+              <a className={clsx("nav-link", view === childTabs.INFO && "active primary" )}>Информация</a>
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link route={CHILD_PROFILE.name} params={{ id, view: childTabs.CERTIFICATE }}>
+              <a className={clsx("nav-link", view === childTabs.CERTIFICATE && "active primary" )}>Свидетельство о рождении</a>
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link route={CHILD_PROFILE.name} params={{ id, view: childTabs.ANAMNESIS }}>
+              <a className={clsx("nav-link", view === childTabs.ANAMNESIS && "active primary" )}>Анамнез</a>
+            </Link>
+          </li>
+        </ul>
+        {!isEmpty(child) && renderContent()}
+      </div>
+    </>
+  )
+}
+
+export default ChildInfoPage;

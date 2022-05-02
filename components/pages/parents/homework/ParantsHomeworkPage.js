@@ -10,7 +10,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
 import { PARENTS_KIDS } from 'config/routes';
 import { useTaskById } from 'hooks/state/homework';
-import CreateMarkTask from "./CreateMarkTask/CreateMarkTask";
+import CreateMarkTask from "./CreateMarkTask";
 
 const ParentsHomeworkPage = ({ query }) => {
   const { id, childId } = query;
