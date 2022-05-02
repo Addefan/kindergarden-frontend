@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, DASHBOARD } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
-import { showGroupsButton, showAdministrationButton, showAnalyticsButton } from 'roles/rules/pages';
+import { showGroupsButton, showAdministrationButton, showAnalyticsButton, showKidsPage } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
@@ -13,6 +13,7 @@ export const Header = () => {
   const isShowGroupsButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showGroupsButton) : false;
   const isShowAdministrationButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showAdministrationButton) : false;
   const isShowAnalyticsButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showAnalyticsButton) : false;
+  const isShowKidsPage = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showKidsPage) : false;
 
 
   const redirectUrl = PROFILE.name;
@@ -34,7 +35,7 @@ export const Header = () => {
   return (
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
       <HeaderContainer className="container-fluid">
-      <Link passHref route={redirectUrl}>
+      <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
         <Title className="navbar-brand">Детский сад КФУ</Title>
       </Link>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02"
