@@ -20,10 +20,6 @@ const RightUserInfo = ({ id }) => {
             <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
           </Link>
         }
-        <Title> Трекинг развития  </Title>
-        <Title> Дневник достижений </Title>
-        <Title> Индивидуальная программа развития </Title>
-        <Title> Цифровой портрет выпускника </Title>
       </LeftColumn>
     </>
   )
