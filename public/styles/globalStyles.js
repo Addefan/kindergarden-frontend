@@ -82,6 +82,11 @@ const GlobalStyle = createGlobalStyle`
   .text-warning {
     background-color: orange;
   }
+  
+  .primary {
+    background: #155fa0 !important;
+    color: white;
+  }
 `;
 
 export default GlobalStyle;

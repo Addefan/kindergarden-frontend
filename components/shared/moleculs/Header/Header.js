@@ -1,22 +1,26 @@
 import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
-import { showGroupsButton, showAdministrationButton, showAnalyticsButton, showKidsPage } from 'roles/rules/pages';
+import { showGroupsButton, showAdministrationButton, showAnalyticsButton, showKidsPage, showParentVisitingButton } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
 
-  const isShowGroupsButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showGroupsButton) : false;
-  const isShowAdministrationButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showAdministrationButton) : false;
-  const isShowAnalyticsButton = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showAnalyticsButton) : false;
-  const isShowKidsPage = typeof window !== 'undefined' ? userHasAccess({ role: window.localStorage.getItem('role') }, showKidsPage) : false;
+  const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : "";
+
+  const isShowGroupsButton = userHasAccess({ role }, showGroupsButton);
+  const isShowAdministrationButton = userHasAccess({ role }, showAdministrationButton);
+  const isShowAnalyticsButton = userHasAccess({ role }, showAnalyticsButton);
+  const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
+  const isShowKidsPage = userHasAccess({ role }, showKidsPage);
 
 
-  const redirectUrl = PROFILE.name;
+
+  const redirectUrl = role === "parent" ? PARENTS_PAGE.name : PROFILE.name;
 
   const { profile, isLoading } = useProfile();
 
@@ -64,6 +68,13 @@ export const Header = () => {
                     <input type="hidden" name="token" value={accessToken} />
                     <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>Управление</button>
                   </form>
+                </li>
+              }
+              {isShowVisitiongButton &&
+                <li className="nav-item">
+                  <Link passHref route={PARENTS_KIDS.name}>
+                    <a className="nav-link" rel="noreferrer">Посещаемость</a>
+                  </Link>
                 </li>
               }
             </ul>
