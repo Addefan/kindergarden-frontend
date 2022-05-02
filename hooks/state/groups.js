@@ -43,7 +43,48 @@ export const useGroups = () => {
 };
 
 export const useGroupVisits = (groupId, year, month) => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child_group=${groupId}&date__year=${year}&date__month=${month}`;
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child__group=${groupId}&date__year=${year}&date__month=${month}`;
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const resultVisits = await axios({
+            method: 'get',
+            url: urlVisits,
+            headers: {
+                'Content-Type': 'application/json',
+                'accept': 'application/json',
+                'Authorization': `Token ${getToken()}`,
+            }
+        });
+
+        setData({ 
+            groupVisits: resultVisits?.data?.results,
+            holidays: resultVisits?.data?.holidays,
+        });
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlVisits]);
+
+  return { data, isLoading, isError };
+};
+
+export const useChildGroupVisits = (childId, year, month) => {
+  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child=${childId}&date__year=${year}&date__month=${month}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
