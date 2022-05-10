@@ -14,6 +14,7 @@ import { useParent } from "hooks/state/parent";
 import { useProfile } from "hooks/state/profile";
 import { getFullName } from "utils/getFullName";
 import { PARENTS_EDIT, CHILD_PROFILE } from 'config/routes';
+import LogoutButton from "../../shared/atoms/LogoutButton";
 
 
 const ParentsPage = () => {
@@ -40,6 +41,7 @@ const ParentsPage = () => {
             {!isDataLoading && (
               <>
                 <UserInfoCard roleName="Родитель" avatar='/image/img.png' fullName={getFullName(currentParent)} />
+                <LogoutButton />
                 <h2 className="mt-3">Анкеты дети</h2>
                 {profile?.child_set?.map(child => (
                   <Link route={CHILD_PROFILE.name} params={{ id: child.id }}>
