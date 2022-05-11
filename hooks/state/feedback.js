@@ -39,7 +39,7 @@ export const useFeedbacks = ({ page, child }) => {
     };
 
     fetchData();
-  }, [page]);
+  }, [page, child]);
 
   return { feedbacks: data, isLoading, isError, count };
 };

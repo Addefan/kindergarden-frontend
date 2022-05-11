@@ -8,6 +8,8 @@ const FeedbackFeed = ({ childId }) => {
   const [pageCount, setPageCount] = useState(0);
   const { feedbacks, loading, count } = useFeedbacks({ page: currentPage, child: childId });
 
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+
   useEffect(() => {
     if (count > 0) setPageCount(count / 2 + (count % 2 === 0 ? 0 : 1))
   }, [count])
@@ -20,11 +22,11 @@ const FeedbackFeed = ({ childId }) => {
           {pageCount > 0 ? (
             <>
               <div className="list-group mb-1">
-                {feedbacks.map(({ author, text, is_internal }) => (
+                {feedbacks.map(({ author, text, is_internal, created_at }) => (
                   <div className="list-group-item">
                     <div className=" float-end">
                       {is_internal && <small style={{ marginRight: '0.5rem'}} className="badge bg-danger">внутренний</small>}
-                      <small>29 апреля 2022</small>
+                      <small>{new Date(created_at).toLocaleDateString('ru-RU', options)}</small>
                     </div>
                     <h5 className="mb-1">{getFullName(author?.user)}</h5>
                     <p className="mb-1">{text}</p>

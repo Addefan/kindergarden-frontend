@@ -7,9 +7,12 @@ import withRoutesRules from 'hocs/withRoutesRules';
 
 import Header from 'components/shared/moleculs/Header';
 import Loader from 'components/shared/atoms/Loader';
+import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled'; // TODO move to shared
 import VisitCalendar from './VisitCalendar';
+import { Title } from './styled';
+
 
 const KidsPage = () => {
 
@@ -50,10 +53,14 @@ const KidsPage = () => {
             <h2>Посещаемость</h2>
             <div>
             {Object.keys(selectedChild).length !== 0 ? (
-              <VisitCalendar
-                child={selectedChild}
-                group={selectedChild.group}
-              />
+              <>
+                <VisitCalendar
+                  child={selectedChild}
+                  group={selectedChild.group}
+                />
+                <Title className="mt-8">Комментарии</Title>
+                <FeedbackFeed childId={selectedChild.id} />
+              </>
             ) : (
               <h1>Ребенок не выбран</h1>
             )}
