@@ -43,7 +43,8 @@ const parentVisitRules = [
 ]
 
 const superUserVisitRules = [
-  VISIT_GROUPS
+  VISIT_GROUPS,
+  VISIT_VBMAPP,
 ];
 
 export {

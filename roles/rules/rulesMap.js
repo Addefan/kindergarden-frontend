@@ -7,5 +7,5 @@ export default {
   [PARENT]: [...parentVisitRules, showKidsPage, showParentVisitingButton],
   [HEAD]: [],
   [ADMIN]: [],
-  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton]
+  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton]
 }
