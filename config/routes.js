@@ -21,4 +21,7 @@ module.exports = {
     PARENT_HOMEWORK: {name: 'parent_homework', pattern: '/parents/kids/homework/:id', page: 'kid/[id]/homework'},
     PARENTS_EDIT: {name: 'parents_edit', pattern: '/parents/edit', page: 'parents/edit'},
     CHILD_PROFILE: {name: 'child_profile', pattern: '/parents/child', page: 'parents/child'},
+    COURSES: { name: 'courses', pattern: '/courses', page: 'courses'},
+    SHOW_COURSE_HOMEWORK: {name: 'show_course_homework', pattern: '/courses/homework', page: 'courses/homework'},
+    EDIT_COURSE_HOMEWORK: {name: 'edit_course_homework', pattern: '/courses/homework/edit', page: 'courses/homework/edit'},
 };
