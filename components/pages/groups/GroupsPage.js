@@ -17,7 +17,6 @@ import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
 import { dateRange } from 'config/utils';
 import Table from './Table';
 
-
 const dateOptions = { month: 'long', year: 'numeric' };
 
 const GroupsPage = ({ query }) => {

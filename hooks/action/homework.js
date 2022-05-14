@@ -98,6 +98,101 @@ export const useUpdateTask = ({ onSubmit, date, group, id }) => {
   return [updateTask, loading];
 }
 
+export const useUpdateCourseTask = ({ onSubmit, date, course, id }) => {
+  const [loading, setLoading] = useState(false);
+
+  const url = `http://api-ds.a.uenv.ru/api/v1/courseTasks/${id}/`;
+  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
+  const { getToken } = useContext(AuthContext);
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'accept': 'application/json',
+    'Authorization': `Token ${getToken()}`,
+  };
+
+  const updateTask = async (taskData) => {
+    setLoading(true);
+
+    let taskfile_set = [];
+    const filesIds = taskData.taskfile_set.map(({ id: fileId }) => fileId);
+
+
+    // eslint-disable-next-line no-restricted-syntax
+    for(const file of Object.values(taskData.files || {})) {
+      const fd = new FormData();
+      fd.append('file', file);
+      // eslint-disable-next-line no-await-in-loop
+      const response = await axios.post(fileUrl, fd, { headers });
+      taskfile_set = [...taskfile_set, response.data.id];
+    }
+
+    fetch(
+      url,
+      {
+        method: 'PUT',
+        body: JSON.stringify({ ...taskData, date, course, taskfile_set: [...filesIds, ...taskfile_set] }),
+        headers,
+      }
+    ).then( async response => {
+      if(!response.ok) {
+        const data = await response.json();
+        console.log(data)
+      }
+      else onSubmit()
+      setLoading(false);
+    })
+  };
+
+  return [updateTask, loading];
+}
+
+export const useCreateCourseTask = ({ onSubmit, date, course, course_event }) => {
+  const [loading, setLoading] = useState(false);
+
+  const url = `http://api-ds.a.uenv.ru/api/v1/courseTasks/`;
+  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
+  const { getToken } = useContext(AuthContext);
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'accept': 'application/json',
+    'Authorization': `Token ${getToken()}`,
+  };
+
+  const createTask = async (taskData) => {
+    setLoading(true);
+    let taskfile_set = [];
+
+    // eslint-disable-next-line no-restricted-syntax
+    for(const file of Object.values(taskData.files || {})) {
+      const fd = new FormData();
+      fd.append('file', file);
+      // eslint-disable-next-line no-await-in-loop
+      const response = await axios.post(fileUrl, fd, { headers });
+      taskfile_set = [...taskfile_set, response.data.id];
+    }
+
+    fetch(
+      url,
+      {
+        method: 'POST',
+        body: JSON.stringify({ ...taskData, date, course, taskfile_set, course_event }),
+        headers,
+      }
+    ).then( async response => {
+      if(!response.ok) {
+        const data = await response.json();
+        console.log(data)
+      }
+      else onSubmit()
+      setLoading(false);
+    })
+  };
+
+  return [createTask, loading];
+}
+
 export const useCreateMart = ({ childId, taskId, onSubmit }) => {
   const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${taskId}/setMark/`;
   const [loading, setLoading] = useState(false);
