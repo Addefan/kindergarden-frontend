@@ -21,7 +21,7 @@ const childTabs = {
 
 const ChildInfoPage = ({ query }) => {
   const { id, view } = query;
-  const { child } = useChildById({ id });
+  const { child, isLoading } = useChildById({ id });
 
   const renderContent = () => {
     switch(view) {
@@ -43,7 +43,7 @@ const ChildInfoPage = ({ query }) => {
     <>
       <Header />
       <div className="container">
-        <Title>{getFullName(child)}</Title>
+        <Title>{isLoading ? 'Загрузка...' : getFullName(child)}</Title>
 
         <ul className="nav nav-pills nav-justified mb-2">
           <li className="nav-item">
