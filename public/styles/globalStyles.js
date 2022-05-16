@@ -77,10 +77,25 @@ const GlobalStyle = createGlobalStyle`
 
   .text-danger {
     background-color: red;
+    border: none;
   }
 
   .text-warning {
     background-color: orange;
+    border: none;
+  }
+
+  .text-event {
+    text-align: left;
+    color: white;
+    background-color: gray;
+    border: none;
+    cursor: default;
+  }
+
+  .text-hw {
+    background-color: #99CC66;
+    border: none;
   }
   
   .primary {
