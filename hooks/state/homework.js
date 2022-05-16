@@ -158,3 +158,41 @@ export const useCourseTask = ({ event }) => {
   return { tasks: data, isLoading, isError };
 };
 
+export const useCourseTasks = () => {
+  const url = `http://api-ds.a.uenv.ru/api/v1/courseTasks/`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          }
+        });
+
+        setData(result?.data?.results);
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [event]);
+
+  return { tasks: data, isLoading, isError };
+};
+

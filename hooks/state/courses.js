@@ -119,8 +119,8 @@ export const useCourseEventsByCourseId = (courseId) => {
 };
 
 
-export const useEvents = () => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseEvents`;
+export const useEvents = (childId, start, finish) => {
+  const url = `http://api-ds.a.uenv.ru/api/v1/courseEvents/?course__attenders=${childId}&start__date__gte=${start}&end__date__lte=${finish}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -142,7 +142,7 @@ export const useEvents = () => {
           }
         });
 
-        setData(result?.data);
+        setData(result?.data?.results);
       } catch (error) {
         invalidTokenHandler(error.response.status)
         setIsError(true);
