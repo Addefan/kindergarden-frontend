@@ -1,11 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
-import isEmpty from 'lodash/isEmpty';
 import axios from 'axios';
+import { apiUrl } from '../utils';
 
 export const useSpecialist = () => {
 
-  const urlSpecialist = `http://api-ds.a.uenv.ru/api/v1/profile/specialist/`;
+  const urlSpecialist = `${apiUrl}/profile/specialist/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);

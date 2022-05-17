@@ -1,8 +1,10 @@
-import {useContext, useState}  from "react";
-import AuthContext from "../../contexts/auth-context";
+import { useContext, useState }  from "react";
+
+import AuthContext from 'contexts/auth-context';
+import { apiUrl } from '../utils';
 
 export const useUpdateChild = ({ id }) => {
-  const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/${id}/`;
+  const urlChild = `${apiUrl}/children/${id}/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 
@@ -33,7 +35,7 @@ export const useUpdateChild = ({ id }) => {
 }
 
 export const useUpdateAnamnesis = ({ id }) => {
-  const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/${id}/anamnesis/`;
+  const urlChild = `${apiUrl}/children/${id}/anamnesis/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 

@@ -1,9 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import AuthContext from 'contexts/auth-context';
+import { apiUrl } from "../utils";
 
 export const useFeedbacks = ({ page, child }) => {
-  const url = 'http://api-ds.a.uenv.ru/api/v1/feedback/';
+  const url = `${apiUrl}/feedback/`;
   const [data, setData] = useState([]);
   const [count, setCount] = useState(0);
   const [isLoading, setIsLoading] = useState(false);

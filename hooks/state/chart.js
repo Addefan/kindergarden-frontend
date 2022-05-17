@@ -3,11 +3,12 @@ import axios from 'axios';
 import moment from 'moment';
 import AuthContext from 'contexts/auth-context';
 import months from 'config/months';
+import { apiUrl } from '../utils';
 
 export const useDashboardData = () => {
 
-  const url = 'http://api-ds.a.uenv.ru/api/v1/groups/';
-  const urlDashboard = 'http://api-ds.a.uenv.ru/api/v1/dashboard/'
+  const url = `${apiUrl}/groups/`;
+  const urlDashboard = `${apiUrl}/dashboard/`
 
   const [data, setData] = useState([]);
   const [allData, setAllData] = useState([]);
