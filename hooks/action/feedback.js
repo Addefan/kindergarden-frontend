@@ -1,8 +1,9 @@
 import {useContext, useState} from "react";
 import AuthContext from 'contexts/auth-context';
+import { apiUrl } from "../utils";
 
 export const useCreateFeedback = () => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/feedback/`;
+  const url = `${apiUrl}/feedback/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 

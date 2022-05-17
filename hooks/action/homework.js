@@ -2,12 +2,13 @@ import {useContext, useState} from "react";
 import FormData from "form-data";
 import AuthContext from "contexts/auth-context";
 import axios from "axios";
+import { apiUrl } from "../utils";
 
 export const useCreateTask = ({ onSubmit, date, group }) => {
   const [loading, setLoading] = useState(false);
 
-  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/`;
-  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
+  const url = `${apiUrl}/groupTasks/`;
+  const fileUrl = `${apiUrl}/taskFiles/`;
   const { getToken } = useContext(AuthContext);
 
   const headers = {
@@ -52,8 +53,8 @@ export const useCreateTask = ({ onSubmit, date, group }) => {
 export const useUpdateTask = ({ onSubmit, date, group, id }) => {
   const [loading, setLoading] = useState(false);
 
-  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${id}/`;
-  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
+  const url = `${apiUrl}/groupTasks/${id}/`;
+  const fileUrl = `${apiUrl}/taskFiles/`;
   const { getToken } = useContext(AuthContext);
 
   const headers = {
@@ -101,8 +102,8 @@ export const useUpdateTask = ({ onSubmit, date, group, id }) => {
 export const useUpdateCourseTask = ({ onSubmit, date, course, id }) => {
   const [loading, setLoading] = useState(false);
 
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseTasks/${id}/`;
-  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
+  const url = `${apiUrl}/courseTasks/${id}/`;
+  const fileUrl = `${apiUrl}/taskFiles/`;
   const { getToken } = useContext(AuthContext);
 
   const headers = {
@@ -150,8 +151,8 @@ export const useUpdateCourseTask = ({ onSubmit, date, course, id }) => {
 export const useCreateCourseTask = ({ onSubmit, date, course, course_event }) => {
   const [loading, setLoading] = useState(false);
 
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseTasks/`;
-  const fileUrl = 'http://api-ds.a.uenv.ru/api/v1/taskFiles/';
+  const url = `${apiUrl}/courseTasks/`;
+  const fileUrl = `${apiUrl}/taskFiles/`;
   const { getToken } = useContext(AuthContext);
 
   const headers = {
@@ -194,7 +195,7 @@ export const useCreateCourseTask = ({ onSubmit, date, course, course_event }) =>
 }
 
 export const useCreateMart = ({ childId, taskId, onSubmit }) => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${taskId}/setMark/`;
+  const url = `${apiUrl}/groupTasks/${taskId}/setMark/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 

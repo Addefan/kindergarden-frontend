@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import moment from 'moment';
+import { apiUrl } from '../utils';
 
 export const useCreateVbmappInfo = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
@@ -10,7 +11,7 @@ export const useCreateVbmappInfo = ({ onSubmit }) => {
     setLoading(true);
 
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/vbmapps/',
+      `${apiUrl}/vbmapps/`,
       {
         method: 'POST',
         body: JSON.stringify({ child_age: age, test_date: moment().format("YYYY-MM-DD"), color, child: +child_id }),
@@ -39,9 +40,9 @@ export const useCreateVbmappInfo = ({ onSubmit }) => {
 export const useSaveVbmappData = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
-  const urlLvl1 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/1/'
-  const urlLvl2 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/2/'
-  const urlLvl3 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/3/'
+  const urlLvl1 = `${apiUrl}/vbmapps/levels/1/`
+  const urlLvl2 = `${apiUrl}/vbmapps/levels/2/`
+  const urlLvl3 = `${apiUrl}/vbmapps/levels/3/`
 
   const saveVbmappData = async ({ data, vbmapp }) => {
     setLoading(true);
@@ -134,7 +135,7 @@ export const useSaveColor = () => {
     setLoading(true);
 
     fetch(
-      `http://api-ds.a.uenv.ru/api/v1/vbmapps/${  vbmapp?.id  }/`,
+      `${apiUrl}/vbmapps/${  vbmapp?.id  }/`,
       {
         method: 'PUT',
         body: JSON.stringify({ ...vbmapp, color }),
