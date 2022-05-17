@@ -11,7 +11,6 @@ import { useVbMappChild, useVbMappData } from 'hooks/state/vbmapp';
 
 import Header from 'components/shared/moleculs/Header';
 import Loader from 'components/shared/atoms/Loader';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 
 import LevelSwitcher from '../components/LevelSwitcher';
@@ -81,7 +80,6 @@ const VbMapp = ({ query }) => {
     <>
       <Header />
       <MainWrapper>
-        <AsideColumn />
         <MainContent>
           {activeLevel === 'res' ? <ResultTables child={child} vbmapps={optionState} /> : (loading || isLoading) ? <Loader /> : <VbMappTable vbmappData={dataWithColors[`level${activeLevel + 1}`]} data={data} setData={setData} color={color} setColor={setColor} levelNumber={activeLevel} level={data[activeLevel]} />}
           {!isStarting && activeLevel !== 'res'  ?

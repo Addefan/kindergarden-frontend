@@ -11,6 +11,9 @@ const GlobalStyle = createGlobalStyle`
   html,
   body {
     height: 100%;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact;
   }
 
   html {
@@ -67,10 +70,37 @@ const GlobalStyle = createGlobalStyle`
   @media print {
     .btn-print,
     .input-group-search,
-    .header,
-    .disabled-date {
+    .header {
       display: none;
     }
+  }
+
+  .text-danger {
+    background-color: red;
+    border: none;
+  }
+
+  .text-warning {
+    background-color: orange;
+    border: none;
+  }
+
+  .text-event {
+    text-align: left;
+    color: white;
+    background-color: gray;
+    border: none;
+    cursor: default;
+  }
+
+  .text-hw {
+    background-color: #99CC66;
+    border: none;
+  }
+  
+  .primary {
+    background: #155fa0 !important;
+    color: white;
   }
 `;
 

@@ -9,7 +9,6 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled'
 
 import Loader from 'components/shared/atoms/Loader';
 import Header from 'components/shared/moleculs/Header';
-import AsideColumn from 'components/shared/moleculs/AsideColumn/AsideColumn';
 
 import { Children, Group, GroupName, GroupWrapper } from './styled';
 
@@ -20,7 +19,6 @@ const GroupsPage = () => {
     <>
       <Header />
       <MainWrapper>
-        <AsideColumn />
         <MainContent>
           <GroupWrapper>
             {isLoading ? <Loader /> :

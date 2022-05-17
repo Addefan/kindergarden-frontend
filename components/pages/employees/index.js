@@ -1,10 +1,10 @@
 import React from 'react';
+import plural from 'plural-ru'
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
 
 import Header from 'components/shared/moleculs/Header';
 import UserInfoCard from 'components/shared/moleculs/UserInfoCard';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
 
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
@@ -99,11 +99,11 @@ export const EmployeeInfo = (specialist) => [
       },
       {
         name: 'Научно-педагогический стаж стаж',
-        initialValue: specialist.science_exp_date_from ? `с ${specialist.science_exp_date_from} (${specialist.science_exp_years_count} года)` : "Нет данных",
+        initialValue: specialist.science_exp_date_from ? `с ${specialist.science_exp_date_from} (${plural(specialist.science_exp_years_count, '%d год', '%d года', '%d лет')})` : "Нет данных",
       },
       {
         name: 'Выслуга лет',
-        initialValue: specialist.current_organization_exp_years_count ? `${specialist.current_organization_exp_years_count}` : "Нет данных",
+        initialValue: specialist.current_organization_exp_years_count ? `${plural(specialist.current_organization_exp_years_count, '%d год', '%d года', '%d лет')}` : "Нет данных",
       }
     ]
   },
@@ -121,7 +121,6 @@ const EmployeesPage = () => (
     <>
       <Header />
       <MainWrapper>
-        <AsideColumn />
         <MainContent>
           <UserInfoCard avatar='/image/img.png' fullName='Нигматуллина Ирина Александровна' />
           <EmployeesInfo data={EmployeeInfo} />

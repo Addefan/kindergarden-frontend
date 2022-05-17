@@ -1,11 +1,11 @@
 import { EMPLOYEE, HEAD, PARENT, ADMIN, SUPER_USER } from '../rolesMap';
-import { employeeVisitRules, parentVisitRules } from './routesRules';
-import { showGroupsButton, showVbmappButton } from './pages';
+import { employeeVisitRules, parentVisitRules, superUserVisitRules } from './routesRules';
+import { showGroupsButton, showVbmappButton, showAdministrationButton, showAnalyticsButton, showKidsPage, showParentVisitingButton, showCoursesButton } from './pages';
 
 export default {
-  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton],
-  [PARENT]: [...parentVisitRules],
+  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton, showCoursesButton],
+  [PARENT]: [...parentVisitRules, showKidsPage, showParentVisitingButton],
   [HEAD]: [],
   [ADMIN]: [],
-  [SUPER_USER]: []
+  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton, showCoursesButton]
 }

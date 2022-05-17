@@ -1,18 +1,32 @@
-import React  from 'react';
+import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, KIDS_GROUPS } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
-import { showGroupsButton } from 'roles/rules/pages';
+import { 
+  showGroupsButton, 
+  showAdministrationButton, 
+  showAnalyticsButton, 
+  showKidsPage, 
+  showParentVisitingButton, 
+  showCoursesButton 
+} from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 
 export const Header = () => {
 
-  const isShowGroupsButton = typeof window !== 'undefined' ? userHasAccess({role: window.localStorage.getItem('role')}, showGroupsButton) : false;
+  const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : "";
 
-  const redirectUrl = PROFILE.name;
+  const isShowGroupsButton = userHasAccess({ role }, showGroupsButton);
+  const isShowAdministrationButton = userHasAccess({ role }, showAdministrationButton);
+  const isShowAnalyticsButton = userHasAccess({ role }, showAnalyticsButton);
+  const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
+  const isShowKidsPage = userHasAccess({ role }, showKidsPage);
+  const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
+
+  const redirectUrl = role === "parent" ? PARENTS_PAGE.name : PROFILE.name;
 
   const { profile, isLoading } = useProfile();
 
@@ -26,10 +40,12 @@ export const Header = () => {
       && `${profile?.patronymic[0].toUpperCase()}.`}
   ` : '';
 
+  const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem("accessToken") : '';
+
   return (
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
       <HeaderContainer className="container-fluid">
-      <Link passHref route={redirectUrl}>
+      <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
         <Title className="navbar-brand">Детский сад КФУ</Title>
       </Link>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02"
@@ -45,16 +61,35 @@ export const Header = () => {
                   </Link>
                 </li>
               )}
-              <li className="nav-item">
-                <Link passHref route={KIDS_GROUPS.pattern}>
+              {isShowCoursesButton && (
+                <li className="nav-item">
+                <Link passHref route={COURSES.pattern}>
+                  <a className="nav-link" rel="noreferrer">Занятия</a>
+                </Link>
+              </li>
+              )}
+              {isShowAnalyticsButton &&
+                <li className="nav-item">
+                  <Link passHref route={DASHBOARD.pattern}>
                     <a className="nav-link" rel="noreferrer">Аналитика</a>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link passHref route={KIDS_GROUPS.pattern}>
-                  <a className="nav-link" rel="noreferrer">Управление</a>
-                </Link>
-              </li>
+                  </Link>
+                </li>
+              }
+              {isShowAdministrationButton &&
+                <li className="nav-item">
+                  <form method="post" action="http://api-ds.a.uenv.ru/admin/autologin/">
+                    <input type="hidden" name="token" value={accessToken} />
+                    <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>Управление</button>
+                  </form>
+                </li>
+              }
+              {isShowVisitiongButton &&
+                <li className="nav-item">
+                  <Link passHref route={PARENTS_KIDS.name}>
+                    <a className="nav-link" rel="noreferrer">Посещаемость</a>
+                  </Link>
+                </li>
+              }
             </ul>
             <ul className="navbar-nav d-flex">
                 <li className="nav-item">

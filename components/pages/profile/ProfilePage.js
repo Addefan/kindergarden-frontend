@@ -4,7 +4,6 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import Header from 'components/shared/moleculs/Header';
 import LogoutButton from 'components/shared/atoms/LogoutButton';
-import AsideColumn from 'components/shared/moleculs/AsideColumn';
 
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
 import EmployeeProfileWrapper from './components/EmployeeProfileWrapper';
@@ -42,7 +41,6 @@ const ProfilePage = () => {
     <>
       <Header />
       <MainWrapper>
-        <AsideColumn />
         <MainContent>
           <LogoutButton />
           {renderProfile()}

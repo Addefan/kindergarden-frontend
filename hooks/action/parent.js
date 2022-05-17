@@ -38,19 +38,19 @@ export const useCreateParent = ({ onSubmit }) => {
   return [updateParent, loading];
 }
 
-export const useUpdateParent = ({ id }) => {
-  const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/${id}/`;
+export const useUpdateParent = ({ role }) => {
+  const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/${role}/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 
-  const updateParent = async ({ work_company, work_position, phone, address_official, address_real }) => {
+  const updateParent = async (values) => {
     setLoading(true);
 
     fetch(
       urlParent,
       {
-        method: 'PATCH',
-        body: JSON.stringify({ work_position, work_company, phone, address_official, address_real}),
+        method: 'PUT',
+        body: JSON.stringify(values),
         headers: {
           'Content-Type': 'application/json',
           'accept': 'application/json',

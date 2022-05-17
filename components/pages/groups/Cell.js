@@ -56,7 +56,7 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
             </Tooltip>
           }
         >
-          <StyledCell className="disabled-date" disabled onClick={setStatus} />
+          <StyledCell disabled onClick={setStatus} />
         </OverlayTrigger>
       ) : (
         <StyledCell onClick={setStatus}>{prop}</StyledCell>
