@@ -1,6 +1,8 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import moment from 'moment';
+import { Router } from 'routes';
+import { GROUPS } from 'config/routes';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
 import { useGroups } from 'hooks/state/groups';
@@ -9,15 +11,16 @@ import Notifier from 'components/shared/atoms/Notifier/Notifier';
 
 import Loader from 'components/shared/atoms/Loader';
 import Header from 'components/shared/moleculs/Header';
+import ChildrenSearch from 'components/shared/atoms/ChildrenSearch';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import { Calendar, Search, PrinterFill } from '@styled-icons/bootstrap';
+import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
+import { dateRange } from 'config/utils';
 import Table from './Table';
-
-import { dateRange } from './utils';
 
 const dateOptions = { month: 'long', year: 'numeric' };
 
-const GroupsPage = () => {
+const GroupsPage = ({ query }) => {
+  const { group: defaultGroup } = query;
 
   const { data: groups, isLoading } = useGroups();
   const [selectedGroup, setSelectedGroup] = useState(null);
@@ -26,19 +29,27 @@ const GroupsPage = () => {
   const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
 
   let range = [currentDateStr];
+  let specStr = '';
   const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
 
   if (selectedGroup) {
-    const { created_at, graduated_at } = selectedGroup;
+    const { created_at, graduated_at, specialists } = selectedGroup;
     
     range = dateRange(created_at, graduated_at);
+
+    specStr = specialists.map((spec) => {
+      const { first_name, last_name, patronymic } = spec.user;
+      return patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name} ${last_name}`;
+    }).join(', ');
   }
 
   const [searchChild, setSearchChild] = useState('');
 
   const handleChangeGroup = (event) => {
+    const id = +event.target.value
+    const newGroup = groups.find((group) => group.id === id);
 
-    const newGroup = groups.find((group) => group.id === +event.target.value);
+    Router.pushRoute(GROUPS.name, { group: id });
    
     const { created_at, graduated_at } = newGroup;
     range = dateRange(created_at, graduated_at);
@@ -64,6 +75,10 @@ const GroupsPage = () => {
     window.print();
   }
 
+  useEffect(() => {
+    setSelectedGroup(groups.find((group) => group.id === +defaultGroup));
+  }, [groups])
+
   if (isLoading || typeof groups === 'undefined') return <Loader />;
 
   return (
@@ -74,19 +89,14 @@ const GroupsPage = () => {
           <div className="btn-toolbar mb-3 mt-2">
             <div className="input-group me-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
-              <select className="form-select" id="group" onChange={handleChangeGroup}>
+              <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
                 <option value="">Не выбрано</option>
                 {groups.map((group) => (
                   <option value={group.id}>{group.name}</option>
                 ))}
               </select>
             </div>
-            <div className="input-group me-2 input-group-search">
-              <b className="input-group-text">
-                <Search width={16} height={16} /> 
-              </b>
-              <input onChange={handleChangeSearch} type="text" className="form-control" placeholder="Поиск по детям" style={{ minWidth: '400px' }} />
-            </div>
+            <ChildrenSearch handleChangeSearch={handleChangeSearch} />
             <div className="input-group me-2">
               <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
@@ -115,12 +125,17 @@ const GroupsPage = () => {
 
           </div>
           {selectedGroup && (
-            <Table data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} /> 
+            <>
+            <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
+         
+            <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
+            {specStr && (
+              <p>
+                <b>Специалисты, работающие в группе:</b> {specStr}
+              </p>
+            )}
+            </>
           )}
-          <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
-          <p>
-            <b>Специалисты, работающие в группе:</b> Иванова Наталья Григорьевна, Никифорова Евгения Павловна
-          </p>
         </div>
       </MainWrapper>
       <Notifier />

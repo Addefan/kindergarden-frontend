@@ -56,6 +56,7 @@ export const useParent = ({ id }) => {
     const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/`;
 
     const [data, setData] = useState([]);
+    const [children, setChildren] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isError, setIsError] = useState(false);
     const { getToken, invalidTokenHandler } = useContext(AuthContext);
@@ -88,6 +89,8 @@ export const useParent = ({ id }) => {
             setData(
               parent?.data.results.map(item => ({...item, child: child?.data.results})),
             );
+
+            setChildren(child?.data.results);
     
           } catch (error) {
             invalidTokenHandler(error.response.status)
@@ -99,5 +102,5 @@ export const useParent = ({ id }) => {
         fetchData();
       }, [urlParent]);
     
-      return { parents: data, isLoading, isError };
+      return { parents: data, children, isLoading, isError };
 }

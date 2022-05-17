@@ -58,7 +58,7 @@ const ResultTables = ({ child, vbmapps }) => {
             return (
               <TableRow>
                 <HeaderItem>{i+ 1} тест</HeaderItem>
-                <TableData>58</TableData>
+                <TableData>{vbmapps[item].points}</TableData>
                 <TableData>{moment(vbmapps[item]?.test_date).format('DD.MM.YYYY')}</TableData>
                 <TableData>{colorsName[vbmapps[item]?.color]}</TableData>
                 <TableData>{teacherFullName}</TableData>

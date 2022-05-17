@@ -1,0 +1,34 @@
+import {useContext, useState} from "react";
+import AuthContext from 'contexts/auth-context';
+
+export const useCreateFeedback = () => {
+  const url = `http://api-ds.a.uenv.ru/api/v1/feedback/`;
+  const [loading, setLoading] = useState(false);
+  const { getToken } = useContext(AuthContext);
+
+  const createFeedback = async (feedback) => {
+    setLoading(true);
+
+    fetch(
+      url,
+      {
+        method: 'POST',
+        body: JSON.stringify(feedback),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+          'Authorization': `Token ${getToken()}`,
+        },
+      }
+    ).then( async response => {
+      if(!response.ok) {
+        const data = await response.json();
+        console.log(data)
+      }
+      else window.location.reload();
+      setLoading(false);
+    })
+  };
+
+  return [createFeedback, loading];
+}
