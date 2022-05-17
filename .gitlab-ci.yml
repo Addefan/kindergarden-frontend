@@ -13,3 +13,18 @@ deploy:
   environment:
     name: UniEnv
     url: http://a.uenv.ru
+
+deploy_prod:
+  stage: deploy
+  script:
+    - docker-compose -f deploy/docker-compose.prod.yml -p ds_frontend build
+    - docker-compose -f deploy/docker-compose.prod.yml -p ds_frontend rm -f
+    - docker-compose -f deploy/docker-compose.prod.yml -p ds_frontend up -d
+  tags:
+    - docker
+    - sel_dis_prod
+  variables:
+    VIRTUAL_HOST: asd.kpfu.ru
+    API_URL: http://api-asd.kpfu.ru  # TODO change after https enabled
+  only:
+    - prod
