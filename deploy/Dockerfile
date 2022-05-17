@@ -3,9 +3,9 @@ FROM node:17-alpine as node
 WORKDIR /app
 
 COPY package.json .
-COPY yarn.lock .
+COPY package-lock.json .
 
-RUN yarn install
+RUN npm ci
 
 COPY . .
 
