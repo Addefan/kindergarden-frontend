@@ -1,9 +1,11 @@
 import {useContext, useState} from "react";
 import AuthContext from "contexts/auth-context";
+
 import useNotifier from "../notifier";
+import { apiUrl } from "../utils";
 
 export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
-  const urlEmployee = `http://api-ds.a.uenv.ru/api/v1/profile/specialist/`;
+  const urlEmployee = `${apiUrl}/profile/specialist/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
   const { setError } = useNotifier();
@@ -42,7 +44,7 @@ export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
 }
 
 export const useUpdateEmployee = ({ onSubmit }) => {
-  const urlEmployee = `http://api-ds.a.uenv.ru/api/v1/profile/specialist/`;
+  const urlEmployee = `${apiUrl}/profile/specialist/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 

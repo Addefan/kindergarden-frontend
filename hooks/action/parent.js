@@ -1,9 +1,10 @@
 import { useContext, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import useNotifier from '../notifier';
+import { apiUrl } from '../utils';
 
 export const useCreateParent = ({ onSubmit }) => {
-  const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/`;
+  const urlParent = `${apiUrl}/parents/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
   const { setError } = useNotifier();
@@ -39,7 +40,7 @@ export const useCreateParent = ({ onSubmit }) => {
 }
 
 export const useUpdateParent = ({ role }) => {
-  const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/${role}/`;
+  const urlParent = `${apiUrl}/parents/${role}/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 

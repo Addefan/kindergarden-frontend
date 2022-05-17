@@ -1,9 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
-import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 
+import AuthContext from 'contexts/auth-context';
+import { apiUrl } from '../utils';
+
 export const useVbMappChild = ({ id }) => {
-  const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/${  id  }/`;
+  const urlChild = `${apiUrl}/children/${id}/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -47,7 +49,7 @@ export const useVbMappChild = ({ id }) => {
 
 export const useInfoVbMapp = ({ id }) => {
 
-  const url = `http://api-ds.a.uenv.ru/api/v1/vbmapps/`;
+  const url = `${apiUrl}/vbmapps/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -92,10 +94,10 @@ export const useInfoVbMapp = ({ id }) => {
 
 export const useVbMappData = ({ child_id, id }) => {
 
-  const urlLvl1 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/1/'
-  const urlLvl2 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/2/'
-  const urlLvl3 = 'http://api-ds.a.uenv.ru/api/v1/vbmapps/levels/3/'
-  const url = `http://api-ds.a.uenv.ru/api/v1/vbmapps/`;
+  const urlLvl1 = `${apiUrl}/vbmapps/levels/1/`
+  const urlLvl2 = `${apiUrl}/vbmapps/levels/2/`
+  const urlLvl3 = `${apiUrl}/vbmapps/levels/3/`
+  const url = `${apiUrl}/vbmapps/`;
 
   const [data, setData] = useState({});
   const [infoData, setInfoData] = useState({});
