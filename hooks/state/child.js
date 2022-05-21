@@ -1,13 +1,14 @@
 import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
+import { apiUrl } from '../utils';
 
 export const useChild = ({ id }) => {
 
-  const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/${  id  }/`;
-  const urlApplication = `http://api-ds.a.uenv.ru/api/v1/children/application/`;
-  const urlVisiting = `http://api-ds.a.uenv.ru/api/v1/groupVisits/count/`;
-    const urlIndividualVisiting = `http://api-ds.a.uenv.ru/api/v1/individualVisits/count/`;
+  const urlChild = `${apiUrl}/children/${  id  }/`;
+  const urlApplication = `${apiUrl}/children/application/`;
+  const urlVisiting = `${apiUrl}/groupVisits/count/`;
+    const urlIndividualVisiting = `${apiUrl}/individualVisits/count/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -93,7 +94,7 @@ export const useChild = ({ id }) => {
 
 export const useChildById = ({ id }) => {
 
-  const urlChild = `http://api-ds.a.uenv.ru/api/v1/children/${  id  }/`;
+  const urlChild = `${apiUrl}/children/${  id  }/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);

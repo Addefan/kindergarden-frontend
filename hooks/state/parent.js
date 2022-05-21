@@ -1,9 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
-import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 
+import AuthContext from 'contexts/auth-context';
+import { apiUrl } from '../utils';
+
 export const useCreateParent = () => {
-  const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/`;
+  const urlParent = `${apiUrl}/parents/`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -52,8 +54,8 @@ export const useCreateParent = () => {
 }
 
 export const useParent = ({ id }) => {
-    const urlChild = `http://api-ds.a.uenv.ru/api/v1/children`;
-    const urlParent = `http://api-ds.a.uenv.ru/api/v1/parents/`;
+    const urlChild = `${apiUrl}/children`;
+    const urlParent = `${apiUrl}/parents/`;
 
     const [data, setData] = useState([]);
     const [children, setChildren] = useState([]);

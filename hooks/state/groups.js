@@ -2,10 +2,11 @@ import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 import useNotifier from '../notifier';
+import { apiUrl } from '../utils';
 
 
 export const useGroups = () => {
-  const url = 'http://api-ds.a.uenv.ru/api/v1/groups/';
+  const url = `${apiUrl}/groups/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -43,7 +44,7 @@ export const useGroups = () => {
 };
 
 export const useGroupVisits = (groupId, year, month) => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child__group=${groupId}&date__year=${year}&date__month=${month}`;
+  const urlVisits = `${apiUrl}/groupVisits/?child__group=${groupId}&date__year=${year}&date__month=${month}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -84,7 +85,7 @@ export const useGroupVisits = (groupId, year, month) => {
 };
 
 export const useChildGroupVisits = (childId, year, month) => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/groupVisits/?child=${childId}&date__year=${year}&date__month=${month}`;
+  const urlVisits = `${apiUrl}/groupVisits/?child=${childId}&date__year=${year}&date__month=${month}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -132,7 +133,7 @@ export const useCreateVisit = ({ onSubmit }) => {
   const createVisit = async (date, status, child, course) => {
     setLoading(true);
     fetch(
-      `http://api-ds.a.uenv.ru/api/v1/groupVisits/`,
+      `${apiUrl}/groupVisits/`,
       {
         method: 'post',
         body: JSON.stringify({ date, status, child, group: parseInt(course, 10)}),

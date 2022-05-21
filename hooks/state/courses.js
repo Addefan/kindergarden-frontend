@@ -2,9 +2,10 @@ import { useContext, useEffect, useState } from 'react';
 import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 import useNotifier from '../notifier';
+import { apiUrl } from '../utils';
 
 export const useCourses = () => {
-  const url = 'http://api-ds.a.uenv.ru/api/v1/courses/';
+  const url = `${apiUrl}/courses/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -42,7 +43,7 @@ export const useCourses = () => {
 };
 
 export const useCourseEvents = (courseId, start, finish) => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseEvents/?course=${courseId}&start__date__gte=${start}&end__date__lte=${finish}`;
+  const url = `${apiUrl}/courseEvents/?course=${courseId}&start__date__gte=${start}&end__date__lte=${finish}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -80,7 +81,7 @@ export const useCourseEvents = (courseId, start, finish) => {
 };
 
 export const useCourseEventsByCourseId = (courseId) => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseEvents/`;
+  const url = `${apiUrl}/courseEvents/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -120,7 +121,7 @@ export const useCourseEventsByCourseId = (courseId) => {
 
 
 export const useEvents = (childId, start, finish) => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseEvents/?course__attenders=${childId}&start__date__gte=${start}&end__date__lte=${finish}`;
+  const url = `${apiUrl}/courseEvents/?course__attenders=${childId}&start__date__gte=${start}&end__date__lte=${finish}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -159,7 +160,7 @@ export const useEvents = (childId, start, finish) => {
 
 
 export const useIndividualVisits = () => {
-  const urlVisits = `http://api-ds.a.uenv.ru/api/v1/individualVisits/`;
+  const urlVisits = `${apiUrl}/individualVisits/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -206,7 +207,7 @@ export const useCourseCreateVisit = ({ onSubmit }) => {
   const createVisit = async (date, status, child, event) => {
     setLoading(true);
     fetch(
-      `http://api-ds.a.uenv.ru/api/v1/individualVisits/`,
+      `${apiUrl}/individualVisits/`,
       {
         method: 'post',
         body: JSON.stringify({ date, status, child, course_event: parseInt(event, 10)}),
