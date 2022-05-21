@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json .
 COPY yarn.lock .
 
-RUN npm ci
+RUN yarn install
 
 COPY . .
 
