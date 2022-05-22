@@ -39,6 +39,6 @@ deploy_prod:
     - sel_dis_prod
   variables:
     VIRTUAL_HOST: asd.kpfu.ru
-    API_URL: http://api-asd.kpfu.ru  # TODO change after https enabled
+    API_URL: http://api-asd.kpfu.ru/api/v1
   only:
     - prod
