@@ -1,9 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
-import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 
+import AuthContext from 'contexts/auth-context';
+import { apiUrl } from '../utils';
+
 export const useTask = ({ date, group }) => {
-  const url = 'http://api-ds.a.uenv.ru/api/v1/groupTasks/';
+  const url = `${apiUrl}/groupTasks/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -36,13 +38,13 @@ export const useTask = ({ date, group }) => {
     };
 
     fetchData();
-  }, [date, group, id]);
+  }, [date, group]);
 
   return { tasks: data, isLoading, isError };
 };
 
 export const useTaskById = ({ id, refetchTask }) => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/groupTasks/${id}`;
+  const url = `${apiUrl}/groupTasks/${id}`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -81,7 +83,7 @@ export const useTaskById = ({ id, refetchTask }) => {
 
 
 export const useTasks = ({ group, year, month }) => {
-  const url = 'http://api-ds.a.uenv.ru/api/v1/groupTasks/';
+  const url = `${apiUrl}/groupTasks/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -120,7 +122,7 @@ export const useTasks = ({ group, year, month }) => {
 };
 
 export const useCourseTask = ({ event }) => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseTasks/`;
+  const url = `${apiUrl}/courseTasks/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -159,7 +161,7 @@ export const useCourseTask = ({ event }) => {
 };
 
 export const useCourseTasks = () => {
-  const url = `http://api-ds.a.uenv.ru/api/v1/courseTasks/`;
+  const url = `${apiUrl}/courseTasks/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -191,7 +193,7 @@ export const useCourseTasks = () => {
     };
 
     fetchData();
-  }, [event]);
+  }, []);
 
   return { tasks: data, isLoading, isError };
 };

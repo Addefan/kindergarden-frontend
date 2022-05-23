@@ -1,10 +1,12 @@
 import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
+
 import AuthContext from 'contexts/auth-context';
+import { apiUrl } from '../utils';
 
 export const useProfile = () => {
 
-  const urlProfile = `http://api-ds.a.uenv.ru/api/v1/profile/`;
+  const urlProfile = `${apiUrl}/profile/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);

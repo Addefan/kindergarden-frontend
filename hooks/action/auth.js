@@ -1,10 +1,12 @@
 import { useState, useContext } from 'react';
+import { Router } from 'routes';
 import { PARENTS_KIDS, LOGIN, DASHBOARD, PROFILE, GROUPS } from 'config/routes';
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
+
 import AuthContext from 'contexts/auth-context';
-import { Router } from 'routes';
 import useNotifier from '../notifier';
 import useAlert from '../alert';
+import { apiUrl } from '../utils';
 
 export const useSignUp = ({ onSubmit }) => {
   const [loading, setLoading] = useState(false);
@@ -14,7 +16,7 @@ export const useSignUp = ({ onSubmit }) => {
     setLoading(true);
 
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/auth/signup/',
+      `${apiUrl}/auth/signup/`,
       {
         method: 'POST',
         body: JSON.stringify({ first_name: name, last_name: lastName, email, password }),
@@ -46,7 +48,7 @@ export const useSignUpExpert = ({ onSubmit }) => {
     setLoading(true);
 
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/auth/signup/',
+      `${apiUrl}/auth/signup/`,
       {
         method: 'POST',
         body: JSON.stringify({ first_name: name, last_name: lastName, code, email, password }),
@@ -74,11 +76,10 @@ export const useSignIn = () => {
   const [loading, setLoading] = useState(false);
   const { setError } = useNotifier();
   const { login } = useContext(AuthContext);
-
   const signIn = async ({ email, password }) => {
     setLoading(true);
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/auth/login/',
+      `${apiUrl}/auth/login/`,
       {
         method: 'POST',
         body: JSON.stringify({ email, password }),
@@ -132,7 +133,7 @@ export const useLogOut = () => {
 
   const logout = async ({ onSubmit }) => {
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/auth/logout/',
+      `${apiUrl}/auth/logout/`,
       {
         method: 'POST',
         headers: {
@@ -157,7 +158,7 @@ export const useCheckConfirmCode = () => {
 
   const check = async ( confirm_code ) => {
     fetch(
-      'http://api-ds.a.uenv.ru/api/v1/auth/confirm/',
+      `${apiUrl}/auth/confirm/`,
       {
         method: 'POST',
         body: JSON.stringify({ confirm_code }),
