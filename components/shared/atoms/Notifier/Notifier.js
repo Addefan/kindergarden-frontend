@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import useNotifier from 'hooks/notifier'
 import { Toast, ToastContainer } from 'react-bootstrap';
-import { StyledToast } from './styled';
+import { StyledToast, Wrapper } from './styled';
 
 const Notifier = () => {
   const { message, type, clearMessage } = useNotifier();
@@ -39,6 +39,18 @@ const Notifier = () => {
       document.removeEventListener('click', handleOutsideClick);
     };
   }, [show, toggleDropdown]);
+
+
+  if(type === "update") return (
+    <Wrapper>
+      <div id="liveAlertPlaceholder" className="alert alert-success alert-dismissible fade show" role="alert">
+        {showingMessage}
+        <button type="button" className="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </Wrapper>
+  )
 
   return (
     <div ref={wrapperRef}>

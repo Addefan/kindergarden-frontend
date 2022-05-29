@@ -1,11 +1,13 @@
-import React from "react";
-import * as Yup from "yup";
-import { Form } from "react-bootstrap";
-import { Formik } from "formik";
-import { StyledButton } from "components/pages/homework/components/TaskForm/styled";
+import React, { useState } from 'react';
+import * as Yup from 'yup';
+import { Form } from 'react-bootstrap';
+import { Formik } from 'formik';
+import { useUpdateParent } from 'hooks/action/parent';
 
-import { useUpdateParent } from "hooks/action/parent";
+import Loader from 'components/shared/atoms/Loader';
+import useNotifier from 'hooks/notifier';
 
+import { StyledButton } from 'components/pages/homework/components/TaskForm/styled';
 
 const validationSchema = Yup.object().shape({
   "first_name": Yup.string()
@@ -47,11 +49,23 @@ const uselessFields = ["user", "id", "child", "is_confirmed", "role"];
 
 const EditParentForm = ({ parent, role }) => {
   const [updateParent] = useUpdateParent({ role });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { setSuccessUpdated } = useNotifier();
+
+  const onSubmit = async (values) => {
+    setIsSubmitting(true);
+    await updateParent(values).then(
+      setTimeout(async () => {
+        setIsSubmitting(false);
+        setSuccessUpdated("Данные успешно именены.")
+      }, 500)
+    )
+  }
 
   return(
     <Formik
       validationSchema={validationSchema}
-      onSubmit={updateParent}
+      onSubmit={onSubmit}
       initialValues={initialValue(parent)}
     >
       {({values,
@@ -61,6 +75,7 @@ const EditParentForm = ({ parent, role }) => {
           handleBlur,
           handleSubmit }) => (
         <Form onSubmit={handleSubmit}>
+          {isSubmitting && <Loader />}
           {Object.keys(parent).map(item => (!uselessFields.includes(item)) && (
             <Form.Group className="mb-3">
               <Form.Label>{fieldsMap[item]}</Form.Label>
