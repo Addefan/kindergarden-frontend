@@ -11,7 +11,7 @@ const FeedbackFeed = ({ childId }) => {
   const options = { year: 'numeric', month: 'long', day: 'numeric' };
 
   useEffect(() => {
-    if (count > 0) setPageCount(count / 2 + (count % 2 === 0 ? 0 : 1))
+    if (count > 0) setPageCount(count / 5 + (count % 5 === 0 ? 0 : 1))
   }, [count])
 
   return(
@@ -42,7 +42,7 @@ const FeedbackFeed = ({ childId }) => {
                     </a>
                   </li>
                   {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-noninteractive-element-interactions */}
-                  {Array.from({length: pageCount}, (_, i) => i + 1).map(i => <li onClick={() => setCurrentPage(i)} className="page-item"><a className="page-link" href="#">{i}</a></li>)}
+                  {Array.from({length: pageCount}, (_, i) => i + 1).map(i => <li onClick={() => setCurrentPage(i)} className="page-item"><div className="page-link">{i}</div></li>)}
                   <li className="page-item">
                     <a className="page-link" href="#" aria-label="Next">
                       <span aria-hidden="true">&raquo;</span>

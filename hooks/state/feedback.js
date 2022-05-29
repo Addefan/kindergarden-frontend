@@ -20,7 +20,7 @@ export const useFeedbacks = ({ page, child }) => {
         const result = await axios({
           method: 'get',
           url,
-          params: { page_size: 2, page, child },
+          params: { page_size: 5, page, child },
           headers: {
             'Content-Type': 'application/json',
             'accept': 'application/json',
