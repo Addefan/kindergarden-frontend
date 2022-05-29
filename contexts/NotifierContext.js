@@ -11,6 +11,11 @@ const NotifierProvider = ({ children }) => {
     setType('success');
   }
 
+  const setSuccessUpdated = successMessage => {
+    setMessage(successMessage);
+    setType('update');
+  }
+
   const setError = errorMessage => {
     setMessage(errorMessage);
     setType('error');
@@ -27,6 +32,7 @@ const NotifierProvider = ({ children }) => {
     setError,
     setSuccess,
     clearMessage,
+    setSuccessUpdated,
     }
 
   return <NotifierContext.Provider value={context}>{children}</NotifierContext.Provider>;
