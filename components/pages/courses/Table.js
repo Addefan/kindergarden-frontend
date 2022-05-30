@@ -68,7 +68,7 @@ const Table = ({ course, month, searchChild }) => {
             <td>{index + 1}</td>
             <td className="table-name">
               <Link route={KID.name} passHref params={{ id: child.id }} target='_blank'>
-                <a rel="noreferrer" style={{ color: 'rgb(17, 85, 144)' }}>{child.first_name} {child.last_name}</a>
+                <a style={{ color: 'rgb(17, 85, 144)' }}>{child.first_name} {child.last_name}</a>
               </Link>
             </td>
             {events.map((event) => {
