@@ -6,7 +6,13 @@ import { useUpdateChild } from "hooks/action/child";
 import { StyledButton, UploadTitle } from "./styled";
 
 const initialValue = (child) => ({
-  pmpk: child?.pmpk || []
+  "first_name": child.first_name,
+  "last_name":  child.last_name,
+  "patronymic":  child.patronymic,
+  "birthdate":  child.birthdate,
+  "address_official":  child.address_official,
+  "address_real":  child.address_real,
+  "pmpk": child?.pmpk || []
 });
 
 const ScanForm = ({ child }) => {
@@ -38,11 +44,17 @@ const ScanForm = ({ child }) => {
                   Загруженные файлы
                 </UploadTitle>
                 <ul>
-                  {values?.pmpk.map((file) => (
+                  {Object.values(values?.pmpk).map((file) => 
+                   {
+                     console.log(file, 'file');
+                     return (
                     <>
-                      <li>{getFileName(file.file)} <button onClick={e => onRemoveClick(e, setFieldValue, values, file)} type="submit" className="btn btn-outline-danger btn-sm">удалить</button></li>
+                      <li>{getFileName(file.name)} <button onClick={e => onRemoveClick(e, setFieldValue, values, file)} type="submit" className="btn btn-outline-danger btn-sm">удалить</button></li>
                     </>
-                  )) }
+                  )
+                     }
+                  
+                  ) }
                 </ul>
               </>
             )}
