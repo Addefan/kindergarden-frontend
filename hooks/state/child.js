@@ -173,3 +173,42 @@ export const useAnamnesis = ({ id }) => {
   return { anamnesis: data, isLoading, isError };
 }
 
+export const useCertificate = ({ id }) => {
+  const urlCertificate = `${apiUrl}/children/${id}/birthCertificate/`;
+
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      const headers = {
+        'Content-Type': 'application/json',
+        'accept': 'application/json',
+        'Authorization': `Token ${getToken()}`,
+      }
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url: urlCertificate,
+          headers,
+        });
+
+        setData({ ...result?.data });
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlCertificate]);
+
+  return { certificate: data, isLoading, isError };
+}

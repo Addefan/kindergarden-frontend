@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import clsx from "clsx";
-import { Link } from 'routes';
+import { Router, Link } from 'routes';
 import isEmpty from 'lodash/isEmpty';
 
-import { useChildById, useAnamnesis } from "hooks/state/child";
+import { useChildById, useAnamnesis, useCertificate } from "hooks/state/child";
 import { getFullName } from "utils/getFullName";
 
 
@@ -28,6 +28,7 @@ const ChildInfoPage = ({ query }) => {
   const { id, view } = query;
   const { child, isLoading } = useChildById({ id });
   const { anamnesis } = useAnamnesis({ id });
+  const { certificate } = useCertificate({ id });
 
   const renderContent = () => {
     switch(view) {
@@ -35,10 +36,10 @@ const ChildInfoPage = ({ query }) => {
         return <ChildForm child={child} /> ;
       }
       case childTabs.CERTIFICATE : {
-        return <CertificateForm />;
+        return <CertificateForm child={child} certificate={certificate}/>;
       }
       case childTabs.ANAMNESIS : {
-        return <AnamnesisForm child={child} anamnesis={anamnesis} />;
+        return <AnamnesisForm child={child} anamnesis={anamnesis}/>;
       }
       case childTabs.SCAN: {
         return <ScanForm child={child} />;
@@ -47,6 +48,15 @@ const ChildInfoPage = ({ query }) => {
         return <></>
     }
   }
+
+  useEffect(() => {
+    Router.push({
+      pathname: CHILD_PROFILE.pattern,
+      query: {
+        view: childTabs.INFO
+      }
+    })
+  }, []);
 
   return(
     <>

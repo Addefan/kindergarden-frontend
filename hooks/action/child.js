@@ -39,7 +39,7 @@ export const useUpdateAnamnesis = ({ id }) => {
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 
-  const updateChild = async (values) => {
+  const updateAnamnesis = async (values) => {
     setLoading(true);
 
     fetch(
@@ -62,5 +62,36 @@ export const useUpdateAnamnesis = ({ id }) => {
     })
   };
 
-  return [updateChild, loading];
+  return [updateAnamnesis, loading];
+}
+
+export const useUpdateCertificate = ({ id }) => {
+  const urlChild = `${apiUrl}/children/${id}/birthCertificate/`;
+  const [loading, setLoading] = useState(false);
+  const { getToken } = useContext(AuthContext);
+
+  const updateCertificate = async (values) => {
+    setLoading(true);
+
+    fetch(
+      urlChild,
+      {
+        method: 'PUT',
+        body: JSON.stringify(values),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+          'Authorization': `Token ${getToken()}`,
+        },
+      }
+    ).then( async response => {
+      if(!response.ok) {
+        const data = await response.json();
+        console.log(data)
+      }
+      setLoading(false);
+    })
+  };
+
+  return [updateCertificate, loading];
 }

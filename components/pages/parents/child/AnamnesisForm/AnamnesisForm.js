@@ -17,13 +17,13 @@ const initialValue = (anamnesis) => ({
 });
 
 const AnamnesisForm = ({ child, anamnesis }) => {
-  const [updateChild] = useUpdateAnamnesis({ id: child.id });
+  const [updateAnamnesis] = useUpdateAnamnesis({ id: child.id });
   const { setSuccessUpdated } = useNotifier();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const onSubmit = async (values) => {
     setIsSubmitting(true);
-    await updateChild(values).then(
+    await updateAnamnesis(values).then(
       setTimeout(async () => {
         setIsSubmitting(false);
         setSuccessUpdated("Данные успешно именены.")
