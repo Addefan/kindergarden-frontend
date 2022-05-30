@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { Link } from 'routes';
 import isEmpty from 'lodash/isEmpty';
 
-import { useChildById } from "hooks/state/child";
+import { useChildById, useAnamnesis } from "hooks/state/child";
 import { getFullName } from "utils/getFullName";
 
 
@@ -27,6 +27,7 @@ const childTabs = {
 const ChildInfoPage = ({ query }) => {
   const { id, view } = query;
   const { child, isLoading } = useChildById({ id });
+  const { anamnesis } = useAnamnesis({ id });
 
   const renderContent = () => {
     switch(view) {
@@ -37,7 +38,7 @@ const ChildInfoPage = ({ query }) => {
         return <CertificateForm />;
       }
       case childTabs.ANAMNESIS : {
-        return <AnamnesisForm />;
+        return <AnamnesisForm child={child} anamnesis={anamnesis} />;
       }
       case childTabs.SCAN: {
         return <ScanForm child={child} />;

@@ -133,3 +133,43 @@ export const useChildById = ({ id }) => {
   return { child: data, isLoading, isError };
 };
 
+export const useAnamnesis = ({ id }) => {
+  const urlAnamnesis = `${apiUrl}/children/${id}/anamnesis/`;
+
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      const headers = {
+        'Content-Type': 'application/json',
+        'accept': 'application/json',
+        'Authorization': `Token ${getToken()}`,
+      }
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url: urlAnamnesis,
+          headers,
+        });
+
+        setData({ ...result?.data });
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlAnamnesis]);
+
+  return { anamnesis: data, isLoading, isError };
+}
+
