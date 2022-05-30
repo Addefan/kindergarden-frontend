@@ -51,7 +51,7 @@ const ParentsPage = () => {
                   </Link>
                 ))}
                 <h2 className="mt-3">Родители</h2>
-                <Link route={PARENTS_EDIT.name}>
+                <Link route={PARENTS_EDIT.name} params={{ parent: "мать" }}>
                   <a className="btn btn-outline-secondary">Изменить информацию о родителях</a>
                 </Link>
               </>

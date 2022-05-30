@@ -17,3 +17,22 @@ export const StyledToast = styled(Toast)`
     100% { opacity:1; }
   }
 `
+
+export const Wrapper = styled.div`
+  .alert {
+    width: 40%;
+    position: fixed;
+    top: 5rem;
+    right: 30%;
+  }
+  
+  .close {
+    background: transparent;
+    border: none;
+    top: 0;
+    right: 0;
+    position: absolute;
+    font-size: 1.3rem;
+
+  }
+`

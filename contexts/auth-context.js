@@ -1,6 +1,6 @@
 import React, { createContext, useMemo, useState } from 'react';
 import { Router } from 'routes';
-import {LOGIN} from "../config/routes";
+import { LOGIN } from "../config/routes";
 
 const AuthContext = createContext({
   token: '',
