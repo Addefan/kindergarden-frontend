@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import * as Yup from "yup";
 import { Form } from "react-bootstrap";
 import { Formik } from "formik";
 import { StyledButton } from "components/pages/homework/components/TaskForm/styled";
+import Loader from 'components/shared/atoms/Loader';
 import { useUpdateChild } from "hooks/action/child";
+import useNotifier from 'hooks/notifier';
 
 const validationSchema = Yup.object().shape({
   "first_name": Yup.string()
@@ -39,11 +41,23 @@ const uselessFields = ["first_name", "last_name", "patronymic", "address_officia
 
 const ChildForm = ({ child }) => {
   const [updateChild] = useUpdateChild({ id: child.id });
+  const { setSuccessUpdated } = useNotifier();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const onSubmit = async (values) => {
+    setIsSubmitting(true);
+    await updateChild(values).then(
+      setTimeout(async () => {
+        setIsSubmitting(false);
+        setSuccessUpdated("Данные успешно именены.")
+      }, 500)
+    )
+  }
 
   return (
     <Formik
       validationSchema={validationSchema}
-      onSubmit={updateChild}
+      onSubmit={onSubmit}
       initialValues={initialValue(child)}
     >
       {({values,
@@ -53,6 +67,7 @@ const ChildForm = ({ child }) => {
           handleBlur,
           handleSubmit }) => (
         <Form onSubmit={handleSubmit}>
+          {isSubmitting && <Loader />}
           {Object.keys(child).map(item => (uselessFields.includes(item)) && (
             <Form.Group className="mb-3">
               <Form.Label>{fieldsMap[item]}</Form.Label>
