@@ -1,5 +1,4 @@
 import React from 'react';
-import _ from 'lodash';
 import { Form } from "react-bootstrap";
 import { Formik } from "formik";
 import { useUpdatePmpk } from 'hooks/action/child';
@@ -21,7 +20,6 @@ const ScanForm = ({ child }) => {
       initialValues={initialValue(child)}
     >
       {({
-        values,
         handleBlur,
         setFieldValue,
         handleSubmit }) => (
