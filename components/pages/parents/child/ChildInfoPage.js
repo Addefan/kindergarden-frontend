@@ -53,6 +53,7 @@ const ChildInfoPage = ({ query }) => {
     Router.push({
       pathname: CHILD_PROFILE.pattern,
       query: {
+        id: child.id,
         view: childTabs.INFO
       }
     })

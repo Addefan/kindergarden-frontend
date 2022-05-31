@@ -1,7 +1,28 @@
 import { useContext, useState }  from "react";
-
+import axios from "axios";
+import FormData from "form-data";
 import AuthContext from 'contexts/auth-context';
 import { apiUrl } from '../utils';
+
+export const useUpdatePmpk = ({ id }) => {
+  const urlChild = `${apiUrl}/children/${id}/`;
+  const { getToken } = useContext(AuthContext);
+
+  const updatePmpk = async (values) => {
+    const fd = new FormData();
+    fd.append('pmpk', values.pmpk);
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'Authorization': `Token ${getToken()}`,
+    }
+
+    await axios.patch(urlChild, fd, { headers });
+  };
+
+  return [updatePmpk];
+}
 
 export const useUpdateChild = ({ id }) => {
   const urlChild = `${apiUrl}/children/${id}/`;
