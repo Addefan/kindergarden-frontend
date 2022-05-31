@@ -52,7 +52,7 @@ const KidsPage = () => {
 
             <h2>Посещаемость</h2>
             <div>
-            {Object.keys(selectedChild).length !== 0 ? (
+            {Object.keys(selectedChild).length ? (
               <>
                 <VisitCalendar
                   child={selectedChild}

@@ -37,7 +37,7 @@ const Table = ({ attenders, searchChild, marks }) => {
                 <td>{index + 1}</td>
                 <td className="table-name">
                   <Link route={KID.name} passHref params={{ id }} target='_blank'>
-                    <a rel="noreferrer" style={{ color: 'rgb(17, 85, 144)' }}>{first_name} {last_name}</a>
+                    <a style={{ color: 'rgb(17, 85, 144)' }}>{first_name} {last_name}</a>
                   </Link>
                 </td>
                 <td className="table-name">
