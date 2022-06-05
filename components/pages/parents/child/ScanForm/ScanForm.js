@@ -11,7 +11,6 @@ const initialValue = (child) => ({
 const ScanForm = ({ child }) => {
   const [updatePmpk] = useUpdatePmpk({ id: child.id });
 
-
   const getFileName = (file) => file.split('/').at(-1)
 
   return (
@@ -31,7 +30,8 @@ const ScanForm = ({ child }) => {
                 </UploadTitle>
                 <ul>
                     <>
-                      <li>{getFileName(child.pmpk)} </li>
+                      <a target="_blank" rel="noreferrer" href={child.pmpk} className="btn btn-sm btn-outline-secondary">{getFileName(child.pmpk)}</a>
+                      {/* <li>{getFileName(child.pmpk)} </li> */}
                     </>
              
                 </ul>
