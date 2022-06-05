@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import * as Yup from 'yup';
 import { Form } from "react-bootstrap";
 import { Formik } from "formik";
-import { StyledButton } from "components/pages/homework/components/TaskForm/styled";
+import { StyledButton, UploadTitle } from "components/pages/homework/components/TaskForm/styled";
 import Loader from 'components/shared/atoms/Loader';
-import { useUpdateAnamnesis } from "hooks/action/child";
+import { useUpdateAnamnesis, useUpdateAnamnesisScan} from "hooks/action/child";
 import useNotifier from 'hooks/notifier';
 
 const validationSchema = Yup.object().shape({
@@ -16,8 +16,15 @@ const initialValue = (anamnesis) => ({
   "text": anamnesis.text,
 });
 
+const childInitialValue = (child) => ({
+  "medcomission_scan": child.medcomission_scan,
+});
+
+const getFileName = (file) => file.split('/').at(-1);
+
 const AnamnesisForm = ({ child, anamnesis }) => {
   const [updateAnamnesis] = useUpdateAnamnesis({ id: child.id });
+  const [updateScan] = useUpdateAnamnesisScan({ id: child.id });
   const { setSuccessUpdated } = useNotifier();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -32,6 +39,45 @@ const AnamnesisForm = ({ child, anamnesis }) => {
   }
 
   return (
+    <>
+    <Formik
+        onSubmit={updateScan}
+        initialValues={childInitialValue(child)}
+      >
+        {({
+            setFieldValue,
+            handleBlur,
+            handleSubmit }) => (
+              <Form onSubmit={handleSubmit}>
+              {child.medcomission_scan && (
+                <>
+                  <UploadTitle>
+                    Загруженный файл
+                  </UploadTitle>
+                  <ul>
+                    <>
+                      <a target="_blank" rel="noreferrer" href={child.medcomission_scan} className="btn btn-sm btn-outline-secondary">{getFileName(child.medcomission_scan)}</a>
+                    </>
+                  </ul>
+                </>
+              )}
+  
+  
+              <UploadTitle>
+                Загрузите скан
+              </UploadTitle>
+              <Form.Control
+                name='medcomission_scan'
+                type="file"
+                onChange={(event) => setFieldValue('medcomission_scan', event.target.files[0])}
+                onBlur={handleBlur}
+              />
+              <StyledButton style={{ marginBottom: '50px' }} variant="primary" type="submit">
+                Сохранить
+              </StyledButton>
+            </Form> 
+        )}
+      </Formik>
     <Formik
       validationSchema={validationSchema}
       onSubmit={onSubmit}
@@ -66,6 +112,7 @@ const AnamnesisForm = ({ child, anamnesis }) => {
         </Form>
       )}
     </Formik>
+    </>
   );
 }
 

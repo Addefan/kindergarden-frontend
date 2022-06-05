@@ -116,3 +116,44 @@ export const useUpdateCertificate = ({ id }) => {
 
   return [updateCertificate, loading];
 }
+
+
+export const useUpdateCertificateScan = ({ id }) => {
+  const urlChild = `${apiUrl}/children/${id}/`;
+  const { getToken } = useContext(AuthContext);
+
+  const updateScan = async (values) => {
+    const fd = new FormData();
+    fd.append('birth_certificate_scan', values.birth_certificate_scan);
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'Authorization': `Token ${getToken()}`,
+    }
+
+    await axios.patch(urlChild, fd, { headers });
+  };
+
+  return [updateScan];
+}
+
+export const useUpdateAnamnesisScan = ({ id }) => {
+  const urlChild = `${apiUrl}/children/${id}/`;
+  const { getToken } = useContext(AuthContext);
+
+  const updateScan = async (values) => {
+    const fd = new FormData();
+    fd.append('medcomission_scan', values.medcomission_scan);
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'Authorization': `Token ${getToken()}`,
+    }
+
+    await axios.patch(urlChild, fd, { headers });
+  };
+
+  return [updateScan];
+}
