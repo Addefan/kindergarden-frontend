@@ -6,7 +6,7 @@ import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { LeftColumn, Title, VbmappLink } from './styled';
 import FeedbackForm from '../FeedbackForm';
-import Testings from "../Testings/Testings";
+import Testings from "../Testings";
 
 const RightUserInfo = ({ child }) => {
   const isShowVbmappButton = userHasAccess({role: window.localStorage.getItem('role')}, showVbmappButton);
