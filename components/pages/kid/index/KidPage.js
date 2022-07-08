@@ -27,7 +27,7 @@ const KidPage = ({ query }) => {
               <UserInfoCard fullName={fullName} birthdate={birthdate} />
               <Wrapper>
                 <LeftUserInfo child={child} />
-                <RightUserInfo id={id} />
+                <RightUserInfo child={child} />
               </Wrapper>
             </>
           }
