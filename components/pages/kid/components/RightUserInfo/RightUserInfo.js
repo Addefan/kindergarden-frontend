@@ -13,11 +13,14 @@ const RightUserInfo = ({ child }) => {
   const isShowVbmappButton = userHasAccess({role: window.localStorage.getItem('role')}, showVbmappButton);
   const {id} = child
   const {data, isLoading} = useTestings();
-  const listTestings = data.map((testing) =>
-      <Link key={testing.id} href={testing.url} passHref>
+  const listTestings = data.map((testing) => (
+    testing.is_active
+      ? (<Link key={testing.id} href={testing.url} passHref>
         <VbmappLink> {testing.title} </VbmappLink>
       </Link>
-    );
+      )
+      : null
+  ));
   return (
     <>
       {(isLoading) ? <Loader/> :
