@@ -6,44 +6,40 @@ import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { LeftColumn, Title, VbmappLink } from './styled';
 import FeedbackForm from '../FeedbackForm';
-import {useTestings} from "../../../../../hooks/state/testings";
-import Loader from "../../../../shared/atoms/Loader";
+import { useTestings } from '../../../../../hooks/state/testings';
+import Loader from '../../../../shared/atoms/Loader';
 
 const RightUserInfo = ({ child }) => {
-  const isShowVbmappButton = userHasAccess({role: window.localStorage.getItem('role')}, showVbmappButton);
-  const {id} = child
-  const {data, isLoading} = useTestings();
-  const listTestings = data.map((testing) => (
-    (testing.is_active)
-      ?
-      (
-        <Link key={testing.id} href={testing.url} passHref>
-          <VbmappLink> {testing.title} </VbmappLink>
-        </Link>
-      )
-      : null
-  ));
+  const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
+  const { id } = child;
+  const { data, isLoading } = useTestings();
+  const listTestings = data.map((testing) =>
+    testing.is_active ? (
+      <Link key={testing.id} href={testing.url} passHref>
+        <VbmappLink> {testing.title} </VbmappLink>
+      </Link>
+    ) : null,
+  );
   return (
     <>
-      {(isLoading) ? <Loader/> :
+      {isLoading ? (
+        <Loader />
+      ) : (
         <LeftColumn>
           <Title> Диагностика </Title>
-          {isShowVbmappButton &&
-            <Link
-              route={VBMAPP.name}
-              params={{id}}
-            >
+          {isShowVbmappButton && (
+            <Link route={VBMAPP.name} params={{ id }}>
               <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
             </Link>
-          }
+          )}
           {listTestings}
           <Title>Комментарии</Title>
-          <FeedbackFeed childId={child.id}/>
-          <FeedbackForm childId={child.id}/>
+          <FeedbackFeed childId={child.id} />
+          <FeedbackForm childId={child.id} />
         </LeftColumn>
-      }
+      )}
     </>
-  )
-}
+  );
+};
 
 export default RightUserInfo;
