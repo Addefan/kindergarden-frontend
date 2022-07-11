@@ -13,6 +13,7 @@ export const ModalWindow = styled.div`
   opacity: 0;
   pointer-events: none;
   transition: 0.5s;
+  z-index: 1;
   ${props => props.active && css`
     opacity: 1;
     pointer-events: all;
