@@ -11,6 +11,7 @@ import {
   showParentVisitingButton, 
   showCoursesButton 
 } from 'roles/rules/pages';
+import {Banner} from "../Banner/Banner";
 
 import { Person } from '@styled-icons/bootstrap';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
@@ -43,6 +44,7 @@ export const Header = () => {
   const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem("accessToken") : '';
 
   return (
+    <>
     <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
       <HeaderContainer className="container-fluid">
       <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
@@ -104,6 +106,16 @@ export const Header = () => {
         </div>
       </HeaderContainer>
     </StyledNavbar>
+    {isShowCoursesButton &&
+      <StyledNavbar className='container-fluid'>
+        <Banner className='alert alert-primary h5' role='alert' >
+          Просим вас пройти
+          <a href='#' className='alert-link'> тестирование</a>
+          !
+        </Banner>
+      </StyledNavbar>
+    }
+    </>
   )
 };
 
