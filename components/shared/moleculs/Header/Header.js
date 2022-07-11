@@ -3,13 +3,13 @@ import { Link } from 'routes';
 import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
-import { 
-  showGroupsButton, 
-  showAdministrationButton, 
-  showAnalyticsButton, 
-  showKidsPage, 
-  showParentVisitingButton, 
-  showCoursesButton 
+import {
+  showGroupsButton,
+  showAdministrationButton,
+  showAnalyticsButton,
+  showKidsPage,
+  showParentVisitingButton,
+  showCoursesButton
 } from 'roles/rules/pages';
 import {Banner} from "../Banner/Banner";
 
@@ -32,7 +32,7 @@ export const Header = () => {
   const { profile, isLoading } = useProfile();
 
   // TODO move outside
-  const user = profile && !isLoading ? 
+  const user = profile && !isLoading ?
   `${profile?.last_name 
     && profile?.last_name[0].toUpperCase() + profile?.last_name.slice(1)}
     ${profile?.first_name 
@@ -97,7 +97,7 @@ export const Header = () => {
                 <li className="nav-item">
                   <Link passHref route={redirectUrl}>
                     <a className="nav-link d-flex align-items-center" rel="noreferrer">
-                      <Person width={20} height={20} style={{ marginRight: '10px'}} /> 
+                      <Person width={20} height={20} style={{ marginRight: '10px'}} />
                         {user}
                     </a>
                   </Link>
@@ -107,10 +107,10 @@ export const Header = () => {
       </HeaderContainer>
     </StyledNavbar>
     {isShowCoursesButton &&
-      <StyledNavbar className='container-fluid'>
-        <Banner className='alert alert-primary h5' role='alert' >
-          Просим вас пройти
-          <a href='#' className='alert-link'> тестирование</a>
+      <StyledNavbar >
+        <Banner className='alert alert-primary h6' role='alert' >
+          Просим вас пройти&nbsp;
+          <u><a href='#' className='alert-link'>тестирование</a></u>
           !
         </Banner>
       </StyledNavbar>

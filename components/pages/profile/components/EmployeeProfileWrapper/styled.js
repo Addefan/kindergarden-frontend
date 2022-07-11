@@ -4,7 +4,7 @@ export const EditButton = styled.button(
   ({ theme: { colors } }) => css`
     position: absolute;
     right: 12rem;
-    top: 5rem;
+    top: 7.5rem;
     background: transparent;
     border: 2px solid ${colors.darkBlue};
     color: ${colors.darkBlue};

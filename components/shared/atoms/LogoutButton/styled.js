@@ -8,7 +8,7 @@ export const Logout = styled.button(
     border-radius: 5px;
     position: absolute;
     padding: 0.5rem 1rem;
-    top: 5rem;
+    top: 7.5rem;
     right: 5rem;
     
     &:hover {
