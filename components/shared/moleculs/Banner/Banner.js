@@ -1,8 +1,19 @@
-import styled from 'styled-components'
+import styled from 'styled-components';
+import Alert from 'react-bootstrap/Alert';
+import Carousel from 'react-bootstrap/Carousel';
 
-export const Banner = styled.div`
-  width: 100vw;
-  padding: 0.7vw;
+export const BannerCarousel = styled(Carousel)`
+  .carousel-control-prev,
+  .carousel-control-next {
+    display: none;
+  }
+
+  .carousel-indicators {
+    display: none;
+  }
+`;
+export const Banner = styled(Alert)`
   text-align: center;
-  font-weight: bold;
+  padding: 2px;
+  font-size: large;
 `;
