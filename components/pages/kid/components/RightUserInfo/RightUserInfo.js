@@ -15,9 +15,12 @@ const RightUserInfo = ({ child }) => {
   const { data, isLoading } = useTestings();
   const listTestings = data.map((testing) =>
     testing.is_active ? (
-      <Link key={testing.id} href={testing.url} passHref>
-        <VbmappLink> {testing.title} </VbmappLink>
-      </Link>
+      <VbmappLink>
+        {' '}
+        <a href={testing.url} target="_blank" rel="noreferrer noopener">
+          {testing.title}
+        </a>{' '}
+      </VbmappLink>
     ) : null,
   );
   return (
