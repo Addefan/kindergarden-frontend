@@ -33,7 +33,6 @@ const KidPage = ({ query }) => {
               </Wrapper>
             </>
           }
-
         </MainContent>
       </MainWrapper>
     </>

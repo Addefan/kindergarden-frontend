@@ -12,9 +12,8 @@ const ConfirmPage = ({ query }) => {
 
   useEffect(() => {
     if(code) check(code);
-  }, [code]);
+  }, [code, check]);
 
-  console.log(code);
   return (
     <NotifierProvider>
       <Loader />

@@ -14,7 +14,7 @@ const levelButtons = [
 const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, isStarting }) => {
   useEffect(() => {
     if (isStarting) setCurrentDate(null)
-  }, [isStarting]);
+  }, [isStarting, setCurrentDate]);
 
   const renderTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props}>

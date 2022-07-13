@@ -35,7 +35,7 @@ const SignInForm = () => {
     if (router && router.query && router.query.confirm) {
       setSuccess('Ваша почта успешно подтверждена!');
     }
-  }, []);
+  }, [router, setSuccess]);
 
   return (
     <FormWrapper isSubmitting={loading} className="roles">
