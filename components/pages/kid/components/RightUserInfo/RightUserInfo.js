@@ -9,7 +9,7 @@ import FeedbackForm from '../FeedbackForm';
 import { useTestings } from '../../../../../hooks/state/testings';
 import Loader from '../../../../shared/atoms/Loader';
 
-const RightUserInfo = ({ child }) => {
+const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
   const { id } = child;
   const { data, isLoading } = useTestings();
@@ -17,7 +17,7 @@ const RightUserInfo = ({ child }) => {
     testing.is_active ? (
       <VbmappLink>
         {' '}
-        <a href={testing.url} target="_blank" rel="noreferrer noopener">
+        <a href={`${testing.url}?question_child_id=${id}&question_user_id=${userId}`} target="_blank" rel="noreferrer noopener">
           {testing.title}
         </a>{' '}
       </VbmappLink>
@@ -37,8 +37,8 @@ const RightUserInfo = ({ child }) => {
           )}
           {listTestings}
           <Title>Комментарии</Title>
-          <FeedbackFeed childId={child.id} />
-          <FeedbackForm childId={child.id} />
+          <FeedbackFeed childId={id} />
+          <FeedbackForm childId={id} />
         </LeftColumn>
       )}
     </>
