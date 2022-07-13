@@ -6,28 +6,43 @@ import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { LeftColumn, Title, VbmappLink } from './styled';
 import FeedbackForm from '../FeedbackForm';
+import { useTestings } from '../../../../../hooks/state/testings';
+import Loader from '../../../../shared/atoms/Loader';
 
-const RightUserInfo = ({ id }) => {
-  const isShowVbmappButton = userHasAccess({role: window.localStorage.getItem('role')}, showVbmappButton);
-
+const RightUserInfo = ({ child, userId }) => {
+  const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
+  const { id } = child;
+  const { data, isLoading } = useTestings();
+  const listTestings = data.map((testing) =>
+    testing.is_active ? (
+      <VbmappLink>
+        {' '}
+        <a href={`${testing.url}?question_child_id=${id}&question_user_id=${userId}`} target="_blank" rel="noreferrer noopener">
+          {testing.title}
+        </a>{' '}
+      </VbmappLink>
+    ) : null,
+  );
   return (
     <>
-      <LeftColumn>
-        <Title> Диагностика </Title>
-        {isShowVbmappButton &&
-          <Link
-            route={VBMAPP.name}
-            params={{ id }}
-          >
-            <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
-          </Link>
-        }
-        <Title>Комментарии</Title>
-        <FeedbackFeed childId={id} />
-        <FeedbackForm childId={id} />
-      </LeftColumn>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <LeftColumn>
+          <Title> Диагностика </Title>
+          {isShowVbmappButton && (
+            <Link route={VBMAPP.name} params={{ id }}>
+              <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
+            </Link>
+          )}
+          {listTestings}
+          <Title>Комментарии</Title>
+          <FeedbackFeed childId={id} />
+          <FeedbackForm childId={id} />
+        </LeftColumn>
+      )}
     </>
-  )
-}
+  );
+};
 
 export default RightUserInfo;
