@@ -77,7 +77,7 @@ const GroupsPage = ({ query }) => {
 
   useEffect(() => {
     setSelectedGroup(groups.find((group) => group.id === +defaultGroup));
-  }, [groups])
+  }, [defaultGroup, groups])
 
   if (isLoading || typeof groups === 'undefined') return <Loader />;
 
