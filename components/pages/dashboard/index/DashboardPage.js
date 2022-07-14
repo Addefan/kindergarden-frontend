@@ -12,7 +12,7 @@ import MainContent from '../components/MainContent';
 
 const DashboardPage = () => {
   const { data: groups, isLoading } = useGroups();
-  const { data, isLoading: loading, allData } = useDashboardData();
+  const { data, isLoading: loading } = useDashboardData();
 
   return (
     <>
@@ -21,7 +21,7 @@ const DashboardPage = () => {
         {(isLoading || loading) ? <Loader /> :
           <>
             <KidsColumn groups={groups || []} />
-            <MainContent allData={allData} data={data} />
+            <MainContent data={data} groups={groups} />
           </>
         }
       </MainWrapper>
