@@ -22,7 +22,6 @@ export const StyledLi = styled(ListGroup.Item)(
   ({ theme: { colors } }) => css`
     cursor: pointer;
     color: ${colors.darkBlue};
-    margin-top: 0.1rem;
     font-size: 1.1rem;
     
     &:hover {

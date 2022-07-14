@@ -6,7 +6,7 @@ const KidsGroupList = ({ groups }) => (
     <StyledHeader>Группы</StyledHeader>
     <StyledListGroup variant="flush">
       {groups?.map( ({ name }) => (
-        <StyledLi>{name}</StyledLi>
+        <StyledLi key={name}>{name}</StyledLi>
       ))}
     </StyledListGroup>
   </StyledCard>

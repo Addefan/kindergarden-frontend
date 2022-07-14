@@ -36,7 +36,7 @@ export const KidsCount = ({ groups }) => {
   return (
     <Wrapper>
       {data.map(({ count, name, icon }) => (
-        <KidsWrapper>
+        <KidsWrapper key={name}>
           {icon}
           <KidsNumber> {count} </KidsNumber>
           <KidsTitle> {name} </KidsTitle>

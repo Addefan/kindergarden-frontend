@@ -89,5 +89,8 @@ export const Title = styled.h3`
 
 export const FlexDiv = styled.div`
   display: flex;
-  column-gap: 1rem;
-`
+  column-gap: 10rem;
+  row-gap: 4rem;
+  flex-wrap: wrap;
+  justify-content: ${({ justifyContent }) => (justifyContent || 'flex-start')};
+`;
