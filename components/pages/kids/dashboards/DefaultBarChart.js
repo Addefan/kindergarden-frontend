@@ -2,8 +2,7 @@ import React from 'react';
 import { Bar } from 'react-chartjs-2';
 import { BarChartWrapper, Title } from './styled';
 
-const DefaultBarChart = ({ title, labels, datasets }) => {
-  return (
+const DefaultBarChart = ({ title, labels, datasets }) => (
     <div>
       <Title>{title}</Title>
       <BarChartWrapper>
@@ -26,6 +25,5 @@ const DefaultBarChart = ({ title, labels, datasets }) => {
       </BarChartWrapper>
     </div>
   )
-}
 
 export default DefaultBarChart;
