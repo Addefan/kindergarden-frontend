@@ -8,10 +8,8 @@ import Loader from 'components/shared/atoms/Loader';
 
 const ParentProfileWrapper = () => {
   const userId = localStorage.getItem("user_id");
-  const { parents, isLoading } = useParent({ id: userId });
+  const { isLoading } = useParent({ id: userId });
   const { profile, isLoading: loadingMe } = useProfile();
-  const [currentParent] = parents;
-  console.log(currentParent)
 
   const fullName = profile?.patronymic ? `${profile?.last_name  } ${profile?.first_name  } ${profile?.patronymic}` : `${profile?.first_name  } ${profile?.last_name}`;
 
