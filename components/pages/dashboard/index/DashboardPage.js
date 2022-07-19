@@ -18,15 +18,17 @@ const DashboardPage = () => {
     <>
       <Header />
       <MainWrapper>
-        {(isLoading || loading) ? <Loader /> :
+        {isLoading || loading ? (
+          <Loader />
+        ) : (
           <>
-            <KidsColumn groups={groups || []} />
+            {/* <KidsColumn groups={groups || []} /> */}
             <MainContent data={data} groups={groups} />
           </>
-        }
+        )}
       </MainWrapper>
     </>
-  )
+  );
 };
 
 export default withAuthSecurity(DashboardPage);
