@@ -5,9 +5,6 @@ import VisitingBarChart from 'components/pages/kids/dashboards/VisitingBarChart'
 
 import PersonnelComposition from '../PersonnelComposition';
 import { ChartsWrapper, TopData, DataWrapper, FullWidth } from './styled';
-import BudgetCard from '../BudgetCard/BudgetCard';
-import Appeal from '../Appeal';
-import KitchenButton from '../KitchenButton';
 import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
 import GroupsPieChart from '../../../kids/dashboards/GroupsPieChart';
 
