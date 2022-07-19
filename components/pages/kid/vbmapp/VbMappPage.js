@@ -69,7 +69,7 @@ const VbMapp = ({ query }) => {
       setDataWithColors(newData);
 
     }
-  }, [vbmappData]);
+  }, [vbmappData, vbmapps]);
 
   const onSubmitAnswer = () => {
     saveVbmappData({data, vbmapp: currentVbMapp?.id});
