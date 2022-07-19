@@ -48,7 +48,7 @@ const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, i
             }}/>
           </OverlayTrigger>
           }
-          <select disabled={isStarting} className="form-select" id="group" onChange={(item) => {item.target.value === "Выберите дату" ? setCurrentDate(null) : setCurrentDate(item.target.value)}}>
+          <select disabled={isStarting} className="form-select" id="group" onChange={item => item.target.value === "Выберите дату" ? setCurrentDate(null) : setCurrentDate(item.target.value)}>
             <option value={undefined}>Выберите дату</option>
             {Object.values(vbmapps).map(({test_date, id}) => {
               const date = moment(new Date(test_date)).format("DD.MM.YYYY");
