@@ -3,6 +3,7 @@ import moment from 'moment';
 import { Link } from 'routes';
 import { KID, SHOW_HOMEWORK } from 'config/routes';
 import { useGroupVisits } from 'hooks/state/groups';
+import Loader from 'components/shared/atoms/Loader';
 import { Cell } from './Cell';
 import { LinkTh } from "./styled";
 
@@ -25,7 +26,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const { data: visits, isLoading } = useGroupVisits(data.id, date.getFullYear(), date.getMonth() + 1);
   const { groupVisits, holidays } = visits;
 
-  if (isLoading || typeof groupVisits === 'undefined' || typeof holidays === 'undefined') return null;
+  if (isLoading || typeof groupVisits === 'undefined' || typeof holidays === 'undefined') return <Loader />;
 
   const checkIsHolidayDate = (d) => {
     const res = holidays.find((holiday) => holiday.date === d);
@@ -78,7 +79,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
               const isExist = cellDate < graduated_at && cellDate > created_at;
 
               return (
-                <Cell childId={child.id} groupId={data.id} date={cellDate} status={cellStatus} isExist={isExist} isHoliday={isHoliday} /> 
+                <Cell childId={child.id} groupId={data.id} date={cellDate} status={cellStatus} isExist={isExist} isHoliday={isHoliday} />
               )
             })}
             <td>27</td>
