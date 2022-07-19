@@ -7,7 +7,6 @@ import { useGroups } from 'hooks/state/groups';
 import Loader from 'components/shared/atoms/Loader';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import Header from 'components/shared/moleculs/Header';
-import KidsColumn from '../components/KidsColumn';
 import MainContent from '../components/MainContent';
 
 const DashboardPage = () => {
