@@ -4,7 +4,7 @@ import { FlexDiv } from 'components/pages/kids/dashboards/styled';
 import VisitingBarChart from 'components/pages/kids/dashboards/VisitingBarChart';
 
 import PersonnelComposition from '../PersonnelComposition';
-import { ChartsWrapper, TopData, DataWrapper } from './styled';
+import { ChartsWrapper, TopData, DataWrapper, FullWidth } from './styled';
 import BudgetCard from '../BudgetCard/BudgetCard';
 import Appeal from '../Appeal';
 import KitchenButton from '../KitchenButton';
@@ -12,7 +12,7 @@ import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposit
 import GroupsPieChart from '../../../kids/dashboards/GroupsPieChart';
 
 const MainContent = ({ data, groups }) => (
-  <div>
+  <FullWidth>
     <TopData>
       <PersonnelComposition />
       <DataWrapper>
@@ -37,26 +37,26 @@ const MainContent = ({ data, groups }) => (
         <GroupsPieChart groups={groups} />
       </FlexDiv>
     </ChartsWrapper>
-    <div>
-      <BudgetCard title="Внебюджет" sum="130 000 руб." />
-      <BudgetCard title="Благотворительность" sum="190 000 руб." />
-      <Appeal
-        title="Справки и заявления"
-        countLeft={25}
-        subtitleLeft="обращений"
-        countRight={21}
-        subtitleRight="выдано"
-      />
-      <Appeal
-        title="Обращения родителей"
-        countLeft={13}
-        subtitleLeft="поступило"
-        countRight={11}
-        subtitleRight="обработано"
-      />
-      <KitchenButton />
-    </div>
-  </div>
+    {/* <div> */}
+    {/*  <BudgetCard title="Внебюджет" sum="130 000 руб." /> */}
+    {/*  <BudgetCard title="Благотворительность" sum="190 000 руб." /> */}
+    {/*  <Appeal */}
+    {/*    title="Справки и заявления" */}
+    {/*    countLeft={25} */}
+    {/*    subtitleLeft="обращений" */}
+    {/*    countRight={21} */}
+    {/*    subtitleRight="выдано" */}
+    {/*  /> */}
+    {/*  <Appeal */}
+    {/*    title="Обращения родителей" */}
+    {/*    countLeft={13} */}
+    {/*    subtitleLeft="поступило" */}
+    {/*    countRight={11} */}
+    {/*    subtitleRight="обработано" */}
+    {/*  /> */}
+    {/*  <KitchenButton /> */}
+    {/* </div> */}
+  </FullWidth>
 );
 
 export default MainContent;
