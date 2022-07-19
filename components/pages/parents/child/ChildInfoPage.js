@@ -57,7 +57,7 @@ const ChildInfoPage = ({ query }) => {
         view: childTabs.INFO
       }
     })
-  }, []);
+  }, [child.id]);
 
   return(
     <>
