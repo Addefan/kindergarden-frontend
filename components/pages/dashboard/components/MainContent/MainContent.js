@@ -3,30 +3,31 @@ import React from 'react';
 import { FlexDiv } from 'components/pages/kids/dashboards/styled';
 import VisitingBarChart from 'components/pages/kids/dashboards/VisitingBarChart';
 
-import PersonnelComposition from '../PersonnelComposition';
-import { ChartsWrapper, TopData, DataWrapper, FullWidth } from './styled';
-import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
+// import PersonnelComposition from '../PersonnelComposition';
+// import { ChartsWrapper, TopData, DataWrapper, FullWidth } from './styled';
+// import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
+import { ChartsWrapper,  FullWidth } from './styled';
 import GroupsPieChart from '../../../kids/dashboards/GroupsPieChart';
 
 const MainContent = ({ data, groups }) => (
   <FullWidth>
-    <TopData>
-      <PersonnelComposition />
-      <DataWrapper>
-        <PersonnelWrapper>
-          <ItemWrapper>
-            <Count> 7 </Count>
-            <Name> Анкеты,опросы </Name>
-          </ItemWrapper>
-        </PersonnelWrapper>
-        <PersonnelWrapper>
-          <ItemWrapper>
-            <Count> 19 </Count>
-            <Name> Заявки на поступление </Name>
-          </ItemWrapper>
-        </PersonnelWrapper>
-      </DataWrapper>
-    </TopData>
+    {/* <TopData> */}
+    {/*  <PersonnelComposition /> */}
+    {/*  <DataWrapper> */}
+    {/*    <PersonnelWrapper> */}
+    {/*      <ItemWrapper> */}
+    {/*        <Count> 7 </Count> */}
+    {/*        <Name> Анкеты,опросы </Name> */}
+    {/*      </ItemWrapper> */}
+    {/*    </PersonnelWrapper> */}
+    {/*    <PersonnelWrapper> */}
+    {/*      <ItemWrapper> */}
+    {/*        <Count> 19 </Count> */}
+    {/*        <Name> Заявки на поступление </Name> */}
+    {/*      </ItemWrapper> */}
+    {/*    </PersonnelWrapper> */}
+    {/*  </DataWrapper> */}
+    {/* </TopData> */}
     <ChartsWrapper>
       <FlexDiv>
         <VisitingBarChart title="Посещения" data={data.visits} />
