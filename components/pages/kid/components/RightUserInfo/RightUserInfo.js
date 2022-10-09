@@ -15,8 +15,6 @@ const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
   const { id, testings } = child;
   const { data, isLoading } = useTestings();
-  console.log(data);
-  console.log(child);
 
   const [modalActive, setModalActive] = useState(false);
   const [modalContent, setModalContent] = useState('');
@@ -70,6 +68,7 @@ const RightUserInfo = ({ child, userId }) => {
             </Link>
           )}
           {listTestings}
+          {listPortraitTestings}
           <Title> Пройденные тесты </Title>
           {listPassedTestings}
           <Title>Комментарии</Title>
