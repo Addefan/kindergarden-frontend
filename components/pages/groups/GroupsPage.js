@@ -34,7 +34,7 @@ const GroupsPage = ({ query }) => {
 
   if (selectedGroup) {
     const { created_at, graduated_at, specialists } = selectedGroup;
-    
+
     range = dateRange(created_at, graduated_at);
 
     specStr = specialists.map((spec) => {
@@ -50,10 +50,11 @@ const GroupsPage = ({ query }) => {
     const newGroup = groups.find((group) => group.id === id);
 
     Router.pushRoute(GROUPS.name, { group: id });
-   
+
     const { created_at, graduated_at } = newGroup;
     range = dateRange(created_at, graduated_at);
     const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
+
     if (!range.includes(selectedStr)) {
       setSelectedMonth(created_at);
     } else if (range.includes(currentDateStr)) {
@@ -77,7 +78,7 @@ const GroupsPage = ({ query }) => {
 
   useEffect(() => {
     setSelectedGroup(groups.find((group) => group.id === +defaultGroup));
-  }, [groups])
+  }, [defaultGroup, groups])
 
   if (isLoading || typeof groups === 'undefined') return <Loader />;
 
@@ -90,7 +91,7 @@ const GroupsPage = ({ query }) => {
             <div className="input-group me-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
               <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
-                <option value="">Не выбрано</option>
+                <option value="" hidden>Не выбрано</option>
                 {groups.map((group) => (
                   <option value={group.id}>{group.name}</option>
                 ))}
@@ -111,14 +112,14 @@ const GroupsPage = ({ query }) => {
               </select>
             </div>
             <div className="input-group">
-              <button 
-                id="print-button" 
-                type="button" 
-                className="btn btn-outline-secondary btn-print" 
-                onClick={handlePrint} 
+              <button
+                id="print-button"
+                type="button"
+                className="btn btn-outline-secondary btn-print"
+                onClick={handlePrint}
                 disabled={!selectedGroup}
               >
-                <PrinterFill className="me-2" width={16} height={16} /> 
+                <PrinterFill className="me-2" width={16} height={16} />
                 Печать
               </button>
             </div>
@@ -127,7 +128,7 @@ const GroupsPage = ({ query }) => {
           {selectedGroup && (
             <>
             <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
-         
+
             <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
             {specStr && (
               <p>

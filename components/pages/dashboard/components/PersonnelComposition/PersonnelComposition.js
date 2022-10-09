@@ -28,13 +28,13 @@ const PersonnelComposition = () => (
     <PersonnelWrapper>
       {personnel.map(({ count, name, link}) => (
         link ?
-          <Link passHref route={link.pattern}>
+          <Link key={name} passHref route={link.pattern}>
             <ItemWrapper isLink={!!link}>
               <Count> {count} </Count>
               <Name> {name} </Name>
             </ItemWrapper>
           </Link> :
-            <ItemWrapper isLink={!!link}>
+            <ItemWrapper key={name} isLink={!!link}>
               <Count> {count} </Count>
               <Name> {name} </Name>
             </ItemWrapper>

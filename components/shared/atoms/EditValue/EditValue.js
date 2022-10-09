@@ -16,7 +16,7 @@ const EditValue = ({ initialValue, isEdit, isTextArea, setState, state, valueKey
         await action({...state, [valueKey]: currentValue})
       }
     }
-  }, [isEdit]);
+  }, [action, currentValue, initialValue, isEdit, setState, state, valueKey]);
 
   return(
     isEdit ? isTextArea ? <StyledTextarea defaultValue={currentValue} onChange={handleChange} /> : <StyledInput defaultValue={currentValue} onChange={handleChange} /> : <>{currentValue}</>

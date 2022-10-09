@@ -1,5 +1,4 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useProfile } from 'hooks/state/profile';
 
 import withAuthSecurity from 'hocs/withAuthSecurity';
@@ -10,9 +9,13 @@ import Loader from 'components/shared/atoms/Loader';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled'; // TODO move to shared
+import axios from "axios";
 import VisitCalendar from './VisitCalendar';
 import { Title } from './styled';
-
+import {apiUrl} from "../../../../hooks/utils";
+import AuthContext from "../../../../contexts/auth-context";
+import Modal from "../../kid/components/Modal";
+import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 const KidsPage = () => {
 
@@ -22,12 +25,45 @@ const KidsPage = () => {
 
   const [selectedChild, setSelectedChild] = useState({});
 
-  const handleChangeChild = (event) => {
+  const { getToken } = useContext(AuthContext);
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'accept': 'application/json',
+    'Authorization': `Token ${getToken()}`,
+  }
+
+  const [childTestings, setChildTestings] = useState([]);
+  const [modalActive, setModalActive] = useState(false)
+  const [modalContent, setModalContent] = useState('');
+
+  const handleChangeChild = async (event) => {
     const findChild = child_set.find((childEl) => childEl.id === +event.target.value);
     if (findChild) {
       setSelectedChild(findChild);
+      const result = await axios({
+        method: 'get',
+        url: `${apiUrl}/children/${ findChild.id }/tests/`,
+        headers,
+      });
+      setChildTestings(result?.data)
     }
   }
+
+  const listTestings = childTestings?.map((testing) =>
+    testing?.is_active ? (
+      <div>
+         <VbmappLink onClick={() => {
+           setModalActive(true)
+           setModalContent(testing)
+         }}
+         > {testing.title} </VbmappLink>
+         <>
+           <Modal active={modalActive} setActive={setModalActive} content={modalContent}/>
+         </>
+       </div>
+  ) : null,
+  );
 
   if (isLoading || typeof child_set === 'undefined') return <Loader />;
 
@@ -39,6 +75,7 @@ const KidsPage = () => {
           <div className="container">
             <div className="btn-toolbar mb-3 mt-2">
                 <div className="input-group me-2" role="group" aria-label="First group">
+                  {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                     <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
                     <select className="form-select" id="child" onChange={handleChangeChild}>
                       <option value={undefined} selected={!selectedChild}>Не выбрано</option>
@@ -47,7 +84,7 @@ const KidsPage = () => {
                       ))}
                     </select>
                 </div>
-                    
+
             </div>
 
             <h2>Посещаемость</h2>
@@ -65,6 +102,13 @@ const KidsPage = () => {
               <h1>Ребенок не выбран</h1>
             )}
             </div>
+            {childTestings.length > 0 ?
+              <div>
+                <h2>Тестирования</h2>
+                {listTestings}
+              </div> :
+              null
+            }
           </div>
         </MainContent>
       </MainWrapper>

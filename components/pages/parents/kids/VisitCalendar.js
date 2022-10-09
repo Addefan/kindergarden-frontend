@@ -65,9 +65,6 @@ const VisitCalendar = ({ child, group }) => {
         })
       });
     }
-
-    console.log(courses);
-
     return [...groups, ...courses];
   }
 

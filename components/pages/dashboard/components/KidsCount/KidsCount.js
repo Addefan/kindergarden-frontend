@@ -4,8 +4,6 @@ import { KidsTitle, KidsWrapper, KidsNumber, Wrapper, KidsIcon, PillIcon, Playin
 export const KidsCount = ({ groups }) => {
   let allChildren = [];
 
-  console.log(groups)
-
   groups?.forEach(({ child_set }) => {
     allChildren = [...allChildren, ...child_set]
   });
@@ -36,7 +34,7 @@ export const KidsCount = ({ groups }) => {
   return (
     <Wrapper>
       {data.map(({ count, name, icon }) => (
-        <KidsWrapper>
+        <KidsWrapper key={name}>
           {icon}
           <KidsNumber> {count} </KidsNumber>
           <KidsTitle> {name} </KidsTitle>

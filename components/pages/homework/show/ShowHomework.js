@@ -37,7 +37,7 @@ const ShowHomework = ({ query }) => {
 
   useEffect(() => {
     setSelectedGroup(groups.find((item) => item.id === +group));
-  }, [groups]);
+  }, [group, groups]);
 
   return (
     <>
