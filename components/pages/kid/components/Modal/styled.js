@@ -21,13 +21,6 @@ export const ModalWindow = styled.div`
 `
 
 export const ModalContent = styled.div`
-  padding: 20px;
-  border-radius: 12px;
-  background-color: white;
-  transform: scale(0.5);
-  transition: 0.4s all;
-  width: 50vw;
-  ${props => props.active && css`
-    transform: scale(1);
-  `}
+  white-space: pre-wrap;
+
 `
