@@ -17,8 +17,7 @@ const RightUserInfo = ({ child, userId }) => {
   const { id, testings } = child;
   const { data, isLoading } = useTestings();
   const [show, setShow] = useState(false);
-  console.log(data);
-  console.log(child);
+
 
   // const [modalActive, setModalActive] = useState(false);
   const [modalContent, setModalContent] = useState('');
@@ -107,6 +106,7 @@ const RightUserInfo = ({ child, userId }) => {
             </Link>
           )}
           {listTestings}
+          {listPortraitTestings}
           <Title> Пройденные тесты </Title>
           {listPassedTestings}
           <Title>Комментарии</Title>

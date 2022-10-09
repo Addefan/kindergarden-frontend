@@ -16,6 +16,7 @@ import { Person } from '@styled-icons/bootstrap';
 import { useTestings } from '../../../../hooks/state/testings';
 import { HeaderContainer, StyledNavbar, Title } from './styled';
 import { Banner, BannerCarousel } from '../Banner/Banner';
+import {apiHost} from "../../../../hooks/utils";
 
 export const Header = () => {
   const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : '';
@@ -104,7 +105,7 @@ export const Header = () => {
               )}
               {isShowAdministrationButton && (
                 <li className="nav-item">
-                  <form method="post" action="http://api-ds.a.uenv.ru/admin/autologin/">
+                  <form method="post" action={`${apiHost}/admin/autologin/`}>
                     <input type="hidden" name="token" value={accessToken} />
                     <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
                       Управление
