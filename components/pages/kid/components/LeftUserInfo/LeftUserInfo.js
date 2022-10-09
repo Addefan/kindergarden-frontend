@@ -1,30 +1,11 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {LeftColumn, Title} from './styled';
 import VisitGardenChart from '../dashboard/VisitGardenChart';
 import Application from './application';
 import Parent from './parent';
-import Modal from '../Modal'
-import {VbmappLink} from "../RightUserInfo/styled";
 
 const LeftUserInfo = ({child}) => {
-  const {application, attended, notAttended, individualAttended, individualNotAttended, parent, testings} = child;
-  const [modalActive, setModalActive] = useState(false);
-  const [modalContent, setModalContent] = useState('');
-  const listTestings = testings.map((testing) =>
-    testing?.is_active ? (
-      <div>
-        <VbmappLink onClick={() => {
-          setModalActive(true)
-          setModalContent(testing)
-        }
-        }
-        > {testing.title} </VbmappLink>
-        <>
-          <Modal active={modalActive} setActive={setModalActive} content={modalContent}/>
-        </>
-      </div>
-    ) : null,
-  );
+  const {application, attended, notAttended, individualAttended, individualNotAttended, parent} = child;
 
   return (
     <>
@@ -57,8 +38,6 @@ const LeftUserInfo = ({child}) => {
           />
         )}
 
-        <Title> Пройденные тесты </Title>
-        {listTestings}
       </LeftColumn>
     </>
   )
