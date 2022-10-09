@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { VBMAPP } from 'config/routes';
 import { Link } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
@@ -9,11 +9,31 @@ import FeedbackForm from '../FeedbackForm';
 import { useTestings } from '../../../../../hooks/state/testings';
 import { usePortrait } from '../../../../../hooks/state/portrait_tests';
 import Loader from '../../../../shared/atoms/Loader';
+import Modal from "../Modal";
 
 const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
-  const { id } = child;
+  const { id, testings } = child;
   const { data, isLoading } = useTestings();
+
+  const [modalActive, setModalActive] = useState(false);
+  const [modalContent, setModalContent] = useState('');
+  const listPassedTestings = testings.map((testing) =>
+    testing?.is_active ? (
+      <div>
+        <VbmappLink onClick={() => {
+          setModalActive(true)
+          setModalContent(testing)
+        }
+        }
+        > {testing.title} </VbmappLink>
+        <>
+          <Modal active={modalActive} setActive={setModalActive} content={modalContent}/>
+        </>
+      </div>
+    ) : null,
+  );
+
   const listTestings = data.map((testing) =>
     testing.is_active ? (
       <VbmappLink>
@@ -49,6 +69,8 @@ const RightUserInfo = ({ child, userId }) => {
           )}
           {listTestings}
           {listPortraitTestings}
+          <Title> Пройденные тесты </Title>
+          {listPassedTestings}
           <Title>Комментарии</Title>
           <FeedbackFeed childId={id} />
           <FeedbackForm childId={id} />
