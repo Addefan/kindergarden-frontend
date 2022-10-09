@@ -7,6 +7,7 @@ import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { LeftColumn, Title, VbmappLink } from './styled';
 import FeedbackForm from '../FeedbackForm';
 import { useTestings } from '../../../../../hooks/state/testings';
+import { usePortrait } from '../../../../../hooks/state/portrait_tests';
 import Loader from '../../../../shared/atoms/Loader';
 import Modal from "../Modal";
 
@@ -36,6 +37,17 @@ const RightUserInfo = ({ child, userId }) => {
   );
 
   const listTestings = data.map((testing) =>
+    testing.is_active ? (
+      <VbmappLink>
+        {' '}
+        <a href={`${testing.url}?question_child_id=${id}&question_user_id=${userId}`} target="_blank" rel="noreferrer noopener">
+          {testing.title}
+        </a>{' '}
+      </VbmappLink>
+    ) : null,
+  );
+  const { portrait } = usePortrait();
+  const listPortraitTestings = portrait.map((testing) =>
     testing.is_active ? (
       <VbmappLink>
         {' '}
