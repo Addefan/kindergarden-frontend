@@ -4,7 +4,7 @@ import AuthContext from 'contexts/auth-context';
 import { apiUrl } from "../utils";
 
 export const useTestings = () => {
-  const url = `${apiUrl}/tests/`;
+  const url = `${apiUrl}/tests/common/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
