@@ -32,7 +32,7 @@ const RightUserInfo = ({ child, userId }) => {
         }
         > {testing.title} </VbmappLink>
     <>
-        <Modal scrollable={true}
+        <Modal scrollable
         show={show}
         onHide={() => setShow(false)}
         size='xl'
