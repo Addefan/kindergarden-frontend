@@ -4,12 +4,12 @@ import { Link } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
+import Modal from 'react-bootstrap/Modal';
 import { LeftColumn, Title, VbmappLink } from './styled';
 import FeedbackForm from '../FeedbackForm';
 import { useTestings } from '../../../../../hooks/state/testings';
 import { usePortrait } from '../../../../../hooks/state/portrait_tests';
 import Loader from '../../../../shared/atoms/Loader';
-import Modal from 'react-bootstrap/Modal';
 import { ModalContent} from '../Modal/styled';
 
 const RightUserInfo = ({ child, userId }) => {
