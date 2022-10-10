@@ -18,20 +18,21 @@ const RightUserInfo = ({ child, userId }) => {
   const { data, isLoading } = useTestings();
   const [show, setShow] = useState(false);
 
+
   // const [modalActive, setModalActive] = useState(false);
   const [modalContent, setModalContent] = useState('');
   const listPassedTestings = testings.map((testing) =>
     testing?.is_active ? (
       <div>
-        <VbmappLink onClick={() => {
-            setShow(true)
-            // setModalActive(true)
-            setModalContent(testing)
+        <VbmappLink onClick={() =>
+        {setShow(true)
+          // setModalActive(true)
+          setModalContent(testing)
         }
         }
         > {testing.title} </VbmappLink>
-          <>
-                <Modal scrollable
+    <>
+        <Modal scrollable
         show={show}
         onHide={() => setShow(false)}
         size='xl'
@@ -63,7 +64,7 @@ const RightUserInfo = ({ child, userId }) => {
         </ModalContent>
         </Modal.Body>
       </Modal>
-          </>
+           </>
         {/* <> */}
         {/*  <Modal active={modalActive} setActive={setModalActive} content={modalContent}/> */}
         {/* </> */}

@@ -1,8 +1,13 @@
 import styled, { css } from 'styled-components'
 
+
+
 export const ModalWindow = styled.div`
-  height: 100vh;
-  width: 100vw;
+
+  width: 100%;
+  height: 100%;
+  white-space: pre-wrap;
+  overflow: scroll;
   background-color: rgba(0,0,0,0.45);
   position: fixed;
   top: 0;
