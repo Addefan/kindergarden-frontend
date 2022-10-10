@@ -8,9 +8,9 @@ export const HeaderItem = styled.div(
     text-align: center;
     background: ${colors.darkBlue};
     color: white;
-    width: 15rem;
-    max-width: 15rem;
-    min-width: 15rem;
+    width: 10rem;
+    max-width: 10rem;
+    min-width: 10rem;
     text-transform: uppercase;
     padding: 0.5rem 0;
     border: 1px solid ${colors.black};
@@ -53,7 +53,7 @@ export const TableRow = styled.div`
 `;
 
 export const TableContainer = styled.div`
-  max-width: 70%;
+  // max-width: 70%;
   margin: 1rem 0;
 `;
 
