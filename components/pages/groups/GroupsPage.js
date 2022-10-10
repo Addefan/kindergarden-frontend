@@ -46,22 +46,26 @@ const GroupsPage = ({ query }) => {
   const [searchChild, setSearchChild] = useState('');
 
   const handleChangeGroup = (event) => {
-    const id = +event.target.value
-    const newGroup = groups.find((group) => group.id === id);
+    if (event.target.value){
+      const id = +event.target.value
+      const newGroup = groups.find((group) => group.id === id);
 
-    Router.pushRoute(GROUPS.name, { group: id });
+      Router.pushRoute(GROUPS.name, { group: id });
 
-    const { created_at, graduated_at } = newGroup;
-    range = dateRange(created_at, graduated_at);
-    const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
+      const { created_at, graduated_at } = newGroup;
+      range = dateRange(created_at, graduated_at);
+      const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
 
-    if (!range.includes(selectedStr)) {
-      setSelectedMonth(created_at);
-    } else if (range.includes(currentDateStr)) {
-      setSelectedMonth(currentDateStr);
+      if (!range.includes(selectedStr)) {
+        setSelectedMonth(created_at);
+      } else if (range.includes(currentDateStr)) {
+        setSelectedMonth(currentDateStr);
+      }
+
+      setSelectedGroup(newGroup);
+    } else {
+      setSelectedGroup(null);
     }
-
-    setSelectedGroup(newGroup);
   }
 
   const handleChangeMonth = (event) => {
@@ -91,7 +95,7 @@ const GroupsPage = ({ query }) => {
             <div className="input-group me-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
               <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
-                <option value="" hidden>Не выбрано</option>
+                <option value="">Не выбрано</option>
                 {groups.map((group) => (
                   <option value={group.id}>{group.name}</option>
                 ))}
