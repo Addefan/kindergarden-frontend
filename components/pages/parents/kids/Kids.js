@@ -69,20 +69,20 @@ const KidsPage = () => {
     }
   }
 
-  const listTestings = childTestings?.map((testing) =>
-    testing?.is_active ? (
-      <div>
-         <VbmappLink onClick={() => {
-           setModalActive(true)
-           setModalContent(testing)
-         }}
-         > {testing.title} </VbmappLink>
-         <>
-           <Modal active={modalActive} setActive={setModalActive} content={modalContent}/>
-         </>
-       </div>
-  ) : null,
-  );
+  // const listTestings = childTestings?.map((testing) =>
+  //   testing?.is_active ? (
+  //     <div>
+  //        <VbmappLink onClick={() => {
+  //          setModalActive(true)
+  //          setModalContent(testing)
+  //        }}
+  //        > {testing.title} </VbmappLink>
+  //        <>
+  //          <Modal active={modalActive} setActive={setModalActive} content={modalContent}/>
+  //        </>
+  //      </div>
+  // ) : null,
+  // );
 
   if (isLoading || typeof child_set === 'undefined') return <Loader />;
 
