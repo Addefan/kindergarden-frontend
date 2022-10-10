@@ -57,8 +57,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
               </LinkTh>
             </Link>
           )}
-          <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
-          <th style={{ writingMode: 'vertical-rl' }}>Посещение</th>
+          {/* <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
+          <th style={{ writingMode: 'vertical-rl' }}>Посещение</th> */}
         </tr>
       </thead>
 
@@ -82,8 +82,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                 <Cell childId={child.id} groupId={data.id} date={cellDate} status={cellStatus} isExist={isExist} isHoliday={isHoliday} />
               )
             })}
-            <td>27</td>
-            <td>4</td>
+            {/* <td>27</td>
+            <td>4</td> */}
           </tr>
         ))}
         </tbody>
@@ -94,8 +94,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
           Сумма
           </td>
           {Array.from({ length: daysCount }, () => <td className="mark-cell">&nbsp;</td> )}
-          <td/>
-          <td/>
+          {/* <td/>
+          <td/> */}
         </tr>
       </tfoot>
     </table>
