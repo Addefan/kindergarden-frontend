@@ -10,12 +10,12 @@ import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled'; // TODO move to shared
 import axios from "axios";
-import Modal from 'react-bootstrap/Modal';
+// import Modal from 'react-bootstrap/Modal';
 import VisitCalendar from './VisitCalendar';
 import { Title, PassedTest } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
-import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
+// import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 const KidsPage = () => {
 
@@ -35,8 +35,8 @@ const KidsPage = () => {
 
   const [TestExist, setTestExist] = useState(false)
   const [childTestings, setChildTestings] = useState([]);
-  const [modalActive, setModalActive] = useState(false)
-  const [modalContent, setModalContent] = useState('');
+  // const [modalActive, setModalActive] = useState(false)
+  // const [modalContent, setModalContent] = useState('');
   const resultlistPassedTestings =  childTestings?.map((testing) =>
     testing?.is_active ? (
       <div>
