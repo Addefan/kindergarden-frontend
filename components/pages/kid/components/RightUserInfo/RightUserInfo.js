@@ -54,7 +54,7 @@ const RightUserInfo = ({ child, userId }) => {
                   &emsp;{question.user_answers.indexOf(answer) + 1}) {answer.question}
                   <br />
                   &emsp;&emsp;Ответ пользователя: {answer.user_answer}
-                    {/*({answer.is_correct? 'Правильно' : 'Неправильно'})*/}
+                    {/* ({answer.is_correct? 'Правильно' : 'Неправильно'}) */}
                 </h6>
               ))}
               <br /> <h6>
