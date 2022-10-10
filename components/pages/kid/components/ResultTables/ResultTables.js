@@ -58,10 +58,6 @@ const ResultTables = ({ child, vbmapps }) => {
           {Object.keys(vbmapps).map((item, i) => {
             const teacher = vbmapps[item]?.tester?.user;
             const teacherFullName = teacher.patronymic ? `${teacher.last_name  }. ${teacher.first_name[0]  }. ${teacher.patronymic[0]}.` : `${teacher.last_name} ${teacher.first_name[0]}. `;
-            // const interpretations_1 = vbmapps[item].interpretations.level_1? vbmapps[item].interpretations.level_1 : <h6>Нет инерпретации</h6>;
-            // const interpretations_2 = vbmapps[item].interpretations.level_2 ? vbmapps[item].interpretations.level_2 : <h6>Нет инерпретации</h6>;
-            // const interpretations_3 = vbmapps[item].interpretations.level_3 ? vbmapps[item].interpretations.level_3 : <h6>Нет инерпретации</h6>;
-
 
             return (
               <TableRow>
