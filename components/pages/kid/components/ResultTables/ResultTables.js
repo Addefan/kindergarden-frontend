@@ -67,13 +67,13 @@ const ResultTables = ({ child, vbmapps }) => {
                 <TableData>{colorsName[vbmapps[item]?.color]}</TableData>
                 <TableData>{teacherFullName}</TableData>
                  <TableData>
-                   <Mod element={vbmapps[item].interpretations.level_1? vbmapps[item].interpretations.level_1 : <h6>Нет инерпретации</h6>} />
+                   <Mod element={vbmapps[item].interpretations.level_1? vbmapps[item].interpretations.level_1 : <h6>Нет интерпретации</h6>} />
                    </TableData>
                  <TableData>
-                   <Mod element={vbmapps[item].interpretations.level_2? vbmapps[item].interpretations.level_2 : <h6>Нет инерпретации</h6>} />
+                   <Mod element={vbmapps[item].interpretations.level_2? vbmapps[item].interpretations.level_2 : <h6>Нет интерпретации</h6>} />
                  </TableData>
                  <TableData>
-                   <Mod element={vbmapps[item].interpretations.level_3? vbmapps[item].interpretations.level_3 : <h6>Нет инерпретации</h6>} />
+                   <Mod element={vbmapps[item].interpretations.level_3? vbmapps[item].interpretations.level_3 : <h6>Нет интерпретации</h6>} />
                  </TableData>
               </TableRow>
             )
