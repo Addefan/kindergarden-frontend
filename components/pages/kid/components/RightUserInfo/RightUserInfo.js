@@ -11,6 +11,7 @@ import { usePortrait } from '../../../../../hooks/state/portrait_tests';
 import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
+import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
 
 const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
@@ -21,41 +22,11 @@ const RightUserInfo = ({ child, userId }) => {
   let secondLevel = <></>;
   let thirdLevel = <></>;
 
-  let last_vbmapp_interpretations = Object.values(vbmapps);
-  if (last_vbmapp_interpretations.length > 0) {
-    last_vbmapp_interpretations = last_vbmapp_interpretations[last_vbmapp_interpretations.length - 1];
-    last_vbmapp_interpretations = last_vbmapp_interpretations.interpretations;
-    if (last_vbmapp_interpretations.level_1) {
-      firstLevel = (<div><h5>Первый уровень Vbmapp</h5>
-        <ModalContent>
-          {last_vbmapp_interpretations.level_1}
-        </ModalContent>
-        <br/>
-      </div>);
-    }
-    if (last_vbmapp_interpretations.level_2) {
-      secondLevel = (<div>
-        <h5>
-          Второй уровень Vbmapp
-        </h5>
-        <ModalContent>
-          {last_vbmapp_interpretations.level_2}
-        </ModalContent>
-        <br/>
-      </div>);
-    }
-    if (last_vbmapp_interpretations.level_3) {
-      thirdLevel = (<div>
-        <h5>
-          Третий уровень Vbmapp
-        </h5>
-        <ModalContent>
-          {last_vbmapp_interpretations.level_3}
-        </ModalContent>
-        <br/>
-      </div>);
-    }
-
+  const something = UpdateVBMappLevels(vbmapps);
+  if (something.updated) {
+    firstLevel = something.firstLevel;
+    secondLevel = something.secondLevel;
+    thirdLevel = something.thirdLevel;
   }
 
   const listPassedTestings = testings.map((testing) =>

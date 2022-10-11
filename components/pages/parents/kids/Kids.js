@@ -15,9 +15,14 @@ import VisitCalendar from './VisitCalendar';
 import { Title, PassedTest } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
+import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
 // import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 const KidsPage = () => {
+  let firstLevel = <></>;
+  let secondLevel = <></>;
+  let thirdLevel = <></>;
+  const [vbmapps, setVbmapps] = useState({});
 
   const { profile, isLoading } = useProfile();
 
@@ -31,6 +36,13 @@ const KidsPage = () => {
     'Content-Type': 'application/json',
     'accept': 'application/json',
     'Authorization': `Token ${getToken()}`,
+  }
+
+  const something = UpdateVBMappLevels(vbmapps);
+  if (something.updated) {
+    firstLevel = something.firstLevel;
+    secondLevel = something.secondLevel;
+    thirdLevel = something.thirdLevel;
   }
 
   const [TestExist, setTestExist] = useState(false)
@@ -52,7 +64,6 @@ const KidsPage = () => {
     ) : null,
   );
 
-
   const handleChangeChild = async (event) => {
     const findChild = child_set.find((childEl) => childEl.id === +event.target.value);
     if (findChild) {
@@ -62,10 +73,19 @@ const KidsPage = () => {
         url: `${apiUrl}/children/${ findChild.id }/tests/`,
         headers,
       });
+      const resultVbmapp = await axios({
+        method: 'get',
+        url: `${apiUrl}/vbmapps/`,
+        params: {child: findChild.id, id: null },
+        headers,
+      });
       if (result?.data.length !== 0){
           setTestExist(true)
         }
       setChildTestings(result?.data)
+      setVbmapps({
+        ...resultVbmapp?.data?.results,
+      });
     }
   }
 
@@ -117,6 +137,9 @@ const KidsPage = () => {
                 <Title className="mt-8">Комментарии</Title>
                 <FeedbackFeed childId={selectedChild.id} />
                    <h1>Заключение</h1>
+                        {firstLevel}
+                        {secondLevel}
+                        {thirdLevel}
                   { TestExist ? (
                       <> {resultlistPassedTestings}</>
                   ): (<h6>Пока нет заключения</h6>)}
