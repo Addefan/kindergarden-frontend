@@ -10,14 +10,19 @@ import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled'; // TODO move to shared
 import axios from "axios";
+// import Modal from 'react-bootstrap/Modal';
 import VisitCalendar from './VisitCalendar';
-import { Title } from './styled';
+import { Title, PassedTest } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
-import Modal from "../../kid/components/Modal";
-import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
+import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
+// import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 const KidsPage = () => {
+  let firstLevel = <></>;
+  let secondLevel = <></>;
+  let thirdLevel = <></>;
+  const [vbmapps, setVbmapps] = useState({});
 
   const { profile, isLoading } = useProfile();
 
@@ -33,9 +38,31 @@ const KidsPage = () => {
     'Authorization': `Token ${getToken()}`,
   }
 
+  const something = UpdateVBMappLevels(vbmapps);
+  if (something.updated) {
+    firstLevel = something.firstLevel;
+    secondLevel = something.secondLevel;
+    thirdLevel = something.thirdLevel;
+  }
+
+  const [TestExist, setTestExist] = useState(false)
   const [childTestings, setChildTestings] = useState([]);
-  const [modalActive, setModalActive] = useState(false)
-  const [modalContent, setModalContent] = useState('');
+  // const [modalActive, setModalActive] = useState(false)
+  // const [modalContent, setModalContent] = useState('');
+  const resultlistPassedTestings =  childTestings?.map((testing) =>
+    testing?.is_active ? (
+      <div>
+          <h5>
+              {testing.title}
+          </h5>
+          {testing?.survey_results?.slice(-1).map((question) => (
+              <PassedTest>
+                  {question.interpretation_results}
+              </PassedTest>
+          ))}
+      </div>
+    ) : null,
+  );
 
   const handleChangeChild = async (event) => {
     const findChild = child_set.find((childEl) => childEl.id === +event.target.value);
@@ -46,24 +73,36 @@ const KidsPage = () => {
         url: `${apiUrl}/children/${ findChild.id }/tests/`,
         headers,
       });
+      const resultVbmapp = await axios({
+        method: 'get',
+        url: `${apiUrl}/vbmapps/`,
+        params: {child: findChild.id, id: null },
+        headers,
+      });
+      if (result?.data.length !== 0){
+          setTestExist(true)
+        }
       setChildTestings(result?.data)
+      setVbmapps({
+        ...resultVbmapp?.data?.results,
+      });
     }
   }
 
-  const listTestings = childTestings?.map((testing) =>
-    testing?.is_active ? (
-      <div>
-         <VbmappLink onClick={() => {
-           setModalActive(true)
-           setModalContent(testing)
-         }}
-         > {testing.title} </VbmappLink>
-         <>
-           <Modal active={modalActive} setActive={setModalActive} content={modalContent}/>
-         </>
-       </div>
-  ) : null,
-  );
+  // const listTestings = childTestings?.map((testing) =>
+  //   testing?.is_active ? (
+  //     <div>
+  //        <VbmappLink onClick={() => {
+  //          setModalActive(true)
+  //          setModalContent(testing)
+  //        }}
+  //        > {testing.title} </VbmappLink>
+  //        <>
+  //          <Modal active={modalActive} setActive={setModalActive} content={modalContent}/>
+  //        </>
+  //      </div>
+  // ) : null,
+  // );
 
   if (isLoading || typeof child_set === 'undefined') return <Loader />;
 
@@ -97,18 +136,25 @@ const KidsPage = () => {
                 />
                 <Title className="mt-8">Комментарии</Title>
                 <FeedbackFeed childId={selectedChild.id} />
+                   <h1>Заключение</h1>
+                        {firstLevel}
+                        {secondLevel}
+                        {thirdLevel}
+                  { TestExist ? (
+                      <> {resultlistPassedTestings}</>
+                  ): (<h6>Пока нет заключения</h6>)}
               </>
             ) : (
               <h1>Ребенок не выбран</h1>
             )}
             </div>
-            {childTestings.length > 0 ?
-              <div>
-                <h2>Тестирования</h2>
-                {listTestings}
-              </div> :
-              null
-            }
+              {/* {childTestings.length > 0 ?* /}
+              {/*    <div> */}
+              {/*    <h2>Тестирования</h2>* /}
+              {/*{listTestings} */}
+              {/*    </div> : */}
+              {/*    null */}
+              {/* } */}
           </div>
         </MainContent>
       </MainWrapper>

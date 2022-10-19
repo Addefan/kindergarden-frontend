@@ -50,7 +50,7 @@ const CreateMarkTask = ({ task, childId, setRefetchTask }) => {
                     <div className="form-label">Оценка</div>
                     {[1,2,3,4,5].map(i => (
                       <>
-                        <label htmlFor="mark_1" className="form-check-label">
+                        <label htmlFor={`mark_${i}`} className="form-check-label">
                           <input id={`mark_${i}`} onChange={() => setFieldValue("mark", i)} type="radio" className="form-check-input" name="mark" value="1" />
                           {` ${plural(i, '%d балл', '%d балла', '%d баллов')}`}
                         </label><br />
