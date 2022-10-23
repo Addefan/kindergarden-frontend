@@ -1,10 +1,11 @@
 import React from 'react';
+import { PolarArea } from 'react-chartjs-2';
 import { VBMAPP } from 'config/routes';
 import { Link } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
-import { LeftColumn, Title, VbmappLink } from './styled';
+import { LeftColumn, Title, VbmappLink, Polar} from './styled';
 import FeedbackForm from '../FeedbackForm';
 import { useTestings } from '../../../../../hooks/state/testings';
 import { usePortrait } from '../../../../../hooks/state/portrait_tests';
@@ -12,6 +13,9 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
+import {ArcElement, Chart as ChartJS, Legend, RadialLinearScale, Tooltip} from "chart.js";
+
+ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
 const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
@@ -43,6 +47,24 @@ const RightUserInfo = ({ child, userId }) => {
       </div>
     ) : null,
   );
+
+  const dataPercent = []
+  const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
+  testings?.forEach((testing) => {testing?.survey_results?.slice(-1).map((question) =>
+      dataPercent.push(question.interpretation_percent))});
+  const dataColor = [...new Array(dataPercent?.length)].map((_, i) => 'rgba(' + (i * 61 + 47) % 255 + ', ' +
+      (i * 13 + 3) % 255 +', ' + (i * 97 + 13) % 255  +', 0.5)');
+  const dataPolar = {
+    labels: labelsName,
+    datasets: [
+        {
+          label: '# of test',
+          data: dataPercent,
+          backgroundColor: dataColor,
+          borderWidth: 1,
+        },
+    ],
+  };
 
   const listTestings = data.map((testing) =>
     testing.is_active ? (
@@ -80,6 +102,7 @@ const RightUserInfo = ({ child, userId }) => {
           {listTestings}
           {listPortraitTestings}
           <Title> Заключение </Title>
+            <Polar><PolarArea data={dataPolar} /></Polar>
           {firstLevel}
           {secondLevel}
           {thirdLevel}

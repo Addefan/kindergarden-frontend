@@ -1,5 +1,13 @@
 import React, { useState, useContext } from 'react';
 import { useProfile } from 'hooks/state/profile';
+import {
+  Chart as ChartJS,
+  RadialLinearScale,
+  ArcElement,
+  Tooltip,
+  Legend,
+} from 'chart.js';
+import { PolarArea } from 'react-chartjs-2';
 
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
@@ -12,11 +20,14 @@ import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled
 import axios from "axios";
 // import Modal from 'react-bootstrap/Modal';
 import VisitCalendar from './VisitCalendar';
-import { Title, PassedTest } from './styled';
+import { Title, PassedTest, Polar } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
 // import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
+
+
+ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
 const KidsPage = () => {
   let firstLevel = <></>;
@@ -64,6 +75,24 @@ const KidsPage = () => {
     ) : null,
   );
 
+  const dataPercent = []
+  const labelsName = childTestings?.map((testing) => testing?.is_active ? (testing.title): null );
+  childTestings?.forEach((testing) => {testing?.survey_results?.slice(-1).map((question) =>
+      dataPercent.push(question.interpretation_percent))});
+  const dataColor = [...new Array(dataPercent?.length)].map((_, i) => 'rgba(' + (i * 61 + 47) % 255 + ', ' +
+      (i * 13 + 3) % 255 +', ' + (i * 97 + 13) % 255  +', 0.5)');
+  const data = {
+    labels: labelsName,
+    datasets: [
+        {
+          label: '# of test',
+          data: dataPercent,
+          backgroundColor: dataColor,
+          borderWidth: 1,
+        },
+    ],
+  };
+
   const handleChangeChild = async (event) => {
     const findChild = child_set.find((childEl) => childEl.id === +event.target.value);
     if (findChild) {
@@ -88,7 +117,6 @@ const KidsPage = () => {
       });
     }
   }
-
   // const listTestings = childTestings?.map((testing) =>
   //   testing?.is_active ? (
   //     <div>
@@ -137,11 +165,13 @@ const KidsPage = () => {
                 <Title className="mt-8">Комментарии</Title>
                 <FeedbackFeed childId={selectedChild.id} />
                    <h1>Заключение</h1>
+                <Polar><PolarArea data={data} /></Polar>
                         {firstLevel}
                         {secondLevel}
                         {thirdLevel}
                   { TestExist ? (
-                      <> {resultlistPassedTestings}</>
+                      <>
+                        {resultlistPassedTestings}</>
                   ): (<h6>Пока нет заключения</h6>)}
               </>
             ) : (
