@@ -54,12 +54,17 @@ const RightUserInfo = ({ child, userId }) => {
       dataPercent.push(question.interpretation_percent))});
   const dataColor = [...new Array(dataPercent?.length)].map((_, i) => 'rgba(' + (i * 61 + 47) % 255 + ', ' +
       (i * 13 + 3) % 255 +', ' + (i * 97 + 13) % 255  +', 0.5)');
+
+  const vbmappData = vbmapps?.results?.slice(-1).interpretations;
+  const vbmappPercent = vbmappData ? [vbmappData[1], vbmappData[3], vbmappData[5]] : [];
+  const labelsVBMapp = ['1 уровень VBMapp', '2 уровень VBMapp', '3 уровень VBMapp'];
+
   const dataPolar = {
-    labels: labelsName,
+    labels: labelsName.concat(labelsVBMapp),
     datasets: [
         {
           label: '# of test',
-          data: dataPercent,
+          data: dataPercent.concat(vbmappPercent),
           backgroundColor: dataColor,
           borderWidth: 1,
         },
