@@ -79,8 +79,7 @@ const KidsPage = () => {
   const labelsName = childTestings?.map((testing) => testing?.is_active ? (testing.title): null );
   childTestings?.forEach((testing) => {testing?.survey_results?.slice(-1).map((question) =>
       dataPercent.push(question.interpretation_percent))});
-  const dataColor = [...new Array(dataPercent?.length)].map((_, i) => 'rgba(' + (i * 61 + 47) % 255 + ', ' +
-      (i * 13 + 3) % 255 +', ' + (i * 97 + 13) % 255  +', 0.5)');
+  const dataColor = [...new Array(dataPercent?.length)].map((_, i) => `rgba(${(i * 61 + 47) % 255}, ${(i * 13 + 3) % 255 }, ${(i * 97 + 13) % 255}, 0.5)`);
 
   const vbmappData = vbmapps?.results?.slice(-1).interpretations;
   const vbmappPercent = vbmappData ? [vbmappData[1], vbmappData[3], vbmappData[5]] : [];

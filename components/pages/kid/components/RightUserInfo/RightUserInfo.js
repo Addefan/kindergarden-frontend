@@ -5,6 +5,7 @@ import { Link } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
+import {ArcElement, Chart as ChartJS, Legend, RadialLinearScale, Tooltip} from "chart.js";
 import { LeftColumn, Title, VbmappLink, Polar} from './styled';
 import FeedbackForm from '../FeedbackForm';
 import { useTestings } from '../../../../../hooks/state/testings';
@@ -13,7 +14,6 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
-import {ArcElement, Chart as ChartJS, Legend, RadialLinearScale, Tooltip} from "chart.js";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -52,8 +52,7 @@ const RightUserInfo = ({ child, userId }) => {
   const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
   testings?.forEach((testing) => {testing?.survey_results?.slice(-1).map((question) =>
       dataPercent.push(question.interpretation_percent))});
-  const dataColor = [...new Array(dataPercent?.length)].map((_, i) => 'rgba(' + (i * 61 + 47) % 255 + ', ' +
-      (i * 13 + 3) % 255 +', ' + (i * 97 + 13) % 255  +', 0.5)');
+  const dataColor = [...new Array(dataPercent?.length)].map((_, i) => `rgba(${(i * 61 + 47) % 255}, ${(i * 13 + 3) % 255 }, ${(i * 97 + 13) % 255}, 0.5)`);
 
   const vbmappData = vbmapps?.results?.slice(-1).interpretations;
   const vbmappPercent = vbmappData ? [vbmappData[1], vbmappData[3], vbmappData[5]] : [];
