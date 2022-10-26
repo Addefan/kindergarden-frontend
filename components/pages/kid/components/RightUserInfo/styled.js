@@ -39,3 +39,8 @@ export const VbmappLink = styled.div`
     text-decoration: underline;
   }
 `
+
+export const Polar = styled.div`
+     height: 450px;
+     width: 450px;
+    `
