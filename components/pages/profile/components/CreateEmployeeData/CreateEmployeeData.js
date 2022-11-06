@@ -368,7 +368,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Категория</Form.Label>
               <Form.Control
-                type='number'
+                type='text'
                 name='category_category'
                 defaultValue={initialValues.category_category}
                 placeholder='Введите категорию, например высшая'
@@ -400,7 +400,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Подтверждающий документ</Form.Label>
               <Form.Control
-                type='number'
+                type='text'
                 name='category_proof'
                 defaultValue={initialValues.category_proof}
                 placeholder='Введите название документа'
