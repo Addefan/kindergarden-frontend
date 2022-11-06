@@ -79,18 +79,16 @@ const KidsPage = () => {
   const labelsName = childTestings?.map((testing) => testing?.is_active ? (testing.title): null );
   childTestings?.forEach((testing) => {testing?.survey_results?.slice(-1).map((question) =>
       dataPercent.push(question.interpretation_percent))});
+  const vbmappData = vbmapps[Object.values(vbmapps).length-1]
+  dataPercent.push(vbmappData?.points)
+  labelsName.push('VBMapp')
   const dataColor = [...new Array(dataPercent?.length)].map((_, i) => `rgba(${(i * 61 + 47) % 255}, ${(i * 13 + 3) % 255 }, ${(i * 97 + 13) % 255}, 0.5)`);
-
-  const vbmappData = vbmapps?.results?.slice(-1).interpretations;
-  const vbmappPercent = vbmappData ? [vbmappData[1], vbmappData[3], vbmappData[5]] : [];
-  const labelsVBMapp = ['1 уровень VBMapp', '2 уровень VBMapp', '3 уровень VBMapp'];
-
   const data = {
-    labels: labelsName.concat(labelsVBMapp),
+    labels: labelsName,
     datasets: [
         {
           label: '# of test',
-          data: dataPercent.concat(vbmappPercent),
+          data: dataPercent,
           backgroundColor: dataColor,
           borderWidth: 1,
         },
