@@ -20,7 +20,7 @@ import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled
 import axios from "axios";
 // import Modal from 'react-bootstrap/Modal';
 import VisitCalendar from './VisitCalendar';
-import { Title, PassedTest, Polar } from './styled';
+import { Title, PassedTest, Polar, ChildInfoContainer } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
@@ -156,14 +156,15 @@ const KidsPage = () => {
 
             </div>
 
+            <ChildInfoContainer>
             <h2>Посещаемость</h2>
             <div>
             {Object.keys(selectedChild).length ? (
               <>
-                <VisitCalendar
-                  child={selectedChild}
-                  group={selectedChild.group}
-                />
+                  <VisitCalendar
+                    child={selectedChild}
+                    group={selectedChild.group}
+                  />
                 <Title className="mt-8">Комментарии</Title>
                 <FeedbackFeed childId={selectedChild.id} />
                    <h1>Заключение</h1>
@@ -187,6 +188,7 @@ const KidsPage = () => {
               {/*    </div> : */}
               {/*    null */}
               {/* } */}
+            </ChildInfoContainer>
           </div>
         </MainContent>
       </MainWrapper>
