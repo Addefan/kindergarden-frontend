@@ -57,7 +57,7 @@ const EditParentForm = ({ parent, role }) => {
     await updateParent(values).then(
       setTimeout(async () => {
         setIsSubmitting(false);
-        setSuccessUpdated("Данные успешно именены.")
+        setSuccessUpdated("Данные успешно изменены.")
       }, 500)
     )
   }
