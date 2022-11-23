@@ -10,5 +10,6 @@ module.exports = withTM({
   exportTrailingSlash: true,
   env: {
     API_URL: process.env.API_URL,
+    SENTRY_DSN: process.env.SENTRY_DSN
   }
 });
