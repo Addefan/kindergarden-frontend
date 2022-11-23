@@ -7,8 +7,6 @@ export const useChild = ({ id }) => {
 
   const urlChild = `${apiUrl}/children/${  id  }/`;
   const urlApplication = `${apiUrl}/children/application/`;
-  const urlVisiting = `${apiUrl}/groupVisits/count/`;
-  const urlIndividualVisiting = `${apiUrl}/individualVisits/count/`;
   const urlChildTestings = `${apiUrl}/children/${  id  }/tests/`;
 
   const [data, setData] = useState({});
@@ -41,34 +39,6 @@ export const useChild = ({ id }) => {
           headers,
         });
 
-        const attended = await axios({
-          method: 'get',
-          url: urlVisiting,
-          params: { child: id, status: '' },
-          headers,
-        });
-
-        const notAttended = await axios({
-          method: 'get',
-          url: urlVisiting,
-          params: { child: id, status: 'НУ' },
-          headers,
-        });
-
-        const individualAttended = await axios({
-          method: 'get',
-          url: urlIndividualVisiting,
-          params: { child: id, status: '' },
-          headers,
-        });
-
-        const individualNotAttended = await axios({
-          method: 'get',
-          url: urlIndividualVisiting,
-          params: { child: id, status: 'НУ' },
-          headers,
-        });
-
         const testings = await axios({
           method: 'get',
           url: urlChildTestings,
@@ -79,10 +49,10 @@ export const useChild = ({ id }) => {
           ...result?.data,
           parent: result?.data?.user?.parent_set,
           application: application?.data?.results,
-          attended: attended?.data?.total,
-          notAttended: notAttended?.data?.total,
-          individualAttended: individualAttended?.data?.total,
-          individualNotAttended: individualNotAttended?.data?.total,
+          attended: result?.data?.group_visits,
+          notAttended: result?.data?.group_truancies,
+          individualAttended: result?.data?.individual_visits,
+          individualNotAttended: result?.data?.individual_truancies,
           testings: testings?.data,
         });
 
