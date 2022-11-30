@@ -10,6 +10,7 @@ export default {
         red: '#D16684',
         yellowF5: '#f5d11b',
         vbBlue: '#99ccff',
+        color0: '#474747',
         color1: '#965EBC',
         color2: '#5BA0E3',
         color3: '#f5d11b',
