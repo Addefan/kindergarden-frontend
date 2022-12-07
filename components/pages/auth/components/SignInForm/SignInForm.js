@@ -1,8 +1,8 @@
 import React, {useEffect, useState} from 'react';
 
-import { Link } from 'routes';
+// import { Link } from 'routes';
 import { useRouter } from 'next/router'
-import { SIGN_UP } from 'config/routes';
+// import { SIGN_UP } from 'config/routes';
 import * as Yup from 'yup';
 
 import { Button, Form } from 'react-bootstrap';
@@ -91,11 +91,11 @@ const SignInForm = () => {
                 <div className='error-message'>{errors.password}</div>
               ): null}
           </Form.Group>
-          <p>У вас еще нет аккаунта?
-            <Link passHref route={SIGN_UP.name}>
-              <AuthLink> Зарегистрируйтесь! </AuthLink>
-            </Link>
-          </p>
+          {/*<p>У вас еще нет аккаунта?*/}
+          {/*  <Link passHref route={SIGN_UP.name}>*/}
+          {/*    <AuthLink> Зарегистрируйтесь! </AuthLink>*/}
+          {/*  </Link>*/}
+          {/*</p>*/}
           <Button variant="primary" type="submit">
             Войти
           </Button>
