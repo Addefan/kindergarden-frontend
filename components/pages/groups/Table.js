@@ -13,19 +13,17 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
 
   const { child_set, created_at, graduated_at } = data;
   const [filterChildren, setFilterChildren] = useState(child_set);
+  // useEffect(() => {
+  //   if (searchChild !== '') {
+  //     const findChild = child_set.find((child) => `${child.first_name} ${child.last_name}`.toLowerCase().indexOf(searchChild.toLowerCase()) !== -1);
+  //     if (findChild) setFilterChildren([findChild]);
+  //   } else {
+  //     setFilterChildren(child_set);
+  //   }
+  // }, [searchChild, child_set]);
 
-  useEffect(() => {
-    if (searchChild !== '') {
-      const findChild = child_set.find((child) => `${child.first_name} ${child.last_name}`.toLowerCase().indexOf(searchChild.toLowerCase()) !== -1);
-      if (findChild) setFilterChildren([findChild]);
-    } else {
-      setFilterChildren(child_set);
-    }
-  }, [searchChild, child_set]);
-
-  const { data: visits, isLoading } = useGroupVisits(data.id, date.getFullYear(), date.getMonth() + 1);
+  const { data: visits, isLoading } = useGroupVisits(searchChild, data.id, date.getFullYear(), date.getMonth() + 1);
   const { groupVisits, holidays } = visits;
-
   if (isLoading || typeof groupVisits === 'undefined' || typeof holidays === 'undefined') return <Loader />;
 
   const checkIsHolidayDate = (d) => {
@@ -63,7 +61,9 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
       </thead>
 
       <tbody>
-        {filterChildren.map((child, index) => (
+        {/*{filterChildren.map((child, index) => (*/}
+        {visits.groupVisits.map((child, index) => (
+
           <tr>
             <td>{index + 1}</td>
             <td className="table-name">

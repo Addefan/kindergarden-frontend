@@ -24,6 +24,8 @@ const GroupsPage = ({ query }) => {
 
   const { data: groups, isLoading } = useGroups();
   const [selectedGroup, setSelectedGroup] = useState(null);
+  const [selectedNoneGroup, setSelectedNoneGroup] = useState(false);
+
 
   const currentDate = new Date();
   const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
@@ -48,21 +50,26 @@ const GroupsPage = ({ query }) => {
   const handleChangeGroup = (event) => {
     if (event.target.value){
       const id = +event.target.value
-      const newGroup = groups.find((group) => group.id === id);
-
-      Router.pushRoute(GROUPS.name, { group: id });
-
-      const { created_at, graduated_at } = newGroup;
-      range = dateRange(created_at, graduated_at);
-      const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
-
-      if (!range.includes(selectedStr)) {
-        setSelectedMonth(created_at);
-      } else if (range.includes(currentDateStr)) {
-        setSelectedMonth(currentDateStr);
+      if (id === 0){
+        Router.pushRoute(GROUPS.name, {group: id});
+        setSelectedGroup(null);
       }
+      else {
+        const newGroup = groups.find((group) => group.id === id);
 
-      setSelectedGroup(newGroup);
+        Router.pushRoute(GROUPS.name, {group: id});
+
+        const {created_at, graduated_at} = newGroup;
+        range = dateRange(created_at, graduated_at);
+        const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
+
+        if (!range.includes(selectedStr)) {
+          setSelectedMonth(created_at);
+        } else if (range.includes(currentDateStr)) {
+          setSelectedMonth(currentDateStr);
+        }
+        setSelectedGroup(newGroup);
+      }
     } else {
       setSelectedGroup(null);
     }
@@ -73,16 +80,22 @@ const GroupsPage = ({ query }) => {
   }
 
   const handleChangeSearch = (event) => {
-    setSearchChild(event.target.value);
+     if (event.target.value){
+      Router.pushRoute(GROUPS.name);
+      setSelectedGroup(selectedGroup)
+       setSearchChild(event.target.value);
+    } else {
+      setSearchChild(null);
+    }
   }
 
   const handlePrint = () => {
     window.print();
   }
-
-  useEffect(() => {
-    setSelectedGroup(groups.find((group) => group.id === +defaultGroup));
-  }, [defaultGroup, groups])
+  //
+  // useEffect(() => {
+  //   setSelectedGroup(groups.find((group) => group.id === +defaultGroup));
+  // }, [defaultGroup, groups])
 
   if (isLoading || typeof groups === 'undefined') return <Loader />;
 
@@ -95,7 +108,7 @@ const GroupsPage = ({ query }) => {
             <div className="input-group me-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
               <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
-                <option value="">Не выбрано</option>
+                <option value={0}>Не выбрано</option>
                 {groups.map((group) => (
                   <option value={group.id}>{group.name}</option>
                 ))}
