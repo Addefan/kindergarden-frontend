@@ -4,6 +4,7 @@ import axios from 'axios';
 import { apiUrl } from '../utils';
 
 export const useChild = ({ id }) => {
+  console.log(id)
 
   const urlChild = `${apiUrl}/children/${  id  }/`;
   const urlApplication = `${apiUrl}/children/application/`;
@@ -60,6 +61,7 @@ export const useChild = ({ id }) => {
       } catch (error) {
         invalidTokenHandler(error.response.status)
         setIsError(true);
+        console.log(error)
       }
       setIsLoading(false);
     };
