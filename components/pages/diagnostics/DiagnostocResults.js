@@ -36,7 +36,6 @@ export const DiagnosticResult = ({ childId, diagnosticId, diagnosticLink }) => {
 
       } catch (error) {
         invalidTokenHandler(error.response.status)
-        console.log(error)
       }
     };
 
