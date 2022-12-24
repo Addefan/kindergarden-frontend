@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES, DIAGNOSTICS } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
 import {
@@ -10,6 +10,7 @@ import {
   showKidsPage,
   showParentVisitingButton,
   showCoursesButton,
+  showDiagnosticsButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
@@ -27,6 +28,7 @@ export const Header = () => {
   const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
   const isShowKidsPage = userHasAccess({ role }, showKidsPage);
   const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
+  const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
 
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
@@ -90,6 +92,15 @@ export const Header = () => {
                   <Link passHref route={COURSES.pattern}>
                     <a className="nav-link" rel="noreferrer">
                       Занятия
+                    </a>
+                  </Link>
+                </li>
+              )}
+              {isShowDiagnosticsButton && (
+                <li className="nav-item">
+                  <Link passHref route={DIAGNOSTICS.pattern}>
+                    <a className="nav-link" rel="noreferrer">
+                      Диагностики
                     </a>
                   </Link>
                 </li>
