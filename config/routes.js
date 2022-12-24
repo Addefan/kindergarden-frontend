@@ -1,7 +1,7 @@
 module.exports = {
     HOME: { name: 'home', pattern: '/', page: 'index' },
     LOGIN: { name: 'login', pattern: '/auth/login', page: 'auth/login' },
-    SIGN_UP: { name: 'signup', pattern: '/auth/signup', page: 'auth/signup' },
+    // SIGN_UP: { name: 'signup', pattern: '/auth/signup', page: 'auth/signup' },
     DASHBOARD: { name: 'dashboard', pattern: '/dashboard', page: 'Dashboard'},
     KID: { name: 'kid', pattern: '/kid/:id', page: 'kid/[id]/index'},
     KIDS_GROUPS: { name: 'kids_groups', pattern: '/kids/groups', page: 'kids/groups'},

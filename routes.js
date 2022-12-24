@@ -3,7 +3,7 @@ const routes = require('./config/routes');
 
 module.exports = nextRoutes()
   .add(routes.HOME)
-  .add(routes.SIGN_UP)
+  // .add(routes.SIGN_UP)
   .add(routes.LOGIN)
   .add(routes.DASHBOARD)
   .add(routes.KID)
