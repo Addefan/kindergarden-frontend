@@ -10,7 +10,7 @@ import { Formik } from 'formik';
 import { useSignIn } from 'hooks/action/auth';
 import useNotifier from 'hooks/notifier';
 import Loader from "components/shared/atoms/Loader";
-import { AuthLink, FormWrapper } from '../SignUpForm/styled';
+import { FormWrapper } from '../SignUpForm/styled';
 
 const validationSchema = Yup.object().shape({
   password: Yup.string()
@@ -91,11 +91,6 @@ const SignInForm = () => {
                 <div className='error-message'>{errors.password}</div>
               ): null}
           </Form.Group>
-          {/*<p>У вас еще нет аккаунта?*/}
-          {/*  <Link passHref route={SIGN_UP.name}>*/}
-          {/*    <AuthLink> Зарегистрируйтесь! </AuthLink>*/}
-          {/*  </Link>*/}
-          {/*</p>*/}
           <Button variant="primary" type="submit">
             Войти
           </Button>
