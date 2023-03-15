@@ -1,5 +1,5 @@
 import React from 'react';
-import { PolarArea, Radar } from 'react-chartjs-2';
+import { Radar } from 'react-chartjs-2';
 import { VBMAPP } from 'config/routes';
 import { Link } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
@@ -67,86 +67,62 @@ const RightUserInfo = ({ child, userId }) => {
   //       },
   //   ],
   // };
+
     const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
-  const fillArray = k => {
-  if(!Number.isInteger(k)) return 0;
-  if(k >= 0) {
-    let arr = [...Array(k).keys()].map(_ => []);
-    return arr;
-  } else {
-    return 0;
-  }
-}
-  const dataPercent = fillArray(labelsName.length)
-  let i = 0;
-  testings?.forEach((testing) => {testing?.survey_results?.map((question) =>
-      dataPercent[i].push(question.interpretation_percent))
-    i += 1
-  });
-  dataPercent?.forEach((precent) => {if (precent.length < 3){while (precent.length !== 3){
-      precent.push(0)
-    }}})
+
   const dataSeptember = []
   const dataDecember = []
   const dataMay = []
-  const mounth = [dataSeptember, dataDecember, dataMay]
-  i = 0
-  while (i !== dataPercent.length) {
-    dataPercent?.forEach((precent) => {
-      mounth[0].push(precent[0])
-      mounth[1].push(precent[1])
-      mounth[2].push(precent[2])
-    })
-    i += 1;
-  }
-  const dataColor = [...new Array(3)].map((_, i) => `rgba(${(i * 61 + 47) % 255}, ${(i * 13 + 3) % 255 }, ${(i * 97 + 13) % 255}, 0.5)`);
 
-const data_ = {
+  testings?.forEach((testing) => {
+    dataSeptember.push(testing?.survey_results[0].interpretation_level);
+    dataDecember.push(testing?.survey_results[1].interpretation_level);
+    dataMay.push(testing?.survey_results[2].interpretation_level);
+  });
+
+  // const dataColor = [...new Array(3)].map((_, i) => `rgba(${(i * 31 + 47) % 255}, ${(i * 13 + 103) % 255 }, ${(i * 97 + 3) % 255}, 0.5)`);
+ const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
+
+const onButtonClick = () => {
+    console.log("kkk")
+}
+
+  const data_ = {
   labels: labelsName,
   datasets: [{
-    label: 'Сентябрь',
-    data: mounth[0],
+    label: 'Май',
+    data: dataMay,
     fill: false,
     backgroundColor: dataColor[0],
     borderColor: dataColor[0],
     pointBackgroundColor: dataColor[0],
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[0]
+    pointHoverBorderColor: dataColor[0],
+    click: onButtonClick()
   }, {
     label: 'Декабрь',
-    data: mounth[1],
+    data: dataDecember,
     fill: false,
     backgroundColor: dataColor[1],
     borderColor: dataColor[1],
     pointBackgroundColor: dataColor[1],
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[1]
+    pointHoverBorderColor: dataColor[1],
+    click: onButtonClick()
   }, {
-    label: 'Май',
-    data: mounth[2],
+    label: 'Сентябрь',
+    data: dataSeptember,
     fill: false,
     backgroundColor: dataColor[2],
     borderColor: dataColor[2],
     pointBackgroundColor: dataColor[2],
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[2]
-  }]
-};
-  const config_ = {
-  type: 'radar',
-  data: data_,
-  options: {
-    responsive: true,
-    plugins: {
-      title: {
-        display: true,
-        text: 'Chart.js Radar Chart'
-      }
-    }
-  },
+    pointHoverBorderColor: dataColor[2],
+    click: onButtonClick()
+  }],
 };
 
   const listTestings = data.map((testing) =>
