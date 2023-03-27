@@ -70,16 +70,18 @@ const DiagnosticsPage = ({ query }) => {
         <div className="container-fluid">
           <div className="btn-toolbar mb-3 mt-2">
             <div className="input-group me-2" role="group" aria-label="First group">
+              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
               <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
-              <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
-                <option value="">Не выбрано</option>
-                {diagnostics.map((diagnostic) => (
-                  <option value={diagnostic.id}>{diagnostic.title}</option>
-                ))}
-              </select>
+                <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
+                  <option value="">Не выбрано</option>
+                  {diagnostics.map((diagnostic) => (
+                    <option value={diagnostic.id}>{diagnostic.title}</option>
+                  ))}
+                </select>
             </div>
             {selectedDiagnostic && (
                 <div className="input-group me-2" role="group" aria-label="First group">
+                  {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="group">Группа</label>
                   <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
                     <option value="">Не выбрано</option>
@@ -91,6 +93,7 @@ const DiagnosticsPage = ({ query }) => {
             )}
             {selectedDiagnostic && selectedGroup && (
                 <div className="input-group me-2" role="group" aria-label="First group">
+                  {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
                   <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
                     <option value="">Не выбрано</option>

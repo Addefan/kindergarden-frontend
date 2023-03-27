@@ -4,8 +4,6 @@ import axios from 'axios';
 import { apiUrl } from '../utils';
 
 export const useChild = ({ id }) => {
-  console.log(id)
-
   const urlChild = `${apiUrl}/children/${  id  }/`;
   const urlApplication = `${apiUrl}/children/application/`;
   const urlChildTestings = `${apiUrl}/children/${  id  }/tests/`;

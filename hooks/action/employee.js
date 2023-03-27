@@ -26,15 +26,14 @@ export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
       }
     ).then( async response => {
       if(response.ok) {
-        console.log("hello")
         onSubmit()
       }
       else {
         const data = await response.json();
-        console.log(setError)
-        console.log(data)
+        // console.log(setError)
+        // console.log(data)
         setError(data);
-        console.log(data)
+        // console.log(data)
       }
       setLoading(false);
     })

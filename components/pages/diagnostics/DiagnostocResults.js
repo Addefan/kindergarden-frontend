@@ -8,6 +8,7 @@ import {LinkTh} from "../groups/styled";
 
 export const DiagnosticResult = ({ childId, diagnosticId, diagnosticLink }) => {
   const urlChildTestings = `${apiUrl}/children/${  childId  }/tests/`;
+  const urlChildResults = `${ window.location.href.split('diagnostic', 1)[0] }kid/${  childId  }/`;
 
   const [data, setData] = useState({});
   const { getToken, invalidTokenHandler } = useContext(AuthContext);
@@ -36,7 +37,6 @@ export const DiagnosticResult = ({ childId, diagnosticId, diagnosticLink }) => {
 
       } catch (error) {
         invalidTokenHandler(error.response.status)
-        console.log(error)
       }
     };
 
@@ -48,7 +48,14 @@ export const DiagnosticResult = ({ childId, diagnosticId, diagnosticLink }) => {
   return (
     <>
       {isDiagnosticDone ? (
-          <div>Диагностика пройдена. Вот результаты</div>
+          <div>
+              <div>Диагностика пройдена.</div>
+              <Link route={urlChildResults}>
+                <LinkTh>
+                  Посмотреть результаты
+                </LinkTh>
+              </Link>
+          </div>
       ) : (
           <div>
               <div>Диагностика не пройдена.</div>
