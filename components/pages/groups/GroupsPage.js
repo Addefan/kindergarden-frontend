@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import moment from 'moment';
 import { Router } from 'routes';
 import { GROUPS } from 'config/routes';
@@ -24,8 +24,6 @@ const GroupsPage = ({ query }) => {
 
   const { data: groups, isLoading } = useGroups();
   const [selectedGroup, setSelectedGroup] = useState(null);
-  const [selectedNoneGroup, setSelectedNoneGroup] = useState(false);
-
 
   const currentDate = new Date();
   const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
