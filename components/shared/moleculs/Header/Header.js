@@ -15,11 +15,12 @@ import {
 
 import { Person } from '@styled-icons/bootstrap';
 import { useTestings } from '../../../../hooks/state/testings';
-import { HeaderContainer, StyledNavbar, Title } from './styled';
+import { HeaderContainer, StyledNavbar, Title, StyledImage } from './styled';
 import { Banner, BannerCarousel } from '../Banner/Banner';
 import {apiHost} from "../../../../hooks/utils";
 
 export const Header = () => {
+  const logo = `/image/logo_circle.png`;
   const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : '';
   const { data } = useTestings();
   const isShowGroupsButton = userHasAccess({ role }, showGroupsButton);
@@ -63,7 +64,10 @@ export const Header = () => {
       <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
         <HeaderContainer className="container-fluid">
           <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
+            <>
+            <StyledImage alt='logo' src={logo}/>
             <Title className="navbar-brand">Детский сад КФУ</Title>
+            </>
           </Link>
           <button
             className="navbar-toggler"
