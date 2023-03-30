@@ -25,4 +25,5 @@ module.exports = {
     SHOW_COURSE_HOMEWORK: {name: 'show_course_homework', pattern: '/courses/homework', page: 'courses/homework'},
     EDIT_COURSE_HOMEWORK: {name: 'edit_course_homework', pattern: '/courses/homework/edit', page: 'courses/homework/edit'},
     DIAGNOSTICS: {name: 'diagnostics', pattern: '/diagnostics', page: 'diagnostics'},
+    LESSON_HISTORY: {name: 'history', pattern: '/history', page: 'history'},
 };

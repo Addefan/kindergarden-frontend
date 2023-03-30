@@ -11,6 +11,7 @@ import {
   SHOW_COURSE_HOMEWORK,
   EDIT_COURSE_HOMEWORK,
   DIAGNOSTICS,
+  LESSON_HISTORY,
  } from 'config/routes';
 import * as pages from 'config/routes';
 
@@ -34,6 +35,7 @@ const [
   VISIT_SHOW_COURSE_HOMEWORK,
   VISIT_EDIT_COURSE_HOMEWORK,
   VISIT_DIAGNOSTICS,
+  VISIT_LESSON_HISTORY,
 ] = [
   VBMAPP,
   PARENTS_PAGE,
@@ -47,6 +49,7 @@ const [
   SHOW_COURSE_HOMEWORK,
   EDIT_COURSE_HOMEWORK,
   DIAGNOSTICS,
+  LESSON_HISTORY,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
 
 
@@ -59,6 +62,7 @@ const employeeVisitRules = [
   VISIT_SHOW_COURSE_HOMEWORK,
   VISIT_EDIT_COURSE_HOMEWORK,
   VISIT_DIAGNOSTICS,
+  VISIT_LESSON_HISTORY
 ];
 
 const parentVisitRules = [
@@ -71,6 +75,7 @@ const superUserVisitRules = [
   VISIT_GROUPS,
   VISIT_VBMAPP,
   VISIT_DIAGNOSTICS,
+  VISIT_LESSON_HISTORY
 ];
 
 export {
