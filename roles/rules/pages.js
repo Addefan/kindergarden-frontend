@@ -6,4 +6,4 @@ export const showParentVisitingButton =  "show:visiting:button"
 export const showKidsPage =  "show:kids:page"
 export const showCoursesButton = "show:groups:button"
 export const showDiagnosticsButton = "show:diagnostics:button"
-
+export const showTestResultPage = "show:testresult:page"
