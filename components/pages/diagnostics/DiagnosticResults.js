@@ -43,7 +43,8 @@ export const DiagnosticResult = ({ childId, diagnosticId, diagnosticLink }) => {
     fetchData();
   }, [getToken, invalidTokenHandler, urlChildTestings]);
 
-  const isDiagnosticDone = data.testings?.find((diagnostic) => diagnostic.id === diagnosticId);
+  const diagnosticLevels = data.testings?.find((diagnostic) => diagnostic.id === diagnosticId);
+  const isDiagnosticDone = diagnosticLevels?.survey_results.find((diagnostic) => diagnostic.id !== null);
 
   return (
     <>

@@ -32,7 +32,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   }
 
   const getStatus = (d, childId) => {
-    const res = groupVisits[childId-1].group_visits.find((visit) => visit.date === d && visit.child === childId);
+    const personalVisits = groupVisits.find((visit) => visit.id === childId);
+    const res = personalVisits.group_visits.find((visit) => visit.date === d);
     return typeof res !== 'undefined' ? res.status : '';
   }
 
