@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { Radar, getElementsAtEvent ,getElementsAtAxis } from 'react-chartjs-2';
-import { VBMAPP } from 'config/routes';
-import { Link } from 'routes';
+import {PARENT_HOMEWORK, TESTRESULT, VBMAPP} from 'config/routes';
+import { Link, Router } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -14,6 +14,7 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
+import ChildTestResults from "../../testresult";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -70,16 +71,17 @@ const RightUserInfo = ({ child, userId }) => {
 
     const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
 // const labelsName = [1, 2, 3, 4, 5]
-  const dataSeptember = []
-  const dataDecember = []
-  const dataMay = []
+    const month = [[], [], []] // September, December, May
+  // const dataSeptember = []
+  // const dataDecember = []
+  // const dataMay = []
   //   const dataMay = [{r:75, i: 'roma'}, {r:59, i: 'roma'}, {r:90, i: 'roma'}, {r:81, i: 'roma'}, {r:56, i: 'roma'}];
     // const all = [dataMay, dataDecember, dataSeptember]
-
+console.log(testings)
   testings?.forEach((testing) => {
-    dataSeptember.push({r: testing?.survey_results[0].interpretation_level, id: testing?.survey_results[0].id});
-    dataDecember.push({r: testing?.survey_results[1].interpretation_level, id: testing?.survey_results[0].id});
-    dataMay.push({r: testing?.survey_results[2].interpretation_level, id: testing?.survey_results[0].id});
+    month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+    month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[0].id});
+    month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[0].id});
   });
 
   // const dataColor = [...new Array(3)].map((_, i) => `rgba(${(i * 31 + 47) % 255}, ${(i * 13 + 103) % 255 }, ${(i * 97 + 3) % 255}, 0.5)`);
@@ -89,7 +91,7 @@ const RightUserInfo = ({ child, userId }) => {
   labels: labelsName,
   datasets: [{
     label: 'Май',
-    data: dataMay,
+    data: month[2],
     fill: false,
     backgroundColor: dataColor[0],
     borderColor: dataColor[0],
@@ -101,7 +103,7 @@ const RightUserInfo = ({ child, userId }) => {
   },
       {
     label: 'Декабрь',
-    data: dataDecember,
+    data: month[1],
     fill: false,
     backgroundColor: dataColor[1],
     borderColor: dataColor[1],
@@ -112,7 +114,7 @@ const RightUserInfo = ({ child, userId }) => {
     link: ['https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888']
   }, {
     label: 'Сентябрь',
-    data: dataSeptember,
+    data: month[0],
     fill: false,
     backgroundColor: dataColor[2],
     borderColor: dataColor[2],
@@ -125,21 +127,13 @@ const RightUserInfo = ({ child, userId }) => {
   ],
 };
 
- const chartRef = useRef();
- const myChar = new ChartJS(data_);
- // const onButtonClick  = event => {
- //     console.log(getElementsAtEvent(chartRef.current, event))
- //  };
-
 const lineOptions = {
   onClick: (e, element) => {
-      window.location.href = window.location + '/testresult'
-    // if (element.length > 0) {
-    //     element.map((elem) => console.log(all[elem.datasetIndex][elem.index]))
-      //   console.log(elem.index, elem.datasetIndex)
-// }
-      console.log(element)
-
+      const indices = []
+      element?.forEach((elem) => {
+          indices.push(month[elem.datasetIndex][elem.index])
+      })
+      Router.pushRoute(TESTRESULT.name, { id: id, test_1: indices[0].id,  test_2: indices[1]?.id,  test_3: indices[2]?.id });
   }
 };
 
@@ -184,7 +178,6 @@ const lineOptions = {
           <Polar><Radar
               data={data_}
               options={lineOptions}
-              ref = {chartRef}
           /></Polar>
           {firstLevel}
           {secondLevel}
