@@ -14,7 +14,6 @@ const { lesson, isLoadings} = lessonHistory();
   console.log(lesson)
     const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
     const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
-    const hours = [0, 1, 2, 3, 4, 5, 6,7 ,8, 9, 10, 12]
 
   return (
     <table className="table table-light table-bordered">

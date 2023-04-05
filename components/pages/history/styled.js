@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 
-export const LinkTh = styled.th`
-  cursor: pointer;
-  text-decoration: underline;
+export const button = styled.th`
+  marginTop = 5px;
 `;
