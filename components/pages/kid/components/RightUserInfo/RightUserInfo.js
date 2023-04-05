@@ -1,6 +1,6 @@
-import React, { useRef } from 'react';
-import { Radar, getElementsAtEvent ,getElementsAtAxis } from 'react-chartjs-2';
-import {PARENT_HOMEWORK, TESTRESULT, VBMAPP} from 'config/routes';
+import React from 'react';
+import { Radar } from 'react-chartjs-2';
+import { TESTRESULT, VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
@@ -14,7 +14,6 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
-import ChildTestResults from "../../testresult";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -49,42 +48,17 @@ const RightUserInfo = ({ child, userId }) => {
     ) : null,
   );
 
-  // const dataPercent = []
-  // const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
-  // testings?.forEach((testing) => {testing?.survey_results?.slice(-1).map((question) =>
-  //     dataPercent.push({result: question.interpretation_percent, information: "lol"}))});
-  // const vbmappData = vbmapps[Object.values(vbmapps).length-1]
-  // dataPercent.push({result: vbmappData?.points, information: "kek"})
-  // labelsName.push('VBMapp')
-  // const dataColor = [...new Array(dataPercent?.length)].map((_, i) => `rgba(${(i * 61 + 47) % 255}, ${(i * 13 + 3) % 255 }, ${(i * 97 + 13) % 255}, 0.5)`);
-  // const dataPolar = {
-  //   labels: labelsName,
-  //   datasets: [
-  //       {
-  //         label: '# of test',
-  //         data: dataPercent,
-  //         backgroundColor: dataColor,
-  //         borderWidth: 1,
-  //       },
-  //   ],
-  // };
 
     const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
-// const labelsName = [1, 2, 3, 4, 5]
+
     const month = [[], [], []] // September, December, May
-  // const dataSeptember = []
-  // const dataDecember = []
-  // const dataMay = []
-  //   const dataMay = [{r:75, i: 'roma'}, {r:59, i: 'roma'}, {r:90, i: 'roma'}, {r:81, i: 'roma'}, {r:56, i: 'roma'}];
-    // const all = [dataMay, dataDecember, dataSeptember]
-console.log(testings)
+
   testings?.forEach((testing) => {
     month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
     month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[0].id});
     month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[0].id});
   });
 
-  // const dataColor = [...new Array(3)].map((_, i) => `rgba(${(i * 31 + 47) % 255}, ${(i * 13 + 103) % 255 }, ${(i * 97 + 3) % 255}, 0.5)`);
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
 
   const data_ = {
