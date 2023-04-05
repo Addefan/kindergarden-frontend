@@ -22,4 +22,6 @@ module.exports = nextRoutes()
   .add(routes.PARENTS_KIDS)
   .add(routes.PARENTS_EDIT)
   .add(routes.CHILD_PROFILE)
+  .add(routes.SHOW_SCHEDULE)
+  .add(routes.EDIT_LESSON)
 ;

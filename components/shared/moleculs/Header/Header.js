@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES, DIAGNOSTICS } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES, DIAGNOSTICS, SHOW_SCHEDULE } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
 import {
@@ -11,6 +11,7 @@ import {
   showParentVisitingButton,
   showCoursesButton,
   showDiagnosticsButton,
+  showScheduleButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
@@ -30,6 +31,7 @@ export const Header = () => {
   const isShowKidsPage = userHasAccess({ role }, showKidsPage);
   const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
+  const isShowScheduleButton = userHasAccess({role}, showScheduleButton)
 
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
@@ -93,6 +95,15 @@ export const Header = () => {
               )}
               {isShowCoursesButton && (
                 <li className="nav-item">
+                  <Link passHref route={SHOW_SCHEDULE.pattern}>
+                    <a className="nav-link" rel="noreferrer">
+                      Расписание
+                    </a>
+                  </Link>
+                </li>
+              )}
+              {isShowScheduleButton && (
+                  <li className="nav-item">
                   <Link passHref route={COURSES.pattern}>
                     <a className="nav-link" rel="noreferrer">
                       Занятия
