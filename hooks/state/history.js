@@ -30,7 +30,7 @@ export const lessonHistory = () => {
         console.log(result.data)
         setData(result.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status);
+        invalidTokenHandler(error.response?.status);
         setIsError(true);
       } finally {
         setIsLoading(false);

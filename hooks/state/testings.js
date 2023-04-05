@@ -28,7 +28,7 @@ export const useTestings = () => {
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response?.status)
         setIsError(true);
       }
 
