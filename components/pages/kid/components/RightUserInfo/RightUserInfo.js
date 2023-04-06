@@ -107,7 +107,26 @@ const lineOptions = {
       element?.forEach((elem) => {
           indices.push(month[elem.datasetIndex][elem.index])
       })
-      Router.pushRoute(TESTRESULT.name, { id: id, test_1: indices[0].id,  test_2: indices[1]?.id,  test_3: indices[2]?.id });
+      if (indices.length) {
+          Router.pushRoute(TESTRESULT.name, {
+              id: id,
+              test_1: indices[0].id,
+              test_2: indices[1]?.id,
+              test_3: indices[2]?.id
+          });
+      }
+  },
+    responsive: true,
+    scales: {
+      r: {
+        pointLabels: {
+          display: true,
+            color: 'black',
+          font: {
+            size: 8,
+          }
+        }
+      }
   }
 };
 
