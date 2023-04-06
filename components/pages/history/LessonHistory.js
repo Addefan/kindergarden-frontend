@@ -8,6 +8,7 @@ import NotifierProvider from 'contexts/NotifierContext';
 
 import Header from 'components/shared/moleculs/Header';
 import {Calendar, PrinterFill} from "@styled-icons/bootstrap";
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import {dateRange} from "config/utils";
 import Table from "./Table";
 
@@ -31,6 +32,8 @@ const LessonHistory = ({ query }) => {
   return (
     <NotifierProvider>
       <Header />
+        <MainWrapper>
+        <div className="container-fluid">
         <div className="input-group">
               <button
                  style={{ margin: 10, }}
@@ -57,6 +60,8 @@ const LessonHistory = ({ query }) => {
               </select>
             </div>
       <Table selectedMonth={selectedMonth} />
+            </div>
+      </MainWrapper>
     </NotifierProvider>
   )
     }

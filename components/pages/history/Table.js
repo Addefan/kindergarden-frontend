@@ -1,17 +1,12 @@
-import React, {useMemo, useState} from 'react';
+import React, {useMemo} from 'react';
 import moment from 'moment';
 import { Link } from 'routes';
-import { KID, SHOW_HOMEWORK } from 'config/routes';
-import { useGroupVisits } from 'hooks/state/groups';
+import {GROUPS} from 'config/routes';
 import { lessonHistory } from "hooks/state/history";
-import Loader from 'components/shared/atoms/Loader';
-import { Cell } from './Cell';
-import { LinkTh } from "./styled";
 
 const Table = ({selectedMonth }) => {
 
 const { lesson, isLoadings} = lessonHistory();
-  console.log(lesson)
     const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
     const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
 
@@ -22,21 +17,31 @@ const { lesson, isLoadings} = lessonHistory();
           <th>Дата</th>
           <th>Время</th>
           <th>Название</th>
-          <th>ФИО</th>
+          <th>ФИО или группа</th>
         </tr>
             </thead>
           <tbody>
           {Array.from({ length: daysCount }, (_, index) => ( Array.from({length: lesson?.length}, (_, element) => {
               const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
                    const cellDate = moment(newDate).format('YYYY-MM-DD');
+// if (moment(cellDate).isAfter(moment(lesson[element]?.start_date)) && moment(cellDate).isBefore(moment(lesson[element]?.finish_date)) &&  (moment(cellDate).format('d')===lesson[0]?.weekday)){
 
-                  if (moment(cellDate).isAfter(moment(lesson[element]?.course.start_date)) && moment(cellDate).isBefore(moment(lesson[element]?.course.finish_date)) &&  (moment(cellDate).format('d')===lesson[0]?.weekday)){
+                  if (moment(cellDate).isAfter(moment(lesson[element]?.start_date))){
                       return(
                           <tr>
                               <td>{index}</td>
-                              <td>с {lesson[element].start_time} по {lesson[element].end_time}</td>
-                              <td>{lesson[element].course.title}</td>
-                              <td>g</td>
+                              <td>с {lesson[element].start_time} по {lesson[element].finish_time}</td>
+                              <td>{lesson[element].title}</td>
+                              { lesson[element].is_individual ? (
+                                  <td>{lesson[element].child[0].first_name}</td>
+                              ): (
+                                  <td>
+                                      <Link href={{ pathname: GROUPS.pattern, query:{ group: lesson[element].group[0].id }}}>
+                                          {lesson[element].group[0].name}
+                                      </Link>
+                                  </td>
+                              )}
+
                           </tr>
                       )}})))}
         </tbody>
