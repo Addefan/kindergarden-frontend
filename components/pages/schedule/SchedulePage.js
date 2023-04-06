@@ -10,8 +10,8 @@ import withAuthSecurity from "../../../hocs/withAuthSecurity";
 import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
 import NotifierProvider from "../../../contexts/NotifierContext";
 import Notifier from "../../shared/atoms/Notifier";
-import {Link} from "../../../routes";
-import {EDIT_LESSON} from "../../../config/routes";
+import {Link, Router} from "../../../routes";
+import {EDIT_LESSON, SHOW_LESSON} from "../../../config/routes";
 import {useLessons} from "../../../hooks/state/lessons";
 
 
@@ -19,18 +19,18 @@ const SchedulePage = () => {
     const role = localStorage.getItem("role");
 
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
-    const { lessons } = useLessons();
+    const { lessons: data } = useLessons();
 
     const getEvents = () => {
-        if (typeof lessons !== 'undefined') {
+        if (typeof data !== 'undefined') {
 
-            return lessons.map(({id, title, date, start_time, finish_time, is_individual}) =>
+            return data.map(({id, title, start_date, start_time, finish_time, is_individual}) =>
                 ({
                 id,
                 title,
-                start: `${date}T${start_time}`,
-                end: `${date}T${finish_time}`,
-                className: is_individual ? 'text-hw' : 'text-warning',
+                start: `${start_date}T${start_time}`,
+                end: `${start_date}T${finish_time}`,
+                className: is_individual ? 'text-hw' : 'text-event',
             }))
         }
         return [];
@@ -39,13 +39,9 @@ const SchedulePage = () => {
     const events = [...getEvents()];
 
     const onEventClick = (event) => {
-        console.log(event)
-        // event.jsEvent.preventDefault();
-        // // eslint-disable-next-line no-underscore-dangle
-        // const currentEventProps = event.event._def.extendedProps;
-        // if (currentEventProps.id) {
-        //   Router.pushRoute(SHOW_LESSON.name, { lessonId: currentEventProps.id });
-        // }
+        if (event.event.id) {
+          Router.pushRoute(SHOW_LESSON.name, { id: event.event.id });
+        }
       }
     
     return (
@@ -63,7 +59,7 @@ const SchedulePage = () => {
                     plugins={[ dayGridPlugin ]}
                     eventClick={onEventClick}
                     events={events}
-                    initialView="dayGridMonth"
+                    initialView="dayGridWeek"
                     locale="ru"
                     buttonText={{
                       today: "Сегодня",

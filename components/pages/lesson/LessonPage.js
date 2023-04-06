@@ -11,14 +11,14 @@ import {SHOW_SCHEDULE} from 'config/routes';
 import {useLesson} from "../../../hooks/state/lessons";
 import {useHomework} from "../../../hooks/state/homework";
 import Lesson from "./components/Lesson";
+import {apiUrl} from "../../../hooks/utils";
 
 
 const LessonPage = ({ query }) => {
-  const { lessonId } = query;
-  const { lesson, isLessonLoading, } = useLesson({ id:lessonId });
-  const { homework, isHomeworkLoading, } = useHomework();
+  const { id } = query;
+  const { lesson, isLoading: isLessonLoading, } = useLesson({ id });
+  const { homework, isLoading: isHomeworkLoading, } = useHomework();
   const [ homeworkList, setHomeworkList ] = useState([]);
-
   const role = localStorage.getItem("role");
 
   const breadcrumbs = [
@@ -29,18 +29,18 @@ const LessonPage = ({ query }) => {
   ];
 
   useEffect(() => {
-    setHomeworkList(homework.find((h) => h.lesson === lessonId))
-  }, [homework, lessonId])
+    setHomeworkList(homework.find((h) => h.lesson.id === id))
+  }, [homework, id])
 
   return (
     <>
       <Header />
       <MainWrapper>
         <MainContent>
-          <div className="d-flex flex-row align-items-baseline">
+          <div className="container-fluid">
             <Breadcrumbs links={breadcrumbs} />
             {(!isLessonLoading && !isHomeworkLoading) ?
-                <Lesson lesson={lesson} homework={homeworkList} role={role} /> : <Loader />}
+                <Lesson lesson={lesson} homework={homework} role={role} /> : <Loader />}
           </div>
         </MainContent>
       </MainWrapper>

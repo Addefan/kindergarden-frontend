@@ -221,7 +221,7 @@ export const useHomework = () => {
           }
         });
 
-        setData(result?.data?.results);
+        setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response.status)
         setIsError(true);
@@ -231,7 +231,7 @@ export const useHomework = () => {
     };
 
     fetchData();
-  }, );
+  }, [url]);
 
   return { homework: data, isLoading, isError };
 

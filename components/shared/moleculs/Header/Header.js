@@ -93,7 +93,7 @@ export const Header = () => {
                   </Link>
                 </li>
               )}
-              {isShowCoursesButton && (
+              {isShowScheduleButton && (
                 <li className="nav-item">
                   <Link passHref route={SHOW_SCHEDULE.pattern}>
                     <a className="nav-link" rel="noreferrer">
@@ -102,7 +102,7 @@ export const Header = () => {
                   </Link>
                 </li>
               )}
-              {isShowScheduleButton && (
+              {isShowCoursesButton && (
                   <li className="nav-item">
                   <Link passHref route={COURSES.pattern}>
                     <a className="nav-link" rel="noreferrer">

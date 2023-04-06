@@ -3,6 +3,7 @@ import {Formik} from "formik";
 import React, {useState} from "react";
 import {Form} from "react-bootstrap";
 import {StyledButton} from "../../homework/components/TaskForm/styled";
+import {apiUrl} from "../../../../hooks/utils";
 
 const validationSchema = Yup.object().shape({
   title: Yup.string()
@@ -203,7 +204,7 @@ const LessonForm = ({ submit, lesson, groups }) => {
                   >
                     <option value={0}>Не выбрано</option>
                         {time.map((t) => (
-                          <option value={t}>{t}</option>
+                          <option value={`${t}:00`}>{t}</option>
                         ))}
                   </Form.Select>
                   {touched.start_time && errors.start_time ? (
@@ -222,7 +223,7 @@ const LessonForm = ({ submit, lesson, groups }) => {
                   >
                     <option value={0}>Не выбрано</option>
                         {time.map((t) => (
-                          <option value={t}>{t}</option>
+                          <option value={`${t}:00`}>{t}</option>
                         ))}
                   </Form.Select>
                   {touched.finish_time && errors.finish_time ? (

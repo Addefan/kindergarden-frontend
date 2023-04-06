@@ -26,7 +26,7 @@ export const useLessons = () => {
           }
         });
 
-        setData(result?.data?.results);
+        setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response.status)
         setIsError(true);
@@ -64,8 +64,7 @@ export const useLesson = ({ id }) => {
             'Authorization': `Token ${getToken()}`,
           }
         });
-
-        setData(result?.data?.results);
+        setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response.status)
         setIsError(true);
@@ -75,8 +74,8 @@ export const useLesson = ({ id }) => {
     };
 
     fetchData();
-  }, );
+  }, [url]);
 
-  return { lessons: data, isLoading, isError };
+  return { lesson: data, isLoading, isError };
 
 };

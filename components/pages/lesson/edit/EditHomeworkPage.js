@@ -15,27 +15,22 @@ import {useCreateHomework, useUpdateHomework} from "../../../../hooks/action/hom
 import {useHomework} from "../../../../hooks/state/homework";
 
 const EditHomeworkPage = ({ query }) => {
-  const { lessonId } = query;
-  const { homework, isHomeworkLoading, } = useHomework();
+  const { id } = query;
+  const { homework, isLoading: isHomeworkLoading, } = useHomework();
   const [ homeworkList, setHomeworkList ] = useState([]);
+  console.log(isHomeworkLoading, homework);
 
   const breadcrumbs = [
     {
       name: 'Назад к занятию',
       url: SHOW_LESSON.name,
-      params: { lessonId },
+      params: { id },
     },
   ];
 
-  const onSubmit = () => {
-    Router.pushRoute(SHOW_LESSON.name, { lessonId })
-  }
-
-  const [action] = homeworkList ? useUpdateHomework({ onSubmit, lessonId }) : useCreateHomework({ onSubmit, lessonId});
-
   useEffect(() => {
-    setHomeworkList(homework.find((h) => h.lesson === lessonId))
-  }, [homework, lessonId])
+    setHomeworkList([homework.find((h) => h.lesson.id === id)]);
+  }, [homework, id])
 
   return (
     <>
@@ -46,7 +41,7 @@ const EditHomeworkPage = ({ query }) => {
             <Breadcrumbs links={breadcrumbs} />
           </div>
           {!isHomeworkLoading ?
-              <HomeworkForm homework={homeworkList} submit={action} lessonId={lessonId} /> : <Loader />}
+              <HomeworkForm homework={homework} lessonId={id} /> : <Loader />}
         </MainContent>
       </MainWrapper>
     </>

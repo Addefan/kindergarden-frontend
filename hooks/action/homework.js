@@ -228,7 +228,7 @@ export const useCreateMart = ({ childId, taskId, onSubmit }) => {
   return [createMark, loading];
 };
 
-export const useCreateHomework = ( onSubmit, lessonId ) => {
+export const useCreateHomework = ({onSubmit, lessonId}) => {
     const url = `${apiUrl}/homeWork/`;
     const [loading, setLoading] = useState(false);
     const {getToken} = useContext(AuthContext);

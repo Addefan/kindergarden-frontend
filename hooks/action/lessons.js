@@ -47,7 +47,8 @@ export const useUpdateLesson = ({ onSubmit, id }) => {
     setLoading(true);
 
     const jsonData = lessonData.is_individual ?
-        JSON.stringify({...lessonData, group: undefined}) : JSON.stringify({...lessonData, child: undefined});
+        JSON.stringify({...lessonData, group: undefined, }) :
+        JSON.stringify({...lessonData, child: undefined, group: [lessonData.group]});
 
     fetch(
       url,

@@ -1,37 +1,43 @@
 import React from "react";
-import {Link} from "../../../../routes";
+import {Router} from "../../../../routes";
 import {EDIT_LESSON, EDIT_LESSONS_HOMEWORK} from "../../../../config/routes";
-import {EditButton} from "../../schedule/styled";
-import {SubTitle, Text} from "../../../shared/moleculs/LineInfoCard/styled";
+import {SubTitle, Text, EditButton} from "../styled";
 
 const Lesson = ({ lesson, homework, role }) => {
     const lessonId = lesson.id;
 
+    const homeworkList = homework.length > 0 ? [homework.find((h) => h.lesson.id === lessonId)] : [];
+
+    const onLessonClick = () => {
+        Router.pushRoute(EDIT_LESSON.name, { id: lessonId });
+    }
+
+    const onHomeworkClick = () => {
+        Router.pushRoute(EDIT_LESSONS_HOMEWORK.name, { id: lessonId });
+    }
+
     return (
         <div className="container-fluid">
+            <div style={{ margin: '1.5rem 0'}}>
+                <Text><SubTitle> Название: </SubTitle> {lesson.title} </Text>
+                <Text><SubTitle> Описание: </SubTitle> {lesson.description} </Text>
+                <Text><SubTitle> Тип: </SubTitle> {lesson.is_individual ? "Индивидуальное" : "Групповое"} </Text>
+                {lesson.is_individual ? (
+                    <Text><SubTitle> Ребёнок: </SubTitle> {lesson?.child && lesson?.child[0].first_name} {lesson?.child && lesson?.child[0].last_name}</Text>
+                ) : (
+                    <Text><SubTitle> Группа: </SubTitle> {lesson?.group && lesson?.group[0].name} </Text>
+                )}
+                <Text><SubTitle> Дата проведения: </SubTitle> {lesson.start_date} </Text>
+                <Text><SubTitle> Время: </SubTitle> {lesson.start_time} - {lesson.finish_time} </Text>
+                <Text style={{ marginTop: '1rem'}}><SubTitle> Домашнее задание: </SubTitle></Text>
+                {homeworkList?.map((h) => <Text><SubTitle> {h?.title} </SubTitle> {h?.description} </Text>)}
+            </div>
             {role !== 'parent' && (
                 <>
-                    <Link passHref route={EDIT_LESSON.name} params={{ lessonId }}>
-                        <EditButton type="submit"> Редактировать занятие </EditButton>
-                    </Link>
-                    <Link passHref route={EDIT_LESSONS_HOMEWORK.name} params={{ lessonId }}>
-                        <EditButton type="submit"> Добавить или редактировать домашнее задание </EditButton>
-                    </Link>
-
+                    <EditButton type="submit" onClick={() => onLessonClick()}> Редактировать занятие </EditButton>
+                    <EditButton type="submit" onClick={() => onHomeworkClick()}> Изменить ДЗ </EditButton>
                 </>
             )}
-            <Text><SubTitle> Название: </SubTitle> {lesson.title} </Text>
-            <Text><SubTitle> Описание: </SubTitle> {lesson.description} </Text>
-            <Text><SubTitle> Тип: </SubTitle> {lesson.is_individual ? "Индивидуальное" : "Групповое"} </Text>
-            {lesson.group ? (
-                <Text><SubTitle> Группа: </SubTitle> {lesson.group} </Text>
-            ) : (
-                <Text><SubTitle> Ребёнок: </SubTitle> {lesson.child} </Text>
-            )}
-            <Text><SubTitle> Дата проведения: </SubTitle> {lesson.start_date} </Text>
-            <Text><SubTitle> Время: </SubTitle> {lesson.start_time} - {lesson.finish_time} </Text>
-            <Text><SubTitle> Домашнее задание: </SubTitle></Text>
-            {homework?.map((h) => <Text><SubTitle> {h.title} </SubTitle> {h.description} </Text>)}
 
         </div>
     )

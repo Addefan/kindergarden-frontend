@@ -11,16 +11,14 @@ import { SHOW_SCHEDULE } from 'config/routes';
 import { Router } from 'routes';
 import { useCreateLesson, useUpdateLesson } from 'hooks/action/lessons';
 import LessonForm from "../components/LessonForm";
-import {useSpecialist} from "../../../../hooks/state/employee";
 import {useGroups} from "../../../../hooks/state/groups";
+import {useLesson} from "../../../../hooks/state/lessons";
 import Loader from "../../../shared/atoms/Loader";
 
-const EditLessonPage = ( ) => {
-  // const lessonId = id || null;
-  // const { lessons: data } = lessonId ? useLesson({lessonId}) : null;
-  const {data: groups, isGroupsLoading} = useGroups();
-  const lessonId = null;
-  const data = null;
+const EditLessonPage = ({ query }) => {
+  const { id } = query;
+  const { lesson, isLoading } = useLesson({ id });
+  const { data: groups, isGroupsLoading } = useGroups();
 
   const breadcrumbs = [
     {
@@ -33,7 +31,7 @@ const EditLessonPage = ( ) => {
     Router.pushRoute(SHOW_SCHEDULE.name, )
   }
 
-  const [action] = data ? useUpdateLesson({ onSubmit, lessonId }) : useCreateLesson({ onSubmit });
+  const [action] = id ? useUpdateLesson({ onSubmit, id }) : useCreateLesson({ onSubmit });
 
 
   return (
@@ -44,8 +42,8 @@ const EditLessonPage = ( ) => {
           <div className="d-flex flex-row align-items-baseline">
             <Breadcrumbs links={breadcrumbs} />
           </div>
-          {(!isGroupsLoading) ?
-              <LessonForm lesson={data} submit={action} groups={groups} /> : <Loader />}
+          {(!isGroupsLoading && !isLoading) ?
+              <LessonForm lesson={lesson} submit={action} groups={groups} /> : <Loader />}
         </MainContent>
       </MainWrapper>
     </>
