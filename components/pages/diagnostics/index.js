@@ -7,7 +7,7 @@ import Notifier from 'components/shared/atoms/Notifier/Notifier';
 
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import {DiagnosticResult} from './DiagnostocResults'
+import {DiagnosticResult} from './DiagnosticResults'
 import {usePortrait} from "../../../hooks/state/portrait_tests";
 
 const DiagnosticsPage = ({ query }) => {
