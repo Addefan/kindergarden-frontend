@@ -26,10 +26,10 @@ const { lesson, isLoadings} = lessonHistory();
                    const cellDate = moment(newDate).format('YYYY-MM-DD');
 // if (moment(cellDate).isAfter(moment(lesson[element]?.start_date)) && moment(cellDate).isBefore(moment(lesson[element]?.finish_date)) &&  (moment(cellDate).format('d')===lesson[0]?.weekday)){
 
-                  if (moment(cellDate).isAfter(moment(lesson[element]?.start_date))){
+                  if (moment(cellDate).isSame(moment(lesson[element]?.start_date))){
                       return(
                           <tr>
-                              <td>{index}</td>
+                              <td>{index + 1}</td>
                               <td>с {lesson[element].start_time} по {lesson[element].finish_time}</td>
                               <td>{lesson[element].title}</td>
                               { lesson[element].is_individual ? (
