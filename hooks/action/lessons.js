@@ -2,19 +2,23 @@ import {useContext, useState} from "react";
 import {apiUrl} from "../utils";
 import AuthContext from "../../contexts/auth-context";
 
-export const useCreateLesson = ({ onSubmit, specialistId }) => {
+export const useCreateLesson = ({ onSubmit }) => {
     const url = `${apiUrl}/lesson/`;
     const [loading, setLoading] = useState(false);
     const {getToken} = useContext(AuthContext);
 
     const createLesson = async (lessonData) => {
         setLoading(true);
+        const jsonData = lessonData.is_individual ?
+            JSON.stringify({...lessonData, group: undefined, child: [lessonData.child]}) :
+            JSON.stringify({...lessonData, child: undefined, group: [lessonData.group]});
+
 
         fetch(
             url,
             {
                 method: 'POST',
-                body: JSON.stringify({...lessonData, specialist: specialistId}),
+                body: jsonData,
                 headers: {
                     'Content-Type': 'application/json',
                     'accept': 'application/json',
@@ -34,7 +38,7 @@ export const useCreateLesson = ({ onSubmit, specialistId }) => {
     return [createLesson, loading];
 };
 
-export const useUpdateLesson = ({ onSubmit, id, specialistId }) => {
+export const useUpdateLesson = ({ onSubmit, id }) => {
   const url = `${apiUrl}/lesson/${id}/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
@@ -42,11 +46,14 @@ export const useUpdateLesson = ({ onSubmit, id, specialistId }) => {
   const updateLesson = async (lessonData) => {
     setLoading(true);
 
+    const jsonData = lessonData.is_individual ?
+        JSON.stringify({...lessonData, group: undefined}) : JSON.stringify({...lessonData, child: undefined});
+
     fetch(
       url,
       {
         method: 'PUT',
-        body: JSON.stringify({...lessonData, specialist: specialistId}),
+        body: jsonData,
         headers: {
           'Content-Type': 'application/json',
           'accept': 'application/json',

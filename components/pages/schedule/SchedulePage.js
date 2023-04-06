@@ -13,22 +13,30 @@ import Notifier from "../../shared/atoms/Notifier";
 import {Link} from "../../../routes";
 import {EDIT_LESSON} from "../../../config/routes";
 import {useLessons} from "../../../hooks/state/lessons";
-import Loader from "../../shared/atoms/Loader";
 
 
 const SchedulePage = () => {
     const role = localStorage.getItem("role");
 
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
-    const { lessons, isLoading } = useLessons();
+    const { lessons } = useLessons();
 
-    const events = lessons.map((lesson) => ({
-            id: lesson.id,
-            title: lesson.title,
-            start: `${lesson.date}T${lesson.start_time}:00`,
-            end: `${lesson.date}T${lesson.finish_time}:00`,
-            className: lesson.is_individual ? 'text-hw' : 'text-warning',
-        }))
+    const getEvents = () => {
+        if (typeof lessons !== 'undefined') {
+
+            return lessons.map(({id, title, date, start_time, finish_time, is_individual}) =>
+                ({
+                id,
+                title,
+                start: `${date}T${start_time}`,
+                end: `${date}T${finish_time}`,
+                className: is_individual ? 'text-hw' : 'text-warning',
+            }))
+        }
+        return [];
+    }
+
+    const events = [...getEvents()];
 
     const onEventClick = (event) => {
         console.log(event)
@@ -50,22 +58,20 @@ const SchedulePage = () => {
                         <EditButton type="submit"> Добавить занятие </EditButton>
                       </Link>
                   }
-                  {!isLoading ? (
-                      <FullCalendar
-                        initialDate={currentDate}
-                        plugins={[ dayGridPlugin ]}
-                        eventClick={onEventClick}
-                        events={events}
-                        initialView="dayGridWeek"
-                        locale="ru"
-                        buttonText={{
-                          today: "Сегодня",
-                        }}
-                        datesSet={(dateInfo) => {
-                          setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
-                        }}
-                      />
-                  ) : <Loader /> }
+                  <FullCalendar
+                    initialDate={currentDate}
+                    plugins={[ dayGridPlugin ]}
+                    eventClick={onEventClick}
+                    events={events}
+                    initialView="dayGridMonth"
+                    locale="ru"
+                    buttonText={{
+                      today: "Сегодня",
+                    }}
+                    datesSet={(dateInfo) => {
+                      setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
+                    }}
+                  />
 
               </div>
           </MainWrapper>

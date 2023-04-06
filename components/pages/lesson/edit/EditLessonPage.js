@@ -18,8 +18,6 @@ import Loader from "../../../shared/atoms/Loader";
 const EditLessonPage = ( ) => {
   // const lessonId = id || null;
   // const { lessons: data } = lessonId ? useLesson({lessonId}) : null;
-  const {specialist, isSpecialistLoading} = useSpecialist();
-  const specialistId = specialist.id;
   const {data: groups, isGroupsLoading} = useGroups();
   const lessonId = null;
   const data = null;
@@ -35,7 +33,7 @@ const EditLessonPage = ( ) => {
     Router.pushRoute(SHOW_SCHEDULE.name, )
   }
 
-  const [action] = data ? useUpdateLesson({ onSubmit, lessonId, specialistId }) : useCreateLesson({ onSubmit, specialistId });
+  const [action] = data ? useUpdateLesson({ onSubmit, lessonId }) : useCreateLesson({ onSubmit });
 
 
   return (
@@ -46,8 +44,8 @@ const EditLessonPage = ( ) => {
           <div className="d-flex flex-row align-items-baseline">
             <Breadcrumbs links={breadcrumbs} />
           </div>
-          {(!isGroupsLoading && !isSpecialistLoading) ?
-              <LessonForm lesson={data} submit={action} specialistId={specialistId} groups={groups} /> : <Loader />}
+          {(!isGroupsLoading) ?
+              <LessonForm lesson={data} submit={action} groups={groups} /> : <Loader />}
         </MainContent>
       </MainWrapper>
     </>

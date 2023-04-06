@@ -9,6 +9,7 @@ export const useLessons = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const { getToken, invalidTokenHandler } = useContext(AuthContext);
+  
   useEffect(() => {
     const fetchData = async () => {
       setIsError(false);
@@ -35,7 +36,7 @@ export const useLessons = () => {
     };
 
     fetchData();
-  }, );
+  }, [url]);
 
   return { lessons: data, isLoading, isError };
   
