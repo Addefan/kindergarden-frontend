@@ -198,8 +198,47 @@ export const useCourseTasks = () => {
   return { tasks: data, isLoading, isError };
 };
 
-export const useHomework = () => {
+export const useHomeworks = () => {
   const url = `${apiUrl}/homeWork/`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          }
+        });
+
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [url]);
+
+  return { homeworks: data, isLoading, isError };
+
+};
+
+export const useHomework = ({ id }) => {
+  const url = `${apiUrl}/homeWork/${id}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -236,4 +275,3 @@ export const useHomework = () => {
   return { homework: data, isLoading, isError };
 
 };
-

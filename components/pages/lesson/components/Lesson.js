@@ -7,13 +7,14 @@ const Lesson = ({ lesson, homework, role }) => {
     const lessonId = lesson.id;
 
     const homeworkList = homework.length > 0 ? [homework.find((h) => h.lesson.id === lessonId)] : [];
+    const homeworkId = (homeworkList.length > 0 && homeworkList[0] !== undefined) ? homeworkList[0].id : 0;
 
     const onLessonClick = () => {
         Router.pushRoute(EDIT_LESSON.name, { id: lessonId });
     }
 
     const onHomeworkClick = () => {
-        Router.pushRoute(EDIT_LESSONS_HOMEWORK.name, { id: lessonId });
+        Router.pushRoute(EDIT_LESSONS_HOMEWORK.name, { id: homeworkId, lessonId });
     }
 
     return (

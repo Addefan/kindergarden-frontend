@@ -13,3 +13,15 @@ export const EditButton = styled.button(
     text-align: center;
 `);
 
+export const CalendarStyle = styled.div`
+.fc-event-title {
+  margin: 1px;
+  padding: 1px;
+  white-space: normal;
+}
+
+.fc-h-event .fc-event-main-frame {
+    display: block;
+}
+`;
+

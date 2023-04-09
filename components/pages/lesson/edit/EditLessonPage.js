@@ -7,31 +7,36 @@ import Breadcrumbs from 'components/shared/atoms/Breadcrumbs';
 
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
-import { SHOW_SCHEDULE } from 'config/routes';
+import { SHOW_LESSON, SHOW_SCHEDULE } from 'config/routes';
 import { Router } from 'routes';
 import { useCreateLesson, useUpdateLesson } from 'hooks/action/lessons';
 import LessonForm from "../components/LessonForm";
 import {useGroups} from "../../../../hooks/state/groups";
 import {useLesson} from "../../../../hooks/state/lessons";
+import {useChildren} from "../../../../hooks/state/child"
 import Loader from "../../../shared/atoms/Loader";
 
 const EditLessonPage = ({ query }) => {
   const { id } = query;
   const { lesson, isLoading } = useLesson({ id });
-  const { data: groups, isGroupsLoading } = useGroups();
+  const { data: groups, isLoading: isGroupsLoading } = useGroups();
+  const { children: childrenList, isLoading: isChildrenLoading } = useChildren();
 
-  const breadcrumbs = [
-    {
+  const breadcrumbs = +id !== 0 ?
+    [{
+      name: 'Назад к занятию',
+      url: SHOW_LESSON.name,
+      params: {id},
+    },] : [{
       name: 'Назад к расписанию',
       url: SHOW_SCHEDULE.name,
-    },
-  ];
+      },];
 
   const onSubmit = () => {
-    Router.pushRoute(SHOW_SCHEDULE.name, )
+    Router.pushRoute(SHOW_SCHEDULE.name)
   }
 
-  const [action] = id ? useUpdateLesson({ onSubmit, id }) : useCreateLesson({ onSubmit });
+  const [action] = +id !== 0 ? useUpdateLesson({ onSubmit, id }) : useCreateLesson({ onSubmit });
 
 
   return (
@@ -42,8 +47,8 @@ const EditLessonPage = ({ query }) => {
           <div className="d-flex flex-row align-items-baseline">
             <Breadcrumbs links={breadcrumbs} />
           </div>
-          {(!isGroupsLoading && !isLoading) ?
-              <LessonForm lesson={lesson} submit={action} groups={groups} /> : <Loader />}
+          {(!isGroupsLoading && !isLoading && !isChildrenLoading) ?
+              <LessonForm lesson={+id !== 0 ? lesson : null} submit={action} groups={groups} childrenList={childrenList} /> : <Loader />}
         </MainContent>
       </MainWrapper>
     </>

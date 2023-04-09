@@ -3,6 +3,48 @@ import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 import { apiUrl } from '../utils';
 
+export const useChildren = ( ) => {
+  const urlChildren = `${apiUrl}/children/`;
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      const headers = {
+        'Content-Type': 'application/json',
+        'accept': 'application/json',
+        'Authorization': `Token ${getToken()}`,
+      }
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url: urlChildren,
+          headers,
+        });
+
+        setData(result?.data.results);
+
+
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+        console.log(error)
+      }
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlChildren]);
+
+  return { children: data, isLoading, isError };
+};
+
 export const useChild = ({ id }) => {
   const urlChild = `${apiUrl}/children/${  id  }/`;
   const urlApplication = `${apiUrl}/children/application/`;

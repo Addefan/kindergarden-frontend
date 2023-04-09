@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 
 import Header from 'components/shared/moleculs/Header';
@@ -9,16 +9,14 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
 import {SHOW_SCHEDULE} from 'config/routes';
 import {useLesson} from "../../../hooks/state/lessons";
-import {useHomework} from "../../../hooks/state/homework";
+import {useHomeworks} from "../../../hooks/state/homework";
 import Lesson from "./components/Lesson";
-import {apiUrl} from "../../../hooks/utils";
 
 
 const LessonPage = ({ query }) => {
   const { id } = query;
   const { lesson, isLoading: isLessonLoading, } = useLesson({ id });
-  const { homework, isLoading: isHomeworkLoading, } = useHomework();
-  const [ homeworkList, setHomeworkList ] = useState([]);
+  const { homeworks, isLoading: isHomeworkLoading, } = useHomeworks();
   const role = localStorage.getItem("role");
 
   const breadcrumbs = [
@@ -28,10 +26,6 @@ const LessonPage = ({ query }) => {
     },
   ];
 
-  useEffect(() => {
-    setHomeworkList(homework.find((h) => h.lesson.id === id))
-  }, [homework, id])
-
   return (
     <>
       <Header />
@@ -40,7 +34,7 @@ const LessonPage = ({ query }) => {
           <div className="container-fluid">
             <Breadcrumbs links={breadcrumbs} />
             {(!isLessonLoading && !isHomeworkLoading) ?
-                <Lesson lesson={lesson} homework={homework} role={role} /> : <Loader />}
+                <Lesson lesson={lesson} homework={homeworks} role={role} /> : <Loader />}
           </div>
         </MainContent>
       </MainWrapper>

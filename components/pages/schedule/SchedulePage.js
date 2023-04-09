@@ -3,14 +3,13 @@ import Header from 'components/shared/moleculs/Header';
 import moment from "moment";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from '@fullcalendar/daygrid';
-// import timeGridPlugin from '@fullcalendar/timegrid';
-import {EditButton} from "./styled";
+import {EditButton, CalendarStyle} from "./styled";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
 import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
 import NotifierProvider from "../../../contexts/NotifierContext";
 import Notifier from "../../shared/atoms/Notifier";
-import {Link, Router} from "../../../routes";
+import {Router} from "../../../routes";
 import {EDIT_LESSON, SHOW_LESSON} from "../../../config/routes";
 import {useLessons} from "../../../hooks/state/lessons";
 
@@ -30,7 +29,7 @@ const SchedulePage = () => {
                 title,
                 start: `${start_date}T${start_time}`,
                 end: `${start_date}T${finish_time}`,
-                className: is_individual ? 'text-hw' : 'text-event',
+                backgroundColor: is_individual ? '#115590' : '#f7782f',
             }))
         }
         return [];
@@ -43,6 +42,10 @@ const SchedulePage = () => {
           Router.pushRoute(SHOW_LESSON.name, { id: event.event.id });
         }
       }
+
+    const onNewLessonClick = () => {
+        Router.pushRoute(EDIT_LESSON.name, { id: 0 });
+      }
     
     return (
         <NotifierProvider>
@@ -50,24 +53,33 @@ const SchedulePage = () => {
           <MainWrapper>
               <div className="container-fluid">
                   {role !== 'parent' &&
-                      <Link passHref route={EDIT_LESSON.pattern}>
-                        <EditButton type="submit"> Добавить занятие </EditButton>
-                      </Link>
+                    <EditButton type="submit" onClick={() => onNewLessonClick()}> Добавить занятие </EditButton>
                   }
-                  <FullCalendar
-                    initialDate={currentDate}
-                    plugins={[ dayGridPlugin ]}
-                    eventClick={onEventClick}
-                    events={events}
-                    initialView="dayGridWeek"
-                    locale="ru"
-                    buttonText={{
-                      today: "Сегодня",
-                    }}
-                    datesSet={(dateInfo) => {
-                      setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
-                    }}
-                  />
+                  <CalendarStyle>
+                      <FullCalendar
+                        initialDate={currentDate}
+                        plugins={[ dayGridPlugin ]}
+                        eventClick={onEventClick}
+                        events={events}
+                        initialView="dayGridWeek"
+                        locale="ru"
+                        firstDay={1}
+                        buttonText={{
+                          today: "Сегодня",
+                        }}
+                        datesSet={(dateInfo) => {
+                          setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
+                        }}
+                        height={550}
+                        eventTimeFormat={{
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        }}
+                        displayEventEnd
+                        eventDisplay="block"
+                      />
+                  </CalendarStyle>
+
 
               </div>
           </MainWrapper>

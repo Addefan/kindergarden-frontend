@@ -1,9 +1,8 @@
 import * as Yup from "yup";
 import {Formik} from "formik";
-import React, {useState} from "react";
+import React from "react";
 import {Form} from "react-bootstrap";
 import {StyledButton} from "../../homework/components/TaskForm/styled";
-import {apiUrl} from "../../../../hooks/utils";
 
 const validationSchema = Yup.object().shape({
   title: Yup.string()
@@ -13,7 +12,7 @@ const validationSchema = Yup.object().shape({
 });
 
 
-const LessonForm = ({ submit, lesson, groups }) => {
+const LessonForm = ({ submit, lesson, groups, childrenList }) => {
     const time = ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00",
         "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"]
 
@@ -22,8 +21,8 @@ const LessonForm = ({ submit, lesson, groups }) => {
       description: "",
       is_individual: false,
       start_date: "",
-      start_time: "07:00",
-      finish_time: "08:00",
+      start_time: "07:00:00",
+      finish_time: "08:00:00",
       group: null,
       child: null,
     } : {
@@ -33,32 +32,9 @@ const LessonForm = ({ submit, lesson, groups }) => {
       start_date: lesson.start_date,
       start_time: lesson.start_time,
       finish_time: lesson.finish_time,
-      group: lesson.group,
-      child: lesson.child,
+      group: (lesson.group && lesson.group[0]) && lesson.group[0].id,
+      child: (lesson.child && lesson.child[0]) && lesson.child[0].id,
     }
-
-    const [selectedGroup, setSelectedGroup] = useState(null);
-    const [childrenList, setChildrenList] = useState(null);
-
-    const handleChangeGroup = (event) => {
-        if (event.target.value){
-          const id = +event.target.value
-          if (id === 0) {
-              setSelectedGroup(null);
-          }
-          else {
-              const newGroup = groups.find((group) => group.id === id);
-
-              const { child_set } = newGroup;
-              setChildrenList(child_set);
-
-              setSelectedGroup(newGroup);
-          }
-
-        } else {
-          setSelectedGroup(null);
-        }
-      }
 
     return (
         <Formik
@@ -119,22 +95,7 @@ const LessonForm = ({ submit, lesson, groups }) => {
                   </Form.Group>
                 </div>
                 {values.is_individual ? (
-                    <>
-                    <Form.Group className="mb-3">
-                      <Form.Label>Выберите группу</Form.Label>
-                      <Form.Select
-                        name='group_for_child'
-                        defaultValue={0}
-                        onChange={handleChangeGroup}
-                        onBlur={handleBlur}
-                      >
-                        <option value={0}>Не выбрано</option>
-                            {groups.map((group) => (
-                              <option value={+group.id}>{group.name}</option>
-                            ))}
-                      </Form.Select>
-                    </Form.Group>
-                    { selectedGroup && <Form.Group className="mb-3" controlId="formBasicPassword">
+                    <Form.Group className="mb-3" controlId="formBasicPassword">
                           <Form.Label>Выберите ребенка</Form.Label>
                           <Form.Select
                             name='child'
@@ -146,15 +107,15 @@ const LessonForm = ({ submit, lesson, groups }) => {
                           >
                             <option value={0}>Не выбрано</option>
                                 {childrenList.map((child) => (
-                                  <option value={+child.id}>{child.first_name} {child.last_name}</option>
+                                  <option value={+child.id}>
+                                      {child.first_name} {child.last_name}
+                                  </option>
                                 ))}
                           </Form.Select>
                           {touched.child && errors.child ? (
                             <div className='error-message'>{errors.child}</div>
                           ): null}
                         </Form.Group>
-                    }
-                    </>
                 ) : (
                    <Form.Group className="mb-3" controlId="formBasicPassword">
                       <Form.Label>Выберите группу</Form.Label>

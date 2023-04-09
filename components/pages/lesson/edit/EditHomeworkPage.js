@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
 
@@ -7,30 +7,30 @@ import Breadcrumbs from 'components/shared/atoms/Breadcrumbs';
 
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
-import { SHOW_LESSON } from 'config/routes';
-import { Router } from 'routes';
+import {SHOW_LESSON} from 'config/routes';
 import HomeworkForm from "../components/HomeworkForm";
 import Loader from "../../../shared/atoms/Loader";
-import {useCreateHomework, useUpdateHomework} from "../../../../hooks/action/homework";
 import {useHomework} from "../../../../hooks/state/homework";
+import {Router} from "../../../../routes";
+import {useCreateHomework, useUpdateHomework} from "../../../../hooks/action/homework";
 
 const EditHomeworkPage = ({ query }) => {
-  const { id } = query;
-  const { homework, isLoading: isHomeworkLoading, } = useHomework();
-  const [ homeworkList, setHomeworkList ] = useState([]);
-  console.log(isHomeworkLoading, homework);
+  const { id, lessonId } = query;
+  const { homework, isLoading: isHomeworkLoading, } = useHomework({id});
 
   const breadcrumbs = [
     {
       name: 'Назад к занятию',
       url: SHOW_LESSON.name,
-      params: { id },
+      params: { id: lessonId },
     },
   ];
 
-  useEffect(() => {
-    setHomeworkList([homework.find((h) => h.lesson.id === id)]);
-  }, [homework, id])
+    const onSubmit = () => {
+        Router.pushRoute(SHOW_LESSON.name, { id: lessonId })
+      }
+
+    const [submit] = +id !== 0 ? useUpdateHomework({ onSubmit, id, lessonId }) : useCreateHomework({ onSubmit, lessonId});
 
   return (
     <>
@@ -41,7 +41,7 @@ const EditHomeworkPage = ({ query }) => {
             <Breadcrumbs links={breadcrumbs} />
           </div>
           {!isHomeworkLoading ?
-              <HomeworkForm homework={homework} lessonId={id} /> : <Loader />}
+              <HomeworkForm submit={submit} homework={homework} lessonId={id} /> : <Loader />}
         </MainContent>
       </MainWrapper>
     </>
