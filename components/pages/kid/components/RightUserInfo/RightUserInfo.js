@@ -1,7 +1,8 @@
 import React from 'react';
 import { Radar } from 'react-chartjs-2';
+import { TESTRESULT, VBMAPP } from 'config/routes';
+import { Link, Router } from 'routes';
 import { VBMAPP } from 'config/routes';
-import { Link } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -48,50 +49,39 @@ const RightUserInfo = ({ child, userId }) => {
     ) : null,
   );
 
-  // const dataPercent = []
-  // const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
-  // testings?.forEach((testing) => {testing?.survey_results?.slice(-1).map((question) =>
-  //     dataPercent.push(question.interpretation_percent))});
-  // const vbmappData = vbmapps[Object.values(vbmapps).length-1]
-  // dataPercent.push(vbmappData?.points)
-  // labelsName.push('VBMapp')
-  // const dataColor = [...new Array(dataPercent?.length)].map((_, i) => `rgba(${(i * 61 + 47) % 255}, ${(i * 13 + 3) % 255 }, ${(i * 97 + 13) % 255}, 0.5)`);
-  // const dataPolar = {
-  //   labels: labelsName,
-  //   datasets: [
-  //       {
-  //         label: '# of test',
-  //         data: dataPercent,
-  //         backgroundColor: dataColor,
-  //         borderWidth: 1,
-  //       },
-  //   ],
-  // };
+<<<<<<< components/pages/kid/components/RightUserInfo/RightUserInfo.js
 
     const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
 
-  const dataSeptember = []
-  const dataDecember = []
-  const dataMay = []
+    const month = [[], [], []] // September, December, May
 
   testings?.forEach((testing) => {
-    dataSeptember.push(testing?.survey_results[0].interpretation_level);
-    dataDecember.push(testing?.survey_results[1].interpretation_level);
-    dataMay.push(testing?.survey_results[2].interpretation_level);
+      if ( testing?.survey_results[0].id ) {
+          month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+      } else {
+          month[0].push({r: 0, id: null});
+      }
+      if ( testing?.survey_results[1].id ) {
+          month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
+      } else {
+          month[1].push({r: 0, id: null});
+      }
+      if ( testing?.survey_results[2].id ) {
+          month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
+      }
+      else {
+          month[2].push({r: 0, id: null});
+      }
   });
 
-  // const dataColor = [...new Array(3)].map((_, i) => `rgba(${(i * 31 + 47) % 255}, ${(i * 13 + 103) % 255 }, ${(i * 97 + 3) % 255}, 0.5)`);
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
 
-const onButtonClick = () => {
-    console.log("kkk")
-}
 
   const data_ = {
   labels: labelsName,
   datasets: [{
     label: 'Май',
-    data: dataMay,
+    data: month[2],
     fill: false,
     backgroundColor: dataColor[0],
     borderColor: dataColor[0],
@@ -99,10 +89,10 @@ const onButtonClick = () => {
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[0],
-    click: onButtonClick()
-  }, {
+    },
+      {
     label: 'Декабрь',
-    data: dataDecember,
+    data: month[1],
     fill: false,
     backgroundColor: dataColor[1],
     borderColor: dataColor[1],
@@ -110,10 +100,9 @@ const onButtonClick = () => {
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[1],
-    click: onButtonClick()
-  }, {
+    }, {
     label: 'Сентябрь',
-    data: dataSeptember,
+    data: month[0],
     fill: false,
     backgroundColor: dataColor[2],
     borderColor: dataColor[2],
@@ -121,8 +110,37 @@ const onButtonClick = () => {
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[2],
-    click: onButtonClick()
-  }],
+    }
+  ],
+};
+
+const lineOptions = {
+  onClick: (e, element) => {
+      const indices = []
+      element?.forEach((elem) => {
+          indices.push(month[elem.datasetIndex][elem.index])
+      })
+      if (indices.length && indices[0].r !==0) {
+          Router.pushRoute(TESTRESULT.name, {
+              id: id,
+              test_1: indices[0].id,
+              test_2: indices[1]?.id,
+              test_3: indices[2]?.id
+          });
+      }
+  },
+    responsive: true,
+    scales: {
+      r: {
+        pointLabels: {
+          display: true,
+            color: 'black',
+          font: {
+            size: 8,
+          }
+        }
+      }
+  }
 };
 
   const listTestings = data.map((testing) =>
@@ -162,7 +180,10 @@ const onButtonClick = () => {
           {listPortraitTestings}
           <Title> Заключение </Title>
 
-          <Polar><Radar data={data_}/></Polar>
+          <Polar><Radar
+              data={data_}
+              options={lineOptions}
+          /></Polar>
           {firstLevel}
           {secondLevel}
           {thirdLevel}

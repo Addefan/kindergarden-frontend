@@ -1,5 +1,6 @@
 import { EMPLOYEE, HEAD, PARENT, ADMIN, SUPER_USER } from '../rolesMap';
 import { employeeVisitRules, parentVisitRules, superUserVisitRules } from './routesRules';
+
 import {
   showGroupsButton,
   showVbmappButton,
@@ -11,12 +12,13 @@ import {
   showDiagnosticsButton,
   showScheduleButton,
   showLessonHistoryButton,
+  showTestResultPage,
 } from './pages';
 
 export default {
-  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton],
+  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton, showTestResultPage],
   [PARENT]: [...parentVisitRules, showKidsPage, showParentVisitingButton, showScheduleButton],
   [HEAD]: [],
   [ADMIN]: [],
-  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton]
+  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton, showTestResultPage]
 }
