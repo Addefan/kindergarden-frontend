@@ -54,11 +54,25 @@ const RightUserInfo = ({ child, userId }) => {
     const month = [[], [], []] // September, December, May
 
   testings?.forEach((testing) => {
-    month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
-    month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[0].id});
-    month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[0].id});
+      if ( testing?.survey_results[0].id ) {
+          month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+      } else {
+          month[0].push({r: 0, id: null});
+      }
+      if ( testing?.survey_results[1].id ) {
+          month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
+      } else {
+          month[1].push({r: 0, id: null});
+      }
+      if ( testing?.survey_results[2].id ) {
+          month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
+      }
+      else {
+          month[2].push({r: 0, id: null});
+      }
   });
 
+    console.log(month)
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
 
   const data_ = {
@@ -107,7 +121,7 @@ const lineOptions = {
       element?.forEach((elem) => {
           indices.push(month[elem.datasetIndex][elem.index])
       })
-      if (indices.length) {
+      if (indices.length && indices[0].r !==0) {
           Router.pushRoute(TESTRESULT.name, {
               id: id,
               test_1: indices[0].id,
