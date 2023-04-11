@@ -36,6 +36,7 @@ const ResultTables = ({ child, vbmapps }) => {
     ).then( async response => {
       if(!response.ok) {
         const data = await response.json();
+        console.log(data);
       }
       if(response.ok){
         const buttonElemnt = document.getElementById(number);
