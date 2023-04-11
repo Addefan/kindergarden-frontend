@@ -30,7 +30,7 @@ const Table = ({ course, month, searchChild }) => {
   if (isLoading || isVisitsLoading || typeof events === 'undefined' || typeof visits === 'undefined') return <Loader />;
 
   const getStatus = (id, childId) => {
-    const res = visits.find((visit) => visit.course_event.id === +id && visit.child === childId);
+    const res = visits[childId-1].group_visits.find((visit) => visit.course_event.id === +id && visit.child === childId);
     return typeof res !== 'undefined' ? res.status : '';
   }
 

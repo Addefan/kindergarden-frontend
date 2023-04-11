@@ -144,7 +144,6 @@ const GroupsPage = ({ query }) => {
             <>
             <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
-            <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
             {specStr && (
               <p>
                 <b>Специалисты, работающие в группе:</b> {specStr}

@@ -226,4 +226,68 @@ export const useCreateMart = ({ childId, taskId, onSubmit }) => {
   };
 
   return [createMark, loading];
-}
+};
+
+export const useCreateHomework = ({onSubmit, lessonId}) => {
+    const url = `${apiUrl}/homeWork/`;
+    const [loading, setLoading] = useState(false);
+    const {getToken} = useContext(AuthContext);
+
+    const createHomework = async (homeworkData) => {
+        setLoading(true);
+
+        fetch(
+            url,
+            {
+                method: 'POST',
+                body: JSON.stringify({...homeworkData, lesson: lessonId}),
+                headers: {
+                    'Content-Type': 'application/json',
+                    'accept': 'application/json',
+                    'Authorization': `Token ${getToken()}`,
+                },
+            }
+        ).then(async response => {
+            if (!response.ok) {
+                const data = await response.json();
+                console.log(data);
+            }
+            else onSubmit();
+            setLoading(false);
+        })
+    };
+
+    return [createHomework, loading];
+};
+
+export const useUpdateHomework = ({ onSubmit, id, lessonId }) => {
+  const url = `${apiUrl}/homeWork/${id}/`;
+  const [loading, setLoading] = useState(false);
+  const { getToken } = useContext(AuthContext);
+
+  const updateHomework = async (homeworkData) => {
+    setLoading(true);
+
+    fetch(
+      url,
+      {
+        method: 'PUT',
+        body: JSON.stringify({...homeworkData, lesson: lessonId}),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+          'Authorization': `Token ${getToken()}`,
+        },
+      }
+    ).then( async response => {
+      if(!response.ok) {
+        const data = await response.json();
+        console.log(data);
+      }
+      else onSubmit();
+      setLoading(false);
+    })
+  };
+
+  return [updateHomework, loading];
+};

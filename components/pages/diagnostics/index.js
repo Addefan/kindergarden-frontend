@@ -7,7 +7,7 @@ import Notifier from 'components/shared/atoms/Notifier/Notifier';
 
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import {DiagnosticResult} from './DiagnostocResults'
+import {DiagnosticResult} from './DiagnosticResults'
 import {usePortrait} from "../../../hooks/state/portrait_tests";
 
 const DiagnosticsPage = ({ query }) => {
@@ -17,10 +17,10 @@ const DiagnosticsPage = ({ query }) => {
 
   const { portrait: diagnostics } = usePortrait();
   const { data: groups } = useGroups();
-  const [selectedDiagnostic, setSelectedDiagnostic] = useState(null);
-  const [selectedGroup, setSelectedGroup] = useState(null);
-  const [selectedChild, setSelectedChild] = useState(null);
-  const [childrenList, setChildrenList] = useState(null);
+  const [selectedDiagnostic, setSelectedDiagnostic] = useState(0);
+  const [selectedGroup, setSelectedGroup] = useState(0);
+  const [selectedChild, setSelectedChild] = useState(0);
+  const [childrenList, setChildrenList] = useState([]);
 
   
   const handleChangeDiagnostic = (event) => {
@@ -28,12 +28,13 @@ const DiagnosticsPage = ({ query }) => {
       const id = +event.target.value;
       const newDiagnostic = diagnostics.find((diagnostic) => diagnostic.id === id);
 
-      setSelectedGroup(null);
-      setSelectedChild(null);
+      setSelectedGroup(0);
+      setSelectedChild(0);
+      setChildrenList([]);
 
       setSelectedDiagnostic(newDiagnostic);
     } else {
-      setSelectedDiagnostic(null);
+      setSelectedDiagnostic(0);
     }
   }
 
@@ -44,11 +45,11 @@ const DiagnosticsPage = ({ query }) => {
 
       const { child_set } = newGroup;
       setChildrenList(child_set);
-      setSelectedChild(null);
+      setSelectedChild(0);
 
       setSelectedGroup(newGroup);
     } else {
-      setSelectedGroup(null);
+      setSelectedGroup(0);
     }
   }
 
@@ -59,7 +60,7 @@ const DiagnosticsPage = ({ query }) => {
 
       setSelectedChild(newChild);
     } else {
-      setSelectedChild(null);
+      setSelectedChild(0);
     }
   }
   
@@ -73,7 +74,7 @@ const DiagnosticsPage = ({ query }) => {
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
               <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
                 <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
-                  <option value="">Не выбрано</option>
+                  <option value={0}>Не выбрано</option>
                   {diagnostics.map((diagnostic) => (
                     <option value={diagnostic.id}>{diagnostic.title}</option>
                   ))}
@@ -84,7 +85,7 @@ const DiagnosticsPage = ({ query }) => {
                   {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="group">Группа</label>
                   <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
-                    <option value="">Не выбрано</option>
+                    <option value={0}>Не выбрано</option>
                     {groups.map((group) => (
                       <option value={group.id}>{group.name}</option>
                     ))}
@@ -96,7 +97,7 @@ const DiagnosticsPage = ({ query }) => {
                   {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
                   <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
-                    <option value="">Не выбрано</option>
+                    <option value={0}>Не выбрано</option>
                     {childrenList.map((child) => (
                       <option value={child.id}>{child.first_name} {child.last_name}</option>
                     ))}
