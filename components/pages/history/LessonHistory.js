@@ -25,6 +25,10 @@ const LessonHistory = ({ query }) => {
     window.print();
   }
 
+  const handleExport = () => {
+    console.log("hehehhe")
+  }
+
   range = dateRange('2021-01-01', '2023-06-23');
   const handleChangeMonth = (event) => {
     setSelectedMonth(event.target.value);
@@ -34,18 +38,31 @@ const LessonHistory = ({ query }) => {
       <Header />
         <MainWrapper>
         <div className="container-fluid">
-        <div className="input-group">
-              <button
-                 style={{ margin: 10, }}
-                id="print-button"
-                type="button"
-                className="btn btn-outline-secondary btn-print"
-                onClick={handlePrint}
-              >
-                <PrinterFill className="me-2" width={16} height={16} />
-                Печать
-              </button>
-        </div>
+            <div className="btn-toolbar mb-3 mt-2">
+                <div className="input-group">
+                      <button
+                         style={{ marginRight: 4, }}
+                        id="print-button"
+                        type="button"
+                        className="btn btn-outline-secondary btn-print"
+                        onClick={handlePrint}
+                      >
+                        <PrinterFill className="me-2" width={16} height={16} />
+                        Печать
+                      </button>
+                </div>
+                <div className="input-group">
+                      <button
+                        id="export-button"
+                        type="button"
+                        className="btn btn-outline-secondary btn-print"
+                        onClick={handleExport}
+                      >
+                        <div width={16} height={16} />
+                        Экспортировать
+                      </button>
+                </div>
+            </div>
         <div className="input-group me-2">
               <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
