@@ -15,7 +15,7 @@ import Table from "./Table";
 const dateOptions = { month: 'long', year: 'numeric' };
 
 
-const LessonHistory = ({ query }) => {
+const LessonHistory = ( ) => {
   const currentDate = new Date();
   const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
   const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
@@ -26,7 +26,7 @@ const LessonHistory = ({ query }) => {
   }
 
   const handleExport = () => {
-    console.log("hehehhe")
+
   }
 
   range = dateRange('2021-01-01', '2023-06-23');

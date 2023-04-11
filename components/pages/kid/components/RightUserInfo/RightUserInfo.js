@@ -2,7 +2,6 @@ import React from 'react';
 import { Radar } from 'react-chartjs-2';
 import { TESTRESULT, VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
-import { VBMAPP } from 'config/routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -49,7 +48,6 @@ const RightUserInfo = ({ child, userId }) => {
     ) : null,
   );
 
-<<<<<<< components/pages/kid/components/RightUserInfo/RightUserInfo.js
 
     const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
 
@@ -77,7 +75,7 @@ const RightUserInfo = ({ child, userId }) => {
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
 
 
-  const data_ = {
+  const dataChart = {
   labels: labelsName,
   datasets: [{
     label: 'Май',
@@ -181,7 +179,7 @@ const lineOptions = {
           <Title> Заключение </Title>
 
           <Polar><Radar
-              data={data_}
+              data={dataChart}
               options={lineOptions}
           /></Polar>
           {firstLevel}

@@ -6,7 +6,7 @@ import { lessonHistory } from "hooks/state/history";
 
 const Table = ({selectedMonth }) => {
 
-const { lesson, isLoadings} = lessonHistory();
+const { lesson } = lessonHistory();
     const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
     const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
 
