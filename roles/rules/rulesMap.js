@@ -10,12 +10,13 @@ import {
   showCoursesButton,
   showDiagnosticsButton,
   showScheduleButton,
+  showLessonHistoryButton,
 } from './pages';
 
 export default {
-  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton, showCoursesButton, showDiagnosticsButton, showScheduleButton],
+  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton],
   [PARENT]: [...parentVisitRules, showKidsPage, showParentVisitingButton, showScheduleButton],
   [HEAD]: [],
   [ADMIN]: [],
-  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton, showCoursesButton, showDiagnosticsButton, showScheduleButton]
+  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton]
 }
