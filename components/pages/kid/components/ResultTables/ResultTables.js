@@ -81,7 +81,6 @@ const ResultTables = ({ child, vbmapps }) => {
             <HeaderItemTest>Уровень 1</HeaderItemTest>
             <HeaderItemTest>Уровень 2</HeaderItemTest>
             <HeaderItemTest>Уровень 3</HeaderItemTest>
-            <HeaderItemTest></HeaderItemTest>
           </TableRow>
           {Object.keys(vbmapps).map((item, i) => {
             const teacher = vbmapps[item]?.tester?.user;
