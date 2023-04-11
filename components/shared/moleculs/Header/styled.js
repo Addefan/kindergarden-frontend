@@ -33,3 +33,8 @@ export const Title = styled(Navbar.Brand)(
       }
     }
 `);
+
+export const StyledImage = styled.img`
+  height: 90%;
+  padding-right: 0.5%;
+`;

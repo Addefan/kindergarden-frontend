@@ -28,11 +28,7 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
     let newStatus = '';
     switch(prop) {
       case '': {
-        newStatus = 'НУ';
-        break;
-      }
-      case 'НУ': {
-        newStatus = 'НЯ';
+        newStatus = 'Н';
         break;
       }
       default: {

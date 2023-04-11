@@ -61,7 +61,7 @@ export const EmployeeInfo = (specialist) => [
   },
   {
     type: 'line',
-    title: 'Категорийный уровень',
+    title: 'Квалификационная категория',
     values: [
       {
         name: 'Категория',

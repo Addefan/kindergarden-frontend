@@ -43,8 +43,17 @@ export const useGroups = () => {
   return { data, isLoading, isError };
 };
 
-export const useGroupVisits = (groupId, year, month) => {
-  const urlVisits = `${apiUrl}/groupVisits/?child__group=${groupId}&date__year=${year}&date__month=${month}`;
+export const useGroupVisits = (child, groupId, year, month) => {
+  let urlVisits
+  if (!child) {
+      urlVisits = `${apiUrl}/children_search/?group=${groupId}&date__year=${year}&date__month=${month}`
+  }
+  else {
+    // const urlVisits = `${apiUrl}/groupVisits/?child__group=${groupId}&date__year=${year}&date__month=${month}`;
+    // http://api-ds.a.uenv.ru/api/v1/children_search/?search=тестовый&date__year=2022&date__month=12&page=1
+    urlVisits = `${apiUrl}/children_search/?search=${child}&group=${groupId}&date__year=${year}&date__month=${month}`
+    // const urlVisits = `${apiUrl}/children_search/?search=тестовый&date__year=${year}&date__month=${month}`
+  }
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -66,9 +75,9 @@ export const useGroupVisits = (groupId, year, month) => {
             }
         });
 
-        setData({ 
-            groupVisits: resultVisits?.data?.results,
-            holidays: resultVisits?.data?.holidays,
+        setData({
+            groupVisits: resultVisits?.data?.results.children,
+            holidays: resultVisits?.data?.results?.holidays,
         });
       } catch (error) {
         invalidTokenHandler(error.response.status)

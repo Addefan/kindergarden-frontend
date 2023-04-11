@@ -2,6 +2,7 @@ import React from 'react';
 import { Radar } from 'react-chartjs-2';
 import { TESTRESULT, VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
+import { VBMAPP } from 'config/routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -48,6 +49,7 @@ const RightUserInfo = ({ child, userId }) => {
     ) : null,
   );
 
+<<<<<<< components/pages/kid/components/RightUserInfo/RightUserInfo.js
 
     const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
 
@@ -72,8 +74,8 @@ const RightUserInfo = ({ child, userId }) => {
       }
   });
 
-    console.log(month)
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
+
 
   const data_ = {
   labels: labelsName,
@@ -87,8 +89,7 @@ const RightUserInfo = ({ child, userId }) => {
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[0],
-    link: ['https://www.google.com/search?q=mouse+events+js&oq=mouse+&aqs=chrome.1.69i57j0i20i263i512j0i131i433i512j0i433i512j0i512j0i20i263i512j0i512j69i61.9846j0j9&sourceid=chrome&ie=UTF-8', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888']
-  },
+    },
       {
     label: 'Декабрь',
     data: month[1],
@@ -99,8 +100,7 @@ const RightUserInfo = ({ child, userId }) => {
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[1],
-    link: ['https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888']
-  }, {
+    }, {
     label: 'Сентябрь',
     data: month[0],
     fill: false,
@@ -110,8 +110,7 @@ const RightUserInfo = ({ child, userId }) => {
     pointBorderColor: '#fff',
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[2],
-    link: ['https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888', 'https://codesandbox.io/s/react-line-chart-js-r559n?file=/index.js:104-888']
-  }
+    }
   ],
 };
 
@@ -143,7 +142,6 @@ const lineOptions = {
       }
   }
 };
-
 
   const listTestings = data.map((testing) =>
     testing.is_active ? (
