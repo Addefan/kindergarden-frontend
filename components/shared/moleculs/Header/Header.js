@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES, DIAGNOSTICS, SHOW_SCHEDULE, LESSON_HISTORY } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
 import {
@@ -10,15 +10,19 @@ import {
   showKidsPage,
   showParentVisitingButton,
   showCoursesButton,
+  showDiagnosticsButton,
+  showLessonHistoryButton,
+  showScheduleButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
 import { useTestings } from '../../../../hooks/state/testings';
-import { HeaderContainer, StyledNavbar, Title } from './styled';
+import { HeaderContainer, StyledNavbar, Title, StyledImage } from './styled';
 import { Banner, BannerCarousel } from '../Banner/Banner';
 import {apiHost} from "../../../../hooks/utils";
 
 export const Header = () => {
+  const logo = `/image/logo_circle.png`;
   const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : '';
   const { data } = useTestings();
   const isShowGroupsButton = userHasAccess({ role }, showGroupsButton);
@@ -27,6 +31,9 @@ export const Header = () => {
   const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
   const isShowKidsPage = userHasAccess({ role }, showKidsPage);
   const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
+  const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
+  const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
+  const isShowScheduleButton = userHasAccess({role}, showScheduleButton)
 
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
@@ -61,7 +68,10 @@ export const Header = () => {
       <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
         <HeaderContainer className="container-fluid">
           <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
+            <>
+            <StyledImage alt='logo' src={logo}/>
             <Title className="navbar-brand">Детский сад КФУ</Title>
+            </>
           </Link>
           <button
             className="navbar-toggler"
@@ -85,11 +95,38 @@ export const Header = () => {
                   </Link>
                 </li>
               )}
-              {isShowCoursesButton && (
+              {isShowScheduleButton && (
                 <li className="nav-item">
+                  <Link passHref route={SHOW_SCHEDULE.pattern}>
+                    <a className="nav-link" rel="noreferrer">
+                      Расписание
+                    </a>
+                  </Link>
+                </li>
+              )}
+              {isShowCoursesButton && (
+                  <li className="nav-item">
                   <Link passHref route={COURSES.pattern}>
                     <a className="nav-link" rel="noreferrer">
                       Занятия
+                    </a>
+                  </Link>
+                </li>
+              )}
+              {isShowDiagnosticsButton && (
+                <li className="nav-item">
+                  <Link passHref route={DIAGNOSTICS.pattern}>
+                    <a className="nav-link" rel="noreferrer">
+                      Диагностики
+                    </a>
+                  </Link>
+                </li>
+              )}
+              {isShowLessonHistoryButton && (
+                <li className="nav-item">
+                  <Link passHref route={LESSON_HISTORY.pattern}>
+                    <a className="nav-link" rel="noreferrer">
+                      История занятий
                     </a>
                   </Link>
                 </li>

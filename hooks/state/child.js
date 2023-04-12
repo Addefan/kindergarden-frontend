@@ -3,12 +3,51 @@ import AuthContext from 'contexts/auth-context';
 import axios from 'axios';
 import { apiUrl } from '../utils';
 
-export const useChild = ({ id }) => {
+export const useChildren = ( ) => {
+  const urlChildren = `${apiUrl}/children/`;
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      const headers = {
+        'Content-Type': 'application/json',
+        'accept': 'application/json',
+        'Authorization': `Token ${getToken()}`,
+      }
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url: urlChildren,
+          headers,
+        });
+
+        setData(result?.data.results);
+
+
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+        console.log(error)
+      }
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlChildren]);
+
+  return { children: data, isLoading, isError };
+};
+
+export const useChild = ({ id }) => {
   const urlChild = `${apiUrl}/children/${  id  }/`;
   const urlApplication = `${apiUrl}/children/application/`;
-  const urlVisiting = `${apiUrl}/groupVisits/count/`;
-  const urlIndividualVisiting = `${apiUrl}/individualVisits/count/`;
   const urlChildTestings = `${apiUrl}/children/${  id  }/tests/`;
 
   const [data, setData] = useState({});
@@ -41,34 +80,6 @@ export const useChild = ({ id }) => {
           headers,
         });
 
-        const attended = await axios({
-          method: 'get',
-          url: urlVisiting,
-          params: { child: id, status: '' },
-          headers,
-        });
-
-        const notAttended = await axios({
-          method: 'get',
-          url: urlVisiting,
-          params: { child: id, status: 'НУ' },
-          headers,
-        });
-
-        const individualAttended = await axios({
-          method: 'get',
-          url: urlIndividualVisiting,
-          params: { child: id, status: '' },
-          headers,
-        });
-
-        const individualNotAttended = await axios({
-          method: 'get',
-          url: urlIndividualVisiting,
-          params: { child: id, status: 'НУ' },
-          headers,
-        });
-
         const testings = await axios({
           method: 'get',
           url: urlChildTestings,
@@ -79,10 +90,10 @@ export const useChild = ({ id }) => {
           ...result?.data,
           parent: result?.data?.user?.parent_set,
           application: application?.data?.results,
-          attended: attended?.data?.total,
-          notAttended: notAttended?.data?.total,
-          individualAttended: individualAttended?.data?.total,
-          individualNotAttended: individualNotAttended?.data?.total,
+          attended: result?.data?.group_visits,
+          notAttended: result?.data?.group_truancies,
+          individualAttended: result?.data?.individual_visits,
+          individualNotAttended: result?.data?.individual_truancies,
           testings: testings?.data,
         });
 
@@ -90,6 +101,7 @@ export const useChild = ({ id }) => {
       } catch (error) {
         invalidTokenHandler(error.response.status)
         setIsError(true);
+        console.log(error)
       }
       setIsLoading(false);
     };

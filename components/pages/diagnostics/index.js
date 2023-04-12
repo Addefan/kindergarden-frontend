@@ -1,0 +1,121 @@
+import React, {useState} from 'react';
+import withAuthSecurity from 'hocs/withAuthSecurity';
+import withRoutesRules from 'hocs/withRoutesRules';
+import { useGroups } from 'hooks/state/groups';
+import NotifierProvider from 'contexts/NotifierContext';
+import Notifier from 'components/shared/atoms/Notifier/Notifier';
+
+import Header from 'components/shared/moleculs/Header';
+import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+import {DiagnosticResult} from './DiagnosticResults'
+import {usePortrait} from "../../../hooks/state/portrait_tests";
+
+const DiagnosticsPage = ({ query }) => {
+  const { diagnostic: defaultDiagnostic } = query;
+  const { group: defaultGroup } = query;
+  const { child: defaultChild} = query;
+
+  const { portrait: diagnostics } = usePortrait();
+  const { data: groups } = useGroups();
+  const [selectedDiagnostic, setSelectedDiagnostic] = useState(0);
+  const [selectedGroup, setSelectedGroup] = useState(0);
+  const [selectedChild, setSelectedChild] = useState(0);
+  const [childrenList, setChildrenList] = useState([]);
+
+  
+  const handleChangeDiagnostic = (event) => {
+    if (event.target.value){
+      const id = +event.target.value;
+      const newDiagnostic = diagnostics.find((diagnostic) => diagnostic.id === id);
+
+      setSelectedGroup(0);
+      setSelectedChild(0);
+      setChildrenList([]);
+
+      setSelectedDiagnostic(newDiagnostic);
+    } else {
+      setSelectedDiagnostic(0);
+    }
+  }
+
+  const handleChangeGroup = (event) => {
+    if (event.target.value){
+      const id = +event.target.value
+      const newGroup = groups.find((group) => group.id === id);
+
+      const { child_set } = newGroup;
+      setChildrenList(child_set);
+      setSelectedChild(0);
+
+      setSelectedGroup(newGroup);
+    } else {
+      setSelectedGroup(0);
+    }
+  }
+
+  const handleChangeChild = (event) => {
+    if (event.target.value){
+      const id = +event.target.value;
+      const newChild = childrenList.find((child) => child.id === id);
+
+      setSelectedChild(newChild);
+    } else {
+      setSelectedChild(0);
+    }
+  }
+  
+  return (
+    <NotifierProvider>
+      <Header />
+      <MainWrapper>
+        <div className="container-fluid">
+          <div className="btn-toolbar mb-3 mt-2">
+            <div className="input-group me-2" role="group" aria-label="First group">
+              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+              <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
+                <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
+                  <option value={0}>Не выбрано</option>
+                  {diagnostics.map((diagnostic) => (
+                    <option value={diagnostic.id}>{diagnostic.title}</option>
+                  ))}
+                </select>
+            </div>
+            {selectedDiagnostic && (
+                <div className="input-group me-2" role="group" aria-label="First group">
+                  {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+                  <label className="input-group-text btn-group-header" htmlFor="group">Группа</label>
+                  <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
+                    <option value={0}>Не выбрано</option>
+                    {groups.map((group) => (
+                      <option value={group.id}>{group.name}</option>
+                    ))}
+                  </select>
+                </div>
+            )}
+            {selectedDiagnostic && selectedGroup && (
+                <div className="input-group me-2" role="group" aria-label="First group">
+                  {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+                  <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
+                  <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
+                    <option value={0}>Не выбрано</option>
+                    {childrenList.map((child) => (
+                      <option value={child.id}>{child.first_name} {child.last_name}</option>
+                    ))}
+                  </select>
+                </div>
+            )}
+          </div>
+          {selectedDiagnostic && selectedGroup && selectedChild && (
+                <DiagnosticResult childId={selectedChild.id}
+                                  diagnosticId={selectedDiagnostic.id}
+                                  diagnosticLink={selectedDiagnostic.url}/>
+                )}
+
+        </div>
+      </MainWrapper>
+      <Notifier />
+    </NotifierProvider>
+  )
+}
+
+export default withRoutesRules(withAuthSecurity(DiagnosticsPage));

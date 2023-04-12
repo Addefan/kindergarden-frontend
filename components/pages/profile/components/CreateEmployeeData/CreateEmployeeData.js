@@ -48,6 +48,8 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     additional_qualification: specialist.additional_qualification,
     retraining_organization: specialist.retraining_organization,
     additional_degree: specialist.additional_degree,
+    start_of_training: specialist.start_of_training,
+    completion_of_training: specialist.completion_of_training,
     retraining_year: specialist.retraining_year,
     retraining_program: specialist.retraining_program,
     retraining_hours: specialist.retraining_hours,
@@ -84,22 +86,6 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
             handleSubmit }) => (
           <Form onSubmit={handleSubmit}>
             <h3>Введите свои данные</h3>
-            <Form.Group className="mb-3" controlId="formBasicEmail">
-              <Form.Label>Категория сотрудника</Form.Label>
-              <Form.Control
-                type='text'
-                defaultValue={initialValues.employee_category}
-                name='employee_category'
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={values.employee_category}
-                placeholder="Введите категорию сотрудника"
-                className={touched.employee_category && errors.employee_category ? "error" : null}
-              />
-              {touched.employee_category && errors.employee_category ? (
-                <div className="error-message">{errors.employee_category}</div>
-              ): null}
-            </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicEmail">
               <Form.Label>Должность</Form.Label>
               <Form.Control
@@ -168,11 +154,11 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Специальность</Form.Label>
+              <Form.Label>Специальность/Направление подготовки</Form.Label>
               <Form.Control
                 type='text'
                 name='university_speciality'
-                placeholder='Введите специальность'
+                placeholder='Введите специальность/направление подготовки'
                 defaultValue={initialValues.university_speciality}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -184,12 +170,12 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Квалификация</Form.Label>
+              <Form.Label>Квалификация/Профиль подготовки</Form.Label>
               <Form.Control
                 type='text'
                 name='university_qualification'
                 defaultValue={initialValues.university_qualification}
-                placeholder='Введите квалификацию'
+                placeholder='Введите квалификацию/профиль подготовки'
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_qualification}
@@ -200,17 +186,21 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Уровень образовани</Form.Label>
-              <Form.Control
-                type='text'
+              <Form.Label>Уровень образования</Form.Label>
+              <Form.Select
                 name='university_degree'
-                placeholder='Высшее..'
                 defaultValue={initialValues.university_degree}
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_degree}
                 className={touched.university_degree && errors.university_degree ? 'error' : null}
-              />
+              >
+                <option>Выберите уровень образования</option>
+                <option value="Среднее-специальное">Среднее-специальное</option>
+                <option value="Специалитет">Специалитет</option>
+                <option value="Бакалавриат">Бакалавриат</option>
+                <option value="Магистратура">Магистратура</option>
+              </Form.Select>
               {touched.university_degree && errors.university_degree ? (
                 <div className='error-message'>{errors.university_degree}</div>
               ): null}
@@ -250,12 +240,12 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Специальность</Form.Label>
+              <Form.Label>Специальность/Направление подготовки</Form.Label>
               <Form.Control
                 type='text'
                 name='additional_speciality'
                 defaultValue={initialValues.additional_speciality}
-                placeholder='Введите специальность'
+                placeholder='Введите специальность/направление подготовки'
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_speciality}
@@ -266,12 +256,12 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Квалификация</Form.Label>
+              <Form.Label>Квалификация/Профиль подготовки</Form.Label>
               <Form.Control
                 type='text'
                 name='additional_qualification'
                 defaultValue={initialValues.additional_qualification}
-                placeholder='Введите квалификацию'
+                placeholder='Введите квалификацию/профиль подготовки'
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_qualification}
@@ -282,23 +272,59 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicPassword">
-              <Form.Label>Уровень образовани</Form.Label>
-              <Form.Control
-                type='text'
+              <Form.Label>Уровень образования</Form.Label>
+              <Form.Select
                 name='additional_degree'
                 defaultValue={initialValues.additional_degree}
-                placeholder='Высшее..'
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_degree}
                 className={touched.additional_degree && errors.additional_degree ? 'error' : null}
-              />
+              >
+                <option>Выберите уровень образования</option>
+                <option value="Среднее-специальное">Среднее-специальное</option>
+                <option value="Специалитет">Специалитет</option>
+                <option value="Бакалавриат">Бакалавриат</option>
+                <option value="Магистратура">Магистратура</option>
+              </Form.Select>
               {touched.additional_degree && errors.additional_degree ? (
                 <div className='error-message'>{errors.additional_degree}</div>
               ): null}
             </Form.Group>
 
             <b> Профессиональная переподготовка </b>
+            <Form.Group className="mb-3" controlId="formBasicPassword">
+              <Form.Label>Начало обучения</Form.Label>
+              <Form.Control
+                type='date'
+                name='start_of_training'
+                defaultValue={initialValues.start_of_training}
+                placeholder='Выберите дату'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.start_of_training}
+                className={touched.start_of_training && errors.start_of_training ? 'error' : null}
+              />
+              {touched.start_of_training && errors.start_of_training ? (
+                <div className='error-message'>{errors.start_of_training}</div>
+              ): null}
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="formBasicPassword">
+              <Form.Label>Окончание обучения</Form.Label>
+              <Form.Control
+                type='date'
+                name='completion_of_training'
+                defaultValue={initialValues.completion_of_training}
+                placeholder='Выберите дату'
+                onChange={handleChange}
+                onBlur={handleBlur}
+                value={values.completion_of_training}
+                className={touched.completion_of_training && errors.completion_of_training ? 'error' : null}
+              />
+              {touched.completion_of_training && errors.completion_of_training ? (
+                <div className='error-message'>{errors.completion_of_training}</div>
+              ): null}
+            </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicEmail">
               <Form.Label>Наименование образовательной организации</Form.Label>
               <Form.Control
@@ -334,7 +360,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Программа переподготовки</Form.Label>
               <Form.Control
-                type='number'
+                type='text'
                 name='retraining_program'
                 defaultValue={initialValues.retraining_program}
                 placeholder='Введите программу переподготовки'
@@ -364,19 +390,22 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
 
-            Категорийный уровень
+            <b>Квалификационная категори</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Категория</Form.Label>
-              <Form.Control
-                type='text'
+              <Form.Select
                 name='category_category'
                 defaultValue={initialValues.category_category}
-                placeholder='Введите категорию, например высшая'
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.category_category}
                 className={touched.category_category && errors.category_category ? 'error' : null}
-              />
+              >
+                <option>Выберите категорию</option>
+                <option value="Без категории">Без категории</option>
+                <option value="Первая категория">Первая категория</option>
+                <option value="Высшая категория">Высшая категория</option>
+              </Form.Select>
               {touched.category_category && errors.category_category ? (
                 <div className='error-message'>{errors.category_category}</div>
               ): null}
@@ -414,7 +443,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
 
-            Общий стаж
+            <b>Общий стаж</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Дата начала</Form.Label>
               <Form.Control
@@ -442,13 +471,15 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.overall_exp_years_count}
                 className={touched.overall_exp_years_count && errors.overall_exp_years_count ? 'error' : null}
+                readOnly
+                disabled
               />
               {touched.overall_exp_years_count && errors.overall_exp_years_count ? (
                 <div className='error-message'>{errors.overall_exp_years_count}</div>
               ): null}
             </Form.Group>
 
-            Профильный педагогический стаж
+            <b>Профильный педагогический стаж</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Дата начала</Form.Label>
               <Form.Control
@@ -476,13 +507,15 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.profile_exp_years_count}
                 className={touched.profile_exp_years_count && errors.profile_exp_years_count ? 'error' : null}
+                readOnly
+                disabled
               />
               {touched.profile_exp_years_count && errors.profile_exp_years_count ? (
                 <div className='error-message'>{errors.profile_exp_years_count}</div>
               ): null}
             </Form.Group>
 
-            Стаж в данной должности
+            <b>Стаж в данной должности</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Дата начала</Form.Label>
               <Form.Control
@@ -511,13 +544,15 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.current_position_exp_years_count}
                 className={touched.current_position_exp_years_count && errors.current_position_exp_years_count ? 'error' : null}
+                readOnly
+                disabled
               />
               {touched.current_position_exp_years_count && errors.current_position_exp_years_count ? (
                 <div className='error-message'>{errors.current_position_exp_years_count}</div>
               ): null}
             </Form.Group>
 
-            Непрерывный стаж в КФУ
+            <b>Непрерывный стаж в КФУ</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Дата начала</Form.Label>
               <Form.Control
@@ -545,13 +580,15 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.kpfu_exp_years_count}
                 className={touched.kpfu_exp_years_count && errors.kpfu_exp_years_count ? 'error' : null}
+                readOnly
+                disabled
               />
               {touched.kpfu_exp_years_count && errors.kpfu_exp_years_count ? (
                 <div className='error-message'>{errors.kpfu_exp_years_count}</div>
               ): null}
             </Form.Group>
 
-            Научно-педагогический стаж стаж
+            <b>Научно-педагогический стаж</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Дата начала</Form.Label>
               <Form.Control
@@ -580,6 +617,8 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.science_exp_years_count}
                 className={touched.science_exp_years_count && errors.science_exp_years_count ? 'error' : null}
+                readOnly
+                disabled
               />
               {touched.science_exp_years_count && errors.science_exp_years_count ? (
                 <div className='error-message'>{errors.science_exp_years_count}</div>
@@ -597,6 +636,8 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.current_organization_exp_years_count}
                 className={touched.current_organization_exp_years_count && errors.current_organization_exp_years_count ? 'error' : null}
+                readOnly
+                disabled
               />
               {touched.current_organization_exp_years_count && errors.current_organization_exp_years_count ? (
                 <div className='error-message'>{errors.current_organization_exp_years_count}</div>

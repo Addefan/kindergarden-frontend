@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 
-import { Link, Router } from 'routes';
+import { Link } from 'routes';
 import { LOGIN } from 'config/routes';
 
-import { useSignUp } from 'hooks/action/auth';
+// import { useSignUp } from 'hooks/action/auth';
 import { Form, Button } from 'react-bootstrap';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
@@ -33,21 +33,21 @@ const validationSchema = Yup.object().shape({
 const SignUpParent = ({ goBack }) => {
   const [loading, setLoading] = useState(false);
 
-  const { signUp } = useSignUp({ onSubmit: () => Router.push({
-    pathname: LOGIN.pattern,
-    query: { auth: true }}),
-  });
+  // const { signUp } = useSignUp({ onSubmit: () => Router.push({
+  //   pathname: LOGIN.pattern,
+  //   query: { auth: true }}),
+  // });
   
   return (
     <FormWrapper isSubmitting={loading}>
       <Formik
         validationSchema={validationSchema}
-        onSubmit={async (values) => {
+        onSubmit={async () => {
           setLoading(true);
           setTimeout(async () => {
               setLoading(false);
           }, 700);
-          signUp(values)
+          // signUp(values)
         }}
         initialValues={{}}
       >
