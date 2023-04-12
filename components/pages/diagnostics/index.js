@@ -17,9 +17,9 @@ const DiagnosticsPage = ({ query }) => {
 
   const { portrait: diagnostics } = usePortrait();
   const { data: groups } = useGroups();
-  const [selectedDiagnostic, setSelectedDiagnostic] = useState(0);
-  const [selectedGroup, setSelectedGroup] = useState(0);
-  const [selectedChild, setSelectedChild] = useState(0);
+  const [selectedDiagnostic, setSelectedDiagnostic] = useState("");
+  const [selectedGroup, setSelectedGroup] = useState("");
+  const [selectedChild, setSelectedChild] = useState("");
   const [childrenList, setChildrenList] = useState([]);
 
   
@@ -28,13 +28,13 @@ const DiagnosticsPage = ({ query }) => {
       const id = +event.target.value;
       const newDiagnostic = diagnostics.find((diagnostic) => diagnostic.id === id);
 
-      setSelectedGroup(0);
-      setSelectedChild(0);
+      setSelectedGroup("");
+      setSelectedChild("");
       setChildrenList([]);
 
       setSelectedDiagnostic(newDiagnostic);
     } else {
-      setSelectedDiagnostic(0);
+      setSelectedDiagnostic("");
     }
   }
 
@@ -45,11 +45,11 @@ const DiagnosticsPage = ({ query }) => {
 
       const { child_set } = newGroup;
       setChildrenList(child_set);
-      setSelectedChild(0);
+      setSelectedChild("");
 
       setSelectedGroup(newGroup);
     } else {
-      setSelectedGroup(0);
+      setSelectedGroup("");
     }
   }
 
@@ -60,7 +60,7 @@ const DiagnosticsPage = ({ query }) => {
 
       setSelectedChild(newChild);
     } else {
-      setSelectedChild(0);
+      setSelectedChild("");
     }
   }
   
@@ -74,7 +74,7 @@ const DiagnosticsPage = ({ query }) => {
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
               <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
                 <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
-                  <option value={0}>Не выбрано</option>
+                  <option value="">Не выбрано</option>
                   {diagnostics.map((diagnostic) => (
                     <option value={diagnostic.id}>{diagnostic.title}</option>
                   ))}
@@ -85,7 +85,7 @@ const DiagnosticsPage = ({ query }) => {
                   {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="group">Группа</label>
                   <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
-                    <option value={0}>Не выбрано</option>
+                    <option value="">Не выбрано</option>
                     {groups.map((group) => (
                       <option value={group.id}>{group.name}</option>
                     ))}
@@ -97,7 +97,7 @@ const DiagnosticsPage = ({ query }) => {
                   {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
                   <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
-                    <option value={0}>Не выбрано</option>
+                    <option value="">Не выбрано</option>
                     {childrenList.map((child) => (
                       <option value={child.id}>{child.first_name} {child.last_name}</option>
                     ))}
