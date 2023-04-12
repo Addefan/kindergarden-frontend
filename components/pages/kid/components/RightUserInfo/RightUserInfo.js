@@ -120,7 +120,7 @@ const lineOptions = {
       })
       if (indices.length && indices[0].r !==0) {
           Router.pushRoute(TESTRESULT.name, {
-              id: id,
+              id,
               test_1: indices[0].id,
               test_2: indices[1]?.id,
               test_3: indices[2]?.id

@@ -24,7 +24,6 @@ const { lesson } = lessonHistory();
           {Array.from({ length: daysCount }, (_, index) => ( Array.from({length: lesson?.length}, (_array, element) => {
               const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
                    const cellDate = moment(newDate).format('YYYY-MM-DD');
-// if (moment(cellDate).isAfter(moment(lesson[element]?.start_date)) && moment(cellDate).isBefore(moment(lesson[element]?.finish_date)) &&  (moment(cellDate).format('d')===lesson[0]?.weekday)){
 
                   if (moment(cellDate).isSame(moment(lesson[element]?.start_date))){
                       return(
@@ -43,7 +42,10 @@ const { lesson } = lessonHistory();
                               )}
 
                           </tr>
-                      )}}
+                      )}
+                  return (
+                              <p>Нет занятий</p>)
+          }
           )))}
         </tbody>
     </table>

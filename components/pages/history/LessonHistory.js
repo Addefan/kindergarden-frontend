@@ -64,10 +64,9 @@ const LessonHistory = ( ) => {
                 </div>
             </div>
         <div className="input-group me-2">
-              <label className="input-group-text" htmlFor="month">
+            <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
-              </label>
-              <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
+                <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
                 {range.map((date) => {
                   const dateStr = new Date(date).toLocaleDateString('ru', dateOptions);
                     return (
@@ -75,7 +74,10 @@ const LessonHistory = ( ) => {
                     )
                 })}
               </select>
+            </label>
+
             </div>
+
       <Table selectedMonth={selectedMonth} />
             </div>
       </MainWrapper>
