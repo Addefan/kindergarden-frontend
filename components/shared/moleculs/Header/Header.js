@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES, DIAGNOSTICS, SHOW_SCHEDULE, LESSON_HISTORY } from 'config/routes';
+import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, DIAGNOSTICS, SHOW_SCHEDULE, LESSON_HISTORY } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
 import {
@@ -90,7 +90,7 @@ export const Header = () => {
                 <li className="nav-item">
                   <Link passHref route={GROUPS.pattern}>
                     <a className="nav-link" rel="noreferrer">
-                      Группы
+                      Посещаемость
                     </a>
                   </Link>
                 </li>
@@ -104,15 +104,7 @@ export const Header = () => {
                   </Link>
                 </li>
               )}
-              {isShowCoursesButton && (
-                  <li className="nav-item">
-                  <Link passHref route={COURSES.pattern}>
-                    <a className="nav-link" rel="noreferrer">
-                      Занятия
-                    </a>
-                  </Link>
-                </li>
-              )}
+
               {isShowDiagnosticsButton && (
                 <li className="nav-item">
                   <Link passHref route={DIAGNOSTICS.pattern}>
