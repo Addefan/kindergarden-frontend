@@ -1,6 +1,17 @@
 import React from 'react';
 import { Link } from 'routes';
-import { PROFILE, GROUPS, DASHBOARD, PARENTS_KIDS, PARENTS_PAGE, COURSES, DIAGNOSTICS, SHOW_SCHEDULE, LESSON_HISTORY } from 'config/routes';
+import {
+  PROFILE,
+  GROUPS,
+  DASHBOARD,
+  PARENTS_KIDS,
+  PARENTS_RESULTS,
+  PARENTS_PAGE,
+  COURSES,
+  DIAGNOSTICS,
+  SHOW_SCHEDULE,
+  LESSON_HISTORY,
+} from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import userHasAccess from 'roles/userHasAccess';
 import {
@@ -8,6 +19,7 @@ import {
   showAdministrationButton,
   showAnalyticsButton,
   showKidsPage,
+  showKidsResultsPage,
   showParentVisitingButton,
   showCoursesButton,
   showDiagnosticsButton,
@@ -30,6 +42,7 @@ export const Header = () => {
   const isShowAnalyticsButton = userHasAccess({ role }, showAnalyticsButton);
   const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
   const isShowKidsPage = userHasAccess({ role }, showKidsPage);
+  const isShowKidsResultsPage = userHasAccess({ role }, showKidsResultsPage);
   const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
@@ -155,6 +168,15 @@ export const Header = () => {
                   <Link passHref route={PARENTS_KIDS.name}>
                     <a className="nav-link" rel="noreferrer">
                       Посещаемость
+                    </a>
+                  </Link>
+                </li>
+              )}
+              {isShowKidsResultsPage && (
+                <li className="nav-item">
+                  <Link passHref route={PARENTS_RESULTS.pattern}>
+                    <a className="nav-link" rel="noreferrer">
+                      Результаты диагностик
                     </a>
                   </Link>
                 </li>
