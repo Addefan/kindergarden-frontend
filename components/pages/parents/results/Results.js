@@ -229,9 +229,9 @@ const KidsPage = () => {
                 {secondLevel}
                 {thirdLevel}
                 { TestExist ? (
-                    <>
-                      {resultlistPassedTestings}
-                    </>
+                  <>
+                    {resultlistPassedTestings}
+                  </>
                 ): (<h6>Пока нет заключения</h6>)}
                 <Title className="mt-8">Комментарии</Title>
                 <FeedbackFeed childId={selectedChild.id} />
