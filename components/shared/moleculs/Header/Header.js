@@ -7,7 +7,6 @@ import {
   PARENTS_KIDS,
   PARENTS_RESULTS,
   PARENTS_PAGE,
-  COURSES,
   DIAGNOSTICS,
   SHOW_SCHEDULE,
   LESSON_HISTORY,
@@ -103,7 +102,7 @@ export const Header = () => {
                 <li className="nav-item">
                   <Link passHref route={GROUPS.pattern}>
                     <a className="nav-link" rel="noreferrer">
-                      Группы
+                      Посещаемость
                     </a>
                   </Link>
                 </li>
@@ -117,15 +116,7 @@ export const Header = () => {
                   </Link>
                 </li>
               )}
-              {isShowCoursesButton && (
-                  <li className="nav-item">
-                  <Link passHref route={COURSES.pattern}>
-                    <a className="nav-link" rel="noreferrer">
-                      Занятия
-                    </a>
-                  </Link>
-                </li>
-              )}
+
               {isShowDiagnosticsButton && (
                 <li className="nav-item">
                   <Link passHref route={DIAGNOSTICS.pattern}>
