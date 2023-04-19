@@ -18,6 +18,7 @@ const { lesson } = lessonHistory();
           <th>Время</th>
           <th>Название</th>
           <th>ФИО или группа</th>
+          <th>Цель занятия</th>
         </tr>
             </thead>
           <tbody>
@@ -28,7 +29,7 @@ const { lesson } = lessonHistory();
                   if (moment(cellDate).isSame(moment(lesson[element]?.start_date))){
                       return(
                           <tr>
-                              <td>{index + 1}</td>
+                              <td>{moment(cellDate).format('DD.MM.YY')}</td>
                               <td>с {lesson[element].start_time} по {lesson[element].finish_time}</td>
                               <td>{lesson[element].title}</td>
                               { lesson[element].is_individual ? (
@@ -40,11 +41,11 @@ const { lesson } = lessonHistory();
                                       </Link>
                                   </td>
                               )}
+                              <td>Цель</td>
 
                           </tr>
                       )}
-                  return (
-                              <p>Нет занятий</p>)
+                  return null
           }
           )))}
         </tbody>
