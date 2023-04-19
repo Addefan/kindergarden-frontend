@@ -23,8 +23,6 @@ import { Title, PassedTest, Polar, ChildInfoContainer } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
-import {Router} from "../../../../routes";
-import {TESTRESULT} from "../../../../config/routes";
 // import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 
