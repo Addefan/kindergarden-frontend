@@ -41,7 +41,7 @@ const { lesson } = lessonHistory();
                                       </Link>
                                   </td>
                               )}
-                              <td>Цель</td>
+                              <td>{lesson[element].purpose}</td>
 
                           </tr>
                       )}
