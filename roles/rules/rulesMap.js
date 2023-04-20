@@ -7,6 +7,7 @@ import {
   showAdministrationButton,
   showAnalyticsButton,
   showKidsPage,
+  showKidsResultsPage,
   showParentVisitingButton,
   showCoursesButton,
   showDiagnosticsButton,
@@ -17,7 +18,7 @@ import {
 
 export default {
   [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton, showTestResultPage],
-  [PARENT]: [...parentVisitRules, showKidsPage, showParentVisitingButton, showScheduleButton],
+  [PARENT]: [...parentVisitRules, showKidsPage, showKidsResultsPage, showParentVisitingButton, showScheduleButton],
   [HEAD]: [],
   [ADMIN]: [],
   [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showTestResultPage]
