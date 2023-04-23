@@ -23,6 +23,7 @@ const GroupsPage = ({ query }) => {
   const { group: defaultGroup } = query;
 
   const { data: groups, isLoading } = useGroups();
+  // const { children: childrenData, isLoading: isChildrenLoading} = useChildren();
   const [selectedGroup, setSelectedGroup] = useState(null);
 
   const currentDate = new Date();
@@ -140,7 +141,7 @@ const GroupsPage = ({ query }) => {
             </div>
 
           </div>
-          {selectedGroup && (
+          {selectedGroup ? (
             <>
             <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
@@ -150,6 +151,11 @@ const GroupsPage = ({ query }) => {
               </p>
             )}
             </>
+          ) : (
+              searchChild && (
+                  groups.map((group) =>
+                    <Table defaultGroup={group.id} data={group} selectedMonth={selectedMonth} searchChild={searchChild} />
+                  ))
           )}
         </div>
       </MainWrapper>
