@@ -45,48 +45,54 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
 
   return (
     <table className="table table-light table-bordered">
-      <thead>
-        <tr>
-          <th>№</th>
-          <th>Фамилия, имя ребенка</th>
-          {Array.from({ length: daysCount }, (_, index) =>
-            <Link route={SHOW_HOMEWORK.name} params={{ group: defaultGroup, date: getDate(index + 1) }}>
-              <LinkTh>
-                {index + 1}
-              </LinkTh>
-            </Link>
+      {groupVisits.length > 0 && (
+          <>
+            <thead>
+            <tr>
+              <th>№</th>
+              <th>Фамилия, имя ребенка</th>
+              {Array.from({length: daysCount}, (_, index) =>
+                  <Link route={SHOW_HOMEWORK.name} params={{group: defaultGroup, date: getDate(index + 1)}}>
+                    <LinkTh>
+                      {index + 1}
+                    </LinkTh>
+                  </Link>
+              )}
+              {/* <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
+                  <th style={{ writingMode: 'vertical-rl' }}>Посещение</th> */}
+            </tr>
+            </thead>
+
+            <tbody>
+            {visits.groupVisits.map((child, index) => (
+
+                <tr>
+                  <td>{index + 1}</td>
+                  <td className="table-name">
+                    <Link route={KID.name} passHref params={{id: child.id}} target='_blank'>
+                      <a style={{color: 'rgb(17, 85, 144)'}}>{child.first_name} {child.last_name}</a>
+                    </Link>
+                  </td>
+                  {Array.from({length: daysCount}, (_, day) => {
+                    const newDate = new Date(date.getFullYear(), date.getMonth(), day + 1);
+                    const cellDate = moment(newDate).format('YYYY-MM-DD');
+                    const cellStatus = getStatus(cellDate, child.id);
+                    const isHoliday = checkIsHolidayDate(cellDate);
+                    const isExist = cellDate < graduated_at && cellDate > created_at;
+
+                    return (
+                        <Cell childId={child.id} groupId={data.id} date={cellDate} status={cellStatus} isExist={isExist}
+                              isHoliday={isHoliday}/>
+                    )
+                  })}
+                  {/* <td>27</td>
+                  <td>4</td> */}
+                </tr>
+            ))}
+            </tbody>
+          </>
           )}
-          {/* <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
-          <th style={{ writingMode: 'vertical-rl' }}>Посещение</th> */}
-        </tr>
-      </thead>
-
-      <tbody>
-        {visits.groupVisits.map((child, index) => (
-
-          <tr>
-            <td>{index + 1}</td>
-            <td className="table-name">
-              <Link route={KID.name} passHref params={{ id: child.id }} target='_blank'>
-                <a style={{ color: 'rgb(17, 85, 144)' }}>{child.first_name} {child.last_name}</a>
-              </Link>
-            </td>
-            {Array.from({ length: daysCount }, (_, day) => {
-              const newDate = new Date(date.getFullYear(), date.getMonth(), day + 1);
-              const cellDate = moment(newDate).format('YYYY-MM-DD');
-              const cellStatus = getStatus(cellDate, child.id);
-              const isHoliday = checkIsHolidayDate(cellDate);
-              const isExist = cellDate < graduated_at && cellDate > created_at;
-
-              return (
-                <Cell childId={child.id} groupId={data.id} date={cellDate} status={cellStatus} isExist={isExist} isHoliday={isHoliday} />
-              )
-            })}
-            {/* <td>27</td>
-            <td>4</td> */}
-          </tr>
-        ))}
-        </tbody>
+      {/*
       <tfoot>
         <tr>
           <td />
@@ -94,10 +100,11 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
           Сумма
           </td>
           {Array.from({ length: daysCount }, () => <td className="mark-cell">&nbsp;</td> )}
-          {/* <td/>
-          <td/> */}
+          <td/>
+          <td/>
         </tr>
       </tfoot>
+      */}
     </table>
   )
 };
