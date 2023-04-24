@@ -28,7 +28,7 @@ export const useChildren = ( ) => {
           headers,
         });
 
-        setData(result?.data.results);
+        setData(result?.data);
 
 
       } catch (error) {
