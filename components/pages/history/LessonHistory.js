@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useCallback, useContext, useState} from "react";
 
 import moment from 'moment';
 
@@ -10,24 +10,41 @@ import Header from 'components/shared/moleculs/Header';
 import {Calendar, PrinterFill} from "@styled-icons/bootstrap";
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import {dateRange} from "config/utils";
+import axios from "axios";
 import Table from "./Table";
+import {apiUrl} from "../../../hooks/utils";
+import AuthContext from "../../../contexts/auth-context";
 
 const dateOptions = { month: 'long', year: 'numeric' };
 
 
 const LessonHistory = ( ) => {
-  const currentDate = new Date();
-  const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
-  const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
-  let range = [currentDateStr];
+    const currentDate = new Date();
+    const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
+    const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
+    let range = [currentDateStr];
+    const {getToken} = useContext(AuthContext);
+    const handlePrint = () => {
+        window.print();
+    }
 
-  const handlePrint = () => {
-    window.print();
-  }
+    const handleExport = useCallback((start_date) => {
+        start_date = moment(start_date).format('YYYY-MM')
+        const url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start_date}-01`;
 
-  const handleExport = () => {
+        axios.get(url, {responseType: 'blob', headers: {Authorization: `Token ${getToken()}`}}).then((response) => {
+            const href = URL.createObjectURL(response.data);
 
-  }
+            const link = document.createElement('a');
+            link.href = href;
+            link.setAttribute('download', `export_${start_date}-01.xlsx`);
+            document.body.appendChild(link);
+            link.click();
+
+            document.body.removeChild(link);
+            URL.revokeObjectURL(href);
+        })
+    })
 
   range = dateRange('2021-01-01', '2023-06-23');
   const handleChangeMonth = (event) => {
@@ -55,8 +72,8 @@ const LessonHistory = ( ) => {
                       <button
                         id="export-button"
                         type="button"
-                        className="btn btn-outline-secondary btn-print"
-                        onClick={handleExport}
+                        className="btn btn-outline-secondary"
+                        onClick={() => handleExport(selectedMonth)}
                       >
                         <div width={16} height={16} />
                         Экспортировать
