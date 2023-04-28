@@ -13,20 +13,19 @@ const validationSchema = Yup.object().shape({
 
 
 const LessonForm = ({ submit, lesson, groups, childrenList }) => {
-    const time = ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00",
-        "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"]
-
     const initialValue = !lesson ? {
       title: "",
+      purpose: "",
       description: "",
       is_individual: false,
       start_date: "",
-      start_time: "07:00:00",
-      finish_time: "08:00:00",
+      start_time: "09:00",
+      finish_time: "09:15",
       group: null,
       child: null,
     } : {
       title: lesson.title,
+      purpose: lesson.purpose,
       description: lesson.description,
       is_individual: lesson.is_individual,
       start_date: lesson.start_date,
@@ -63,6 +62,22 @@ const LessonForm = ({ submit, lesson, groups, childrenList }) => {
                 />
                 {touched.title && errors.title ? (
                   <div className="error-message">{errors.title}</div>
+                ): null}
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <Form.Label> Цель занятия </Form.Label>
+                <Form.Control
+                  as="textarea"
+                  name='purpose'
+                  defaultValue={initialValue.purpose}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.purpose}
+                  placeholder="Введите цель занятия"
+                  className={touched.purpose && errors.purpose ? "error" : null}
+                />
+                {touched.purpose && errors.purpose ? (
+                  <div className="error-message">{errors.purpose}</div>
                 ): null}
               </Form.Group>
               <Form.Group className="mb-3">
@@ -154,39 +169,33 @@ const LessonForm = ({ submit, lesson, groups, childrenList }) => {
                   ): null}
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicPassword">
-                  <Form.Label>Выберите время начала занятия</Form.Label>
-                  <Form.Select
-                    name='start_time'
-                    defaultValue={initialValue.start_time}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    value={values.start_time}
-                    className={touched.start_time && errors.start_time ? 'error' : null}
-                  >
-                    <option value={0}>Не выбрано</option>
-                        {time.map((t) => (
-                          <option value={`${t}:00`}>{t}</option>
-                        ))}
-                  </Form.Select>
+                  <Form.Label>Время начала занятия в формате ЧЧ:ММ (например 09:00)</Form.Label>
+                  <Form.Control
+                      type='text'
+                      name='start_time'
+                      defaultValue={initialValue.start_time}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      value={values.start_time}
+                      className={touched.start_time && errors.start_time ? 'error' : null}
+                      placeholder="Введите время начала занятия"
+                />
                   {touched.start_time && errors.start_time ? (
                     <div className='error-message'>{errors.start_time}</div>
                   ): null}
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicPassword">
-                  <Form.Label>Выберите время окончания занятия</Form.Label>
-                  <Form.Select
-                    name='finish_time'
-                    defaultValue={initialValue.finish_time}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    value={values.finish_time}
-                    className={touched.finish_time && errors.finish_time ? 'error' : null}
-                  >
-                    <option value={0}>Не выбрано</option>
-                        {time.map((t) => (
-                          <option value={`${t}:00`}>{t}</option>
-                        ))}
-                  </Form.Select>
+                  <Form.Label>Время окончания занятия в формате ЧЧ:ММ (например 10:05)</Form.Label>
+                  <Form.Control
+                        type="text"
+                        name='finish_time'
+                        defaultValue={initialValue.finish_time}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        value={values.finish_time}
+                        className={touched.finish_time && errors.finish_time ? 'error' : null}
+                        placeholder="Введите время начала занятия"
+                  />
                   {touched.finish_time && errors.finish_time ? (
                     <div className='error-message'>{errors.finish_time}</div>
                   ): null}

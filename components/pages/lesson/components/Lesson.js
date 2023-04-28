@@ -21,6 +21,7 @@ const Lesson = ({ lesson, homework, role }) => {
         <div className="container-fluid">
             <div style={{ margin: '1.5rem 0'}}>
                 <Text><SubTitle> Название: </SubTitle> {lesson.title} </Text>
+                <Text><SubTitle> Цель занятия: </SubTitle> {lesson.purpose} </Text>
                 <Text><SubTitle> Описание: </SubTitle> {lesson.description} </Text>
                 <Text><SubTitle> Тип: </SubTitle> {lesson.is_individual ? "Индивидуальное" : "Групповое"} </Text>
                 {lesson.is_individual ? (

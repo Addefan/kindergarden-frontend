@@ -49,7 +49,7 @@ const RightUserInfo = ({ child, userId }) => {
   );
 
 
-    const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title): null );
+    const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title.split(/\s|-/)): null );
 
     const month = [[], [], []] // September, December, May
 
@@ -127,6 +127,17 @@ const lineOptions = {
           });
       }
   },
+     plugins: {
+            legend: {
+                display: true,
+                labels: {
+                    color: 'rgb(0,0,0)',
+                    font: {
+                        size: 14
+                    }
+                }
+            }
+     },
     responsive: true,
     scales: {
       r: {
@@ -134,9 +145,15 @@ const lineOptions = {
           display: true,
             color: 'black',
           font: {
-            size: 8,
-          }
-        }
+            size: 14,
+            wordBreak: true
+          },
+        },
+         suggestedMin: 0,
+         suggestedMax: 3,
+         ticks: {
+            stepSize: 1
+           }
       }
   }
 };
