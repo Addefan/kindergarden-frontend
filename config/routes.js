@@ -1,7 +1,7 @@
 module.exports = {
     HOME: { name: 'home', pattern: '/', page: 'index' },
     LOGIN: { name: 'login', pattern: '/auth/login', page: 'auth/login' },
-    SIGN_UP: { name: 'signup', pattern: '/auth/signup', page: 'auth/signup' },
+    // SIGN_UP: { name: 'signup', pattern: '/auth/signup', page: 'auth/signup' },
     DASHBOARD: { name: 'dashboard', pattern: '/dashboard', page: 'Dashboard'},
     KID: { name: 'kid', pattern: '/kid/:id', page: 'kid/[id]/index'},
     KIDS_GROUPS: { name: 'kids_groups', pattern: '/kids/groups', page: 'kids/groups'},
@@ -9,6 +9,7 @@ module.exports = {
     // EMPLOYEES_PROFILE: { name: 'employees_profile', pattern: '/employees/:id', page: 'employees/[id]'},
     PARENT_PROFILE: { name: 'parent', pattern: '/parent/:name', page: 'parent/name'},
     PARENTS_KIDS: { name: 'parents_kids', pattern: '/parents/kids', page: 'parents/kids'},
+    PARENTS_RESULTS: { name: 'parents_results', pattern: '/parents/results', page: 'parents/results'},
     PARENTS_PAGE: { name: 'parents', pattern: '/parents', page: '/parents' },
     VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/[id]/vbmapp'},
     CONFIRM: { name: 'confirm_page', pattern: '/confirm/:code', page: 'confirm/[code]'},
@@ -24,4 +25,11 @@ module.exports = {
     COURSES: { name: 'courses', pattern: '/courses', page: 'courses'},
     SHOW_COURSE_HOMEWORK: {name: 'show_course_homework', pattern: '/courses/homework', page: 'courses/homework'},
     EDIT_COURSE_HOMEWORK: {name: 'edit_course_homework', pattern: '/courses/homework/edit', page: 'courses/homework/edit'},
+    DIAGNOSTICS: {name: 'diagnostics', pattern: '/diagnostics', page: 'diagnostics'},
+    TESTRESULT: {name: 'testresult', pattern: '/kid/:id/testresult', page: 'kid/[id]/testresult'},
+    LESSON_HISTORY: {name: 'history', pattern: '/history', page: 'history'},
+    SHOW_SCHEDULE: {name: 'show_schedule', pattern: '/schedule', page: 'schedule'},
+    EDIT_LESSON: {name: 'edit_lesson', pattern: '/schedule/lesson/edit', page: 'schedule/lesson/edit'},
+    SHOW_LESSON: {name: 'show_lesson', pattern: '/schedule/lesson/:id', page: 'schedule/lesson/[id]'},
+    EDIT_LESSONS_HOMEWORK: {name: 'edit_lessons_homework', pattern: '/schedule/lesson/homework/:id', page: 'schedule/lesson/homework/[id]'},
 };

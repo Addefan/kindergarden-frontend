@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import moment from 'moment';
 import { Router } from 'routes';
 import { GROUPS } from 'config/routes';
@@ -23,6 +23,7 @@ const GroupsPage = ({ query }) => {
   const { group: defaultGroup } = query;
 
   const { data: groups, isLoading } = useGroups();
+  // const { children: childrenData, isLoading: isChildrenLoading} = useChildren();
   const [selectedGroup, setSelectedGroup] = useState(null);
 
   const currentDate = new Date();
@@ -48,21 +49,26 @@ const GroupsPage = ({ query }) => {
   const handleChangeGroup = (event) => {
     if (event.target.value){
       const id = +event.target.value
-      const newGroup = groups.find((group) => group.id === id);
-
-      Router.pushRoute(GROUPS.name, { group: id });
-
-      const { created_at, graduated_at } = newGroup;
-      range = dateRange(created_at, graduated_at);
-      const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
-
-      if (!range.includes(selectedStr)) {
-        setSelectedMonth(created_at);
-      } else if (range.includes(currentDateStr)) {
-        setSelectedMonth(currentDateStr);
+      if (id === 0){
+        Router.pushRoute(GROUPS.name, {group: id});
+        setSelectedGroup(null);
       }
+      else {
+        const newGroup = groups.find((group) => group.id === id);
 
-      setSelectedGroup(newGroup);
+        Router.pushRoute(GROUPS.name, {group: id});
+
+        const {created_at, graduated_at} = newGroup;
+        range = dateRange(created_at, graduated_at);
+        const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
+
+        if (!range.includes(selectedStr)) {
+          setSelectedMonth(created_at);
+        } else if (range.includes(currentDateStr)) {
+          setSelectedMonth(currentDateStr);
+        }
+        setSelectedGroup(newGroup);
+      }
     } else {
       setSelectedGroup(null);
     }
@@ -73,16 +79,22 @@ const GroupsPage = ({ query }) => {
   }
 
   const handleChangeSearch = (event) => {
-    setSearchChild(event.target.value);
+     if (event.target.value){
+      Router.pushRoute(GROUPS.name);
+      setSelectedGroup(selectedGroup)
+       setSearchChild(event.target.value);
+    } else {
+      setSearchChild(null);
+    }
   }
 
   const handlePrint = () => {
     window.print();
   }
-
-  useEffect(() => {
-    setSelectedGroup(groups.find((group) => group.id === +defaultGroup));
-  }, [defaultGroup, groups])
+  //
+  // useEffect(() => {
+  //   setSelectedGroup(groups.find((group) => group.id === +defaultGroup));
+  // }, [defaultGroup, groups])
 
   if (isLoading || typeof groups === 'undefined') return <Loader />;
 
@@ -95,7 +107,7 @@ const GroupsPage = ({ query }) => {
             <div className="input-group me-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
               <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
-                <option value="">Не выбрано</option>
+                <option value={0}>Не выбрано</option>
                 {groups.map((group) => (
                   <option value={group.id}>{group.name}</option>
                 ))}
@@ -129,17 +141,21 @@ const GroupsPage = ({ query }) => {
             </div>
 
           </div>
-          {selectedGroup && (
+          {selectedGroup ? (
             <>
             <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
-            <p><b>Пояснение:</b> для установки отметки НУ (неявка по уважительной причине) нажмите один раз, для установки отметки НЯ (неявка без уважительной) нажмите два раза.</p>
             {specStr && (
               <p>
                 <b>Специалисты, работающие в группе:</b> {specStr}
               </p>
             )}
             </>
+          ) : (
+              searchChild && (
+                  groups.map((group) =>
+                    <Table defaultGroup={group.id} data={group} selectedMonth={selectedMonth} searchChild={searchChild} />
+                  ))
           )}
         </div>
       </MainWrapper>

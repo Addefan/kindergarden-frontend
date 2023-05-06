@@ -1,8 +1,11 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import moment from 'moment';
-import Mod from '../Modal/Modal'
+import Mod from '../Modal/Modal';
+import {DeleteVBmappButton } from '../LeftUserInfo/styled';
 
 import { Title, Wrapper, TableContainer, Table, TableRow, HeaderItem, TableData, SmallHeaderItem, HeaderItemTest} from './styled';
+import {apiUrl} from "../../../../../hooks/utils";
+import AuthContext from "../../../../../contexts/auth-context";
 
 const colorsName = {
   '#965EBC' : 'Фиолетовый',
@@ -14,9 +17,34 @@ const colorsName = {
 
 
 const ResultTables = ({ child, vbmapps }) => {
+  const { getToken } = useContext(AuthContext);
   const { last_name, first_name, patronymic, birthdate} = child;
   const dateString = moment(birthdate).format('DD.MM.YYYY');
   const fullName = patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name  } ${last_name}`;
+  const deleteVbmapp = async(id, number) => {
+
+     fetch(
+      `${apiUrl}/vbmapps/${id}/`,
+      {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+          'Authorization': `Token ${getToken()}`,
+        },
+      }
+    ).then( async response => {
+      if(!response.ok) {
+        const data = await response.json();
+        console.log(data);
+      }
+      if(response.ok){
+        const buttonElemnt = document.getElementById(number);
+        buttonElemnt.innerText = "Удалено";
+        buttonElemnt.disabled = true;
+      }
+    })
+  }
 
   return (
     <Wrapper>
@@ -75,6 +103,11 @@ const ResultTables = ({ child, vbmapps }) => {
                  <TableData>
                    <Mod element={vbmapps[item].interpretations.level_3? vbmapps[item].interpretations.level_3 : <h6>Нет интерпретации</h6>} />
                  </TableData>
+                <TableData >
+                      <DeleteVBmappButton id={i+1} onClick={() => deleteVbmapp(vbmapps[item].id, i+1)} type="submit">
+                        Удалить
+                      </DeleteVBmappButton>
+                </TableData>
               </TableRow>
             )
           })}

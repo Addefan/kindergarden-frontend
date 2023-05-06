@@ -30,8 +30,8 @@ const MainContent = ({ data, groups }) => (
     {/* </TopData> */}
     <ChartsWrapper>
       <FlexDiv>
-        <VisitingBarChart title="Посещения" data={data.visits} />
-        <VisitingBarChart title="Прогулы" data={data.truancies} />
+        <VisitingBarChart title="Присутствовали" data={data.visits} />
+        <VisitingBarChart title="Отсутствовали" data={data.truancies} />
         <GroupsPieChart groups={groups} />
       </FlexDiv>
     </ChartsWrapper>

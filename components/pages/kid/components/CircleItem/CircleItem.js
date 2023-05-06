@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Dropdown, ButtonGroup } from 'react-bootstrap';
 import theme from 'public/styles/theme';
-import { Circle, CircleWrapper, menuItemStyle, menuStyle } from '../TableItem/styled';
+import { Circle, CircleWrapper, menuItemStyle, menuStyle, menuDeleteColorStyle } from '../TableItem/styled';
 
 const CircleItem = ()  => {
   const [color, setColor] = useState('');
@@ -13,6 +13,7 @@ const CircleItem = ()  => {
           <Dropdown.Toggle id="dropdown-split-basic" />
 
           <Dropdown.Menu style={menuStyle}>
+            <Dropdown.Item onClick={() => setColor('')} style={menuDeleteColorStyle}>x</Dropdown.Item>
             <Dropdown.Item onClick={() => setColor(theme.colors.color1)} style={menuItemStyle(theme.colors.color1)} />
             <Dropdown.Item onClick={() => setColor(theme.colors.color2)} style={menuItemStyle(theme.colors.color2)} />
             <Dropdown.Item onClick={() => setColor(theme.colors.color3)} style={menuItemStyle(theme.colors.color3)} />

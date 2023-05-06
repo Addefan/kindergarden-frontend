@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Dropdown, ButtonGroup } from 'react-bootstrap';
 import theme from 'public/styles/theme';
-import { ColumnItem, menuItemStyle, menuStyle } from './styled';
+import { ColumnItem, menuItemStyle, menuStyle, menuDeleteColorStyle } from './styled';
 
 const TableItem = ({ i, data, setData, value, levelNumber, item, color, setColor, currentColor, isColored })  => {
   const [isColor, setIsColor] = useState(false);
@@ -15,7 +15,6 @@ const TableItem = ({ i, data, setData, value, levelNumber, item, color, setColor
       val[i] = 1;
       initialData[levelNumber].columns[item].value = val.join('');
       setData(initialData);
-
     }
   }
 
@@ -31,6 +30,7 @@ const TableItem = ({ i, data, setData, value, levelNumber, item, color, setColor
       <Dropdown.Toggle id="dropdown-split-basic" />
 
       <Dropdown.Menu style={menuStyle}>
+        <Dropdown.Item onClick={() => {set(); setColor('')}} style={menuDeleteColorStyle}>X</Dropdown.Item>
         <Dropdown.Item onClick={() => {set(); setColor(theme.colors.color1)}} style={menuItemStyle(theme.colors.color1)} />
         <Dropdown.Item onClick={() => {set(); setColor(theme.colors.color2)}} style={menuItemStyle(theme.colors.color2)} />
         <Dropdown.Item onClick={() => {set(); setColor(theme.colors.color3)}} style={menuItemStyle(theme.colors.color3)} />

@@ -15,6 +15,25 @@ export const StartEndButton = styled.button(
     
 `)
 
+export const DeleteVBmappButton = styled.button(
+  ({ theme: { colors } }) => css`
+    background: ${colors.blue};
+    margin-top: 1rem;
+    color: white;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 0.3rem;
+    
+    &:hover {
+      background: ${colors.darkBlue};
+    }
+    &:disabled {
+    background: grey;
+    }  
+    
+`)
+
+
 export const Wrapper = styled.div`
   display: flex;
   column-gap: 1rem;

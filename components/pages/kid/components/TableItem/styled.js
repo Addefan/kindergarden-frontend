@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components';
+import theme from "../../../../../public/styles/theme";
 
 export const ColumnItem = styled.div(
   ({ theme: { colors }, color }) => css`
@@ -96,3 +97,11 @@ export const menuItemStyle = (color) => ({
   width: '4rem'
 })
 
+export const menuDeleteColorStyle = {
+  background: theme.colors.color0,
+  height: '2rem',
+  width: '4rem',
+  fontSize: '16px',
+  color: theme.colors.white,
+  textAlign: 'center',
+}

@@ -5,72 +5,74 @@ import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 
 import AuthContext from 'contexts/auth-context';
 import useNotifier from '../notifier';
-import useAlert from '../alert';
+// import useAlert from '../alert';
 import { apiUrl } from '../utils';
 
-export const useSignUp = ({ onSubmit }) => {
-  const [loading, setLoading] = useState(false);
-  const { setError } = useNotifier();
-
-  const signUp = async ({ name, lastName, email, password }) => {
-    setLoading(true);
-
-    fetch(
-      `${apiUrl}/auth/signup/`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ first_name: name, last_name: lastName, email, password }),
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-        },
-      }
-    ).then( async response => {
-      if(response.ok) {
-        onSubmit();
-      }
-      else {
-        const data = await response.json();
-        setError(data[Object.keys(data)[0]][0]);
-      }
-      setLoading(false);
-    })
-  };
-
-  return { loading, signUp };
-}
-
-export const useSignUpExpert = ({ onSubmit }) => {
-  const [loading, setLoading] = useState(false);
-  const { setError } = useAlert();
-
-  const signUp = async ({ name, lastName, code, email, password }) => {
-    setLoading(true);
-
-    fetch(
-      `${apiUrl}/auth/signup/`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ first_name: name, last_name: lastName, code, email, password }),
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-        },
-      }
-    ).then( async response => {
-      if(response.ok) {
-        onSubmit();
-      }
-      else {
-        const data = await response.json();
-        setError(data[Object.keys(data)[0]][0]);
-      }
-      setLoading(false);
-    })
-  };
-
-  return { loading, signUp };
-}
+// export const useSignUp = ({ onSubmit }) => {
+//   const [loading, setLoading] = useState(false);
+//   const { setError } = useNotifier();
+//
+//   const signUp = async ({ name, lastName, email, password }) => {
+//     setLoading(true);
+//
+//     fetch(
+//       `${apiUrl}/auth/signup/`,
+//       {
+//         method: 'POST',
+//         body: JSON.stringify({ first_name: name, last_name: lastName, email, password }),
+//         headers: {
+//           'Content-Type': 'application/json',
+//           'accept': 'application/json',
+//         },
+//       }
+//     ).then( async response => {
+//       if(response.ok) {
+//         onSubmit();
+//       }
+//       else {
+//         const data = await response.json();
+//         setError(data[Object.keys(data)[0]][0]);
+//       }
+//       setLoading(false);
+//     })
+//   };
+//
+//   // return { loading, signUp };
+//      return { loading };
+// }
+//
+// export const useSignUpExpert = ({ onSubmit }) => {
+//   const [loading, setLoading] = useState(false);
+//   const { setError } = useAlert();
+//
+//   const signUp = async ({ name, lastName, code, email, password }) => {
+//     setLoading(true);
+//
+//     fetch(
+//       `${apiUrl}/auth/signup/`,
+//       {
+//         method: 'POST',
+//         body: JSON.stringify({ first_name: name, last_name: lastName, code, email, password }),
+//         headers: {
+//           'Content-Type': 'application/json',
+//           'accept': 'application/json',
+//         },
+//       }
+//     ).then( async response => {
+//       if(response.ok) {
+//         onSubmit();
+//       }
+//       else {
+//         const data = await response.json();
+//         setError(data[Object.keys(data)[0]][0]);
+//       }
+//       setLoading(false);
+//     })
+//   };
+//
+//   // return { loading, signUp };
+//   return { loading };
+// }
 
 export const useSignIn = () => {
   const [loading, setLoading] = useState(false);
