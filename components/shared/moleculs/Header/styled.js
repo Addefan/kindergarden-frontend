@@ -9,13 +9,14 @@ export const HeaderContainer = styled(Container)(
   ({ theme: { colors } }) => css`
     background: ${colors.darkBlue};
     min-width: 100%;
-    height: 4rem;
     padding: 0 2rem;
 `);
 
 export const Title = styled(Navbar.Brand)(
   ({ theme: { colors } }) => css`
     font-weight: bold;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
   
     &.navbar-brand {
       color: ${colors.white};
@@ -34,7 +35,12 @@ export const Title = styled(Navbar.Brand)(
     }
 `);
 
+export const LinTitle = styled.a`
+    font-weight: normal;
+`;
+
+
 export const StyledImage = styled.img`
-  height: 90%;
-  padding-right: 0.5%;
+  height: 2.5rem;
+  padding-right: 0.7rem;
 `;
