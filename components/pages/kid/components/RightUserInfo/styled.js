@@ -1,8 +1,14 @@
 import styled, { css } from 'styled-components';
 
 export const Wrapper = styled.div`
-  display: flex;
-  column-gap: 1rem;
+    @media screen and (max-width: 440px) {
+        display: block;
+        column-gap: 0rem;
+    }
+    @media screen and (min-width: 440px) {
+        display: flex;
+        column-gap: 1rem;
+    }
 `
 
 export const LeftColumn = styled.div`

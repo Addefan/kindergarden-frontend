@@ -24,8 +24,20 @@ export const Polar = styled.div`
     `
 
 export const ChildInfoContainer = styled.div`
-@media (max-width:576px){
-     height: 400px;
-     width: 400px;
+.fc-event-title {
+  margin: 1px;
+  padding: 1px;
+  white-space: normal;
 }
-    `
+
+.fc-h-event .fc-event-main-frame {
+    display: block;
+}
+.fc-direction-ltr .fc-toolbar > * > :not(:first-child) {
+    margin-left: 0rem;
+}
+
+.fc-today-button {
+    margin-right: 0.75rem;
+}
+`

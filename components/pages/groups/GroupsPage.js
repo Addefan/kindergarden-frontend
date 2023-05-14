@@ -144,13 +144,15 @@ const GroupsPage = ({ query }) => {
           </SelectContainer>
           {selectedGroup ? (
             <>
-            <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
+               <div style={{ overflowX: "scroll"}}>
+                <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
-            {specStr && (
-              <p>
-                <b>Специалисты, работающие в группе:</b> {specStr}
-              </p>
-            )}
+                {specStr && (
+                  <p>
+                    <b>Специалисты, работающие в группе:</b> {specStr}
+                  </p>
+                )}
+               </div>
             </>
           ) : (
               searchChild && (

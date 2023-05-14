@@ -2,7 +2,14 @@ import styled, {css} from "styled-components";
 
 export const EditButton = styled.button(
   ({ theme: { colors } }) => css`
-    position: absolute;
+    @media screen and (max-width: 956px) {
+        position: static;
+        margin-bottom: 2rem;
+        margin-top: 0.4rem;
+    }
+    @media screen and (min-width: 956px) {
+        position: absolute;
+    }
     right: 12rem;
     top: 7.5rem;
     background: transparent;
