@@ -16,6 +16,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
 import { dateRange } from 'config/utils';
 import Table from './Table';
+import {SelectContainer} from "./styled";
 
 const dateOptions = { month: 'long', year: 'numeric' };
 
@@ -103,8 +104,8 @@ const GroupsPage = ({ query }) => {
       <Header />
       <MainWrapper>
         <div className="container-fluid">
-          <div className="btn-toolbar mb-3 mt-2">
-            <div className="input-group me-2" role="group" aria-label="First group">
+          <SelectContainer className="btn-toolbar mb-3 mt-2">
+            <div className="input-group me-2 mb-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
               <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
                 <option value={0}>Не выбрано</option>
@@ -114,7 +115,7 @@ const GroupsPage = ({ query }) => {
               </select>
             </div>
             <ChildrenSearch handleChangeSearch={handleChangeSearch} />
-            <div className="input-group me-2">
+            <div className="input-group me-2 mb-2">
               <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
               </label>
@@ -127,7 +128,7 @@ const GroupsPage = ({ query }) => {
                 })}
               </select>
             </div>
-            <div className="input-group">
+            <div className="input-group mb-2">
               <button
                 id="print-button"
                 type="button"
@@ -140,7 +141,7 @@ const GroupsPage = ({ query }) => {
               </button>
             </div>
 
-          </div>
+          </SelectContainer>
           {selectedGroup ? (
             <>
             <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
