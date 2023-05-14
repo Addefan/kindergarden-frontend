@@ -11,7 +11,6 @@ import {Calendar, PrinterFill} from "@styled-icons/bootstrap";
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import {dateRange} from "config/utils";
 import axios from "axios";
-import { label } from './styled'
 import Table from "./Table";
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
