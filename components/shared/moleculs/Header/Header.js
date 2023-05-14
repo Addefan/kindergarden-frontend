@@ -165,14 +165,14 @@ export const Header = () => {
               )}
             </Nav>
             <ul className="navbar-nav d-flex">
-              <li className="nav-item">
-                <Nav.Link passHref route={redirectUrl}>
+              <Nav.Link className="nav-item">
+                <Link passHref route={redirectUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: '10px' }} />
                     {user}
                   </LinTitle>
-                </Nav.Link>
-              </li>
+                </Link>
+              </Nav.Link>
             </ul>
            </Navbar.Collapse>
         </HeaderContainer>
