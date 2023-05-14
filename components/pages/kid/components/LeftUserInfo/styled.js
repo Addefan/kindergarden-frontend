@@ -105,7 +105,17 @@ export const MainContent = styled.div`
     }
   }
   
-  max-width: calc(100% - 14rem);
+  @media screen and (max-width: 415px) {
+      max-width: calc(100% - 8rem);
+  }
+  
+  @media screen and (min-width: 415px) {
+      max-width: calc(100% - 14rem);
+  }
+  
+  @media screen and (max-width: 360px) {
+      max-width: calc(100% - 6rem);
+  }
 `
 
 
