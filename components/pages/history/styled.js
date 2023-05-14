@@ -1,5 +1,5 @@
 import styled from 'styled-components';
 
 export const button = styled.th`
-  marginTop = 5px;
+    marginTop = 5px;
 `;

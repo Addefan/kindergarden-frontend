@@ -11,6 +11,7 @@ import {Calendar, PrinterFill} from "@styled-icons/bootstrap";
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import {dateRange} from "config/utils";
 import axios from "axios";
+import { label } from './styled'
 import Table from "./Table";
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
@@ -58,7 +59,7 @@ const LessonHistory = ( ) => {
             <div className="btn-toolbar mb-3 mt-2">
                 <div className="input-group">
                       <button
-                         style={{ marginRight: 4, }}
+                        style={{ marginRight: '0.25rem'}}
                         id="print-button"
                         type="button"
                         className="btn btn-outline-secondary btn-print"
@@ -80,7 +81,7 @@ const LessonHistory = ( ) => {
                       </button>
                 </div>
             </div>
-        <div className="input-group me-2">
+        <div className="input-group me-2" style={{marginBottom: '1rem'}}>
             <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
                 <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
