@@ -60,8 +60,7 @@ const LessonHistory = ( ) => {
         { label: 'Дата', value: false, id: '1', order: 0, name: 'date'},
         { label: 'Время', value: false, id: '2', order: 0, name: 'time'},
         { label: 'Название', value: false, id: '3', order: 0, name: 'title'},
-        { label: 'ФИО',  value: false, id: '4', order: 0, name: 'FullName'},
-        { label: 'Группа', value: false, id: '5', order: 0, name: 'group_or_child'}
+        { label: 'Группа или ФИО',  value: false, id: '4', order: 0, name: 'group_or_child'},
     ]
 
     const educationalActivitiesFields = {
@@ -76,8 +75,7 @@ const LessonHistory = ( ) => {
         date: 'Дата',
         time: 'Время',
         title: 'Название',
-        FullName: 'ФИО',
-        group_or_child: 'Группа',
+        group_or_child: 'Группа или ФИО',
         edArea_title: 'Название организованной образовательной деятельности (ООД)',
         edArea_theme: 'Тема организованной образовательной деятельности (ООД)',
         edArea_purpose: 'Цель организованной образовательной деятельности (ООД)',
