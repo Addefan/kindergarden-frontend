@@ -9,6 +9,8 @@ const validationSchema = Yup.object().shape({
     .required("Это обязательное поле"),
   description: Yup.string()
     .required("Это обязательное поле"),
+  start_date: Yup.string()
+    .required("Это обязательное поле"),
 });
 
 
@@ -21,7 +23,7 @@ const LessonForm = ({ submit, lesson, groups, childrenList }) => {
       start_date: "",
       start_time: "09:00",
       finish_time: "09:15",
-      group: null,
+      group: 1,
       child: null,
     } : {
       title: lesson.title,
@@ -61,7 +63,7 @@ const LessonForm = ({ submit, lesson, groups, childrenList }) => {
                   className={touched.title && errors.title ? "error" : null}
                 />
                 {touched.title && errors.title ? (
-                  <div className="error-message">{errors.title}</div>
+                  <div className="error-message" style={{ color: "red"}}>{errors.title}</div>
                 ): null}
               </Form.Group>
               <Form.Group className="mb-3">

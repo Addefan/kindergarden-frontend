@@ -7,7 +7,7 @@ export const ModalWindow = styled.div`
   width: 100%;
   height: 100%;
   white-space: pre-wrap;
-  overflow: scroll;
+  overflow: auto;
   background-color: rgba(0,0,0,0.45);
   position: fixed;
   top: 0;

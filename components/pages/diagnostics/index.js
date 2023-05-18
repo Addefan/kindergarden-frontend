@@ -9,6 +9,7 @@ import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import {DiagnosticResult} from './DiagnosticResults'
 import {usePortrait} from "../../../hooks/state/portrait_tests";
+import {SelectContainer} from "./styled";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -69,8 +70,8 @@ const DiagnosticsPage = ({ query }) => {
       <Header />
       <MainWrapper>
         <div className="container-fluid">
-          <div className="btn-toolbar mb-3 mt-2">
-            <div className="input-group me-2" role="group" aria-label="First group">
+          <SelectContainer className="btn-toolbar mb-3 mt-2">
+            <div className="input-group me-2 mb-2" role="group" aria-label="First group">
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
               <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
                 <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
@@ -81,7 +82,7 @@ const DiagnosticsPage = ({ query }) => {
                 </select>
             </div>
             {selectedDiagnostic && (
-                <div className="input-group me-2" role="group" aria-label="First group">
+                <div className="input-group me-2 mb-2" role="group" aria-label="First group">
                   {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="group">Группа</label>
                   <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
@@ -93,7 +94,7 @@ const DiagnosticsPage = ({ query }) => {
                 </div>
             )}
             {selectedDiagnostic && selectedGroup && (
-                <div className="input-group me-2" role="group" aria-label="First group">
+                <div className="input-group me-2 mb-2" role="group" aria-label="First group">
                   {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                   <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
                   <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
@@ -104,7 +105,7 @@ const DiagnosticsPage = ({ query }) => {
                   </select>
                 </div>
             )}
-          </div>
+          </SelectContainer>
           {selectedDiagnostic && selectedGroup && selectedChild && (
                 <DiagnosticResult childId={selectedChild.id}
                                   diagnosticId={selectedDiagnostic.id}

@@ -2,14 +2,16 @@ import React, { useMemo } from 'react';
 import moment from 'moment';
 import { Link } from 'routes';
 import { KID, SHOW_HOMEWORK } from 'config/routes';
-import { useGroupVisits } from 'hooks/state/groups';
+import { useGroupVisits, useGroupAbsence } from 'hooks/state/groups';
 import Loader from 'components/shared/atoms/Loader';
 import { Cell } from './Cell';
 import { LinkTh } from "./styled";
+import {ReasonsForSkipping} from "./ReasonsForSkipping";
 
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
   const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
+  const {data: groupAbsence} = useGroupAbsence();
 
   const { created_at, graduated_at } = data;
   // const [filterChildren, setFilterChildren] = useState(child_set);
@@ -34,13 +36,36 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const getStatus = (d, childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
     const res = personalVisits.group_visits.find((visit) => visit.date === d);
-    return typeof res !== 'undefined' ? res.status : '';
+    return typeof res !== 'undefined' ? res.status : 'П';
+  }
+
+  const getAbsence = (childId) => {
+    const childAbsence = groupAbsence.find((absence) => absence.child === childId && absence.date === selectedMonth);
+    return typeof childAbsence !== 'undefined' ? childAbsence.reasons : [];
   }
 
   const getDate = (day) => {
     const newDay = new Date(date);
     newDay.setDate(day);
     return newDay.toISOString().split('T')[0];
+  }
+
+  const getHollidayCount = () => {
+    const hollidayCount = holidays.filter((holiday) => holiday.date.slice(0, 7) === selectedMonth.slice(0, 7));
+    return typeof hollidayCount !== 'undefined' ? hollidayCount.length : 0;
+  }
+
+  const getMissingCount = (childId) => {
+    const personalVisits = groupVisits.find((visit) => visit.id === childId);
+    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7));
+    return typeof res !== 'undefined' ? res.length : 0;
+  }
+
+  const getVisitsCount = (childId) => {
+    const m = getMissingCount(childId);
+    const h = getHollidayCount();
+    const r = daysCount - m - h;
+    return r;
   }
 
   return (
@@ -58,8 +83,9 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                     </LinkTh>
                   </Link>
               )}
-              {/* <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
-                  <th style={{ writingMode: 'vertical-rl' }}>Посещение</th> */}
+              <th style={{ writingMode: 'vertical-rl' }}>Пропуск</th>
+              <th style={{ writingMode: 'vertical-rl' }}>Посещение</th>
+              <th>Причина пропуска</th>
             </tr>
             </thead>
 
@@ -85,8 +111,11 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                               isHoliday={isHoliday}/>
                     )
                   })}
-                  {/* <td>27</td>
-                  <td>4</td> */}
+                  <td>{getMissingCount(child.id)}</td>
+                  <td>{getVisitsCount(child.id)}</td>
+                  <td>
+                    <ReasonsForSkipping childId={child.id} selectedMonth={selectedMonth} absenceData={getAbsence(child.id)}/>
+                  </td>
                 </tr>
             ))}
             </tbody>

@@ -35,8 +35,14 @@ export const DeleteVBmappButton = styled.button(
 
 
 export const Wrapper = styled.div`
-  display: flex;
-  column-gap: 1rem;
+    @media screen and (max-width: 440px) {
+        display: block;
+        column-gap: 0rem;
+    }
+    @media screen and (min-width: 440px) {
+        display: flex;
+        column-gap: 1rem;
+    }
 `
 
 export const LeftColumn = styled.div`
@@ -61,7 +67,6 @@ export const TitleInfo = styled.span`
 
 export const MainContent = styled.div`
   flex-grow: 1;
-  margin: 0 3rem;
 
   .timesheets-list-item {
     margin-top: 1.5rem;
@@ -105,7 +110,20 @@ export const MainContent = styled.div`
     }
   }
   
-  max-width: calc(100% - 14rem);
+  @media screen and (max-width: 415px) {
+      max-width: calc(100% - 8rem);
+      margin: 0 1.5rem;
+  }
+  
+  @media screen and (min-width: 415px) {
+      max-width: calc(100% - 14rem);
+      margin: 0 3rem;
+  }
+  
+  @media screen and (max-width: 360px) {
+      max-width: calc(100% - 6rem);
+      margin: 0 0rem;
+  }
 `
 
 

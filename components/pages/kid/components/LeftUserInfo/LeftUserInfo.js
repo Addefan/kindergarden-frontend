@@ -18,24 +18,28 @@ const LeftUserInfo = ({child}) => {
         <Title> Анализ посещаемости </Title>
 
         {(!!attended || !!notAttended) ? (
-          <VisitGardenChart
-            title="Табель посещаемости Десткого сада"
-            data={[
-              {category: 'Посетил', value: attended},
-              {category: 'Пропущено', value: notAttended},
-            ]}
-          />
+            <div style={{ overflowX: "auto"}}>
+              <VisitGardenChart
+                title="Табель посещаемости Десткого сада"
+                data={[
+                  {category: 'Посетил', value: attended},
+                  {category: 'Пропущено', value: notAttended},
+                ]}
+              />
+            </div>
         ) : (
           'У нас нет данных'
         )}
         {(!!individualNotAttended || !!individualNotAttended) && (
-          <VisitGardenChart
-            title="Табель посещаемости индивидуальных занятий"
-            data={[
-              {category: 'Посетил', value: individualAttended},
-              {category: 'Пропущено', value: individualNotAttended},
-            ]}
-          />
+            <div style={{ overflowX: "auto"}}>
+              <VisitGardenChart
+                title="Табель посещаемости индивидуальных занятий"
+                data={[
+                  {category: 'Посетил', value: individualAttended},
+                  {category: 'Пропущено', value: individualNotAttended},
+                ]}
+              />
+            </div>
         )}
 
       </LeftColumn>
