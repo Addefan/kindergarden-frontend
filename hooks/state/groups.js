@@ -165,3 +165,42 @@ export const useCreateVisit = ({ onSubmit }) => {
 
   return { loading, createVisit };
 }
+
+export const useGroupAbsence = () => {
+  const url = `${apiUrl}/groupAbsence/`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          }
+        });
+        console.log(result)
+
+        setData(result?.data?.results);
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [url]);
+
+  return { data, isLoading, isError };
+};

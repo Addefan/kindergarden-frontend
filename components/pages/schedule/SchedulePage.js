@@ -2,7 +2,8 @@ import React, {useState} from "react";
 import Header from 'components/shared/moleculs/Header';
 import moment from "moment";
 import FullCalendar from "@fullcalendar/react";
-import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+// import {Form} from "react-bootstrap";
 import {EditButton, CalendarStyle} from "./styled";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
@@ -12,24 +13,27 @@ import Notifier from "../../shared/atoms/Notifier";
 import {Router} from "../../../routes";
 import {EDIT_LESSON, SHOW_LESSON} from "../../../config/routes";
 import {useLessons} from "../../../hooks/state/lessons";
+// import {StyledButton} from "../homework/components/TaskForm/styled";
 
 
 const SchedulePage = () => {
     const role = localStorage.getItem("role");
+    // const calendar = document.getElementById("calendar")
 
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
+    // const [dateToMove, setDateToMove] = useState(currentDate)
     const { lessons: data } = useLessons();
 
     const getEvents = () => {
         if (typeof data !== 'undefined') {
 
-            return data.map(({id, title, start_date, start_time, finish_time, is_individual}) =>
+            return data.map((lesson) =>
                 ({
-                id,
-                title,
-                start: `${start_date}T${start_time}`,
-                end: `${start_date}T${finish_time}`,
-                backgroundColor: is_individual ? '#115590' : '#f7782f',
+                id: lesson.id,
+                title: `${lesson.title} (${lesson.is_individual ? (lesson.child[0].first_name+lesson.child[0].last_name) : lesson.group[0].name})`,
+                start: `${lesson.start_date}T${lesson.start_time}`,
+                end: `${lesson.start_date}T${lesson.finish_time}`,
+                backgroundColor: lesson.is_individual ? '#115590' : '#f7782f',
             }))
         }
         return [];
@@ -46,7 +50,16 @@ const SchedulePage = () => {
     const onNewLessonClick = () => {
         Router.pushRoute(EDIT_LESSON.name, { id: 0 });
       }
-    
+
+      // const onFormSubmit = () => {
+      //   console.log(1)
+      //   calendar.fullCalendar( 'gotoDate', dateToMove )
+      // }
+      //
+      // const onDateChange = (event) => {
+      //   setDateToMove(new Date (event.target.value))
+      // }
+      //
     return (
         <NotifierProvider>
           <Header />
@@ -55,13 +68,31 @@ const SchedulePage = () => {
                   {role !== 'parent' &&
                     <EditButton type="submit" onClick={() => onNewLessonClick()}> Добавить занятие </EditButton>
                   }
+                  {/*
+                  <Form >
+                      <Form.Group className="mb-3">
+                        <Form.Control
+                          type='date'
+                          name='move_to_date'
+                          placeholder="Введите дату, к которой хотите перейти"
+                          defaultValue={currentDate}
+                          onChange={(event) => onDateChange(event)}
+                        />
+                        <StyledButton variant="primary" onClick={() => onFormSubmit()}>
+                            Перейти
+                          </StyledButton>
+                      </Form.Group>
+                  </Form>
+                  */}
+
+
                   <CalendarStyle>
                       <FullCalendar
                         initialDate={currentDate}
-                        plugins={[ dayGridPlugin ]}
+                        plugins={[ timeGridPlugin ]}
                         eventClick={onEventClick}
                         events={events}
-                        initialView="dayGridWeek"
+                        initialView="timeGridWeek"
                         locale="ru"
                         firstDay={1}
                         buttonText={{
@@ -70,16 +101,18 @@ const SchedulePage = () => {
                         datesSet={(dateInfo) => {
                           setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
                         }}
+                        slotMinTime="09:00:00"
+                        slotMaxTime="18:00:00"
+                        slotDuration="00:10:00"
                         height={550}
                         eventTimeFormat={{
                           hour: '2-digit',
                           minute: '2-digit',
                         }}
                         displayEventEnd
-                        eventDisplay="block"
+
                       />
                   </CalendarStyle>
-
 
               </div>
           </MainWrapper>

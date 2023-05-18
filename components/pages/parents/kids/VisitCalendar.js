@@ -9,8 +9,6 @@ import { useTasks } from 'hooks/state/homework';
 import { PARENT_HOMEWORK } from 'config/routes';
 import Loader from 'components/shared/atoms/Loader';
 
-import '@fullcalendar/common/main.css'
-import '@fullcalendar/daygrid/main.css'
 
 const VisitCalendar = ({ child, group }) => {
 
