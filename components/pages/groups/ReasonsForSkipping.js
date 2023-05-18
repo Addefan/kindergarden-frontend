@@ -1,7 +1,7 @@
 import React, {useContext, useState,} from 'react';
 import {Form} from "react-bootstrap";
 import { Typeahead, } from 'react-bootstrap-typeahead';
-import {MultiplyInputStyle} from "./styled";
+import { MultiplyInputStyle } from "./styled";
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
 
