@@ -24,9 +24,7 @@ const ProfilePage = () => {
       }
       case 'superuser': {
         return (
-          <MainContent>
             <SuperadminProfileWrapper />
-          </MainContent>
         )
       }
       default: {

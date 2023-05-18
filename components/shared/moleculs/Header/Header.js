@@ -12,6 +12,8 @@ import {
   LESSON_HISTORY,
 } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
+import Nav from 'react-bootstrap/Nav';
+import Navbar from 'react-bootstrap/Navbar';
 import userHasAccess from 'roles/userHasAccess';
 import {
   showGroupsButton,
@@ -28,7 +30,7 @@ import {
 
 import { Person } from '@styled-icons/bootstrap';
 import { useTestings } from '../../../../hooks/state/testings';
-import { HeaderContainer, StyledNavbar, Title, StyledImage } from './styled';
+import {HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle} from './styled';
 import { Banner, BannerCarousel } from '../Banner/Banner';
 import {apiHost} from "../../../../hooks/utils";
 
@@ -77,113 +79,102 @@ export const Header = () => {
 
   return (
     <>
-      <StyledNavbar className="navbar navbar-dark navbar-expand-lg header">
-        <HeaderContainer className="container-fluid">
+      <StyledNavbar expand="lg" variant="dark">
+        <HeaderContainer >
           <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
-            <>
-            <StyledImage alt='logo' src={logo}/>
-            <Title className="navbar-brand">Детский сад КФУ</Title>
-            </>
+            <Title className="navbar-brand">
+              <StyledImage alt='logo' src={logo}/>
+              Детский сад КФУ</Title>
           </Link>
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarColor02"
-            aria-controls="navbarColor02"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon" />
-          </button>
-          <div className="collapse navbar-collapse" id="navbarColor02">
-            <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+         <Navbar.Toggle aria-controls="basic-navbar-nav" />
+           <Navbar.Collapse className="collapse navbar-collapse" id="navbarColor02">
+         <Nav className="me-auto">
               {isShowGroupsButton && (
-                <li className="nav-item">
+                <Nav.Link className="nav-item">
                   <Link passHref route={GROUPS.pattern}>
-                    <a className="nav-link" rel="noreferrer">
+                    <LinTitle className="nav-link" rel="noreferrer">
                       Посещаемость
-                    </a>
+                    </LinTitle>
                   </Link>
-                </li>
+                </Nav.Link>
               )}
               {isShowScheduleButton && (
-                <li className="nav-item">
+                 <Nav.Link className="nav-item">
                   <Link passHref route={SHOW_SCHEDULE.pattern}>
-                    <a className="nav-link" rel="noreferrer">
+                    <LinTitle className="nav-link" rel="noreferrer">
                       Расписание
-                    </a>
+                    </LinTitle>
                   </Link>
-                </li>
+                </Nav.Link>
               )}
 
               {isShowDiagnosticsButton && (
-                <li className="nav-item">
+                <Nav.Link className="nav-item">
                   <Link passHref route={DIAGNOSTICS.pattern}>
-                    <a className="nav-link" rel="noreferrer">
+                    <LinTitle className="nav-link" rel="noreferrer">
                       Диагностики
-                    </a>
+                    </LinTitle>
                   </Link>
-                </li>
+                </Nav.Link>
               )}
               {isShowLessonHistoryButton && (
-                <li className="nav-item">
+                <Nav.Link className="nav-item">
                   <Link passHref route={LESSON_HISTORY.pattern}>
-                    <a className="nav-link" rel="noreferrer">
+                    <LinTitle className="nav-link" rel="noreferrer">
                       История занятий
-                    </a>
+                    </LinTitle>
                   </Link>
-                </li>
+                </Nav.Link>
               )}
               {isShowAnalyticsButton && (
-                <li className="nav-item">
+                <Nav.Link className="nav-item">
                   <Link passHref route={DASHBOARD.pattern}>
-                    <a className="nav-link" rel="noreferrer">
+                    <LinTitle className="nav-link" rel="noreferrer">
                       Аналитика
-                    </a>
+                    </LinTitle>
                   </Link>
-                </li>
+                </Nav.Link>
               )}
               {isShowAdministrationButton && (
-                <li className="nav-item">
+                <Nav.Link className="nav-item">
                   <form method="post" action={`${apiHost}/admin/autologin/`}>
                     <input type="hidden" name="token" value={accessToken} />
                     <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
                       Управление
                     </button>
                   </form>
-                </li>
+                </Nav.Link>
               )}
               {isShowVisitiongButton && (
-                <li className="nav-item">
+                <Nav.Link className="nav-item">
                   <Link passHref route={PARENTS_KIDS.name}>
-                    <a className="nav-link" rel="noreferrer">
+                    <LinTitle className="nav-link" rel="noreferrer">
                       Посещаемость
-                    </a>
+                    </LinTitle>
                   </Link>
-                </li>
+                </Nav.Link>
               )}
               {isShowKidsResultsPage && (
-                <li className="nav-item">
+                <Nav.Link className="nav-item">
                   <Link passHref route={PARENTS_RESULTS.pattern}>
-                    <a className="nav-link" rel="noreferrer">
+                    <LinTitle className="nav-link" rel="noreferrer">
                       Результаты диагностик
-                    </a>
+                    </LinTitle>
                   </Link>
-                </li>
+                </Nav.Link>
               )}
-            </ul>
+            </Nav>
             <ul className="navbar-nav d-flex">
-              <li className="nav-item">
+              <Nav.Link className="nav-item">
                 <Link passHref route={redirectUrl}>
-                  <a className="nav-link d-flex align-items-center" rel="noreferrer">
+                  <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: '10px' }} />
                     {user}
-                  </a>
+                  </LinTitle>
                 </Link>
-              </li>
+              </Nav.Link>
             </ul>
-          </div>
+           </Navbar.Collapse>
         </HeaderContainer>
       </StyledNavbar>
       {isShowCoursesButton && <BannerCarousel>{listTestings}</BannerCarousel>}

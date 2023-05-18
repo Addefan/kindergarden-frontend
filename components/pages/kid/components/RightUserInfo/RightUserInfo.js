@@ -193,12 +193,13 @@ const lineOptions = {
           )}
           {listTestings}
           {listPortraitTestings}
-          <Title> Заключение </Title>
-
-          <Polar><Radar
-              data={dataChart}
-              options={lineOptions}
-          /></Polar>
+            <div style={{ overflowX: "scroll"}}>
+              <Title> Заключение </Title>
+              <Polar><Radar
+                  data={dataChart}
+                  options={lineOptions}
+              /></Polar>
+            </div>
           {firstLevel}
           {secondLevel}
           {thirdLevel}
