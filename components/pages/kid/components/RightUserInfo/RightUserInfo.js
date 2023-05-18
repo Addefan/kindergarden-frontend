@@ -78,8 +78,8 @@ const RightUserInfo = ({ child, userId }) => {
   const dataChart = {
   labels: labelsName,
   datasets: [{
-    label: 'Май',
-    data: month[2],
+    label: 'Сентябрь',
+    data: month[0],
     fill: false,
     backgroundColor: dataColor[0],
     borderColor: dataColor[0],
@@ -99,8 +99,8 @@ const RightUserInfo = ({ child, userId }) => {
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[1],
     }, {
-    label: 'Сентябрь',
-    data: month[0],
+    label: 'Май',
+    data: month[2],
     fill: false,
     backgroundColor: dataColor[2],
     borderColor: dataColor[2],
@@ -118,7 +118,6 @@ const lineOptions = {
       element?.forEach((elem) => {
           indices.push(month[elem.datasetIndex][elem.index])
       })
-      console.log(month)
       if (indices.length && indices[0].r !==0) {
           Router.pushRoute(TESTRESULT.name, {
               id,
