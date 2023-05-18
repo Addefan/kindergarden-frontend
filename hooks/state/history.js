@@ -4,7 +4,7 @@ import AuthContext from 'contexts/auth-context';
 import { apiUrl } from '../utils';
 
 export const lessonHistory = () => {
-  const url = `${apiUrl}/profile/specialist/timetable/`;
+  const url = `${apiUrl}/profile/specialist/timetable/?fields=date&fields=time&fields=title&fields=educational_area&fields=group_or_child`;
 
   const [lesson, setData] = useState({});
   const [isLoadings, setIsLoading] = useState(false);
