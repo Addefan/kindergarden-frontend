@@ -55,9 +55,9 @@ const RightUserInfo = ({ child, userId }) => {
 
   testings?.forEach((testing) => {
       if ( testing?.survey_results[0].id ) {
-          month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+          month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
       } else {
-          month[0].push({r: 0, id: null});
+          month[2].push({r: 0, id: null});
       }
       if ( testing?.survey_results[1].id ) {
           month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
@@ -65,10 +65,10 @@ const RightUserInfo = ({ child, userId }) => {
           month[1].push({r: 0, id: null});
       }
       if ( testing?.survey_results[2].id ) {
-          month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
+          month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
       }
       else {
-          month[2].push({r: 0, id: null});
+          month[0].push({r: 0, id: null});
       }
   });
 
@@ -78,8 +78,8 @@ const RightUserInfo = ({ child, userId }) => {
   const dataChart = {
   labels: labelsName,
   datasets: [{
-    label: 'Май',
-    data: month[2],
+    label: 'Сентябрь',
+    data: month[0],
     fill: false,
     backgroundColor: dataColor[0],
     borderColor: dataColor[0],
@@ -99,8 +99,8 @@ const RightUserInfo = ({ child, userId }) => {
     pointHoverBackgroundColor: '#fff',
     pointHoverBorderColor: dataColor[1],
     }, {
-    label: 'Сентябрь',
-    data: month[0],
+    label: 'Май',
+    data: month[2],
     fill: false,
     backgroundColor: dataColor[2],
     borderColor: dataColor[2],
@@ -193,12 +193,13 @@ const lineOptions = {
           )}
           {listTestings}
           {listPortraitTestings}
-          <Title> Заключение </Title>
-
-          <Polar><Radar
-              data={dataChart}
-              options={lineOptions}
-          /></Polar>
+            <div style={{ overflowX: "auto"}}>
+              <Title> Заключение </Title>
+              <Polar><Radar
+                  data={dataChart}
+                  options={lineOptions}
+              /></Polar>
+            </div>
           {firstLevel}
           {secondLevel}
           {thirdLevel}

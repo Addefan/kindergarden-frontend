@@ -5,6 +5,6 @@ export const AuthWrapper = styled.div(
     background: ${colors.blue};
     height: 100vh;
     padding: 50px 0;
-    overflow: scroll;
+    overflow: auto;
     position: relative;
 `)
