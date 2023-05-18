@@ -80,7 +80,7 @@ export const Header = () => {
   return (
     <>
       <StyledNavbar expand="lg" variant="dark">
-        <HeaderContainer >
+        <HeaderContainer className="noPrint">
           <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
             <Title className="navbar-brand">
               <StyledImage alt='logo' src={logo}/>

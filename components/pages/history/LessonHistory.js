@@ -17,6 +17,7 @@ import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
 import {lessonHistory} from "../../../hooks/state/history";
 import ElementTable from "./ElementTable";
+import { PrintArea } from "./styled";
 
 const dateOptions = { month: 'long', year: 'numeric' };
 const resultTable = {labels: []}
@@ -60,7 +61,8 @@ const LessonHistory = ( ) => {
         { label: 'Время', value: false, id: '2', order: 0, name: 'time'},
         { label: 'Название', value: false, id: '3', order: 0, name: 'title'},
         { label: 'ФИО',  value: false, id: '4', order: 0, name: 'FullName'},
-        { label: 'Группа', value: false, id: '5', order: 0, name: 'group_or_child'}]
+        { label: 'Группа', value: false, id: '5', order: 0, name: 'group_or_child'}
+    ]
 
     const educationalActivitiesFields = {
         title: {label: 'Название организованной образовательной деятельности (ООД)', name: 'edArea_title'},
@@ -156,7 +158,7 @@ const LessonHistory = ( ) => {
     <NotifierProvider>
       <Header />
         <MainWrapper>
-        <div className="container-fluid">
+        <PrintArea className="container-fluid">
             <div className="btn-toolbar mb-3 mt-2">
                 <div className="input-group">
                       <button
@@ -166,11 +168,11 @@ const LessonHistory = ( ) => {
                         className="btn btn-outline-secondary btn-print"
                         onClick={handlePrint}
                       >
-                        <PrinterFill className="me-2" width={16} height={16} />
+                        <PrinterFill className="me-2 noPrint" width={16} height={16} />
                         Печать
                       </button>
                 </div>
-                <div className="input-group">
+                <div className="input-group noPrint">
                       <button
                         id="export-button"
                         type="button"
@@ -182,7 +184,7 @@ const LessonHistory = ( ) => {
                       </button>
                 </div>
             </div>
-        <div className="input-group me-2" style={{marginBottom: '1rem'}}>
+        <div className="input-group me-2 noPrint" style={{marginBottom: '1rem'}}>
             <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
                 <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
@@ -196,7 +198,7 @@ const LessonHistory = ( ) => {
             </label>
             </div>
               <p id="error"> </p>
-              <Form style={{marginTop: '2rem', marginBottom: '2rem'}}>
+              <Form className="noPrint" style={{marginTop: '2rem', marginBottom: '2rem'}}>
                   {buttonDict.map((element) => (
             <div key={element.label} className="mb-3">
               <Form.Check
@@ -250,7 +252,7 @@ const LessonHistory = ( ) => {
             </table>
                   </>
           ) : ( <div>Выберите поля</div>)}
-            </div>
+            </PrintArea>
       </MainWrapper>
     </NotifierProvider>
   )
