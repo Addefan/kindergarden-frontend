@@ -55,9 +55,9 @@ const RightUserInfo = ({ child, userId }) => {
 
   testings?.forEach((testing) => {
       if ( testing?.survey_results[0].id ) {
-          month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+          month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
       } else {
-          month[0].push({r: 0, id: null});
+          month[2].push({r: 0, id: null});
       }
       if ( testing?.survey_results[1].id ) {
           month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
@@ -65,10 +65,10 @@ const RightUserInfo = ({ child, userId }) => {
           month[1].push({r: 0, id: null});
       }
       if ( testing?.survey_results[2].id ) {
-          month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
+          month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
       }
       else {
-          month[2].push({r: 0, id: null});
+          month[0].push({r: 0, id: null});
       }
   });
 
