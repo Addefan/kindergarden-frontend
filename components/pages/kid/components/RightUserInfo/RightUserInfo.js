@@ -118,6 +118,7 @@ const lineOptions = {
       element?.forEach((elem) => {
           indices.push(month[elem.datasetIndex][elem.index])
       })
+      console.log(month)
       if (indices.length && indices[0].r !==0) {
           Router.pushRoute(TESTRESULT.name, {
               id,
@@ -193,7 +194,7 @@ const lineOptions = {
           )}
           {listTestings}
           {listPortraitTestings}
-            <div style={{ overflowX: "scroll"}}>
+            <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>
               <Polar><Radar
                   data={dataChart}

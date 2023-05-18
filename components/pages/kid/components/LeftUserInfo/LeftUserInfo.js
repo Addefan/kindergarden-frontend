@@ -18,7 +18,7 @@ const LeftUserInfo = ({child}) => {
         <Title> Анализ посещаемости </Title>
 
         {(!!attended || !!notAttended) ? (
-            <div style={{ overflowX: "scroll"}}>
+            <div style={{ overflowX: "auto"}}>
               <VisitGardenChart
                 title="Табель посещаемости Десткого сада"
                 data={[
@@ -31,7 +31,7 @@ const LeftUserInfo = ({child}) => {
           'У нас нет данных'
         )}
         {(!!individualNotAttended || !!individualNotAttended) && (
-            <div style={{ overflowX: "scroll"}}>
+            <div style={{ overflowX: "auto"}}>
               <VisitGardenChart
                 title="Табель посещаемости индивидуальных занятий"
                 data={[

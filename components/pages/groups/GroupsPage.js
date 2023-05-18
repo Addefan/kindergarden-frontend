@@ -144,7 +144,7 @@ const GroupsPage = ({ query }) => {
           </SelectContainer>
           {selectedGroup ? (
             <>
-               <div style={{ overflowX: "scroll"}}>
+               <div style={{ overflowX: "auto"}}>
                 <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
                 {specStr && (
