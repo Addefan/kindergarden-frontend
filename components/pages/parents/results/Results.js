@@ -105,9 +105,9 @@ const KidsPage = () => {
 
   childTestings?.forEach((testing) => {
     if ( testing?.survey_results[0].id ) {
-      month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+      month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
     } else {
-      month[0].push({r: 0, id: null});
+      month[2].push({r: 0, id: null});
     }
     if ( testing?.survey_results[1].id ) {
       month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
@@ -115,10 +115,10 @@ const KidsPage = () => {
       month[1].push({r: 0, id: null});
     }
     if ( testing?.survey_results[2].id ) {
-      month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
+      month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
     }
     else {
-      month[2].push({r: 0, id: null});
+      month[0].push({r: 0, id: null});
     }
   });
   const lineOptions = {
@@ -156,8 +156,8 @@ const KidsPage = () => {
     labels: labelsName,
     datasets: [
       {
-        label: 'Май',
-        data: month[2],
+        label: 'Сентябрь',
+        data: month[0],
         fill: false,
         backgroundColor: dataColor[0],
         borderColor: dataColor[0],
@@ -165,17 +165,6 @@ const KidsPage = () => {
         pointBorderColor: '#fff',
         pointHoverBackgroundColor: '#fff',
         pointHoverBorderColor: dataColor[0],
-      },
-      {
-        label: 'Сентябрь',
-        data: month[0],
-        fill: false,
-        backgroundColor: dataColor[2],
-        borderColor: dataColor[2],
-        pointBackgroundColor: dataColor[2],
-        pointBorderColor: '#fff',
-        pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: dataColor[2],
       },
       {
         label: 'Декабрь',
@@ -187,6 +176,17 @@ const KidsPage = () => {
         pointBorderColor: '#fff',
         pointHoverBackgroundColor: '#fff',
         pointHoverBorderColor: dataColor[1],
+      },
+      {
+        label: 'Май',
+        data: month[2],
+        fill: false,
+        backgroundColor: dataColor[2],
+        borderColor: dataColor[2],
+        pointBackgroundColor: dataColor[2],
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: dataColor[2],
       },
     ],
   };
