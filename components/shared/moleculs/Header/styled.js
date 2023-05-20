@@ -3,6 +3,10 @@ import { Container, Navbar } from 'react-bootstrap';
 
 export const StyledNavbar = styled(Navbar)`
     padding: 0;
+    @media print {
+        .noPrint{
+            display:none;
+  }
 `;
 
 export const HeaderContainer = styled(Container)(
