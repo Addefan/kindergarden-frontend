@@ -36,7 +36,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const getStatus = (d, childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
     const res = personalVisits.group_visits.find((visit) => visit.date === d);
-    return typeof res !== 'undefined' ? res.status : 'П';
+    return typeof res !== 'undefined' ? res.status : '';
   }
 
   const getAbsence = (childId) => {
@@ -50,22 +50,16 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
     return newDay.toISOString().split('T')[0];
   }
 
-  const getHollidayCount = () => {
-    const hollidayCount = holidays.filter((holiday) => holiday.date.slice(0, 7) === selectedMonth.slice(0, 7));
-    return typeof hollidayCount !== 'undefined' ? hollidayCount.length : 0;
-  }
-
   const getMissingCount = (childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7));
+    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7) && visit.status === 'Н');
     return typeof res !== 'undefined' ? res.length : 0;
   }
 
   const getVisitsCount = (childId) => {
-    const m = getMissingCount(childId);
-    const h = getHollidayCount();
-    const r = daysCount - m - h;
-    return r;
+    const personalVisits = groupVisits.find((visit) => visit.id === childId);
+    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7) && visit.status === 'П');
+    return typeof res !== 'undefined' ? res.length : 0;
   }
 
   return (

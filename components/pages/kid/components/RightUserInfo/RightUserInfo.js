@@ -191,7 +191,7 @@ const lineOptions = {
               <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
             </Link>
           )}
-          {listTestings}
+          {!isLoading ? listTestings : <Loader />}
           {listPortraitTestings}
             <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>

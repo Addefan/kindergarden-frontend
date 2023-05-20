@@ -7,6 +7,7 @@ import Notifier from 'components/shared/atoms/Notifier/Notifier';
 
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+import Loader from "components/shared/atoms/Loader";
 import {DiagnosticResult} from './DiagnosticResults'
 import {usePortrait} from "../../../hooks/state/portrait_tests";
 import {SelectContainer} from "./styled";
@@ -16,8 +17,8 @@ const DiagnosticsPage = ({ query }) => {
   const { group: defaultGroup } = query;
   const { child: defaultChild} = query;
 
-  const { portrait: diagnostics } = usePortrait();
-  const { data: groups } = useGroups();
+  const { portrait: diagnostics, isLoading: isDiagnosticLoading } = usePortrait();
+  const { data: groups, isLoading: isGroupLoading } = useGroups();
   const [selectedDiagnostic, setSelectedDiagnostic] = useState("");
   const [selectedGroup, setSelectedGroup] = useState("");
   const [selectedChild, setSelectedChild] = useState("");
@@ -28,10 +29,6 @@ const DiagnosticsPage = ({ query }) => {
     if (event.target.value){
       const id = +event.target.value;
       const newDiagnostic = diagnostics.find((diagnostic) => diagnostic.id === id);
-
-      setSelectedGroup("");
-      setSelectedChild("");
-      setChildrenList([]);
 
       setSelectedDiagnostic(newDiagnostic);
     } else {
@@ -70,48 +67,52 @@ const DiagnosticsPage = ({ query }) => {
       <Header />
       <MainWrapper>
         <div className="container-fluid">
-          <SelectContainer className="btn-toolbar mb-3 mt-2">
-            <div className="input-group me-2 mb-2" role="group" aria-label="First group">
-              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
-                <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
-                  <option value="">Не выбрано</option>
-                  {diagnostics.map((diagnostic) => (
-                    <option value={diagnostic.id}>{diagnostic.title}</option>
-                  ))}
-                </select>
-            </div>
-            {selectedDiagnostic && (
-                <div className="input-group me-2 mb-2" role="group" aria-label="First group">
-                  {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-                  <label className="input-group-text btn-group-header" htmlFor="group">Группа</label>
-                  <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
+          {!isDiagnosticLoading && !isGroupLoading ? (
+              <>
+              <SelectContainer className="btn-toolbar mb-3 mt-2">
+              <div className="input-group me-2 mb-2" role="group" aria-label="First group">
+                {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+                <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
+                  <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
                     <option value="">Не выбрано</option>
-                    {groups.map((group) => (
-                      <option value={group.id}>{group.name}</option>
+                    {diagnostics.map((diagnostic) => (
+                      <option value={diagnostic.id}>{diagnostic.title}</option>
                     ))}
                   </select>
-                </div>
-            )}
-            {selectedDiagnostic && selectedGroup && (
-                <div className="input-group me-2 mb-2" role="group" aria-label="First group">
-                  {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-                  <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
-                  <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
-                    <option value="">Не выбрано</option>
-                    {childrenList.map((child) => (
-                      <option value={child.id}>{child.first_name} {child.last_name}</option>
-                    ))}
-                  </select>
-                </div>
-            )}
-          </SelectContainer>
-          {selectedDiagnostic && selectedGroup && selectedChild && (
-                <DiagnosticResult childId={selectedChild.id}
-                                  diagnosticId={selectedDiagnostic.id}
-                                  diagnosticLink={selectedDiagnostic.url}/>
-                )}
-
+              </div>
+              {selectedDiagnostic && (
+                  <div className="input-group me-2 mb-2" role="group" aria-label="First group">
+                    {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+                    <label className="input-group-text btn-group-header" htmlFor="group">Группа</label>
+                    <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
+                      <option value="">Не выбрано</option>
+                      {groups.map((group) => (
+                        <option value={group.id}>{group.name}</option>
+                      ))}
+                    </select>
+                  </div>
+              )}
+              {selectedDiagnostic && selectedGroup && (
+                  <div className="input-group me-2 mb-2" role="group" aria-label="First group">
+                    {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+                    <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
+                    <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
+                      <option value="">Не выбрано</option>
+                      {childrenList.map((child) => (
+                        <option value={child.id}>{child.first_name} {child.last_name}</option>
+                      ))}
+                    </select>
+                  </div>
+              )}
+            </SelectContainer>
+            {selectedDiagnostic && selectedGroup && selectedChild && (
+                  <DiagnosticResult childId={selectedChild.id}
+                                    diagnosticId={selectedDiagnostic.id}
+                                    diagnosticLink={selectedDiagnostic.url}/>
+                  )}
+            </>
+          ) : ( <Loader />)}
+          
         </div>
       </MainWrapper>
       <Notifier />
