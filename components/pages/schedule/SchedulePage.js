@@ -3,7 +3,7 @@ import Header from 'components/shared/moleculs/Header';
 import moment from "moment";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from '@fullcalendar/timegrid';
-import {Form} from "react-bootstrap";
+// import {Form} from "react-bootstrap";
 import {EditButton, CalendarStyle} from "./styled";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
@@ -13,14 +13,14 @@ import Notifier from "../../shared/atoms/Notifier";
 import {Router} from "../../../routes";
 import {EDIT_LESSON, SHOW_LESSON} from "../../../config/routes";
 import {useLessons} from "../../../hooks/state/lessons";
-import {StyledButton} from "../homework/components/TaskForm/styled";
+// import {StyledButton} from "../homework/components/TaskForm/styled";
 
 
 const SchedulePage = () => {
     const role = localStorage.getItem("role");
 
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
-    const [dateToMove, setDateToMove] = useState(currentDate)
+    // const [dateToMove, setDateToMove] = useState(currentDate)
     const { lessons: data } = useLessons();
 
     const getEvents = () => {
