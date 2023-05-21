@@ -20,7 +20,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled'; // TODO move to shared
 import axios from "axios";
 // import Modal from 'react-bootstrap/Modal';
-import { Title, PassedTest, Polar, ChildInfoContainer } from './styled';
+import { Title, Polar, ChildInfoContainer } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
