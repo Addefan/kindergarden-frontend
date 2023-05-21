@@ -136,14 +136,14 @@ export const Header = () => {
                 </Nav.Link>
               )}
               {isShowAdministrationButton && (
-                <Nav.Link className="nav-item">
+                <li className="nav-item" style={{marginTop: '0.5rem'}}>
                   <form method="post" action={`${apiHost}/admin/autologin/`}>
                     <input type="hidden" name="token" value={accessToken} />
                     <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
                       Управление
                     </button>
                   </form>
-                </Nav.Link>
+                </li>
               )}
               {isShowVisitiongButton && (
                 <Nav.Link className="nav-item">
