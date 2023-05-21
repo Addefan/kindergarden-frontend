@@ -26,7 +26,7 @@ const LessonHistory = ( ) => {
     const currentDate = new Date();
     const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
     const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
-    let range = [currentDateStr];
+    const range = dateRange(`${moment().subtract(1, 'years').format('yyyy')}-09-01`, `${moment().format('yyyy')}-08-31`);
     const {getToken} = useContext(AuthContext);
     const handlePrint = () => {
         window.print();
@@ -148,7 +148,6 @@ const LessonHistory = ( ) => {
         buttonDict[event.target.id].value = !buttonDict[event.target.id].value;
     };
 
-      range = dateRange('2021-01-01', '2023-06-23');
       const handleChangeMonth = (event) => {
         setSelectedMonth(event.target.value);
       }
