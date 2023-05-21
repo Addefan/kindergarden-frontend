@@ -8,6 +8,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Radar } from 'react-chartjs-2';
+import moment from 'moment';
 
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
@@ -23,6 +24,7 @@ import { Title, PassedTest, Polar, ChildInfoContainer } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
+import {ModalContent} from "../../kid/components/Modal/styled";
 // import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 
@@ -33,6 +35,11 @@ const KidsPage = () => {
   let secondLevel = <></>;
   let thirdLevel = <></>;
   const [vbmapps, setVbmapps] = useState({});
+
+  const resultMonth = [
+      ['May', 'June', 'July', 'August'],
+      ['December', 'January', 'February', 'March', 'April'],
+      ['September', 'October', 'November']]
 
   const { profile, isLoading } = useProfile();
 
@@ -59,20 +66,26 @@ const KidsPage = () => {
   const [childTestings, setChildTestings] = useState([]);
   // const [modalActive, setModalActive] = useState(false)
   // const [modalContent, setModalContent] = useState('');
-  const resultlistPassedTestings =  childTestings?.map((testing) =>
-    testing?.is_active ? (
-      <div>
-          <h5>
-              {testing.title}
-          </h5>
-          {testing?.survey_results?.slice(-1).map((question) => (
-              <PassedTest>
-                  {question.interpretation_results}
-              </PassedTest>
-          ))}
-      </div>
-    ) : null,
-  );
+
+  const resultlistPassedTestings =  childTestings?.map((testing) => {
+    let nowMonth = 2
+        if (resultMonth[0].includes(moment().format('MMM'))) {
+            nowMonth = 0
+        }
+        else if (resultMonth[1].includes(moment().format('MMM'))) {
+            nowMonth = 1
+        }
+        return(
+        testing?.is_active ? (
+            <div>
+                <h5>
+                    {testing.title}
+                </h5>
+                <ModalContent>
+                    {testing.survey_results[nowMonth].interpretation_results}
+                </ModalContent>
+            </div>
+        ) : null )});
 
   const labelsName = childTestings?.map((testing) => testing?.is_active ? (testing.title): null );
   const handleChangeChild = async (event) => {
