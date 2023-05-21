@@ -3,7 +3,6 @@ import Header from 'components/shared/moleculs/Header';
 import moment from "moment";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from '@fullcalendar/timegrid';
-// import {Form} from "react-bootstrap";
 import withRoutesRules from "hocs/withRoutesRules";
 import withAuthSecurity from "hocs/withAuthSecurity";
 import {MainWrapper} from "components/shared/atoms/MainWrapper/styled";
@@ -13,14 +12,12 @@ import {Router} from "routes";
 import {EDIT_LESSON, SHOW_LESSON} from "config/routes";
 import {useLessons} from "hooks/state/lessons";
 import {EditButton, CalendarStyle} from "./styled";
-// import {StyledButton} from "../homework/components/TaskForm/styled";
 
 
 const SchedulePage = () => {
     const role = localStorage.getItem("role");
 
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
-    // const [dateToMove, setDateToMove] = useState(currentDate)
     const { lessons: data } = useLessons();
 
     const getEvents = () => {
@@ -50,15 +47,6 @@ const SchedulePage = () => {
         Router.pushRoute(EDIT_LESSON.name, { id: 0 });
       }
 
-      // const onFormSubmit = () => {
-      //   console.log(1)
-      //   calendar.fullCalendar( 'gotoDate', dateToMove )
-      // }
-      //
-      // const onDateChange = (event) => {
-      //   setDateToMove(new Date (event.target.value))
-      // }
-      //
     return (
         <NotifierProvider>
           <Header />
@@ -67,22 +55,6 @@ const SchedulePage = () => {
                   {role !== 'parent' &&
                     <EditButton type="submit" onClick={() => onNewLessonClick()}> Добавить занятие </EditButton>
                   }
-            {/*
-                  <Form >
-                      <Form.Group className="mb-3">
-                        <Form.Control
-                          type='date'
-                          name='move_to_date'
-                          placeholder="Введите дату, к которой хотите перейти"
-                          defaultValue={currentDate}
-                          onChange={(event) => onDateChange(event)}
-                        />
-                        <StyledButton variant="primary" onClick={() => onFormSubmit()}>
-                            Перейти
-                          </StyledButton>
-                      </Form.Group>
-                  </Form>
-*/}
 
                   <CalendarStyle>
                       <FullCalendar
@@ -105,7 +77,6 @@ const SchedulePage = () => {
                         views={{
                             timeGridWeek: {
                                 dayHeaderFormat: { weekday: 'long', day: 'numeric', month: 'long', },
-                                titleFormat: { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'},
                             }
                         }}
                         allDaySlot={false}

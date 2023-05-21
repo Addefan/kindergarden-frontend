@@ -37,7 +37,7 @@ const LessonPage = ({ query }) => {
             {(!isLessonLoading && !isHomeworkLoading && !isAreasLoading) ? (
                 <>
                   <Lesson lesson={lesson} homework={homeworks} role={role} OOD={OOD} />
-                  <OODForm lessonId={id} />
+                  {role !== 'parent' && <OODForm lessonId={id} />}
                 </>
             ) : <Loader />}
           </div>
