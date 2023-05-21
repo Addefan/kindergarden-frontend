@@ -9,10 +9,10 @@ const ElementTable = ({ element, type }) => {
         time: `с ${element.start_time} по ${element.finish_time}`,
         title: element.title,
         group_or_child:  element.child[0]?.first_name ? element.child[0]?.first_name : element.group[0]?.name,
-        edArea_title: "ПОКА НЕТ",
-        edArea_theme: "ПОКА НЕТ",
-        edArea_purpose:"ПОКА НЕТ",
-        edArea_literature: "ПОКА НЕТ"
+        edArea_title: element.organized_educational_activities[0]?.title ? element.organized_educational_activities[0]?.title : 'Отсутствует',
+        edArea_theme: element.organized_educational_activities[0]?.theme ? element.organized_educational_activities[0]?.theme : 'Отсутствует',
+        edArea_purpose: element.organized_educational_activities[0]?.purpose ? element.organized_educational_activities[0]?.purpose : 'Отсутствует',
+        edArea_literature: element.organized_educational_activities[0]?.literature ? element.organized_educational_activities[0]?.literature : 'Отсутствует'
     }
 
   return (
