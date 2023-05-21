@@ -2,6 +2,7 @@ import React from 'react';
 import { Radar } from 'react-chartjs-2';
 import { TESTRESULT, VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
+import moment from 'moment';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -22,6 +23,10 @@ const RightUserInfo = ({ child, userId }) => {
   const { id, testings } = child;
   const { data, isLoading } = useTestings();
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
+      const resultMonth = [
+      ['May', 'June', 'July', 'August'],
+      ['December', 'January', 'February', 'March', 'April'],
+      ['September', 'October', 'November']]
   let firstLevel = <></>;
   let secondLevel = <></>;
   let thirdLevel = <></>;
@@ -33,20 +38,25 @@ const RightUserInfo = ({ child, userId }) => {
     thirdLevel = something.thirdLevel;
   }
 
-  const listPassedTestings = testings.map((testing) =>
-     testing?.is_active ? (
-      <div>
-          <h5>
-              {testing.title}
-          </h5>
-          {testing?.survey_results?.slice(-1).map((question) => (
+  const listPassedTestings = testings.map((testing) => {
+      let nowMonth = 2
+      if (resultMonth[0].includes(moment().format('MMM'))) {
+          nowMonth = 0
+      }
+      else if (resultMonth[1].includes(moment().format('MMM'))) {
+          nowMonth = 1
+      }
+      return(
+      testing?.is_active ? (
+          <div>
+              <h5>
+                  {testing.title}
+              </h5>
               <ModalContent>
-                  {question.interpretation_results}
+                  {testing.survey_results[nowMonth].interpretation_results}
               </ModalContent>
-          ))}
-      </div>
-    ) : null,
-  );
+          </div>
+      ) : null )});
 
 
     const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title.split(/\s|-/)): null );
@@ -191,7 +201,7 @@ const lineOptions = {
               <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
             </Link>
           )}
-          {listTestings}
+          {!isLoading ? listTestings : <Loader />}
           {listPortraitTestings}
             <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>

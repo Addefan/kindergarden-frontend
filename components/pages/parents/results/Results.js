@@ -8,6 +8,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Radar } from 'react-chartjs-2';
+import moment from 'moment';
 
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
@@ -19,10 +20,11 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled'; // TODO move to shared
 import axios from "axios";
 // import Modal from 'react-bootstrap/Modal';
-import { Title, PassedTest, Polar, ChildInfoContainer } from './styled';
+import { Title, Polar, ChildInfoContainer } from './styled';
 import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
+import {ModalContent} from "../../kid/components/Modal/styled";
 // import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 
@@ -33,6 +35,11 @@ const KidsPage = () => {
   let secondLevel = <></>;
   let thirdLevel = <></>;
   const [vbmapps, setVbmapps] = useState({});
+
+  const resultMonth = [
+      ['May', 'June', 'July', 'August'],
+      ['December', 'January', 'February', 'March', 'April'],
+      ['September', 'October', 'November']]
 
   const { profile, isLoading } = useProfile();
 
@@ -59,20 +66,26 @@ const KidsPage = () => {
   const [childTestings, setChildTestings] = useState([]);
   // const [modalActive, setModalActive] = useState(false)
   // const [modalContent, setModalContent] = useState('');
-  const resultlistPassedTestings =  childTestings?.map((testing) =>
-    testing?.is_active ? (
-      <div>
-          <h5>
-              {testing.title}
-          </h5>
-          {testing?.survey_results?.slice(-1).map((question) => (
-              <PassedTest>
-                  {question.interpretation_results}
-              </PassedTest>
-          ))}
-      </div>
-    ) : null,
-  );
+
+  const resultlistPassedTestings =  childTestings?.map((testing) => {
+    let nowMonth = 2
+        if (resultMonth[0].includes(moment().format('MMM'))) {
+            nowMonth = 0
+        }
+        else if (resultMonth[1].includes(moment().format('MMM'))) {
+            nowMonth = 1
+        }
+        return(
+        testing?.is_active ? (
+            <div>
+                <h5>
+                    {testing.title}
+                </h5>
+                <ModalContent>
+                    {testing.survey_results[nowMonth].interpretation_results}
+                </ModalContent>
+            </div>
+        ) : null )});
 
   const labelsName = childTestings?.map((testing) => testing?.is_active ? (testing.title): null );
   const handleChangeChild = async (event) => {
@@ -105,9 +118,9 @@ const KidsPage = () => {
 
   childTestings?.forEach((testing) => {
     if ( testing?.survey_results[0].id ) {
-      month[0].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+      month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
     } else {
-      month[0].push({r: 0, id: null});
+      month[2].push({r: 0, id: null});
     }
     if ( testing?.survey_results[1].id ) {
       month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
@@ -115,10 +128,10 @@ const KidsPage = () => {
       month[1].push({r: 0, id: null});
     }
     if ( testing?.survey_results[2].id ) {
-      month[2].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
+      month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
     }
     else {
-      month[2].push({r: 0, id: null});
+      month[0].push({r: 0, id: null});
     }
   });
   const lineOptions = {
@@ -156,8 +169,8 @@ const KidsPage = () => {
     labels: labelsName,
     datasets: [
       {
-        label: 'Май',
-        data: month[2],
+        label: 'Сентябрь',
+        data: month[0],
         fill: false,
         backgroundColor: dataColor[0],
         borderColor: dataColor[0],
@@ -165,17 +178,6 @@ const KidsPage = () => {
         pointBorderColor: '#fff',
         pointHoverBackgroundColor: '#fff',
         pointHoverBorderColor: dataColor[0],
-      },
-      {
-        label: 'Сентябрь',
-        data: month[0],
-        fill: false,
-        backgroundColor: dataColor[2],
-        borderColor: dataColor[2],
-        pointBackgroundColor: dataColor[2],
-        pointBorderColor: '#fff',
-        pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: dataColor[2],
       },
       {
         label: 'Декабрь',
@@ -187,6 +189,17 @@ const KidsPage = () => {
         pointBorderColor: '#fff',
         pointHoverBackgroundColor: '#fff',
         pointHoverBorderColor: dataColor[1],
+      },
+      {
+        label: 'Май',
+        data: month[2],
+        fill: false,
+        backgroundColor: dataColor[2],
+        borderColor: dataColor[2],
+        pointBackgroundColor: dataColor[2],
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: dataColor[2],
       },
     ],
   };

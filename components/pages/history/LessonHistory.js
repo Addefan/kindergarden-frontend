@@ -17,6 +17,7 @@ import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
 import {lessonHistory} from "../../../hooks/state/history";
 import ElementTable from "./ElementTable";
+import { PrintArea } from "./styled";
 
 const dateOptions = { month: 'long', year: 'numeric' };
 const resultTable = {labels: []}
@@ -25,10 +26,13 @@ const LessonHistory = ( ) => {
     const currentDate = new Date();
     const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
     const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
-    let range = [currentDateStr];
+    const range = dateRange(`${moment().subtract(1, 'years').format('yyyy')}-09-01`, `${moment().format('yyyy')}-08-31`);
     const {getToken} = useContext(AuthContext);
     const handlePrint = () => {
+        const scrollItem = document.getElementById('scroll')
+        scrollItem.style.overflowX = 'visible'
         window.print();
+        scrollItem.style.overflowX = 'auto'
     }
 
     const handleExport = useCallback((start_date) => {
@@ -59,8 +63,8 @@ const LessonHistory = ( ) => {
         { label: 'Дата', value: false, id: '1', order: 0, name: 'date'},
         { label: 'Время', value: false, id: '2', order: 0, name: 'time'},
         { label: 'Название', value: false, id: '3', order: 0, name: 'title'},
-        { label: 'ФИО',  value: false, id: '4', order: 0, name: 'FullName'},
-        { label: 'Группа', value: false, id: '5', order: 0, name: 'group_or_child'}]
+        { label: 'Группа или ФИО',  value: false, id: '4', order: 0, name: 'group_or_child'},
+    ]
 
     const educationalActivitiesFields = {
         title: {label: 'Название организованной образовательной деятельности (ООД)', name: 'edArea_title'},
@@ -74,8 +78,7 @@ const LessonHistory = ( ) => {
         date: 'Дата',
         time: 'Время',
         title: 'Название',
-        FullName: 'ФИО',
-        group_or_child: 'Группа',
+        group_or_child: 'Группа или ФИО',
         edArea_title: 'Название организованной образовательной деятельности (ООД)',
         edArea_theme: 'Тема организованной образовательной деятельности (ООД)',
         edArea_purpose: 'Цель организованной образовательной деятельности (ООД)',
@@ -148,7 +151,6 @@ const LessonHistory = ( ) => {
         buttonDict[event.target.id].value = !buttonDict[event.target.id].value;
     };
 
-      range = dateRange('2021-01-01', '2023-06-23');
       const handleChangeMonth = (event) => {
         setSelectedMonth(event.target.value);
       }
@@ -156,7 +158,7 @@ const LessonHistory = ( ) => {
     <NotifierProvider>
       <Header />
         <MainWrapper>
-        <div className="container-fluid">
+        <PrintArea className="container-fluid">
             <div className="btn-toolbar mb-3 mt-2">
                 <div className="input-group">
                       <button
@@ -166,11 +168,11 @@ const LessonHistory = ( ) => {
                         className="btn btn-outline-secondary btn-print"
                         onClick={handlePrint}
                       >
-                        <PrinterFill className="me-2" width={16} height={16} />
+                        <PrinterFill className="me-2 noPrint" width={16} height={16} />
                         Печать
                       </button>
                 </div>
-                <div className="input-group">
+                <div className="input-group noPrint">
                       <button
                         id="export-button"
                         type="button"
@@ -182,7 +184,7 @@ const LessonHistory = ( ) => {
                       </button>
                 </div>
             </div>
-        <div className="input-group me-2" style={{marginBottom: '1rem'}}>
+        <div className="input-group me-2 noPrint" style={{marginBottom: '1rem'}}>
             <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
                 <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
@@ -196,7 +198,7 @@ const LessonHistory = ( ) => {
             </label>
             </div>
               <p id="error"> </p>
-              <Form style={{marginTop: '2rem', marginBottom: '2rem'}}>
+              <Form className="noPrint" style={{marginTop: '2rem', marginBottom: '2rem'}}>
                   {buttonDict.map((element) => (
             <div key={element.label} className="mb-3">
               <Form.Check
@@ -216,7 +218,7 @@ const LessonHistory = ( ) => {
                   </Button>
               </Form>
               { renderingTable && resultTable.labels ? (
-                  <>
+                  <div id='scroll' style={{overflowX: 'auto'}}>
                         <table className="table table-light table-bordered">
                     <thead>
                     <tr>
@@ -248,9 +250,9 @@ const LessonHistory = ( ) => {
                   )))}
                 </tbody>
             </table>
-                  </>
+                  </div>
           ) : ( <div>Выберите поля</div>)}
-            </div>
+            </PrintArea>
       </MainWrapper>
     </NotifierProvider>
   )

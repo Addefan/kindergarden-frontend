@@ -8,11 +8,11 @@ import Breadcrumbs from 'components/shared/atoms/Breadcrumbs';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled';
 import {SHOW_LESSON} from 'config/routes';
+import Loader from "components/shared/atoms/Loader";
+import {useHomework} from "hooks/state/homework";
+import {Router} from "routes";
+import {useCreateHomework, useUpdateHomework} from "hooks/action/homework";
 import HomeworkForm from "../components/HomeworkForm";
-import Loader from "../../../shared/atoms/Loader";
-import {useHomework} from "../../../../hooks/state/homework";
-import {Router} from "../../../../routes";
-import {useCreateHomework, useUpdateHomework} from "../../../../hooks/action/homework";
 
 const EditHomeworkPage = ({ query }) => {
   const { id, lessonId } = query;

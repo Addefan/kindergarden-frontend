@@ -10,17 +10,18 @@ import { MainContent } from 'components/pages/kid/components/LeftUserInfo/styled
 import { SHOW_LESSON, SHOW_SCHEDULE } from 'config/routes';
 import { Router } from 'routes';
 import { useCreateLesson, useUpdateLesson } from 'hooks/action/lessons';
+import { useEducationalAreas ,useLesson} from 'hooks/state/lessons';
+import {useGroups} from "hooks/state/groups";
+import {useChildren} from "hooks/state/child"
+import Loader from "components/shared/atoms/Loader";
 import LessonForm from "../components/LessonForm";
-import {useGroups} from "../../../../hooks/state/groups";
-import {useLesson} from "../../../../hooks/state/lessons";
-import {useChildren} from "../../../../hooks/state/child"
-import Loader from "../../../shared/atoms/Loader";
 
 const EditLessonPage = ({ query }) => {
   const { id } = query;
   const { lesson, isLoading } = useLesson({ id });
   const { data: groups, isLoading: isGroupsLoading } = useGroups();
   const { children: childrenList, isLoading: isChildrenLoading } = useChildren();
+  const { data: educationalAreas, isLoading: isAreasLoading } = useEducationalAreas();
 
   const breadcrumbs = +id !== 0 ?
     [{
@@ -47,8 +48,8 @@ const EditLessonPage = ({ query }) => {
           <div className="d-flex flex-row align-items-baseline">
             <Breadcrumbs links={breadcrumbs} />
           </div>
-          {(!isGroupsLoading && !isLoading && !isChildrenLoading) ?
-              <LessonForm lesson={+id !== 0 ? lesson : null} submit={action} groups={groups} childrenList={childrenList} /> : <Loader />}
+          {(!isGroupsLoading && !isLoading && !isChildrenLoading && !isAreasLoading) ?
+              <LessonForm lesson={+id !== 0 ? lesson : null} submit={action} groups={groups} childrenList={childrenList} educationalAreas={educationalAreas} /> : <Loader />}
         </MainContent>
       </MainWrapper>
     </>

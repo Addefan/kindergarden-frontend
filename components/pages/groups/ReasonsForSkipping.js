@@ -1,7 +1,7 @@
 import React, {useContext, useState,} from 'react';
 import {Form} from "react-bootstrap";
 import { Typeahead, } from 'react-bootstrap-typeahead';
-import { MultiplyInputStyle } from "./styled";
+import 'react-bootstrap-typeahead/css/Typeahead.css';
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
 
@@ -31,18 +31,16 @@ export const ReasonsForSkipping = ({ childId, selectedMonth, absenceData }) => {
 
   return (
       <Form.Group className="mt-3">
-          <MultiplyInputStyle>
-              <Typeahead
-                  id={childId}
-                  labelKey={`name${childId}`}
-                  multiple
-                  onChange={(selected1 => onReasonsChange(selected1))}
-                  options={reasons}
-                  placeholder="Причина пропуска"
-                  size="sm"
-                  selected={selected}
-              />
-          </MultiplyInputStyle>
+          <Typeahead
+              id={childId}
+              labelKey={`name${childId}`}
+              multiple
+              onChange={(selected1 => onReasonsChange(selected1))}
+              options={reasons}
+              placeholder="Причина пропуска"
+              size="sm"
+              selected={selected}
+          />
 
       </Form.Group>
 

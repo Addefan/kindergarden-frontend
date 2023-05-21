@@ -1,9 +1,9 @@
 import React from "react";
-import {Router} from "../../../../routes";
-import {EDIT_LESSON, EDIT_LESSONS_HOMEWORK} from "../../../../config/routes";
-import {SubTitle, Text, EditButton} from "../styled";
+import {Router} from "routes";
+import {EDIT_LESSON, EDIT_LESSONS_HOMEWORK} from "config/routes";
+import {SubTitle, Text, EditButton, MainText} from "../styled";
 
-const Lesson = ({ lesson, homework, role }) => {
+const Lesson = ({ lesson, homework, role, OOD }) => {
     const lessonId = lesson.id;
 
     const homeworkList = homework.length > 0 ? [homework.find((h) => h.lesson.id === lessonId)] : [];
@@ -20,8 +20,7 @@ const Lesson = ({ lesson, homework, role }) => {
     return (
         <div className="container-fluid">
             <div style={{ margin: '1.5rem 0'}}>
-                <Text><SubTitle> Название: </SubTitle> {lesson.title} </Text>
-                <Text><SubTitle> Цель занятия: </SubTitle> {lesson.purpose} </Text>
+                <MainText ><SubTitle> Название: </SubTitle> {lesson.title} </MainText>
                 <Text><SubTitle> Описание: </SubTitle> {lesson.description} </Text>
                 <Text><SubTitle> Тип: </SubTitle> {lesson.is_individual ? "Индивидуальное" : "Групповое"} </Text>
                 {lesson.is_individual ? (
@@ -31,8 +30,29 @@ const Lesson = ({ lesson, homework, role }) => {
                 )}
                 <Text><SubTitle> Дата проведения: </SubTitle> {lesson.start_date} </Text>
                 <Text><SubTitle> Время: </SubTitle> {lesson.start_time} - {lesson.finish_time} </Text>
-                <Text style={{ marginTop: '1rem'}}><SubTitle> Домашнее задание: </SubTitle></Text>
+                <MainText style={{ marginTop: '1rem'}}><SubTitle> Домашнее задание: </SubTitle></MainText>
                 {homeworkList?.map((h) => <Text><SubTitle> {h?.title} </SubTitle> {h?.description} </Text>)}
+            </div>
+            <div style={{ margin: '1.5rem 0'}}>
+                <MainText style={{ marginTop: '1rem', marginBottom: '1rem'}}><SubTitle> Образовательная область: </SubTitle>{lesson?.educational_area?.title}</MainText>
+                {OOD?.map((o) => (
+                    <>
+                        <Text>
+                            <SubTitle> Цель организованной образовательной деятельности (ООД): </SubTitle>
+                            {o.purpose}
+                        </Text>
+                        <Text>
+                            <SubTitle> Название организованной образовательной деятельности (ООД): </SubTitle>
+                            {o.title}
+                        </Text>
+                        <Text>
+                            <SubTitle> Тема организованной образовательной деятельности (ООД): </SubTitle>
+                            {o.theme}
+                        </Text>
+                        <Text><SubTitle> Используемая литература (автор, название, № ООД, страница): </SubTitle></Text>
+                        <Text style={{ marginBottom: '1rem'}}>{o.literature}</Text>
+                    </>
+                ))}
             </div>
             {role !== 'parent' && (
                 <>

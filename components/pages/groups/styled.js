@@ -23,7 +23,10 @@ export const NameContainer = styled.div`
 }
 `
 
-export const MultiplyInputStyle = styled.div`
-.rbt-input-wrapper .rbt .rbt-input-multi .form-control .rbt-input form-control-sm .rbt-token .rbt-token-removeable .close .btn-close .rbt-close .rbt-token-remove-button {
-    display: inline;
+export const PrintArea = styled.div`
+   @media print {
+       .noScroll {
+            overflow: hidden
+        }
+    }
 `

@@ -16,7 +16,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
 import { dateRange } from 'config/utils';
 import Table from './Table';
-import {SelectContainer} from "./styled";
+import {SelectContainer, PrintArea} from "./styled";
 
 const dateOptions = { month: 'long', year: 'numeric' };
 
@@ -90,7 +90,10 @@ const GroupsPage = ({ query }) => {
   }
 
   const handlePrint = () => {
+    const element = document.getElementById("hiddenScroll");
+    element.style.overflowX = "visible";
     window.print();
+    element.style.overflowX = "auto";
   }
   //
   // useEffect(() => {
@@ -104,6 +107,7 @@ const GroupsPage = ({ query }) => {
       <Header />
       <MainWrapper>
         <div className="container-fluid">
+
           <SelectContainer className="btn-toolbar mb-3 mt-2">
             <div className="input-group me-2 mb-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
@@ -136,23 +140,27 @@ const GroupsPage = ({ query }) => {
                 onClick={handlePrint}
                 disabled={!selectedGroup}
               >
-                <PrinterFill className="me-2" width={16} height={16} />
+                <PrinterFill className="me-2 noScroll" width={16} height={16} />
                 Печать
               </button>
             </div>
 
           </SelectContainer>
+
           {selectedGroup ? (
             <>
-               <div style={{ overflowX: "auto"}}>
-                <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
+               <PrintArea>
+                 <div style={{ overflowX: "auto", }} id='hiddenScroll'>
+                   <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
                 {specStr && (
                   <p>
                     <b>Специалисты, работающие в группе:</b> {specStr}
                   </p>
                 )}
-               </div>
+                 </div>
+
+               </PrintArea>
             </>
           ) : (
               searchChild && (
