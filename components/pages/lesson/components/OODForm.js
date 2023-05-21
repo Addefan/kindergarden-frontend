@@ -52,7 +52,7 @@ const OODForm = ({ lessonId }) => {
                     className={touched.purpose && errors.purpose ? 'error' : null}
                   />
                   {touched.purpose && errors.purpose ? (
-                    <div className='error-message'>{errors.purpose}</div>
+                    <div className='error-message' style={{ color: "red"}}>{errors.purpose}</div>
                   ): null}
                 </Form.Group>
                 <Form.Group className="mb-3">
@@ -67,7 +67,7 @@ const OODForm = ({ lessonId }) => {
                     className={touched.title && errors.title ? 'error' : null}
                   />
                   {touched.title && errors.title ? (
-                    <div className='error-message'>{errors.title}</div>
+                    <div className='error-message' style={{ color: "red"}}>{errors.title}</div>
                   ): null}
                 </Form.Group>
                 <Form.Group className="mb-3">
@@ -82,7 +82,7 @@ const OODForm = ({ lessonId }) => {
                     className={touched.theme && errors.theme ? 'error' : null}
                   />
                   {touched.theme && errors.theme ? (
-                    <div className='error-message'>{errors.theme}</div>
+                    <div className='error-message' style={{ color: "red"}}>{errors.theme}</div>
                   ): null}
                 </Form.Group>
                 <Form.Group className="mb-3">
@@ -97,7 +97,7 @@ const OODForm = ({ lessonId }) => {
                     className={touched.literature && errors.literature ? 'error' : null}
                   />
                   {touched.literature && errors.literature ? (
-                    <div className='error-message'>{errors.literature}</div>
+                    <div className='error-message' style={{ color: "red"}}>{errors.literature}</div>
                   ): null}
                 </Form.Group>
                 {/* eslint-disable-next-line react/button-has-type */}

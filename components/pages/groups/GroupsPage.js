@@ -123,7 +123,8 @@ const GroupsPage = ({ query }) => {
               <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
               </label>
-              <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
+              <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth} defaultValue={currentDateStr.substring(0, 7)}>
+                <option value={currentDateStr.substring(0, 7)} >{currentDate.toLocaleDateString('ru', dateOptions)[0].toUpperCase()}{currentDate.toLocaleDateString('ru', dateOptions).slice(1)}</option>
                 {range.map((date) => {
                   const dateStr = new Date(date).toLocaleDateString('ru', dateOptions);
                     return (
