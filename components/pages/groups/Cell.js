@@ -16,7 +16,7 @@ const StyledCell = styled.td`
   }
 `;
 
-export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true }) => {
+export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true, }) => {
   const [prop, setProp] = useState(status);
   const { createVisit } = useCreateVisit({ onSubmit: () => {}});
 
@@ -29,14 +29,28 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
     switch(prop) {
       case '': {
         newStatus = 'П';
+
+        const element_visit = document.getElementById(`${childId}visiting`)
+        element_visit.innerText = Number((element_visit.innerText)) + 1
+
         break;
       }
       case 'П': {
         newStatus = 'Н';
+
+        const element_misss = document.getElementById(`${childId}visiting`)
+        element_misss.innerText = Number((element_misss.innerText)) - 1
+
+        const element_misss_second = document.getElementById(`${childId}missing`)
+        element_misss_second.innerText = Number((element_misss_second.innerText)) + 1
+
         break;
       }
       default: {
         newStatus = '';
+
+        const element_misss_second = document.getElementById(`${childId}missing`)
+        element_misss_second.innerText = Number((element_misss_second.innerText)) - 1
       }
     }
     setProp(newStatus);
