@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, {useMemo,} from 'react';
 import moment from 'moment';
 import { Link } from 'routes';
 import { KID, SHOW_HOMEWORK } from 'config/routes';
@@ -105,8 +105,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                               isHoliday={isHoliday}/>
                     )
                   })}
-                  <td>{getMissingCount(child.id)}</td>
-                  <td>{getVisitsCount(child.id)}</td>
+                  <td id={`${child.id}missing`}>{getMissingCount(child.id)}</td>
+                  <td id={`${child.id}visiting`}>{getVisitsCount(child.id)}</td>
                   <td>
                     <ReasonsForSkipping childId={child.id} selectedMonth={selectedMonth} absenceData={getAbsence(child.id)}/>
                   </td>

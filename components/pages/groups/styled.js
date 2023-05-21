@@ -24,8 +24,9 @@ export const NameContainer = styled.div`
 `
 
 export const PrintArea = styled.div`
-    overflowX: "auto";
-    @media print {
-        overflowX: hidden
+   @media print {
+       .noScroll {
+            overflow: hidden
+        }
     }
 `

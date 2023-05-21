@@ -4,15 +4,15 @@ import moment from "moment";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from '@fullcalendar/timegrid';
 // import {Form} from "react-bootstrap";
+import withRoutesRules from "hocs/withRoutesRules";
+import withAuthSecurity from "hocs/withAuthSecurity";
+import {MainWrapper} from "components/shared/atoms/MainWrapper/styled";
+import NotifierProvider from "contexts/NotifierContext";
+import Notifier from "components/shared/atoms/Notifier";
+import {Router} from "routes";
+import {EDIT_LESSON, SHOW_LESSON} from "config/routes";
+import {useLessons} from "hooks/state/lessons";
 import {EditButton, CalendarStyle} from "./styled";
-import withRoutesRules from "../../../hocs/withRoutesRules";
-import withAuthSecurity from "../../../hocs/withAuthSecurity";
-import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
-import NotifierProvider from "../../../contexts/NotifierContext";
-import Notifier from "../../shared/atoms/Notifier";
-import {Router} from "../../../routes";
-import {EDIT_LESSON, SHOW_LESSON} from "../../../config/routes";
-import {useLessons} from "../../../hooks/state/lessons";
 // import {StyledButton} from "../homework/components/TaskForm/styled";
 
 
@@ -32,7 +32,7 @@ const SchedulePage = () => {
                 title: `${lesson.title} (${lesson.is_individual ? (lesson.child[0].first_name+lesson.child[0].last_name) : lesson.group[0].name})`,
                 start: `${lesson.start_date}T${lesson.start_time}`,
                 end: `${lesson.start_date}T${lesson.finish_time}`,
-                backgroundColor: lesson.is_individual ? '#115590' : '#f7782f',
+                backgroundColor: lesson.is_individual ? '#115590' : '#965EBC',
             }))
         }
         return [];
@@ -104,7 +104,8 @@ const SchedulePage = () => {
                         slotDuration="00:05:00"
                         views={{
                             timeGridWeek: {
-                                dayHeaderFormat: { weekday: 'long', day: 'numeric', month: 'long', }
+                                dayHeaderFormat: { weekday: 'long', day: 'numeric', month: 'long', },
+                                titleFormat: { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'},
                             }
                         }}
                         allDaySlot={false}

@@ -14,10 +14,10 @@ const validationSchema = Yup.object().shape({
 });
 
 
-const LessonForm = ({ submit, lesson, groups, childrenList }) => {
+const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) => {
     const initialValue = !lesson ? {
       title: "",
-      purpose: "",
+      educational_area: 1,
       description: "",
       is_individual: false,
       start_date: "",
@@ -27,7 +27,7 @@ const LessonForm = ({ submit, lesson, groups, childrenList }) => {
       child: null,
     } : {
       title: lesson.title,
-      purpose: lesson.purpose,
+      educational_area: lesson?.educational_area?.id,
       description: lesson.description,
       is_individual: lesson.is_individual,
       start_date: lesson.start_date,
@@ -67,19 +67,22 @@ const LessonForm = ({ submit, lesson, groups, childrenList }) => {
                 ): null}
               </Form.Group>
               <Form.Group className="mb-3">
-                <Form.Label> Цель занятия </Form.Label>
-                <Form.Control
-                  as="textarea"
-                  name='purpose'
-                  defaultValue={initialValue.purpose}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  value={values.purpose}
-                  placeholder="Введите цель занятия"
-                  className={touched.purpose && errors.purpose ? "error" : null}
-                />
-                {touched.purpose && errors.purpose ? (
-                  <div className="error-message">{errors.purpose}</div>
+                <Form.Label> Образовательная область </Form.Label>
+                <Form.Select
+                    name='educational_area'
+                    defaultValue={initialValue.educational_area}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    value={values.educational_area}
+                    className={touched.educational_area && errors.educational_area ? 'error' : null}
+                  >
+                    <option value={0}>Не выбрано</option>
+                        {educationalAreas.map((area) => (
+                          <option value={area.id}> {area.title} </option>
+                        ))}
+                  </Form.Select>
+                {touched.educational_area && errors.educational_area ? (
+                  <div className="error-message">{errors.educational_area}</div>
                 ): null}
               </Form.Group>
               <Form.Group className="mb-3">

@@ -90,7 +90,10 @@ const GroupsPage = ({ query }) => {
   }
 
   const handlePrint = () => {
+    const element = document.getElementById("hiddenScroll");
+    element.style.overflowX = "visible";
     window.print();
+    element.style.overflowX = "auto";
   }
   //
   // useEffect(() => {
@@ -137,7 +140,7 @@ const GroupsPage = ({ query }) => {
                 onClick={handlePrint}
                 disabled={!selectedGroup}
               >
-                <PrinterFill className="me-2" width={16} height={16} />
+                <PrinterFill className="me-2 noScroll" width={16} height={16} />
                 Печать
               </button>
             </div>
@@ -147,13 +150,16 @@ const GroupsPage = ({ query }) => {
           {selectedGroup ? (
             <>
                <PrintArea>
-                <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
+                 <div style={{ overflowX: "auto", }} id='hiddenScroll'>
+                   <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
                 {specStr && (
                   <p>
                     <b>Специалисты, работающие в группе:</b> {specStr}
                   </p>
                 )}
+                 </div>
+
                </PrintArea>
             </>
           ) : (
