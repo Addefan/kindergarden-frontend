@@ -29,7 +29,10 @@ const LessonHistory = ( ) => {
     const range = dateRange(`${moment().subtract(1, 'years').format('yyyy')}-09-01`, `${moment().format('yyyy')}-08-31`);
     const {getToken} = useContext(AuthContext);
     const handlePrint = () => {
+        const scrollItem = document.getElementById('scroll')
+        scrollItem.style.overflowX = 'visible'
         window.print();
+        scrollItem.style.overflowX = 'auto'
     }
 
     const handleExport = useCallback((start_date) => {
@@ -215,7 +218,7 @@ const LessonHistory = ( ) => {
                   </Button>
               </Form>
               { renderingTable && resultTable.labels ? (
-                  <>
+                  <div id='scroll' style={{overflowX: 'auto'}}>
                         <table className="table table-light table-bordered">
                     <thead>
                     <tr>
@@ -247,7 +250,7 @@ const LessonHistory = ( ) => {
                   )))}
                 </tbody>
             </table>
-                  </>
+                  </div>
           ) : ( <div>Выберите поля</div>)}
             </PrintArea>
       </MainWrapper>
