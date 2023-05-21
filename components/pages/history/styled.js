@@ -5,7 +5,7 @@ export const button = styled.th`
 `;
 
 
-export const PrintArea = styled.th`
+export const PrintArea = styled.div`
 @media print {
   .noPrint{
     display:none;
