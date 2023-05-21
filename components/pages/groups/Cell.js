@@ -25,20 +25,22 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
       // TODO add alert
       return;
     }
-    let newStatus = 'П';
+    let newStatus = '';
     switch(prop) {
+      case '': {
+        newStatus = 'П';
+        break;
+      }
       case 'П': {
         newStatus = 'Н';
         break;
       }
       default: {
-        newStatus = 'П';
+        newStatus = '';
       }
     }
     setProp(newStatus);
-    if (newStatus !== 'П') {
-      createVisit(date, newStatus, childId, groupId);
-    }
+    createVisit(date, newStatus, childId, groupId);
   }
 
   return (

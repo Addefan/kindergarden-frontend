@@ -16,7 +16,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
 import { dateRange } from 'config/utils';
 import Table from './Table';
-import {SelectContainer} from "./styled";
+import {SelectContainer, PrintArea} from "./styled";
 
 const dateOptions = { month: 'long', year: 'numeric' };
 
@@ -104,6 +104,7 @@ const GroupsPage = ({ query }) => {
       <Header />
       <MainWrapper>
         <div className="container-fluid">
+
           <SelectContainer className="btn-toolbar mb-3 mt-2">
             <div className="input-group me-2 mb-2" role="group" aria-label="First group">
               <label className="input-group-text btn-group-header" htmlFor="group">Группы</label>
@@ -142,9 +143,10 @@ const GroupsPage = ({ query }) => {
             </div>
 
           </SelectContainer>
+
           {selectedGroup ? (
             <>
-               <div style={{ overflowX: "auto"}}>
+               <PrintArea>
                 <Table defaultGroup={defaultGroup} data={selectedGroup} selectedMonth={selectedMonth} searchChild={searchChild} />
 
                 {specStr && (
@@ -152,7 +154,7 @@ const GroupsPage = ({ query }) => {
                     <b>Специалисты, работающие в группе:</b> {specStr}
                   </p>
                 )}
-               </div>
+               </PrintArea>
             </>
           ) : (
               searchChild && (

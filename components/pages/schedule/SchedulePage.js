@@ -18,7 +18,6 @@ import {useLessons} from "../../../hooks/state/lessons";
 
 const SchedulePage = () => {
     const role = localStorage.getItem("role");
-    // const calendar = document.getElementById("calendar")
 
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
     // const [dateToMove, setDateToMove] = useState(currentDate)
@@ -68,7 +67,7 @@ const SchedulePage = () => {
                   {role !== 'parent' &&
                     <EditButton type="submit" onClick={() => onNewLessonClick()}> Добавить занятие </EditButton>
                   }
-                  {/*
+            {/*
                   <Form >
                       <Form.Group className="mb-3">
                         <Form.Control
@@ -83,8 +82,7 @@ const SchedulePage = () => {
                           </StyledButton>
                       </Form.Group>
                   </Form>
-                  */}
-
+*/}
 
                   <CalendarStyle>
                       <FullCalendar
@@ -103,7 +101,13 @@ const SchedulePage = () => {
                         }}
                         slotMinTime="09:00:00"
                         slotMaxTime="18:00:00"
-                        slotDuration="00:10:00"
+                        slotDuration="00:05:00"
+                        views={{
+                            timeGridWeek: {
+                                dayHeaderFormat: { weekday: 'long', day: 'numeric', month: 'long', }
+                            }
+                        }}
+                        allDaySlot={false}
                         height={550}
                         eventTimeFormat={{
                           hour: '2-digit',
