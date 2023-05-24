@@ -75,8 +75,8 @@ export default [
         name: 'Имитация',
         value: '0000000000',
       },
-      echo: {
-        name: 'Эхо',
+      in_group_behavior: {
+        name: 'Поведение в группе',
         value: '0000000000',
       },
       fhk_difference: {
@@ -144,6 +144,10 @@ export default [
       },
       linguistic: {
         name: 'Лингвистика',
+        value: '0000000000',
+      },
+      math: {
+        name: 'Математика',
         value: '0000000000',
       },
     }

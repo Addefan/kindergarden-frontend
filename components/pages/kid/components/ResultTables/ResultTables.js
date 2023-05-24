@@ -19,7 +19,7 @@ const colorsName = {
 const ResultTables = ({ child, vbmapps }) => {
   const { getToken } = useContext(AuthContext);
   const { last_name, first_name, patronymic, birthdate} = child;
-  const dateString = moment(birthdate).format('DD.MM.YYYY');
+  const dateString = birthdate ? moment(birthdate).format('DD.MM.YYYY') : "Информация отсутствует";
   const fullName = patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name  } ${last_name}`;
   const deleteVbmapp = async(id, number) => {
 
@@ -82,6 +82,7 @@ const ResultTables = ({ child, vbmapps }) => {
             <HeaderItemTest>Уровень 1</HeaderItemTest>
             <HeaderItemTest>Уровень 2</HeaderItemTest>
             <HeaderItemTest>Уровень 3</HeaderItemTest>
+            <HeaderItemTest>Статус</HeaderItemTest>
           </TableRow>
           {Object.keys(vbmapps).map((item, i) => {
             const teacher = vbmapps[item]?.tester?.user;
