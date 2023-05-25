@@ -28,30 +28,13 @@ const LessonHistory = ( ) => {
     const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
     const range = dateRange(`${moment().subtract(1, 'years').format('yyyy')}-09-01`, `${moment().format('yyyy')}-08-31`);
     const {getToken} = useContext(AuthContext);
+
     const handlePrint = () => {
         const scrollItem = document.getElementById('scroll')
         scrollItem.style.overflowX = 'visible'
         window.print();
         scrollItem.style.overflowX = 'auto'
     }
-
-    const handleExport = useCallback((start_date) => {
-        start_date = moment(start_date).format('YYYY-MM')
-        const url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start_date}-01`;
-
-        axios.get(url, {responseType: 'blob', headers: {Authorization: `Token ${getToken()}`}}).then((response) => {
-            const href = URL.createObjectURL(response.data);
-
-            const link = document.createElement('a');
-            link.href = href;
-            link.setAttribute('download', `export_${start_date}-01.xlsx`);
-            document.body.appendChild(link);
-            link.click();
-
-            document.body.removeChild(link);
-            URL.revokeObjectURL(href);
-        })
-    })
 
     const { lesson } = lessonHistory();
     const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
@@ -115,6 +98,35 @@ const LessonHistory = ( ) => {
             }
         }
     };
+
+    const handleExport = useCallback((start_date) => {
+        const start = moment(start_date).format('YYYY-MM-01');
+        const end = moment(start_date).format("YYYY-MM-") + moment().daysInMonth();
+        let url = ''
+        if (resultTable.labels.length === 0) {
+             url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
+        }
+        else {
+            let fields = ''
+            for (let i = 0; i < resultTable.labels.length; i+=1){
+                fields += `&fields=${resultTable.labels[i]}`
+            }
+             url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}${fields}`;
+        }
+
+        axios.get(url, {responseType: 'blob', headers: {Authorization: `Token ${getToken()}`}}).then((response) => {
+            const href = URL.createObjectURL(response.data);
+
+            const link = document.createElement('a');
+            link.href = href;
+            link.setAttribute('download', `export_${start}.xlsx`);
+            document.body.appendChild(link);
+            link.click();
+
+            document.body.removeChild(link);
+            URL.revokeObjectURL(href);
+            })
+    })
 
     const onDeleteElement = () => {
         setRenderingTable(false)
