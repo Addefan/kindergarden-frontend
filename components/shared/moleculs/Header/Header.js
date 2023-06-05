@@ -163,6 +163,14 @@ export const Header = () => {
                   </Link>
                 </Nav.Link>
               )}
+              <li className="nav-item" style={{marginTop: '0.5rem'}}>
+                <a href='https://testing-system.kpfu.ru/' >
+                  <button type='button' className="nav-link" style={{ background: 'none', border: 'none' }}>
+                    Система тестирования
+                  </button>
+                </a>
+              </li>
+
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
