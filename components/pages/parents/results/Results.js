@@ -68,9 +68,9 @@ const KidsPage = () => {
   // const [modalContent, setModalContent] = useState('');
 
   const resultlistPassedTestings =  childTestings?.map((testing) => {
-    let nowMonth = 2
+    let nowMonth = 0
         if (resultMonth[0].includes(moment().format('MMM'))) {
-            nowMonth = 0
+            nowMonth = 2
         }
         else if (resultMonth[1].includes(moment().format('MMM'))) {
             nowMonth = 1
