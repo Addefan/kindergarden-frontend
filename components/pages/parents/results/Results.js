@@ -37,9 +37,9 @@ const KidsPage = () => {
   const [vbmapps, setVbmapps] = useState({});
 
   const resultMonth = [
-      ['May', 'June', 'July', 'August'],
+      ['September', 'October', 'November'],
       ['December', 'January', 'February', 'March', 'April'],
-      ['September', 'October', 'November']]
+      ['May', 'June', 'July', 'August']]
 
   const { profile, isLoading } = useProfile();
 
