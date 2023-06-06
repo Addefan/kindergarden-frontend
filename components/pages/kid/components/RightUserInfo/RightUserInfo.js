@@ -24,9 +24,9 @@ const RightUserInfo = ({ child, userId }) => {
   const { data, isLoading } = useTestings();
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
       const resultMonth = [
-      ['May', 'June', 'July', 'August'],
+      ['September', 'October', 'November'],
       ['December', 'January', 'February', 'March', 'April'],
-      ['September', 'October', 'November']]
+      ['May', 'June', 'July', 'August']]
   let firstLevel = <></>;
   let secondLevel = <></>;
   let thirdLevel = <></>;
