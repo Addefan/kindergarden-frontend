@@ -1,32 +1,5 @@
 stages:
-  - build
   - deploy
-
-build:
-  stage: build
-  script:
-    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
-    - docker build -f deploy/Dockerfile -t $CI_REGISTRY_IMAGE .
-    - docker push $CI_REGISTRY_IMAGE:latest
-  tags:
-    - unienv_shared
-  only:
-    - master
-
-deploy:
-  stage: deploy
-  script:
-    # Скрипт сборки указан внутри системы и
-    # никаких дополнительных настроек не требуется
-    - echo
-  tags:
-    - a.uenv.ru
-    - unienv_deploy
-  only:
-    - master
-  environment:
-    name: UniEnv
-    url: http://a.uenv.ru
 
 deploy_prod:
   stage: deploy
@@ -42,3 +15,18 @@ deploy_prod:
     API_URL: https://api-asd.kpfu.ru/api/v1
   only:
     - prod
+
+yc_deploy:
+  stage: deploy
+  script:
+    - >
+      docker build 
+      --build-arg API_URL=$API_URL
+      --build-arg AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+      --build-arg AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+      --build-arg AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+      -f deploy/yc_deploy/Dockerfile -t yc_container .
+  tags:
+    - unienv_shared
+  only:
+    - master
