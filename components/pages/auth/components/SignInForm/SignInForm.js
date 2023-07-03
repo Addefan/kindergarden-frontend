@@ -12,6 +12,9 @@ import useNotifier from 'hooks/notifier';
 import Loader from "components/shared/atoms/Loader";
 import { FormWrapper } from '../SignUpForm/styled';
 
+const apiUrl = process.env.API_URL;
+const backendOAuthUrl = process.env.BACKEND_OAUTH_URL;
+
 const validationSchema = Yup.object().shape({
   password: Yup.string()
     .required("Это обязательное поле"),
@@ -91,9 +94,15 @@ const SignInForm = () => {
                 <div className='error-message'>{errors.password}</div>
               ): null}
           </Form.Group>
-          <Button variant="primary" type="submit">
+          <Button variant="primary" type="submit" style={{marginRight: 55}}>
             Войти
           </Button>
+
+          <a href={`${apiUrl}/${backendOAuthUrl}`}>
+              <Button variant="primary" className="mt-3">
+                Войти через сайт КФУ
+              </Button>
+          </a>
         </Form>
         )}
       </Formik>
