@@ -22,6 +22,7 @@ yc_deploy:
     - >
       docker build 
       --build-arg API_URL=$API_URL
+      --build-arg BACKEND_OAUTH_URL=$BACKEND_OAUTH_URL
       --build-arg AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
       --build-arg AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
       --build-arg AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
