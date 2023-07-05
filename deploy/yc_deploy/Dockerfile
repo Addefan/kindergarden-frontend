@@ -26,7 +26,9 @@ ARG AWS_SECRET_ACCESS_KEY
 
 ENV NODE_ENV production
 ARG API_URL
+ARG BACKEND_OAUTH_URL
 ENV API_URL $API_URL
+ENV BACKEND_OAUTH_URL $BACKEND_OAUTH_URL
 RUN npm run build
 
 # Копирование файлов в бакет и удаление загруженных ранее
