@@ -96,6 +96,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.position}
                 placeholder="Введите должность"
+                autoComplete="new-password"
                 className={touched.position && errors.position ? "error" : null}
               />
               {touched.position && errors.position ? (
@@ -113,6 +114,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.date_of_birth}
                 placeholder="Введите дату рождения"
+                autoComplete="new-password"
                 className={touched.date_of_birth && errors.date_of_birth ? "error" : null}
               />
               {touched.date_of_birth && errors.date_of_birth ? (
@@ -131,6 +133,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.university_organization}
                 placeholder="Введите организацию"
+                autoComplete="new-password"
                 className={touched.university_organization && errors.university_organization ? "error" : null}
               />
               {touched.university_organization && errors.university_organization ? (
@@ -147,6 +150,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_year}
+                autoComplete="new-password"
                 className={touched.university_year && errors.university_year ? 'error' : null}
               />
               {touched.university_year && errors.university_year ? (
@@ -163,6 +167,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_speciality}
+                autoComplete="new-password"
                 className={touched.university_speciality && errors.university_speciality ? 'error' : null}
               />
               {touched.university_speciality && errors.university_speciality ? (
@@ -179,6 +184,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_qualification}
+                autoComplete="new-password"
                 className={touched.university_qualification && errors.university_qualification ? 'error' : null}
               />
               {touched.university_qualification && errors.university_qualification ? (
@@ -193,6 +199,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_degree}
+                autoComplete="new-password"
                 className={touched.university_degree && errors.university_degree ? 'error' : null}
               >
                 <option>Выберите уровень образования</option>
@@ -217,6 +224,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.additional_organization}
                 placeholder="Введите организацию"
+                autoComplete="new-password"
                 className={touched.additional_organization && errors.additional_organization ? "error" : null}
               />
               {touched.additional_organization && errors.additional_organization ? (
@@ -233,6 +241,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_year}
+                autoComplete="new-password"
                 className={touched.additional_year && errors.additional_year ? 'error' : null}
               />
               {touched.additional_year && errors.additional_year ? (
@@ -249,6 +258,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_speciality}
+                autoComplete="new-password"
                 className={touched.additional_speciality && errors.additional_speciality ? 'error' : null}
               />
               {touched.additional_speciality && errors.additional_speciality ? (
@@ -265,6 +275,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_qualification}
+                autoComplete="new-password"
                 className={touched.additional_qualification && errors.additional_qualification ? 'error' : null}
               />
               {touched.additional_qualification && errors.additional_qualification ? (
@@ -279,6 +290,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_degree}
+                autoComplete="new-password"
                 className={touched.additional_degree && errors.additional_degree ? 'error' : null}
               >
                 <option>Выберите уровень образования</option>
@@ -303,6 +315,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.start_of_training}
+                autoComplete="new-password"
                 className={touched.start_of_training && errors.start_of_training ? 'error' : null}
               />
               {touched.start_of_training && errors.start_of_training ? (
@@ -319,6 +332,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.completion_of_training}
+                autoComplete="new-password"
                 className={touched.completion_of_training && errors.completion_of_training ? 'error' : null}
               />
               {touched.completion_of_training && errors.completion_of_training ? (
@@ -335,6 +349,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.retraining_organization}
                 placeholder="Введите организацию"
+                autoComplete="new-password"
                 className={touched.retraining_organization && errors.retraining_organization ? "error" : null}
               />
               {touched.retraining_organization && errors.retraining_organization ? (
@@ -351,6 +366,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.retraining_year}
+                autoComplete="new-password"
                 className={touched.retraining_year && errors.retraining_year ? 'error' : null}
               />
               {touched.retraining_year && errors.retraining_year ? (
@@ -367,6 +383,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.retraining_program}
+                autoComplete="new-password"
                 className={touched.retraining_program && errors.retraining_program ? 'error' : null}
               />
               {touched.retraining_program && errors.retraining_program ? (
@@ -383,6 +400,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.retraining_hours}
+                autoComplete="new-password"
                 className={touched.retraining_hours && errors.retraining_hours ? 'error' : null}
               />
               {touched.retraining_hours && errors.retraining_hours ? (
@@ -399,6 +417,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.category_category}
+                autoComplete="new-password"
                 className={touched.category_category && errors.category_category ? 'error' : null}
               >
                 <option>Выберите категорию</option>
@@ -420,6 +439,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.category_year}
+                autoComplete="new-password"
                 className={touched.category_year && errors.category_year ? 'error' : null}
               />
               {touched.category_year && errors.category_year ? (
@@ -436,6 +456,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.category_proof}
+                autoComplete="new-password"
                 className={touched.category_proof && errors.category_proof ? 'error' : null}
               />
               {touched.category_proof && errors.category_proof ? (
@@ -454,6 +475,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.overall_exp_date_from}
+                autoComplete="new-password"
                 className={touched.overall_exp_date_from && errors.overall_exp_date_from ? 'error' : null}
               />
               {touched.overall_exp_date_from && errors.overall_exp_date_from ? (
@@ -470,6 +492,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.overall_exp_years_count}
+                autoComplete="new-password"
                 className={touched.overall_exp_years_count && errors.overall_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -490,6 +513,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.profile_exp_date_from}
+                autoComplete="new-password"
                 className={touched.profile_exp_date_from && errors.profile_exp_date_from ? 'error' : null}
               />
               {touched.profile_exp_date_from && errors.profile_exp_date_from ? (
@@ -506,6 +530,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.profile_exp_years_count}
+                autoComplete="new-password"
                 className={touched.profile_exp_years_count && errors.profile_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -526,6 +551,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.current_position_exp_date_from}
+                autoComplete="new-password"
                 className={touched.current_position_exp_date_from && errors.current_position_exp_date_from ? 'error' : null}
               />
               {touched.current_position_exp_date_from && errors.current_position_exp_date_from ? (
@@ -543,6 +569,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.current_position_exp_years_count}
+                autoComplete="new-password"
                 className={touched.current_position_exp_years_count && errors.current_position_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -563,6 +590,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.kpfu_exp_date_from}
+                autoComplete="new-password"
                 className={touched.kpfu_exp_date_from && errors.kpfu_exp_date_from ? 'error' : null}
               />
               {touched.kpfu_exp_date_from && errors.kpfu_exp_date_from ? (
@@ -579,6 +607,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.kpfu_exp_years_count}
+                autoComplete="new-password"
                 className={touched.kpfu_exp_years_count && errors.kpfu_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -599,6 +628,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.science_exp_date_from}
+                autoComplete="new-password"
                 className={touched.science_exp_date_from && errors.science_exp_date_from ? 'error' : null}
               />
               {touched.science_exp_date_from && errors.science_exp_date_from ? (
@@ -616,6 +646,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.science_exp_years_count}
+                autoComplete="new-password"
                 className={touched.science_exp_years_count && errors.science_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -634,6 +665,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 placeholder='Выберите дату'
                 onChange={handleChange}
                 onBlur={handleBlur}
+                autoComplete="new-password"
                 value={values.current_organization_exp_years_count}
                 className={touched.current_organization_exp_years_count && errors.current_organization_exp_years_count ? 'error' : null}
                 readOnly
