@@ -47,9 +47,13 @@ export const Header = () => {
   const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
-  const isShowScheduleButton = userHasAccess({role}, showScheduleButton)
-
+  const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
+
+  let isShowBanner = false;
+  if (Boolean(data.length) === true && isShowCoursesButton === true){
+    isShowBanner = true
+  }
 
   const { profile, isLoading } = useProfile();
 
@@ -185,7 +189,7 @@ export const Header = () => {
            </Navbar.Collapse>
         </HeaderContainer>
       </StyledNavbar>
-      {isShowCoursesButton && <BannerCarousel>{listTestings}</BannerCarousel>}
+      { isShowBanner && <BannerCarousel>{listTestings}</BannerCarousel>}
     </>
   );
 };
