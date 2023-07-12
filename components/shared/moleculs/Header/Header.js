@@ -68,7 +68,7 @@ export const Header = () => {
 
   // TODO move outside
   const user =
-    profile && !isLoading
+    profile?.id && !isLoading
       ? `${profile?.last_name && profile?.last_name[0].toUpperCase() + profile?.last_name.slice(1)}
     ${profile?.first_name && `${profile?.first_name[0].toUpperCase()}.`}
     ${profile?.patronymic && `${profile?.patronymic[0].toUpperCase()}.`}
@@ -177,6 +177,7 @@ export const Header = () => {
                 <Link passHref route={redirectUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: '10px' }} />
+
                     {user}
                   </LinTitle>
                 </Link>
