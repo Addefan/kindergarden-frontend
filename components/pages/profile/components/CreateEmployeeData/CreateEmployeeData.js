@@ -390,7 +390,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
 
-            <b>Квалификационная категори</b>
+            <b>Квалификационная категория</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Категория</Form.Label>
               <Form.Select
