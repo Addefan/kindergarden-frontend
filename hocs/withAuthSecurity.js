@@ -7,9 +7,15 @@ const withAuthSecurity = (Page) => (props) => {
     const Router = useRouter();
 
     const accessToken = localStorage.getItem("accessToken");
+    const redirectPage = new URLSearchParams(window.location.search).get("next");
 
     if (!accessToken) {
-      Router.push(LOGIN.pattern);
+      const path = {pathname: LOGIN.pattern, query: {next: redirectPage}};
+      if (!redirectPage) {
+        path.query.next = window.location.pathname;
+      }
+      Router.push(path);
+
       return null;
     }
 
