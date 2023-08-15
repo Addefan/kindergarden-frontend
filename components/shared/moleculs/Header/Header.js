@@ -47,9 +47,13 @@ export const Header = () => {
   const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
-  const isShowScheduleButton = userHasAccess({role}, showScheduleButton)
-
+  const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
+
+  let isShowBanner = false;
+  if (Boolean(data.length) === true && isShowCoursesButton === true){
+    isShowBanner = true
+  }
 
   const { profile, isLoading } = useProfile();
 
@@ -68,7 +72,7 @@ export const Header = () => {
 
   // TODO move outside
   const user =
-    profile && !isLoading
+    profile?.id && !isLoading
       ? `${profile?.last_name && profile?.last_name[0].toUpperCase() + profile?.last_name.slice(1)}
     ${profile?.first_name && `${profile?.first_name[0].toUpperCase()}.`}
     ${profile?.patronymic && `${profile?.patronymic[0].toUpperCase()}.`}
@@ -177,6 +181,7 @@ export const Header = () => {
                 <Link passHref route={redirectUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: '10px' }} />
+
                     {user}
                   </LinTitle>
                 </Link>
@@ -185,7 +190,7 @@ export const Header = () => {
            </Navbar.Collapse>
         </HeaderContainer>
       </StyledNavbar>
-      {isShowCoursesButton && <BannerCarousel>{listTestings}</BannerCarousel>}
+      { isShowBanner && <BannerCarousel>{listTestings}</BannerCarousel>}
     </>
   );
 };

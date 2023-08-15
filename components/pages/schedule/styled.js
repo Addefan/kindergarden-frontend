@@ -15,6 +15,20 @@ export const EditButton = styled.button(
 `);
 
 export const CalendarStyle = styled.div`
+ .fc-view {
+    overflow-x: auto;
+ }
+
+.fc-view > table {
+    min-width: 100%;
+    width: 1000px;
+ }
+      
+.fc-time-grid .fc-slats {
+    z-index: 4;
+    pointer-events: none;
+ }
+
 .fc-event-title {
   margin: 1px;
   padding: 1px;
