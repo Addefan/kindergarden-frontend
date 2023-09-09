@@ -15,6 +15,7 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
+import {apiHost} from "../../../../../hooks/utils";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -168,16 +169,15 @@ const lineOptions = {
   }
 };
 
-  const listTestings = data.map((testing) =>
-    testing.is_active ? (
-      <VbmappLink>
-        {' '}
-        <a href={`${testing.url}?question_child_id=${id}&question_user_id=${userId}`} target="_blank" rel="noreferrer noopener">
-          {testing.title}
-        </a>{' '}
-      </VbmappLink>
-    ) : null,
-  );
+    const listTestings = data.map((testing) =>
+        <VbmappLink>
+            {' '}
+            <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`} target="_blank"
+               rel="noreferrer noopener" title={testing.description}>
+                {testing.name}
+            </a>{' '}
+        </VbmappLink>
+    );
   const { portrait } = usePortrait();
   const listPortraitTestings = portrait.map((testing) =>
     testing.is_active ? (
@@ -201,7 +201,7 @@ const lineOptions = {
               <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
             </Link>
           )}
-          {listTestings}
+          {(listTestings && data) ? listTestings: <Loader/>}
           {(listPortraitTestings && portrait) ? listPortraitTestings : <Loader />}
             <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>
