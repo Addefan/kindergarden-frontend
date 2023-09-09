@@ -26,6 +26,7 @@ import {
   showDiagnosticsButton,
   showLessonHistoryButton,
   showScheduleButton,
+  showTestingSystemButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
@@ -48,6 +49,7 @@ export const Header = () => {
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
   const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
+  const isShowTestingSystemButton = userHasAccess({role}, showTestingSystemButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
   let isShowBanner = false;
@@ -167,13 +169,16 @@ export const Header = () => {
                   </Link>
                 </Nav.Link>
               )}
-              <li className="nav-item" style={{marginTop: '0.5rem'}}>
-                <a href='https://testing-system.kpfu.ru/' >
-                  <button type='button' className="nav-link" style={{ background: 'none', border: 'none' }}>
-                    Система тестирования
-                  </button>
-                </a>
-              </li>
+              {isShowTestingSystemButton && (
+                <li className="nav-item" style={{marginTop: '0.5rem'}}>
+                  <form action={`${apiHost}/testing_system/login/`}>
+                    <input type="hidden" name="token" value={accessToken} />
+                    <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
+                      Система тестирования
+                    </button>
+                  </form>
+                </li>
+              )}
 
             </Nav>
             <ul className="navbar-nav d-flex">
