@@ -179,9 +179,10 @@ const lineOptions = {
 };
 
     const listTestings = data.map((testing, index) =>
+        !testing.is_passed ? (
         <VbmappLink>
             {' '}
-            <form method="post" action={`${apiHost}/admin/autologin/`} id={`test_${index}`}>
+            <form method="get" action={`${apiHost}/testing_system/login/`} id={`test_${index}`}>
                 <input type="hidden" name="token" value={accessToken} />
                 <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`}
                    rel="noreferrer noopener" title={testing.description} target='_blank'
@@ -190,7 +191,7 @@ const lineOptions = {
                 </a>
             </form>
             {' '}
-        </VbmappLink>
+        </VbmappLink>) : null
     );
   const { portrait } = usePortrait();
   const listPortraitTestings = portrait.map((testing) =>
