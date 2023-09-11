@@ -15,13 +15,17 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
+import {apiHost, apiUrl} from "../../../../../hooks/utils";
+import axios from "axios";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
 const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
+  // TODO move to context, duplication (header.js)
+  const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : '';
   const { id, testings } = child;
-  const { data, isLoading } = useTestings();
+  const { data, isLoading } = useTestings(id);
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
       const resultMonth = [
       ['September', 'October', 'November'],
@@ -122,6 +126,11 @@ const RightUserInfo = ({ child, userId }) => {
   ],
 };
 
+const authTestingSystem = async (id) => {
+    const formElement = document.querySelector(`#test_${id}`);
+    formElement.submit()
+}
+
 const lineOptions = {
   onClick: (e, element) => {
       const indices = []
@@ -168,16 +177,21 @@ const lineOptions = {
   }
 };
 
-  const listTestings = data.map((testing) =>
-    testing.is_active ? (
-      <VbmappLink>
-        {' '}
-        <a href={`${testing.url}?question_child_id=${id}&question_user_id=${userId}`} target="_blank" rel="noreferrer noopener">
-          {testing.title}
-        </a>{' '}
-      </VbmappLink>
-    ) : null,
-  );
+    const listTestings = data.map((testing, index) =>
+        !testing.is_passed ? (
+        <VbmappLink>
+            {' '}
+            <form method="get" action={`${apiHost}/testing_system/login/`} id={`test_${index}`}>
+                <input type="hidden" name="token" value={accessToken} />
+                <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`}
+                   rel="noreferrer noopener" title={testing.description} target='_blank'
+                   onClick={() => authTestingSystem(index)}>
+                    {testing.name}
+                </a>
+            </form>
+            {' '}
+        </VbmappLink>) : null
+    );
   const { portrait } = usePortrait();
   const listPortraitTestings = portrait.map((testing) =>
     testing.is_active ? (
@@ -201,7 +215,7 @@ const lineOptions = {
               <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
             </Link>
           )}
-          {listTestings}
+          {(listTestings && data) ? listTestings: <Loader/>}
           {(listPortraitTestings && portrait) ? listPortraitTestings : <Loader />}
             <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>
