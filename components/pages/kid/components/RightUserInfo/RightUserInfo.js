@@ -15,8 +15,7 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
-import {apiHost, apiUrl} from "../../../../../hooks/utils";
-import axios from "axios";
+import {apiHost} from "../../../../../hooks/utils";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -126,9 +125,23 @@ const RightUserInfo = ({ child, userId }) => {
   ],
 };
 
-const authTestingSystem = async (id) => {
-    const formElement = document.querySelector(`#test_${id}`);
-    formElement.submit()
+const authTestingSystem = async (e, testIndex) => {
+    e.preventDefault()
+    const redirectLink = document.querySelector(`#test_${testIndex}`).getAttribute('href')
+    try {
+        await fetch(
+            `${apiHost}/testing_system/auth/?token=${accessToken}&next=${redirectLink}`,
+            {
+                method: 'get',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'accept': 'application/json',
+                },
+            })
+    }
+    catch (error){
+        console.log(error)
+    }
 }
 
 const lineOptions = {
@@ -179,18 +192,16 @@ const lineOptions = {
 
     const listTestings = data.map((testing, index) =>
         !testing.is_passed ? (
-        <VbmappLink>
-            {' '}
-            <form method="get" action={`${apiHost}/testing_system/login/`} id={`test_${index}`}>
-                <input type="hidden" name="token" value={accessToken} />
-                <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`}
+            <VbmappLink>
+                {' '}
+                <a href={`/testing_system/run_test/${testing.hash}/?child_id=${id}`}
                    rel="noreferrer noopener" title={testing.description} target='_blank'
-                   onClick={() => authTestingSystem(index)}>
+                   id={`test_${index}`}
+                   onClick={(e) => authTestingSystem(e, index)}>
                     {testing.name}
                 </a>
-            </form>
-            {' '}
-        </VbmappLink>) : null
+                {' '}
+            </VbmappLink>) : null
     );
   const { portrait } = usePortrait();
   const listPortraitTestings = portrait.map((testing) =>
