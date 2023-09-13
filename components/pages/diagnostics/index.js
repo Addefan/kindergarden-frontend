@@ -30,6 +30,11 @@ const DiagnosticsPage = ({ query }) => {
   
   const handleChangeDiagnostic = (event) => {
     if (event.target.value){
+      if (event.target.value === "all") {
+        setSelectedDiagnostic("all");
+        return;
+      }
+
       const id = +event.target.value;
       const newDiagnostic = diagnostics.find((diagnostic) => diagnostic.id === id);
 
@@ -66,7 +71,9 @@ const DiagnosticsPage = ({ query }) => {
   }
 
   const activateSearch = () => {
-    setSearchActivated(false);
+    if (searchedItems === {diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild}) {
+      return;
+    }
     setSearchedItems({diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild});
     setSearchActivated(true);
   }
@@ -121,14 +128,20 @@ const DiagnosticsPage = ({ query }) => {
               )}
             </SelectContainer>
             {searchedItems.diagnostic && searchedItems.diagnostic !== "all" && searchedItems.group && searchedItems.child && searchActivated && (
-                  <DiagnosticResult childId={selectedChild.id}
-                                    diagnosticId={selectedDiagnostic.id}
-                                    diagnosticLink={selectedDiagnostic.url}/>
+                  <DiagnosticResult childId={searchedItems.child.id}
+                                    diagnosticId={searchedItems.diagnostic.id}
+                                    diagnosticLink={searchedItems.diagnostic.url}/>
                   )}
             {searchedItems.diagnostic && searchedItems.diagnostic === "all" && searchedItems.group && searchedItems.child && searchActivated && (
-              <span>TODO</span>
-              // TODO: list with all diagnostics for selected child
-              )}
+              diagnostics.map((diagnostic) => (
+                <div className="mb-4">
+                  <b>{diagnostic.title}</b>
+                  <DiagnosticResult childId={searchedItems.child.id}
+                                    diagnosticId={diagnostic.id}
+                                    diagnosticLink={diagnostic.url}/>
+                </div>
+              ))
+            )}
             {searchedItems.diagnostic && searchedItems.group && !searchedItems.child && searchActivated && (
               <span>TODO</span>
               // TODO: table with all children in selected group and their diagnostics</>
