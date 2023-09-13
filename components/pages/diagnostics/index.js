@@ -11,6 +11,7 @@ import Loader from "components/shared/atoms/Loader";
 import {DiagnosticResult} from './DiagnosticResults'
 import {usePortrait} from "../../../hooks/state/portrait_tests";
 import {SelectContainer} from "./styled";
+import {Button} from "react-bootstrap";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -23,6 +24,8 @@ const DiagnosticsPage = ({ query }) => {
   const [selectedGroup, setSelectedGroup] = useState("");
   const [selectedChild, setSelectedChild] = useState("");
   const [childrenList, setChildrenList] = useState([]);
+  const [searchActivated, setSearchActivated] = useState(false);
+  const [searchedItems, setSearchedItems] = useState({diagnostic: "", group: "", child: ""});
 
   
   const handleChangeDiagnostic = (event) => {
@@ -61,6 +64,12 @@ const DiagnosticsPage = ({ query }) => {
       setSelectedChild("");
     }
   }
+
+  const activateSearch = () => {
+    setSearchActivated(false);
+    setSearchedItems({diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild});
+    setSearchActivated(true);
+  }
   
   return (
     <NotifierProvider>
@@ -75,6 +84,7 @@ const DiagnosticsPage = ({ query }) => {
                 <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
                   <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
                     <option value="">Не выбрано</option>
+                    <option value="all">Все диагностики</option>
                     {diagnostics.map((diagnostic) => (
                       <option value={diagnostic.id}>{diagnostic.title}</option>
                     ))}
@@ -93,6 +103,7 @@ const DiagnosticsPage = ({ query }) => {
                   </div>
               )}
               {selectedDiagnostic && selectedGroup && (
+                <>
                   <div className="input-group me-2 mb-2" role="group" aria-label="First group">
                     {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                     <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
@@ -103,13 +114,25 @@ const DiagnosticsPage = ({ query }) => {
                       ))}
                     </select>
                   </div>
+                  <div className="me-2 mb-2">
+                    <Button variant="primary" type="button" onClick={activateSearch}>Найти</Button>
+                  </div>
+                </>
               )}
             </SelectContainer>
-            {selectedDiagnostic && selectedGroup && selectedChild && (
+            {searchedItems.diagnostic && searchedItems.diagnostic !== "all" && searchedItems.group && searchedItems.child && searchActivated && (
                   <DiagnosticResult childId={selectedChild.id}
                                     diagnosticId={selectedDiagnostic.id}
                                     diagnosticLink={selectedDiagnostic.url}/>
                   )}
+            {searchedItems.diagnostic && searchedItems.diagnostic === "all" && searchedItems.group && searchedItems.child && searchActivated && (
+              <span>TODO</span>
+              // TODO: list with all diagnostics for selected child
+              )}
+            {searchedItems.diagnostic && searchedItems.group && !searchedItems.child && searchActivated && (
+              <span>TODO</span>
+              // TODO: table with all children in selected group and their diagnostics</>
+            )}
             </>
           ) : ( <Loader />)}
           
