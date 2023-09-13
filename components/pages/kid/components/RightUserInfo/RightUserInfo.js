@@ -125,41 +125,28 @@ const RightUserInfo = ({ child, userId }) => {
   ],
 };
 
-const authTestingSystem = async (e, testIndex) => {
-    e.preventDefault()
-    const redirectLink = document.querySelector(`#test_${testIndex}`).getAttribute('href')
-    try {
-        await fetch(
-            `${apiHost}/testing_system/auth/?token=${accessToken}&next=${redirectLink}`,
-            {
-                method: 'get',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'accept': 'application/json',
-                },
-            })
+    const authTestingSystem = async (e, id) => {
+        e.preventDefault()
+        const formElement = document.querySelector(`#test_${id}`);
+        formElement.submit()
     }
-    catch (error){
-        console.log(error)
-    }
-}
 
-const lineOptions = {
-  onClick: (e, element) => {
-      const indices = []
-      element?.forEach((elem) => {
-          indices.push(month[elem.datasetIndex][elem.index])
-      })
-      if (indices.length && indices[0].r !==0) {
-          Router.pushRoute(TESTRESULT.name, {
-              id,
-              test_1: indices[0].id,
-              test_2: indices[1]?.id,
-              test_3: indices[2]?.id
-          });
-      }
-  },
-     plugins: {
+    const lineOptions = {
+        onClick: (e, element) => {
+            const indices = []
+            element?.forEach((elem) => {
+                indices.push(month[elem.datasetIndex][elem.index])
+            })
+            if (indices.length && indices[0].r !==0) {
+                Router.pushRoute(TESTRESULT.name, {
+                    id,
+                    test_1: indices[0].id,
+                    test_2: indices[1]?.id,
+                    test_3: indices[2]?.id
+                });
+            }
+        },
+        plugins: {
             legend: {
                 display: true,
                 labels: {
@@ -169,39 +156,44 @@ const lineOptions = {
                     }
                 }
             }
-     },
-    responsive: true,
-    scales: {
-      r: {
-        pointLabels: {
-          display: true,
-            color: 'black',
-          font: {
-            size: 14,
-            wordBreak: true
-          },
         },
-         suggestedMin: 0,
-         suggestedMax: 3,
-         ticks: {
-            stepSize: 1
-           }
-      }
-  }
-};
+        responsive: true,
+        scales: {
+            r: {
+                pointLabels: {
+                    display: true,
+                    color: 'black',
+                    font: {
+                        size: 14,
+                        wordBreak: true
+                    },
+                },
+                suggestedMin: 0,
+                suggestedMax: 3,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    };
 
     const listTestings = data.map((testing, index) =>
-        !testing.is_passed ? (
-            <VbmappLink>
-                {' '}
-                <a href={`/testing_system/run_test/${testing.hash}/?child_id=${id}`}
+
+        <VbmappLink>
+            <form method="get" action={`${apiHost}/testing_system/auth/`} id={`test_${index}`}>
+                <input type="hidden"
+                       name="token"
+                       value={accessToken} />
+                <input type="hidden"
+                       name="next"
+                       value={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`} />
+                <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`}
                    rel="noreferrer noopener" title={testing.description} target='_blank'
                    id={`test_${index}`}
                    onClick={(e) => authTestingSystem(e, index)}>
-                    {testing.name}
-                </a>
-                {' '}
-            </VbmappLink>) : null
+                    {testing.name}</a>
+            </form>
+        </VbmappLink>
     );
   const { portrait } = usePortrait();
   const listPortraitTestings = portrait.map((testing) =>
