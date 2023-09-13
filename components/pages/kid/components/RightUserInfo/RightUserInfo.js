@@ -125,9 +125,9 @@ const RightUserInfo = ({ child, userId }) => {
   ],
 };
 
-    const authTestingSystem = (e, id) => {
+    const authTestingSystem = (e, test_id) => {
         e.preventDefault()
-        const formElement = document.querySelector(`#test_${id}`);
+        const formElement = document.querySelector(`#test_${test_id}`);
         formElement.submit()
     }
 
