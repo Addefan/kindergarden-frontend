@@ -125,7 +125,7 @@ const RightUserInfo = ({ child, userId }) => {
   ],
 };
 
-    const authTestingSystem = async (e, id) => {
+    const authTestingSystem = (e, id) => {
         e.preventDefault()
         const formElement = document.querySelector(`#test_${id}`);
         formElement.submit()
