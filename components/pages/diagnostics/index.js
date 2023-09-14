@@ -26,7 +26,7 @@ const DiagnosticsPage = ({ query }) => {
   const [selectedChild, setSelectedChild] = useState("");
   const [childrenList, setChildrenList] = useState([]);
   const [searchActivated, setSearchActivated] = useState(false);
-  const [searchedItems, setSearchedItems] = useState({diagnostic: "", group: "", child: ""});
+  const [searchingItems, setSearchingItems] = useState({diagnostic: "", group: "", child: ""});
 
   
   const handleChangeDiagnostic = (event) => {
@@ -72,10 +72,10 @@ const DiagnosticsPage = ({ query }) => {
   }
 
   const activateSearch = () => {
-    if (searchedItems === {diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild}) {
+    if (searchingItems === {diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild}) {
       return;
     }
-    setSearchedItems({diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild});
+    setSearchingItems({diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild});
     setSearchActivated(true);
   }
   
@@ -128,23 +128,23 @@ const DiagnosticsPage = ({ query }) => {
                 </>
               )}
             </SelectContainer>
-            {searchedItems.diagnostic && searchedItems.diagnostic !== "all" && searchedItems.group && searchedItems.child && searchActivated && (
-                  <DiagnosticResult childId={searchedItems.child.id}
-                                    diagnosticId={searchedItems.diagnostic.id}
-                                    diagnosticLink={searchedItems.diagnostic.url}/>
+            {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
+                  <DiagnosticResult childId={searchingItems.child.id}
+                                    diagnosticId={searchingItems.diagnostic.id}
+                                    diagnosticLink={searchingItems.diagnostic.url}/>
                   )}
-            {searchedItems.diagnostic && searchedItems.diagnostic === "all" && searchedItems.group && searchedItems.child && searchActivated && (
+            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
               diagnostics.map((diagnostic) => (
                 <div className="mb-4">
                   <b>{diagnostic.title}</b>
-                  <DiagnosticResult childId={searchedItems.child.id}
+                  <DiagnosticResult childId={searchingItems.child.id}
                                     diagnosticId={diagnostic.id}
                                     diagnosticLink={diagnostic.url}/>
                 </div>
               ))
             )}
-            {searchedItems.diagnostic && searchedItems.group && !searchedItems.child && searchActivated && (
-              <DiagnosticsResultsTable group={searchedItems.group} />
+            {searchingItems.diagnostic && searchingItems.group && !searchingItems.child && searchActivated && (
+              <DiagnosticsResultsTable group={searchingItems.group} />
             )}
             </>
           ) : ( <Loader />)}
