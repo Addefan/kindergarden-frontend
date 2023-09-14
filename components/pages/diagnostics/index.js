@@ -28,7 +28,7 @@ const DiagnosticsPage = ({ query }) => {
   const [searchActivated, setSearchActivated] = useState(false);
   const [searchingItems, setSearchingItems] = useState({diagnostic: "", group: "", child: ""});
 
-  
+
   const handleChangeDiagnostic = (event) => {
     if (event.target.value){
       if (event.target.value === "all") {
@@ -144,7 +144,7 @@ const DiagnosticsPage = ({ query }) => {
               ))
             )}
             {searchingItems.diagnostic && searchingItems.group && !searchingItems.child && searchActivated && (
-              <DiagnosticsResultsTable group={searchingItems.group} />
+              <DiagnosticsResultsTable groupId={searchingItems.group.id} />
             )}
             </>
           ) : ( <Loader />)}

@@ -1,10 +1,10 @@
-import {apiUrl} from "../utils";
+import {apiHost} from "../utils";
 import {useContext, useEffect, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
 
 export const useSessions = (groupId = "", childId = "") => {
-  const url = `${apiUrl}/testing_system/sessions/`;
+  const url = `${apiHost}/testing_system/api/sessions/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);

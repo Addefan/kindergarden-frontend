@@ -1,32 +1,34 @@
 import React from 'react';
-import {usePortrait} from "../../../hooks/state/portrait_tests";
+import {useDiagnostics} from "../../../hooks/state/diagnostics";
+import {useSessions} from "../../../hooks/state/sessions";
 
-const DiagnosticsResultsTable = ({ group }) => {
-  const { portrait: diagnostics, isLoading: isDiagnosticLoading } = usePortrait();
-
-  // TODO: get data from server
+const DiagnosticsResultsTable = ({ groupId }) => {
+  const { diagnostics, isLoading: isDiagnosticsLoading, isError: isDiagnosticsError } = useDiagnostics();
+  const {sessions, isLoading: isSessionsLoading, isError: isSessionsError} = useSessions(groupId);
 
   return (
-    <table className="table table-light table-bordered">
-      <thead>
-        <tr>
-          <th>Фамилия, имя ребенка</th>
-          <th>Диагностика</th>
-          <th>Интерпретация</th>
-        </tr>
-      </thead>
-      <tbody>
-      {group.child_set.map((child) => (
-        diagnostics.map((diagnostic) => (
-        <tr>
-          <td>{child.first_name} {child.last_name}</td>
-          <td>{diagnostic.title}</td>
-          <td>TODO: get result</td>
-        </tr>
-        ))
-      ))}
-      </tbody>
-    </table>
+    <div className="overflow-auto">
+      <table className="table table-light table-bordered">
+        <thead>
+          <tr>
+            <th></th>
+            {diagnostics.map((diagnostic) => (
+              <th key={diagnostic.id}>{diagnostic.name}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+        {sessions.map((session) => (
+          <tr>
+            <th>{session.full_name}</th>
+            {diagnostics.map((diagnostic) => (
+              <td>{session.results[diagnostic.name] ? session.results[diagnostic.name].result: "Тестирование ещё не пройдено"}</td>
+            ))}
+          </tr>
+        ))}
+        </tbody>
+      </table>
+    </div>
   );
 };
 
