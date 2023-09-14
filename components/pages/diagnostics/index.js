@@ -12,6 +12,7 @@ import {DiagnosticResult} from './DiagnosticResults'
 import {usePortrait} from "../../../hooks/state/portrait_tests";
 import {SelectContainer} from "./styled";
 import {Button} from "react-bootstrap";
+import DiagnosticsResultsTable from "./DiagnosticsResultsTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -143,8 +144,7 @@ const DiagnosticsPage = ({ query }) => {
               ))
             )}
             {searchedItems.diagnostic && searchedItems.group && !searchedItems.child && searchActivated && (
-              <span>TODO</span>
-              // TODO: table with all children in selected group and their diagnostics</>
+              <DiagnosticsResultsTable group={searchedItems.group} />
             )}
             </>
           ) : ( <Loader />)}
