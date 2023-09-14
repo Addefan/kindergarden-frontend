@@ -34,6 +34,7 @@ export const useSessions = (groupId = "", childId = "") => {
         invalidTokenHandler(error.response.status);
         setIsError(true);
       }
+      setIsLoading(false);
     };
     fetchData();
   }, [url]);

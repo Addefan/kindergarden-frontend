@@ -2,12 +2,13 @@ import React from 'react';
 import {useDiagnostics} from "../../../hooks/state/diagnostics";
 import {useSessions} from "../../../hooks/state/sessions";
 import {apiHost} from "../../../hooks/utils";
+import Loader from "../../shared/atoms/Loader";
 
 const DiagnosticsResultsTable = ({ groupId }) => {
   const { diagnostics, isLoading: isDiagnosticsLoading, isError: isDiagnosticsError } = useDiagnostics();
   const {sessions, isLoading: isSessionsLoading, isError: isSessionsError} = useSessions(groupId);
 
-  return (
+  return !isDiagnosticsLoading && !isSessionsLoading ? (
     <div className="overflow-auto">
       <table className="table table-light table-bordered">
         <thead>
@@ -35,7 +36,7 @@ const DiagnosticsResultsTable = ({ groupId }) => {
         </tbody>
       </table>
     </div>
-  );
+  ) : ( <Loader/> );
 };
 
 export default DiagnosticsResultsTable;
