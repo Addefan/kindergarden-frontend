@@ -9,17 +9,17 @@ import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import Loader from "components/shared/atoms/Loader";
 import {DiagnosticResult} from './DiagnosticResults'
-import {usePortrait} from "../../../hooks/state/portrait_tests";
 import {SelectContainer} from "./styled";
 import {Button} from "react-bootstrap";
 import DiagnosticsResultsTable from "./DiagnosticsResultsTable";
+import {useDiagnostics} from "../../../hooks/state/diagnostics";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
   const { group: defaultGroup } = query;
   const { child: defaultChild} = query;
 
-  const { portrait: diagnostics, isLoading: isDiagnosticLoading } = usePortrait();
+  const { diagnostics, isLoading: isDiagnosticLoading, isError: isDiagnosticsError } = useDiagnostics();
   const { data: groups, isLoading: isGroupLoading } = useGroups();
   const [selectedDiagnostic, setSelectedDiagnostic] = useState("");
   const [selectedGroup, setSelectedGroup] = useState("");
@@ -94,7 +94,7 @@ const DiagnosticsPage = ({ query }) => {
                     <option value="">Не выбрано</option>
                     <option value="all">Все диагностики</option>
                     {diagnostics.map((diagnostic) => (
-                      <option value={diagnostic.id}>{diagnostic.title}</option>
+                      <option value={diagnostic.id}>{diagnostic.name}</option>
                     ))}
                   </select>
               </div>
@@ -130,16 +130,14 @@ const DiagnosticsPage = ({ query }) => {
             </SelectContainer>
             {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
                   <DiagnosticResult childId={searchingItems.child.id}
-                                    diagnosticId={searchingItems.diagnostic.id}
-                                    diagnosticLink={searchingItems.diagnostic.url}/>
+                                    diagnostic={searchingItems.diagnostic}/>
                   )}
             {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
               diagnostics.map((diagnostic) => (
                 <div className="mb-4">
-                  <b>{diagnostic.title}</b>
+                  <b>{diagnostic.name}</b>
                   <DiagnosticResult childId={searchingItems.child.id}
-                                    diagnosticId={diagnostic.id}
-                                    diagnosticLink={diagnostic.url}/>
+                                    diagnostic={diagnostic}/>
                 </div>
               ))
             )}

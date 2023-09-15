@@ -3,7 +3,7 @@ import {useContext, useEffect, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
 
-export const useSessions = (groupId = "", childId = "") => {
+export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => {
   const url = `${apiHost}/testing_system/api/sessions/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -27,6 +27,7 @@ export const useSessions = (groupId = "", childId = "") => {
           params: {
             group: groupId,
             child: childId,
+            diagnostic: diagnosticId,
           }
         })
         setData(result?.data);
