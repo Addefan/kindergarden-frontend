@@ -13,13 +13,14 @@ import {SelectContainer} from "./styled";
 import {Button} from "react-bootstrap";
 import DiagnosticsResultsTable from "./DiagnosticsResultsTable";
 import {useDiagnostics} from "../../../hooks/state/diagnostics";
+import DiagnosticsResultsList from "./DiagnosticsResultsList";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
   const { group: defaultGroup } = query;
   const { child: defaultChild} = query;
 
-  const { diagnostics, isLoading: isDiagnosticLoading, isError: isDiagnosticsError } = useDiagnostics();
+  const { diagnostics, isLoading: isDiagnosticLoading } = useDiagnostics();
   const { data: groups, isLoading: isGroupLoading } = useGroups();
   const [selectedDiagnostic, setSelectedDiagnostic] = useState("");
   const [selectedGroup, setSelectedGroup] = useState("");
@@ -52,12 +53,12 @@ const DiagnosticsPage = ({ query }) => {
 
       const { child_set } = newGroup;
       setChildrenList(child_set);
-      setSelectedChild("");
 
       setSelectedGroup(newGroup);
     } else {
       setSelectedGroup("");
     }
+    setSelectedChild("");
   }
 
   const handleChangeChild = (event) => {
@@ -72,9 +73,6 @@ const DiagnosticsPage = ({ query }) => {
   }
 
   const activateSearch = () => {
-    if (searchingItems === {diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild}) {
-      return;
-    }
     setSearchingItems({diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild});
     setSearchActivated(true);
   }
@@ -94,7 +92,7 @@ const DiagnosticsPage = ({ query }) => {
                     <option value="">Не выбрано</option>
                     <option value="all">Все диагностики</option>
                     {diagnostics.map((diagnostic) => (
-                      <option value={diagnostic.id}>{diagnostic.name}</option>
+                      <option key={diagnostic.id} value={diagnostic.id}>{diagnostic.name}</option>
                     ))}
                   </select>
               </div>
@@ -105,7 +103,7 @@ const DiagnosticsPage = ({ query }) => {
                     <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
                       <option value="">Не выбрано</option>
                       {groups.map((group) => (
-                        <option value={group.id}>{group.name}</option>
+                        <option key={group.id} value={group.id}>{group.name}</option>
                       ))}
                     </select>
                   </div>
@@ -118,7 +116,7 @@ const DiagnosticsPage = ({ query }) => {
                     <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
                       <option value="">Не выбрано</option>
                       {childrenList.map((child) => (
-                        <option value={child.id}>{child.first_name} {child.last_name}</option>
+                        <option key={child.id} value={child.id}>{child.first_name} {child.last_name}</option>
                       ))}
                     </select>
                   </div>
@@ -133,16 +131,10 @@ const DiagnosticsPage = ({ query }) => {
                                     diagnostic={searchingItems.diagnostic}/>
                   )}
             {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
-              diagnostics.map((diagnostic) => (
-                <div className="mb-4">
-                  <b>{diagnostic.name}</b>
-                  <DiagnosticResult childId={searchingItems.child.id}
-                                    diagnostic={diagnostic}/>
-                </div>
-              ))
+              <DiagnosticsResultsList childId={searchingItems.child.id} diagnostics={diagnostics} />
             )}
             {searchingItems.diagnostic && searchingItems.group && !searchingItems.child && searchActivated && (
-              <DiagnosticsResultsTable groupId={searchingItems.group.id} />
+              <DiagnosticsResultsTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
             )}
             </>
           ) : ( <Loader />)}
