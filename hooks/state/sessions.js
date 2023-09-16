@@ -27,7 +27,7 @@ export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => 
           params: {
             group: groupId,
             child: childId,
-            diagnostic: diagnosticId,
+            diagnostics: diagnosticId,
           }
         })
         setData(result?.data);
@@ -38,7 +38,7 @@ export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => 
       setIsLoading(false);
     };
     fetchData();
-  }, [url]);
+  }, [groupId, childId, diagnosticId]);
 
   return {sessions: data, isLoading, isError};
 }
