@@ -33,6 +33,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     date_of_birth: "",
     employee_category: "",
     position: "",
+    all_pedagogical_certification: [{category: '', year: ''}]
   } : {
     university_organization: specialist.university_organization,
     university_year: specialist.university_year,
@@ -67,6 +68,9 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     science_exp_date_from: specialist.science_exp_date_from,
     science_exp_years_count: specialist.science_exp_years_count,
     current_organization_exp_years_count: specialist.current_organization_exp_years_count,
+    all_pedagogical_certification: [
+        {category: "Высшая категория", year: 2022},
+      {category: "Первая категория", year: 2023}],
 }
 
   return (
@@ -675,7 +679,50 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 <div className='error-message'>{errors.current_organization_exp_years_count}</div>
               ): null}
             </Form.Group>
-
+            <b>Педагогическая аттестация</b>
+              {initialValues.all_pedagogical_certification.map((certification, index) =>
+                  (<>
+                        <Form.Group className="mb-3" controlId="formBasicPassword">
+                          <Form.Label>Категория</Form.Label>
+                          <Form.Select
+                              name={`all_pedagogical_certification[${index}].category`}
+                              defaultValue={initialValues.all_pedagogical_certification[index].category}
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              value={values.all_pedagogical_certification[index].category}
+                              autoComplete="new-password">
+                            <option>Выберите категорию</option>
+                            <option value="Первая категория">Первая категория</option>
+                            <option value="Высшая категория">Высшая категория</option>
+                            <option value="СЗД">СЗД</option>
+                          </Form.Select>
+                          {touched.all_pedagogical_certification && errors.all_pedagogical_certification &&
+                          touched.all_pedagogical_certification[index] &&
+                          errors.all_pedagogical_certification[index] ? (
+                              <div className='error-message'>{errors.all_pedagogical_certification[index].category}</div>
+                          ) : null}
+                        </Form.Group>
+                    <Form.Group className="mb-3" controlId="formBasicPassword">
+                      <Form.Label>Год присвоения</Form.Label>
+                      <Form.Control
+                          type='number'
+                          name={`all_pedagogical_certification[${index}].year`}
+                          defaultValue={initialValues.all_pedagogical_certification[index].year}
+                          placeholder='Введите год присвоения'
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          value={values.all_pedagogical_certification[index].year}
+                          autoComplete="new-password"
+                      />
+                      {touched.all_pedagogical_certification && errors.all_pedagogical_certification &&
+                      touched.all_pedagogical_certification[index] &&
+                      errors.all_pedagogical_certification[index] ? (
+                          <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div>
+                      ) : null}
+                    </Form.Group>
+                    <hr style={{border: "5px solid #155fa0"}}/>
+                  </>))
+              }
             <Button variant="primary" type="submit">
               Сохранить
             </Button>
