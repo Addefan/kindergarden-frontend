@@ -4,7 +4,7 @@ import Loader from "../../shared/atoms/Loader";
 import {DiagnosticResult} from "./DiagnosticResults";
 
 const DiagnosticsResultsList = ({childId, diagnostics}) => {
-  const {sessions, isLoading: isSessionsLoading} = useSessions({childId: childId});
+  const {sessions, isLoading: isSessionsLoading} = useSessions({childId});
 
   return !isSessionsLoading ? (
     <div>

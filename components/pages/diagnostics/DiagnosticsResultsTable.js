@@ -4,14 +4,14 @@ import {apiHost} from "../../../hooks/utils";
 import Loader from "../../shared/atoms/Loader";
 
 const DiagnosticsResultsTable = ({ groupId, diagnostics }) => {
-  const { sessions, isLoading: isSessionsLoading } = useSessions({groupId: groupId});
+  const { sessions, isLoading: isSessionsLoading } = useSessions({groupId});
 
   return !isSessionsLoading ? (
     <div className="overflow-auto">
       <table className="table table-light table-bordered">
         <thead>
           <tr>
-            <th></th>
+            <th aria-label="Diagnostics\Children" />
             {diagnostics.map((diagnostic) => (
               <th key={diagnostic.id}>{diagnostic.name}</th>
             ))}

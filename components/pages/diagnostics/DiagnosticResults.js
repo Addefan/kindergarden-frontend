@@ -12,7 +12,7 @@ export const DiagnosticResult = ({ childId, diagnostic, diagnosticResult: propDi
   let diagnosticResult = propDiagnosticResult;
 
   if (needRequest) {
-    const {sessions, isLoading} = useSessions({childId: childId, diagnosticId: diagnostic.id});
+    const {sessions, isLoading} = useSessions({childId, diagnosticId: diagnostic.id});
     isSessionsLoading = isLoading;
     diagnosticResult = sessions[0]?.results[diagnostic.name];
   }
