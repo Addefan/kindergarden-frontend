@@ -48,7 +48,7 @@ export const useManipulationCertification = (specialistId) => {
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
   const { setError } = useNotifier();
-  const addEditCertification = async (certificationData, values, setValues, edit=false) => {
+  const addEditCertificationAPI = async (certificationData, values, setValues, edit=false) => {
     setLoading(true);
     fetch(
         !edit ? urlCertification : urlCertification + `${certificationData.id}/` ,
@@ -74,15 +74,33 @@ export const useManipulationCertification = (specialistId) => {
       setLoading(false);
     })
   };
-  const editCertification = async (certificationData) => {
+  const deleteCertificationAPI = async (certificationData, values, setValues) => {
     setLoading(true);
-
+    fetch(
+        urlCertification + `${certificationData.id}/` ,
+        {
+          method: 'DELETE',
+          body: JSON.stringify({...certificationData}),
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+        }
+    ).then( async response => {
+      if(response.ok) {
+        // const data = await response.json();
+        const certificationValues = values.pedagogical_certifications.filter(value => value.id !== certificationData.id)
+        setValues({...values, pedagogical_certifications: [...certificationValues]})
+      }
+      else {
+        const data = await response.json();
+        setError(data);
+      }
+      setLoading(false);
+    })
   }
-  const deleteCertification = async (certificationData) => {
-    setLoading(true);
-
-  }
-  return [addEditCertification, deleteCertification];
+  return [addEditCertificationAPI, deleteCertificationAPI];
 }
 
 

@@ -27,7 +27,7 @@ const validationSchema = Yup.object().shape({
 
 const CreateEmployeeData = ({ specialist, hasData }) => {
   const [createEmployeeData] = useCreateEmployeeData({onSubmit: () => Router.push(PROFILE.pattern), isEdit: hasData})
-  const [addEditCertification, deleteCertification] = useManipulationCertification(specialist.id)
+  const [addEditCertificationAPI, deleteCertificationAPI] = useManipulationCertification(specialist.id)
 
   let initialValues = !specialist ? {
     university_organization: "",
@@ -73,7 +73,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     current_organization_exp_years_count: specialist.current_organization_exp_years_count,
     pedagogical_certifications: specialist.pedagogical_certifications,
 }
-  const addCertificationForSpecialist = (values, setValues) => {
+  const createCertification = (values, setValues) => {
     const newCertification = { id: Date.now(), year: null, category: null, specialist: specialist.id, isCreated:true, isEditing: true}; // Измените значения по умолчанию, если нужно
     const newValues = { ...values };
     newValues.pedagogical_certifications.push(newCertification);
@@ -85,6 +85,18 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
         obj.id === certification.id ? { ...obj, isEditing: !certification.isEditing } : obj);
     setValues({...values, pedagogical_certifications: [...certificationValues]})
     console.log(values)
+  }
+
+  const deleteCertification = (certification, values, setValues) => {
+    if (certification.isCreated){
+      const certificationValues = values.pedagogical_certifications.filter(obj =>
+          obj.id !== certification.id);
+      setValues({...values, pedagogical_certifications: [...certificationValues]})
+      console.log(values)
+    }
+    else {
+      deleteCertificationAPI(certification, values, setValues)
+    }
   }
 
   const checkFormSubmit = (values) => {
@@ -128,7 +140,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                             <option>Выберите категорию</option>
                             <option value="First category">Первая категория</option>
                             <option value="High category">Высшая категория</option>
-                            <option value="СЗД">СЗД</option>
+                            <option value="Fitness for the job">СЗД</option>
                           </Form.Select>
                           {/*{touched.all_pedagogical_certification && errors.all_pedagogical_certification &&*/}
                           {/*touched.all_pedagogical_certification[index] &&*/}
@@ -163,25 +175,26 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                                </Button>
                              </Col>
                              <Col>
-                               <Button variant="primary" type="submit">
+                               <Button variant="primary" type="button"
+                               onClick={() => deleteCertification(values.pedagogical_certifications[index], values, setValues)}>
                                  Удалить
                                </Button>
                              </Col>
                              <Col>
                                {(certification.isCreated && certification.isEditing) &&
                                        <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
-                                       onClick={() => addEditCertification(values.pedagogical_certifications[index], values, setValues)}>
+                                       onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues)}>
                                          Добавить</Button>}
                                {(!certification.isCreated && certification.isEditing) &&
                                         <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
-                                        onClick={() => addEditCertification(values.pedagogical_certifications[index], values, setValues, true)}>
+                                        onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues, true)}>
                                           Подтвердить</Button>}
                              </Col>
                            </Row>
                          </container>
                     </>))
                   }
-            <Button variant="primary" type="button" onClick={() => addCertificationForSpecialist(values, setValues)}>
+            <Button variant="primary" type="button" onClick={() => createCertification(values, setValues)}>
               Добавить аттестацию
             </Button>
                 </>
