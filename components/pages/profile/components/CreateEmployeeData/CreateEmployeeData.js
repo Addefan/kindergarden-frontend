@@ -119,83 +119,6 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
             handleSubmit, setValues }) => (
           <Form onSubmit={handleSubmit}>
             <h3>Введите свои данные</h3>
-            {values?.pedagogical_certifications &&
-                <>
-                <b>Педагогическая аттестация</b>
-                  {values.pedagogical_certifications.sort((a, b) => a.id - b.id).map((certification, index) =>
-                    (<>
-                        <Form.Group className="mb-3" controlId="formBasicPassword">
-                          <Form.Label>Категория</Form.Label>
-                          <Form.Select
-                              name={`pedagogical_certifications[${index}].category`}
-                              disabled={(certification?.isEditing !== true)}
-                              defaultValue={values.pedagogical_certifications[index].category}
-                              onChange={handleChange}
-                              onBlur={handleBlur}
-                              value={values.pedagogical_certifications[index].category}
-                              autoComplete="new-password">
-                            <option>Выберите категорию</option>
-                            <option value="First category">Первая категория</option>
-                            <option value="High category">Высшая категория</option>
-                            <option value="Fitness for the job">СЗД</option>
-                          </Form.Select>
-                          {/*{touched.all_pedagogical_certification && errors.all_pedagogical_certification &&*/}
-                          {/*touched.all_pedagogical_certification[index] &&*/}
-                          {/*errors.all_pedagogical_certification[index] ? (*/}
-                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].category}</div>*/}
-                          {/*) : null}*/}
-                        </Form.Group>
-                        <Form.Group className="mb-3" controlId="formBasicPassword">
-                          <Form.Label>Год присвоения</Form.Label>
-                          <Form.Control
-                              type='number'
-                              name={`pedagogical_certifications[${index}].year`}
-                              disabled={(certification?.isEditing !== true)}
-                              defaultValue={values.pedagogical_certifications[index].year}
-                              placeholder='Введите год присвоения'
-                              onChange={handleChange}
-                              onBlur={handleBlur}
-                              value={values.pedagogical_certifications[index].year}
-                              autoComplete="new-password"
-                          />
-                          {/*{touched.all_pedagogical_certification && errors.all_pedagogical_certification &&*/}
-                          {/*touched.all_pedagogical_certification[index] &&*/}
-                          {/*errors.all_pedagogical_certification[index] ? (*/}
-                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div>*/}
-                          {/*) : null}*/}
-                        </Form.Group>
-                         <container>
-                           <Row>
-                             <Col>
-                                   <Button disabled={certification.isEditing === true} variant="primary" type="button" onClick={() => changeEditing(certification, values, setValues)}>
-                               Изменить
-                               </Button>
-                             </Col>
-                             <Col>
-                               <Button variant="primary" type="button"
-                               onClick={() => deleteCertification(values.pedagogical_certifications[index], values, setValues)}>
-                                 Удалить
-                               </Button>
-                             </Col>
-                             <Col>
-                               {(certification.isCreated && certification.isEditing) &&
-                                       <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
-                                       onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues)}>
-                                         Добавить</Button>}
-                               {(!certification.isCreated && certification.isEditing) &&
-                                        <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
-                                        onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues, true)}>
-                                          Подтвердить</Button>}
-                             </Col>
-                           </Row>
-                         </container>
-                    </>))
-                  }
-            <Button variant="primary" type="button" onClick={() => createCertification(values, setValues)}>
-              Добавить аттестацию
-            </Button>
-                </>
-            }
             <Form.Group className="mb-3" controlId="formBasicEmail">
               <Form.Label>Должность</Form.Label>
               <Form.Control
@@ -785,6 +708,84 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 <div className='error-message'>{errors.current_organization_exp_years_count}</div>
               ): null}
             </Form.Group>
+            {values?.pedagogical_certifications &&
+                <>
+                  <b>Педагогическая аттестация</b>
+                  {values.pedagogical_certifications.sort((a, b) => a.id - b.id).map((certification, index) =>
+                      (<>
+                        <Form.Group className="mb-3" controlId="formBasicPassword">
+                          <Form.Label>Категория</Form.Label>
+                          <Form.Select
+                              name={`pedagogical_certifications[${index}].category`}
+                              disabled={(certification?.isEditing !== true)}
+                              defaultValue={values.pedagogical_certifications[index].category}
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              value={values.pedagogical_certifications[index].category}
+                              autoComplete="new-password">
+                            <option>Выберите категорию</option>
+                            <option value="First category">Первая категория</option>
+                            <option value="High category">Высшая категория</option>
+                            <option value="Fitness for the job">СЗД</option>
+                          </Form.Select>
+                          {/*{touched.all_pedagogical_certification && errors.all_pedagogical_certification &&*/}
+                          {/*touched.all_pedagogical_certification[index] &&*/}
+                          {/*errors.all_pedagogical_certification[index] ? (*/}
+                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].category}</div>*/}
+                          {/*) : null}*/}
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="formBasicPassword">
+                          <Form.Label>Год присвоения</Form.Label>
+                          <Form.Control
+                              type='number'
+                              name={`pedagogical_certifications[${index}].year`}
+                              disabled={(certification?.isEditing !== true)}
+                              defaultValue={values.pedagogical_certifications[index].year}
+                              placeholder='Введите год присвоения'
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              value={values.pedagogical_certifications[index].year}
+                              autoComplete="new-password"
+                          />
+                          {/*{touched.all_pedagogical_certification && errors.all_pedagogical_certification &&*/}
+                          {/*touched.all_pedagogical_certification[index] &&*/}
+                          {/*errors.all_pedagogical_certification[index] ? (*/}
+                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div>*/}
+                          {/*) : null}*/}
+                        </Form.Group>
+                        <container>
+                          <Row>
+                            <Col>
+                              <Button disabled={certification.isEditing === true} variant="primary" type="button" onClick={() => changeEditing(certification, values, setValues)}>
+                                Изменить
+                              </Button>
+                            </Col>
+                            <Col>
+                              <Button variant="primary" type="button"
+                                      onClick={() => deleteCertification(values.pedagogical_certifications[index], values, setValues)}>
+                                Удалить
+                              </Button>
+                            </Col>
+                            <Col>
+                              {(certification.isCreated && certification.isEditing) &&
+                                  <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
+                                          onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues)}>
+                                    Добавить</Button>}
+                              {(!certification.isCreated && certification.isEditing) &&
+                                  <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
+                                          onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues, true)}>
+                                    Подтвердить</Button>}
+                            </Col>
+                          </Row>
+                        </container>
+                      </>))
+                  }
+                  <Button variant="primary" type="button" onClick={() => createCertification(values, setValues)}>
+                    Добавить аттестацию
+                  </Button>
+                  <hr/>
+                </>
+            }
             <Button disabled={checkFormSubmit(values)} variant="primary" type="submit">
               Сохранить
             </Button>
