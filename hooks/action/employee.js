@@ -48,12 +48,12 @@ export const useManipulationCertification = (specialistId) => {
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
   const { setError } = useNotifier();
-  const addCertification = async (certificationData, values, setValues) => {
+  const addEditCertification = async (certificationData, values, setValues, edit=false) => {
     setLoading(true);
     fetch(
-        urlCertification,
+        !edit ? urlCertification : urlCertification + `${certificationData.id}/` ,
         {
-          method: 'POST',
+          method: !edit ? 'POST' : 'PUT',
           body: JSON.stringify({...certificationData, specialist: specialistId}),
           headers: {
             'Content-Type': 'application/json',
@@ -82,7 +82,7 @@ export const useManipulationCertification = (specialistId) => {
     setLoading(true);
 
   }
-  return [addCertification,  editCertification, deleteCertification];
+  return [addEditCertification, deleteCertification];
 }
 
 

@@ -27,7 +27,7 @@ const validationSchema = Yup.object().shape({
 
 const CreateEmployeeData = ({ specialist, hasData }) => {
   const [createEmployeeData] = useCreateEmployeeData({onSubmit: () => Router.push(PROFILE.pattern), isEdit: hasData})
-  const [addCertification, editCertification, deleteCertification] = useManipulationCertification(specialist.id)
+  const [addEditCertification, deleteCertification] = useManipulationCertification(specialist.id)
 
   let initialValues = !specialist ? {
     university_organization: "",
@@ -81,13 +81,16 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     console.log(values)
   }
   const changeEditing = (certification, values, setValues) => {
-
     const certificationValues = values.pedagogical_certifications.map((obj) =>
-        obj.id === certification.id ? { ...obj, isEditing: !certification.isEditing } : obj
-    );
-
+        obj.id === certification.id ? { ...obj, isEditing: !certification.isEditing } : obj);
     setValues({...values, pedagogical_certifications: [...certificationValues]})
     console.log(values)
+  }
+
+  const checkFormSubmit = (values) => {
+    if (values?.pedagogical_certifications){
+      return values.pedagogical_certifications.some((certification) => certification.isEditing === true);
+    }
   }
 
   return (
@@ -155,10 +158,9 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                          <container>
                            <Row>
                              <Col>
-                             {!certification.isEditing &&
-                                   <Button variant="primary" type="button" onClick={() => changeEditing(certification, values, setValues)}>
+                                   <Button disabled={certification.isEditing === true} variant="primary" type="button" onClick={() => changeEditing(certification, values, setValues)}>
                                Изменить
-                               </Button>}
+                               </Button>
                              </Col>
                              <Col>
                                <Button variant="primary" type="submit">
@@ -167,10 +169,13 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                              </Col>
                              <Col>
                                {(certification.isCreated && certification.isEditing) &&
-                                       <Button variant="primary" type="button"
-                                       onClick={() => addCertification(values.pedagogical_certifications[index], values, setValues)}>Добавить</Button>}
+                                       <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
+                                       onClick={() => addEditCertification(values.pedagogical_certifications[index], values, setValues)}>
+                                         Добавить</Button>}
                                {(!certification.isCreated && certification.isEditing) &&
-                                   <Button variant="primary" type="submit">Подтвердить</Button>}
+                                        <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
+                                        onClick={() => addEditCertification(values.pedagogical_certifications[index], values, setValues, true)}>
+                                          Подтвердить</Button>}
                              </Col>
                            </Row>
                          </container>
@@ -770,7 +775,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 <div className='error-message'>{errors.current_organization_exp_years_count}</div>
               ): null}
             </Form.Group>
-            <Button variant="primary" type="submit">
+            <Button disabled={checkFormSubmit(values)} variant="primary" type="submit">
               Сохранить
             </Button>
           </Form>
