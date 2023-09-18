@@ -3,6 +3,7 @@ import AuthContext from "contexts/auth-context";
 
 import useNotifier from "../notifier";
 import { apiUrl } from "../utils";
+import {fi} from "date-fns/locale";
 
 export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
   const urlEmployee = `${apiUrl}/profile/specialist/`;
@@ -42,34 +43,79 @@ export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
   return [createEmployeeData, loading];
 }
 
-export const useUpdateEmployee = ({ onSubmit }) => {
-  const urlEmployee = `${apiUrl}/profile/specialist/`;
+export const useManipulationCertification = (specialistId) => {
+  const urlCertification = `${apiUrl}/pedagogical_certifications/`;
   const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
-
-  const updateEmployee = async (employeeData) => {
+  const { setError } = useNotifier();
+  const addCertification = async (certificationData, values, setValues) => {
     setLoading(true);
-
     fetch(
-      urlEmployee,
-      {
-        method: 'PATCH',
-        body: JSON.stringify(employeeData),
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-          'Authorization': `Token ${getToken()}`,
-        },
-      }
+        urlCertification,
+        {
+          method: 'POST',
+          body: JSON.stringify({...certificationData, specialist: specialistId}),
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+        }
     ).then( async response => {
-      if(!response.ok) {
+      if(response.ok) {
         const data = await response.json();
-        console.log(data)
+        const certificationValues = values.pedagogical_certifications.filter(value => value.id !== certificationData.id)
+        setValues({...values, pedagogical_certifications: [...certificationValues, {...data, isEditing: false}]})
       }
-      else onSubmit()
+      else {
+        const data = await response.json();
+        setError(data);
+      }
       setLoading(false);
     })
   };
+  const editCertification = async (certificationData) => {
+    setLoading(true);
 
-  return [updateEmployee, loading];
+  }
+  const deleteCertification = async (certificationData) => {
+    setLoading(true);
+
+  }
+  return [addCertification,  editCertification, deleteCertification];
 }
+
+
+
+
+// export const useUpdateEmployee = ({ onSubmit }) => {
+//   const urlEmployee = `${apiUrl}/profile/specialist/`;
+//   const [loading, setLoading] = useState(false);
+//   const { getToken } = useContext(AuthContext);
+//
+//   const updateEmployee = async (employeeData) => {
+//     setLoading(true);
+//
+//     fetch(
+//       urlEmployee,
+//       {
+//         method: 'PATCH',
+//         body: JSON.stringify(employeeData),
+//         headers: {
+//           'Content-Type': 'application/json',
+//           'accept': 'application/json',
+//           'Authorization': `Token ${getToken()}`,
+//         },
+//       }
+//     ).then( async response => {
+//       if(!response.ok) {
+//         const data = await response.json();
+//         console.log(data)
+//       }
+//       else onSubmit()
+//       setLoading(false);
+//     })
+//   };
+//
+//   return [updateEmployee, loading];
+// }
