@@ -78,13 +78,11 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     const newValues = { ...values };
     newValues.pedagogical_certifications.push(newCertification);
     setValues(newValues);
-    console.log(values)
   }
   const changeEditing = (certification, values, setValues) => {
     const certificationValues = values.pedagogical_certifications.map((obj) =>
         obj.id === certification.id ? { ...obj, isEditing: !certification.isEditing } : obj);
     setValues({...values, pedagogical_certifications: [...certificationValues]})
-    console.log(values)
   }
 
   const deleteCertification = (certification, values, setValues) => {
@@ -92,7 +90,6 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
       const certificationValues = values.pedagogical_certifications.filter(obj =>
           obj.id !== certification.id);
       setValues({...values, pedagogical_certifications: [...certificationValues]})
-      console.log(values)
     }
     else {
       deleteCertificationAPI(certification, values, setValues)
@@ -125,7 +122,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
             {values?.pedagogical_certifications &&
                 <>
                 <b>Педагогическая аттестация</b>
-                  {values.pedagogical_certifications.map((certification, index) =>
+                  {values.pedagogical_certifications.sort((a, b) => a.id - b.id).map((certification, index) =>
                     (<>
                         <Form.Group className="mb-3" controlId="formBasicPassword">
                           <Form.Label>Категория</Form.Label>
