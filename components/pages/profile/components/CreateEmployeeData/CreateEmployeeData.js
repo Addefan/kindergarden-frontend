@@ -6,9 +6,11 @@ import { Formik } from "formik";
 import {Button, Col, Form, Row} from "react-bootstrap";
 import { useCreateEmployeeData } from "hooks/action/employee";
 import { useManipulationCertification } from "hooks/action/employee";
+import Spinner from "../../../../shared/atoms/Spinner";
 
 
 import { FormWrapper } from "./styled";
+import {customSpinnerStyles, Title, Wrapper} from "../../../../shared/atoms/Loader/styled";
 
 const validationSchema = Yup.object().shape({
   university_organization: Yup.string()
@@ -26,8 +28,9 @@ const validationSchema = Yup.object().shape({
 });
 
 const CreateEmployeeData = ({ specialist, hasData }) => {
+  const [loading, setLoading] = useState(false)
   const [createEmployeeData] = useCreateEmployeeData({onSubmit: () => Router.push(PROFILE.pattern), isEdit: hasData})
-  const [addEditCertificationAPI, deleteCertificationAPI] = useManipulationCertification(specialist.id)
+  const [addEditCertificationAPI, deleteCertificationAPI] = useManipulationCertification(specialist.id, setLoading)
 
   let initialValues = !specialist ? {
     university_organization: "",
@@ -708,7 +711,13 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 <div className='error-message'>{errors.current_organization_exp_years_count}</div>
               ): null}
             </Form.Group>
-            {values?.pedagogical_certifications &&
+              {loading ?
+                  <div style={{marginBottom: "10px"}}>
+                    <Spinner customStyles={customSpinnerStyles} />
+                  </div>
+                  :
+                  <div>
+              {values?.pedagogical_certifications &&
                 <>
                   <b>Педагогическая аттестация</b>
                   {values.pedagogical_certifications.sort((a, b) => a.id - b.id).map((certification, index) =>
@@ -785,7 +794,8 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                   </Button>
                   <hr/>
                 </>
-            }
+                }
+                </div>}
             <Button disabled={checkFormSubmit(values)} variant="primary" type="submit">
               Сохранить
             </Button>

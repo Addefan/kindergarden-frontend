@@ -43,9 +43,8 @@ export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
   return [createEmployeeData, loading];
 }
 
-export const useManipulationCertification = (specialistId) => {
+export const useManipulationCertification = (specialistId, setLoading) => {
   const urlCertification = `${apiUrl}/pedagogical_certifications/`;
-  const [loading, setLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
   const { setError } = useNotifier();
   const addEditCertificationAPI = async (certificationData, values, setValues, edit=false) => {
