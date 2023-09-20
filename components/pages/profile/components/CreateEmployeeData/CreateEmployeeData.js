@@ -4,13 +4,12 @@ import { Router } from "routes";
 import {PROFILE} from "config/routes";
 import { Formik } from "formik";
 import {Button, Col, Form, Row} from "react-bootstrap";
-import { useCreateEmployeeData } from "hooks/action/employee";
-import { useManipulationCertification } from "hooks/action/employee";
+import { useCreateEmployeeData, useManipulationCertification } from "hooks/action/employee";
 import Spinner from "../../../../shared/atoms/Spinner";
 
 
 import { FormWrapper } from "./styled";
-import {customSpinnerStyles, Title, Wrapper} from "../../../../shared/atoms/Loader/styled";
+import {customSpinnerStyles} from "../../../../shared/atoms/Loader/styled";
 
 const validationSchema = Yup.object().shape({
   university_organization: Yup.string()
@@ -32,7 +31,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
   const [createEmployeeData] = useCreateEmployeeData({onSubmit: () => Router.push(PROFILE.pattern), isEdit: hasData})
   const [addEditCertificationAPI, deleteCertificationAPI] = useManipulationCertification(specialist.id, setLoading)
 
-  let initialValues = !specialist ? {
+  const initialValues = !specialist ? {
     university_organization: "",
     university_year: undefined,
     university_degree: "",
@@ -101,8 +100,9 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
 
   const checkFormSubmit = (values) => {
     if (values?.pedagogical_certifications){
-      return values.pedagogical_certifications.some((certification) => certification.isEditing === true);
+      return values.pedagogical_certifications.some(certification => certification.isEditing === true);
     }
+    return false
   }
 
   return (
@@ -737,11 +737,11 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                             <option value="High category">Высшая категория</option>
                             <option value="Fitness for the job">СЗД</option>
                           </Form.Select>
-                          {/*{touched.all_pedagogical_certification && errors.all_pedagogical_certification &&*/}
-                          {/*touched.all_pedagogical_certification[index] &&*/}
-                          {/*errors.all_pedagogical_certification[index] ? (*/}
-                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].category}</div>*/}
-                          {/*) : null}*/}
+                          { /* {touched.all_pedagogical_certification && errors.all_pedagogical_certification && */}
+                          { /* touched.all_pedagogical_certification[index] && */}
+                          { /* errors.all_pedagogical_certification[index] ? ( */}
+                          { /*    <div className='error-message'>{errors.all_pedagogical_certification[index].category}</div> */}
+                          { /* ) : null} */}
                         </Form.Group>
                         <Form.Group className="mb-3" controlId="formBasicPassword">
                           <Form.Label>Год присвоения</Form.Label>
@@ -756,11 +756,11 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                               value={values.pedagogical_certifications[index].year}
                               autoComplete="new-password"
                           />
-                          {/*{touched.all_pedagogical_certification && errors.all_pedagogical_certification &&*/}
-                          {/*touched.all_pedagogical_certification[index] &&*/}
-                          {/*errors.all_pedagogical_certification[index] ? (*/}
-                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div>*/}
-                          {/*) : null}*/}
+                          {/* {touched.all_pedagogical_certification && errors.all_pedagogical_certification && */}
+                          {/* touched.all_pedagogical_certification[index] && */}
+                          {/* errors.all_pedagogical_certification[index] ? ( */}
+                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div> */}
+                          {/* ) : null} */}
                         </Form.Group>
                         <container>
                           <Row>

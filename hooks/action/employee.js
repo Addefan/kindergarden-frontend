@@ -3,7 +3,6 @@ import AuthContext from "contexts/auth-context";
 
 import useNotifier from "../notifier";
 import { apiUrl } from "../utils";
-import {fi} from "date-fns/locale";
 
 export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
   const urlEmployee = `${apiUrl}/profile/specialist/`;
