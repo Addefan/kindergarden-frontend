@@ -1,10 +1,10 @@
-import {apiHost} from "../utils";
+import {apiUrlTestingSystem} from "../utils";
 import {useContext, useEffect, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
 
 export const useDiagnostics = () => {
-  const url = `${apiHost}/testing_system/api/diagnostics/`;
+  const url = `${apiUrlTestingSystem}/diagnostics/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
