@@ -1,12 +1,12 @@
-import { 
-  VBMAPP, 
-  PARENTS_PAGE, 
-  DASHBOARD, 
-  PARENT_PROFILE, 
-  PARENTS_KIDS, 
-  GROUPS, 
-  SHOW_HOMEWORK, 
-  EDIT_HOMEWORK, 
+import {
+  VBMAPP,
+  PARENTS_PAGE,
+  DASHBOARD,
+  PARENT_PROFILE,
+  PARENTS_KIDS,
+  GROUPS,
+  SHOW_HOMEWORK,
+  EDIT_HOMEWORK,
   COURSES,
   SHOW_COURSE_HOMEWORK,
   EDIT_COURSE_HOMEWORK,
@@ -17,8 +17,8 @@ import {
   EDIT_LESSON,
   SHOW_LESSON,
   EDIT_LESSONS_HOMEWORK,
-  PARENTS_RESULTS,
- } from 'config/routes';
+  PARENTS_RESULTS, ANALYTICS,
+} from 'config/routes';
 import * as pages from 'config/routes';
 
 const defaultPage = DASHBOARD.pattern;
@@ -48,6 +48,7 @@ const [
   VISIT_EDIT_SCHEDULE,
   VISIT_SHOW_LESSONS,
   VISIT_EDIT_LESSONS_HOMEWORK,
+  VISIT_ANALYTICS,
 ] = [
   VBMAPP,
   PARENTS_PAGE,
@@ -68,6 +69,7 @@ const [
   EDIT_LESSON,
   SHOW_LESSON,
   EDIT_LESSONS_HOMEWORK,
+  ANALYTICS,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
 
 
@@ -106,6 +108,7 @@ const superUserVisitRules = [
   VISIT_EDIT_SCHEDULE,
   VISIT_SHOW_LESSONS,
   VISIT_EDIT_LESSONS_HOMEWORK,
+  VISIT_ANALYTICS
 ];
 
 export {
