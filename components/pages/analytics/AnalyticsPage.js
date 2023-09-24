@@ -1,31 +1,25 @@
 import React from 'react';
-import {useDashboardData} from 'hooks/state/chart';
-import {useGroups} from 'hooks/state/groups';
-
 import Loader from 'components/shared/atoms/Loader';
-import {MainWrapper} from 'components/shared/atoms/MainWrapper/styled';
 import Header from 'components/shared/moleculs/Header';
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
-import EmployeesChart from "../employees/components/EmployeesChart/EmployeesChart";
-import {useCertificationsStat} from "../../../hooks/state/analytics";
+import {useCertificationsStat, useTableData} from "../../../hooks/state/analytics";
+import CertificationsPieChart from "./components/Charts/CertificationsPieChart";
+import SpecialistsInfoTable from "./components/Table";
+import {ChartsWrapper} from "./styled";
 
 const AnalyticsPage = () => {
     const {data, isLoading} = useCertificationsStat();
-    // const { data, isLoading: loading } = useDashboardData();
-
+    const {data: info, isLoading: loading} = useTableData()
     return (
         <>
             <Header/>
-            <MainWrapper>
-                {isLoading ? (<Loader/>) :
-                (
-                    <>
-                        <EmployeesChart employeesPedagogicalCertification={data}/>
-                    </>
-                )
+                {(isLoading || loading) ? (<Loader/>) :
+                (<ChartsWrapper>
+                        <CertificationsPieChart employeesPedagogicalCertification={data}/>
+                        <SpecialistsInfoTable tableData={info}/>
+                </ChartsWrapper>)
                 }
-            </MainWrapper>
         </>
     );
 };
