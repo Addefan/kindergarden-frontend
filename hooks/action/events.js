@@ -68,3 +68,30 @@ export const useUpdateEvent = () => {
 
   return { updateEvent, isEventUpdatingLoading: isLoading, isEventUpdatingError: isError };
 }
+
+export const useDeleteEvent = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  const deleteEvent = async ({ id }) => {
+    const url = `${apiUrl}/event/${id}/`;
+    const headers = {
+      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'Authorization': `Token ${getToken()}`,
+    }
+
+    setIsError(false);
+    setIsLoading(true);
+    try {
+      await axios.delete(url, { headers });
+    } catch (error) {
+      invalidTokenHandler(error.response.status);
+      setIsError(true);
+    }
+    setIsLoading(false);
+  };
+
+  return { deleteEvent, isEventDeletingLoading: isLoading, isEventDeletingError: isError };
+}

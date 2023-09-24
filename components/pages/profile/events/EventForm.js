@@ -37,7 +37,7 @@ const fieldsMap = {
 
 const exception_fields_to_datetime = ["started_at", "ended_at"]
 
-const EventForm = ({event, onSubmit, isLoading}) => {
+const EventForm = ({event, onSubmit, isLoading, className}) => {
   return (
     <Formik
       validationSchema={validationSchema}
@@ -52,7 +52,7 @@ const EventForm = ({event, onSubmit, isLoading}) => {
           handleBlur,
           handleSubmit
         }) => (
-        <Form onSubmit={handleSubmit}>
+        <Form onSubmit={handleSubmit} className={className}>
           {Object.keys(validationSchema.fields).map(field => (
             <>
               <Form.Label className="mb-1">
