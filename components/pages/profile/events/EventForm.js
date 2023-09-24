@@ -3,6 +3,7 @@ import {Formik} from "formik";
 import * as Yup from "yup";
 import {Button, Form} from "react-bootstrap";
 import moment from "moment";
+import {iso8601ToDatetimeLocal} from "../../../../utils/date";
 
 const isDate = (date) => {
   return moment(date).isValid();
@@ -61,7 +62,7 @@ const EventForm = ({event, onSubmit, isLoading}) => {
                 name={field}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                value={values[field]}
+                value={exception_fields_to_datetime.includes(field) ? iso8601ToDatetimeLocal(values[field]) : values[field]}
                 className={"mb-3 " + (touched[field] && errors[field] ? "is-invalid" : null)}
               />
             </>

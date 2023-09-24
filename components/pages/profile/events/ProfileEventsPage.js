@@ -7,7 +7,6 @@ import Header from "../../../shared/moleculs/Header";
 import {useEvents} from "../../../../hooks/state/events";
 import Loader from "../../../shared/atoms/Loader";
 import ProfileCreateEventModal from "./ProfileCreateEventModal";
-import {iso8601ToDatetimeLocal} from "../../../../utils/date";
 
 const ProfileEventsPage = () => {
   moment.locale('ru');
@@ -28,8 +27,8 @@ const ProfileEventsPage = () => {
   const [showCreateEvent, setShowCreateEvent] = useState(false);
   const onSelectSlot = (slotInfo) => {
     setCreatingEvent({
-      "started_at": iso8601ToDatetimeLocal(slotInfo.start),
-      "ended_at": iso8601ToDatetimeLocal(slotInfo.end)
+      "started_at": new Date(slotInfo.start),
+      "ended_at": new Date(slotInfo.end)
     });
     setShowCreateEvent(true);
   }

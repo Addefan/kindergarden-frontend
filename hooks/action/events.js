@@ -2,7 +2,6 @@ import {apiUrl} from "../utils";
 import {useContext, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
-import {iso8601ToDatetimeLocal} from "../../utils/date";
 
 export const useCreateEvent = () => {
   const url = `${apiUrl}/event/`;
@@ -24,8 +23,8 @@ export const useCreateEvent = () => {
       setIsLoading(false);
       return {
         ...result?.data,
-        started_at: iso8601ToDatetimeLocal(result?.data?.started_at),
-        ended_at: iso8601ToDatetimeLocal(result?.data?.ended_at),
+        started_at: new Date(result?.data?.started_at),
+        ended_at: new Date(result?.data?.ended_at),
       };
     } catch (error) {
       invalidTokenHandler(error.response.status);
