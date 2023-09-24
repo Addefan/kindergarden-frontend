@@ -5,9 +5,7 @@ import {Button, Form} from "react-bootstrap";
 import moment from "moment";
 import {iso8601ToDatetimeLocal} from "../../../../utils/date";
 
-const isDate = (date) => {
-  return moment(date).isValid();
-}
+const isDate = (date) => moment(date).isValid();
 
 const validationSchema = Yup.object().shape({
   "title": Yup.string()
@@ -37,8 +35,7 @@ const fieldsMap = {
 
 const exception_fields_to_datetime = ["started_at", "ended_at"]
 
-const EventForm = ({event, onSubmit, isLoading, className}) => {
-  return (
+const EventForm = ({event, onSubmit, isLoading, className}) => (
     <Formik
       validationSchema={validationSchema}
       onSubmit={onSubmit}
@@ -64,7 +61,7 @@ const EventForm = ({event, onSubmit, isLoading, className}) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={exception_fields_to_datetime.includes(field) ? iso8601ToDatetimeLocal(values[field]) : values[field]}
-                className={"mb-3 " + (touched[field] && errors[field] ? "is-invalid" : null)}
+                className={`mb-3 ${(touched[field] && errors[field] ? "is-invalid" : null)}`}
               />
             </>
           ))}
@@ -75,6 +72,5 @@ const EventForm = ({event, onSubmit, isLoading, className}) => {
       )}
     </Formik>
   );
-};
 
 export default EventForm;

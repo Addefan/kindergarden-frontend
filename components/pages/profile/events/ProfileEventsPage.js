@@ -52,7 +52,7 @@ const ProfileEventsPage = () => {
         views={["month", "week", "day"]}
         onSelectEvent={onSelectEvent}
         onSelectSlot={onSelectSlot}
-        selectable={true}
+        selectable
         startAccessor="started_at"
         endAccessor="ended_at"
         style={{ height: 600 }}

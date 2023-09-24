@@ -2,7 +2,6 @@ import {apiUrl} from "../utils";
 import {useContext, useEffect, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
-import {iso8601ToDatetimeLocal} from "../../utils/date";
 
 export const useEvents = () => {
   const url = `${apiUrl}/event/`;
