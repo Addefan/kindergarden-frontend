@@ -29,10 +29,8 @@ export const useEvents = () => {
         setData(
           result?.data?.results.map(event => ({
             ...event,
-            start: iso8601ToDatetimeLocal(event.started_at),
-            end: iso8601ToDatetimeLocal(event.ended_at),
-            started_at: undefined,
-            ended_at: undefined,
+            started_at: iso8601ToDatetimeLocal(event.started_at),
+            ended_at: iso8601ToDatetimeLocal(event.ended_at),
           }))
         );
       } catch (error) {

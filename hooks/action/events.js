@@ -24,10 +24,8 @@ export const useCreateEvent = () => {
       setIsLoading(false);
       return {
         ...result?.data,
-        start: iso8601ToDatetimeLocal(result?.data?.started_at),
-        end: iso8601ToDatetimeLocal(result?.data?.ended_at),
-        started_at: undefined,
-        ended_at: undefined,
+        started_at: iso8601ToDatetimeLocal(result?.data?.started_at),
+        ended_at: iso8601ToDatetimeLocal(result?.data?.ended_at),
       };
     } catch (error) {
       invalidTokenHandler(error.response.status);

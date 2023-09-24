@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import {Calendar, momentLocalizer} from 'react-big-calendar'
 import moment from "moment";
@@ -6,11 +6,33 @@ import 'moment/locale/ru';
 import Header from "../../../shared/moleculs/Header";
 import {useEvents} from "../../../../hooks/state/events";
 import Loader from "../../../shared/atoms/Loader";
+import ProfileCreateEventModal from "./ProfileCreateEventModal";
+import {iso8601ToDatetimeLocal} from "../../../../utils/date";
 
 const ProfileEventsPage = () => {
   moment.locale('ru');
   const localizer = momentLocalizer(moment);
   const {events, isEventsLoading} = useEvents();
+
+  const updateEvents = (newEvent) => {
+    const existingEventIndex = events.findIndex(event => event.id === newEvent.id);
+
+    if (existingEventIndex === -1 ) {
+      events.push(newEvent);
+    } else {
+      events[existingEventIndex] = newEvent;
+    }
+  }
+
+  const [creatingEvent, setCreatingEvent] = useState({});
+  const [showCreateEvent, setShowCreateEvent] = useState(false);
+  const onSelectSlot = (slotInfo) => {
+    setCreatingEvent({
+      "started_at": iso8601ToDatetimeLocal(slotInfo.start),
+      "ended_at": iso8601ToDatetimeLocal(slotInfo.end)
+    });
+    setShowCreateEvent(true);
+  }
 
   return (
     <>
@@ -19,11 +41,20 @@ const ProfileEventsPage = () => {
         className="p-4"
         localizer={localizer}
         events={events}
-        views={['month', 'week', 'day']}
+        views={["month", "week", "day"]}
         onSelectEvent={console.log}
-        onSelectSlot={console.log}
+        onSelectSlot={onSelectSlot}
+        selectable={true}
+        startAccessor="started_at"
+        endAccessor="ended_at"
         style={{ height: 600 }}
       /> : <Loader /> }
+      <ProfileCreateEventModal
+        show={showCreateEvent}
+        setShow={setShowCreateEvent}
+        event={creatingEvent}
+        updateEvents={updateEvents}
+      />
     </>
   );
 };
