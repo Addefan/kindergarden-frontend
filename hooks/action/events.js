@@ -35,3 +35,36 @@ export const useCreateEvent = () => {
 
   return { createEvent, isEventCreatingLoading: isLoading, isEventCreatingError: isError };
 }
+
+export const useUpdateEvent = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  const updateEvent = async ({ id, title, description, started_at, ended_at }) => {
+    const url = `${apiUrl}/event/${id}/`;
+    const headers = {
+      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'Authorization': `Token ${getToken()}`,
+    }
+
+    setIsError(false);
+    setIsLoading(true);
+    try {
+      const result = await axios.put(url, {title, description, started_at, ended_at}, { headers });
+      setIsLoading(false);
+      return {
+        ...result?.data,
+        started_at: new Date(result?.data?.started_at),
+        ended_at: new Date(result?.data?.ended_at),
+      };
+    } catch (error) {
+      invalidTokenHandler(error.response.status);
+      setIsError(true);
+      setIsLoading(false);
+    }
+  };
+
+  return { updateEvent, isEventUpdatingLoading: isLoading, isEventUpdatingError: isError };
+}

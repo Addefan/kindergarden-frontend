@@ -7,6 +7,7 @@ import Header from "../../../shared/moleculs/Header";
 import {useEvents} from "../../../../hooks/state/events";
 import Loader from "../../../shared/atoms/Loader";
 import ProfileCreateEventModal from "./ProfileCreateEventModal";
+import ProfileEditEventModal from "./ProfileEditEventModal";
 
 const ProfileEventsPage = () => {
   moment.locale('ru');
@@ -33,6 +34,14 @@ const ProfileEventsPage = () => {
     setShowCreateEvent(true);
   }
 
+  const [editingEvent, setEditingEvent] = useState({});
+  const [showEditEvent, setShowEditEvent] = useState(false);
+  const onSelectEvent = (event) => {
+    setEditingEvent(event);
+    setShowEditEvent(true);
+  }
+
+
   return (
     <>
       <Header />
@@ -41,7 +50,7 @@ const ProfileEventsPage = () => {
         localizer={localizer}
         events={events}
         views={["month", "week", "day"]}
-        onSelectEvent={console.log}
+        onSelectEvent={onSelectEvent}
         onSelectSlot={onSelectSlot}
         selectable={true}
         startAccessor="started_at"
@@ -52,6 +61,12 @@ const ProfileEventsPage = () => {
         show={showCreateEvent}
         setShow={setShowCreateEvent}
         event={creatingEvent}
+        updateEvents={updateEvents}
+      />
+      <ProfileEditEventModal
+        show={showEditEvent}
+        setShow={setShowEditEvent}
+        event={editingEvent}
         updateEvents={updateEvents}
       />
     </>

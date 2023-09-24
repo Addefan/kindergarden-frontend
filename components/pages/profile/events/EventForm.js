@@ -21,6 +21,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const initialValue = (event) => ({
+  id: event?.id,
   title: event?.title || "",
   description: event?.description || "",
   started_at: event.started_at,
