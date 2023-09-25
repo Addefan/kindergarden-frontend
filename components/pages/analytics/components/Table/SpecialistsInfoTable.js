@@ -6,12 +6,12 @@ const SpecialistsInfoTable = ({tableData}) => (
         <Table hover>
             <thead>
             <BaseTableRow>
-                <TableHeader15>ИО</TableHeader15>
-                <TableHeader5>ЦСС</TableHeader5>
+                <TableHeader15>ФИО</TableHeader15>
+                <TableHeader5>Центр семейного сопровождения</TableHeader5>
                 <TableHeader20>Группы</TableHeader20>
                 <TableHeader15>Образование</TableHeader15>
                 <TableHeader5>Стаж</TableHeader5>
-                <TableHeader15>Ссылка на портфолио</TableHeader15>
+                <TableHeader15>Портфолио</TableHeader15>
                 <TableHeader10>Пед. аттестации</TableHeader10>
                 <TableHeader15>Заполненность профиля</TableHeader15>
             </BaseTableRow>
@@ -30,7 +30,7 @@ const SpecialistsInfoTable = ({tableData}) => (
                     <td>{specialist.university_degree}</td>
                     <td>{specialist.overall_exp_years_count}</td>
                     <td><a href={specialist.kpfu_employee_page_url}>
-                        Портфолио {specialist.first_name}</a>
+                        {specialist.first_name}</a>
                     </td>
                     <td>{specialist.pedagogical_certifications}</td>
                     <td>{specialist.profile_completeness} %</td>
