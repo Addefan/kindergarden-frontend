@@ -20,8 +20,6 @@ const validationSchema = Yup.object().shape({
     .required("Это обязательное поле"),
   date_of_birth: Yup.string()
     .required("Это обязательное поле"),
-  employee_category: Yup.string()
-    .required("Это обязательное поле"),
   position: Yup.string()
     .required("Это обязательное поле"),
 });
@@ -737,11 +735,9 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                             <option value="High category">Высшая категория</option>
                             <option value="Fitness for the job">СЗД</option>
                           </Form.Select>
-                          { /* {touched.all_pedagogical_certification && errors.all_pedagogical_certification && */}
-                          { /* touched.all_pedagogical_certification[index] && */}
-                          { /* errors.all_pedagogical_certification[index] ? ( */}
-                          { /*    <div className='error-message'>{errors.all_pedagogical_certification[index].category}</div> */}
-                          { /* ) : null} */}
+                          { touched.all_pedagogical_certification && errors.all_pedagogical_certification &&
+                              touched.all_pedagogical_certification[index] && errors.all_pedagogical_certification[index] ?
+                              (<div className='error-message'>{errors.all_pedagogical_certification[index].category}</div>) : null}
                         </Form.Group>
                         <Form.Group className="mb-3" controlId="formBasicPassword">
                           <Form.Label>Год присвоения</Form.Label>
@@ -756,11 +752,11 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                               value={values.pedagogical_certifications[index].year}
                               autoComplete="new-password"
                           />
-                          {/* {touched.all_pedagogical_certification && errors.all_pedagogical_certification && */}
-                          {/* touched.all_pedagogical_certification[index] && */}
-                          {/* errors.all_pedagogical_certification[index] ? ( */}
-                          {/*    <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div> */}
-                          {/* ) : null} */}
+                           {touched.all_pedagogical_certification && errors.all_pedagogical_certification &&
+                           touched.all_pedagogical_certification[index] &&
+                           errors.all_pedagogical_certification[index] ? (
+                              <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div>
+                           ) : null}
                         </Form.Group>
                         <container>
                           <Row>
