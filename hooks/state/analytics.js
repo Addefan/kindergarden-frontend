@@ -73,7 +73,6 @@ export const useTableData = () => {
                 }
                 return modifiedSpecialist
             })
-            console.log(data)
             return data
         }
         const fetchData = async () => {

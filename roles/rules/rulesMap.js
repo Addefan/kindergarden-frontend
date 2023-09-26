@@ -14,7 +14,8 @@ import {
   showScheduleButton,
   showLessonHistoryButton,
   showTestResultPage,
-  showTestingSystemButton, showExploreDataButton,
+  showTestingSystemButton,
+  showExploreDataButton,
 } from './pages';
 
 export default {

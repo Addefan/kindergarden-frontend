@@ -9,7 +9,8 @@ import {
   PARENTS_PAGE,
   DIAGNOSTICS,
   SHOW_SCHEDULE,
-  LESSON_HISTORY, ANALYTICS,
+  LESSON_HISTORY,
+  ANALYTICS,
 } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import Nav from 'react-bootstrap/Nav';
