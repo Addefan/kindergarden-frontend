@@ -6,7 +6,7 @@ export const StaffingLevel = {
 
 export const CategoryLevel = {
   title: 'Категориальный уровень педагогов',
-  labels: ['Высшая категория', 'СЗД', ''],
+  labels: ['Высшая категория', 'СЗД', 'Первая категория'],
   values: [40, 15, 5]
 }
 

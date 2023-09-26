@@ -10,6 +10,7 @@ import {
   DIAGNOSTICS,
   SHOW_SCHEDULE,
   LESSON_HISTORY,
+  ANALYTICS,
 } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import Nav from 'react-bootstrap/Nav';
@@ -27,6 +28,7 @@ import {
   showLessonHistoryButton,
   showScheduleButton,
   showTestingSystemButton,
+  showExploreDataButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
@@ -50,6 +52,7 @@ export const Header = () => {
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
   const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
   const isShowTestingSystemButton = userHasAccess({role}, showTestingSystemButton);
+  const isShowExploreDataButton = userHasAccess({role}, showExploreDataButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
   let isShowBanner = false;
@@ -179,7 +182,15 @@ export const Header = () => {
                   </form>
                 </li>
               )}
-
+           {isShowExploreDataButton && (
+               <Nav.Link className="nav-item">
+                 <Link passHref route={ANALYTICS.pattern}>
+                   <LinTitle className="nav-link" rel="noreferrer">
+                     Аналитика руководитея
+                   </LinTitle>
+                 </Link>
+               </Nav.Link>
+           )}
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
