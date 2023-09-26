@@ -33,7 +33,7 @@ export const useEvents = () => {
           }))
         );
       } catch (error) {
-        invalidTokenHandler(error.response.status);
+        invalidTokenHandler(error?.response?.status);
         setIsError(true);
       }
       setIsLoading(false);

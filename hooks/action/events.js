@@ -27,7 +27,7 @@ export const useCreateEvent = () => {
         ended_at: new Date(result?.data?.ended_at),
       };
     } catch (error) {
-      invalidTokenHandler(error.response.status);
+      invalidTokenHandler(error?.response?.status);
       setIsError(true);
       setIsLoading(false);
     }
@@ -60,7 +60,7 @@ export const useUpdateEvent = () => {
         ended_at: new Date(result?.data?.ended_at),
       };
     } catch (error) {
-      invalidTokenHandler(error.response.status);
+      invalidTokenHandler(error?.response?.status);
       setIsError(true);
       setIsLoading(false);
     }
@@ -87,7 +87,7 @@ export const useDeleteEvent = () => {
     try {
       await axios.delete(url, { headers });
     } catch (error) {
-      invalidTokenHandler(error.response.status);
+      invalidTokenHandler(error?.response?.status);
       setIsError(true);
     }
     setIsLoading(false);
