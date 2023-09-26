@@ -8,6 +8,8 @@ import {useEvents} from "../../../../hooks/state/events";
 import Loader from "../../../shared/atoms/Loader";
 import ProfileCreateEventModal from "./ProfileCreateEventModal";
 import ProfileEditEventModal from "./ProfileEditEventModal";
+import withRoutesRules from "../../../../hocs/withRoutesRules";
+import withAuthSecurity from "../../../../hocs/withAuthSecurity";
 
 const ProfileEventsPage = () => {
   moment.locale('ru');
@@ -73,4 +75,4 @@ const ProfileEventsPage = () => {
   );
 };
 
-export default ProfileEventsPage;
+export default withAuthSecurity(withRoutesRules(ProfileEventsPage));

@@ -18,6 +18,7 @@ import {
   SHOW_LESSON,
   EDIT_LESSONS_HOMEWORK,
   PARENTS_RESULTS,
+  PROFILE_EVENTS,
  } from 'config/routes';
 import * as pages from 'config/routes';
 
@@ -48,6 +49,7 @@ const [
   VISIT_EDIT_SCHEDULE,
   VISIT_SHOW_LESSONS,
   VISIT_EDIT_LESSONS_HOMEWORK,
+  VISIT_PROFILE_EVENTS,
 ] = [
   VBMAPP,
   PARENTS_PAGE,
@@ -68,6 +70,7 @@ const [
   EDIT_LESSON,
   SHOW_LESSON,
   EDIT_LESSONS_HOMEWORK,
+  PROFILE_EVENTS,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
 
 
@@ -86,6 +89,7 @@ const employeeVisitRules = [
   VISIT_EDIT_SCHEDULE,
   VISIT_SHOW_LESSONS,
   VISIT_EDIT_LESSONS_HOMEWORK,
+  VISIT_PROFILE_EVENTS,
 ];
 
 const parentVisitRules = [
@@ -106,6 +110,7 @@ const superUserVisitRules = [
   VISIT_EDIT_SCHEDULE,
   VISIT_SHOW_LESSONS,
   VISIT_EDIT_LESSONS_HOMEWORK,
+  VISIT_PROFILE_EVENTS,
 ];
 
 export {
