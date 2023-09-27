@@ -29,4 +29,6 @@ module.exports = nextRoutes()
   .add(routes.SHOW_LESSON)
   .add(routes.EDIT_LESSONS_HOMEWORK)
   .add(routes.ANALYTICS)
+  .add(routes.PROFILE_EVENTS)
+  .add(routes.PROFILE_MENUS)
 ;
