@@ -2,7 +2,7 @@ import React from "react";
 import {Table, Form} from "react-bootstrap";
 import {BaseTableRow, TableHeader10, TableHeader15, TableHeader20, TableHeader5} from "./styled"
 
-const SpecialistsInfoTable = ({tableData}) => (
+const SpecialistsInfoTable = ({tableData, handleChange}) => (
         <Table hover>
             <thead>
             <BaseTableRow>
@@ -23,7 +23,8 @@ const SpecialistsInfoTable = ({tableData}) => (
                     <td>{specialist.fam_sup_center}
                         <Form.Check
                             type="checkbox"
-                            checked={!!specialist.fam_sup_center}
+                            checked={specialist.is_in_fam_sup_center}
+                            onChange={(e) => handleChange(tableData, specialist.id)}
                         />
                     </td>
                     <td>{specialist.working_groups}</td>
