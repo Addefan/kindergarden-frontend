@@ -24,7 +24,7 @@ const SpecialistsInfoTable = ({tableData, handleChange}) => (
                         <Form.Check
                             type="checkbox"
                             checked={specialist.is_in_fam_sup_center}
-                            onChange={(e) => handleChange(tableData, specialist.id)}
+                            onChange={() => handleChange(tableData, specialist.id)}
                         />
                     </td>
                     <td>{specialist.working_groups}</td>
