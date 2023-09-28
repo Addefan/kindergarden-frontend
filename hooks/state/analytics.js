@@ -57,47 +57,76 @@ export const useTableData = () => {
     const [data, setData] = useState({});
     const [isLoading, setIsLoading] = useState(true);
     const [isError, setIsError] = useState(false);
+    const [changedData, setChangedData] = useState({})
     const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
+
     useEffect(() => {
+        setIsLoading(true)
         const dataForTable = (data) => {
-            data = data.map((specialist) => {
-                const modifiedSpecialist = {}; // Создаем объект для модифицированных свойств
-                for (const key in specialist){
-                    const value = specialist[key];
-                    if (Array.isArray(value) && value.length > 1) {
-                        modifiedSpecialist[key] = value.join(';\n');
-                    } else {
-                        modifiedSpecialist[key] = value;
-                    }
-                }
-                return modifiedSpecialist
-            })
-            return data
-        }
-        const fetchData = async () => {
-            setIsError(false)
-            setIsLoading(true)
-            try{
-                const response = await axios({
-                        method: 'get',
-                        url: url,
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'accept': 'application/json',
-                            'Authorization': `Token ${getToken()}`,
+                data = data.map((specialist) => {
+                    const modifiedSpecialist = {}; // Создаем объект для модифицированных свойств
+                    for (const key in specialist){
+                        const value = specialist[key];
+                        if (Array.isArray(value) && value.length > 1) {
+                            modifiedSpecialist[key] = value.join(';\n');
+                        } else {
+                            modifiedSpecialist[key] = value;
                         }
                     }
-                )
-                setData(dataForTable(response.data))
+                    return modifiedSpecialist
+                })
+                return data
             }
-            catch (e) {
-                setIsError(true)
+            const fetchData = async () => {
+                setIsError(false)
+                setIsLoading(true)
+                try{
+                    const response = await axios({
+                            method: 'get',
+                            url: url,
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'accept': 'application/json',
+                                'Authorization': `Token ${getToken()}`,
+                            }
+                        }
+                    )
+                    setData(dataForTable(response.data))
+                }
+                catch (e) {
+                    setIsError(true)
+                }
+                setIsLoading(false)
             }
-            setIsLoading(false)
-        }
-        fetchData()
-    }, [url]);
+            fetchData()
+        }, [url, changedData]);
 
-    return {data, isLoading}
+
+        const changeTableData = async (tableData, specialistID) => {
+        setIsLoading(true)
+        const changedSpecialist = tableData.filter((specialit) => specialit.id === specialistID).map(
+            (specialist) => ({...specialist, is_in_fam_sup_center: !specialist.is_in_fam_sup_center})
+        )
+        fetch(
+            url + `${specialistID}/`,
+            {
+                method: 'put',
+                    body: JSON.stringify(changedSpecialist.pop()),
+                    headers: {
+                    'Content-Type': 'application/json',
+                        'accept': 'application/json',
+                        'Authorization': `Token ${getToken()}`,
+                }
+            }
+        ).then( async response => {
+            setChangedData(tableData.map((specialist) =>
+                specialist.id === specialistID ? {...changedSpecialist.pop()} : {...specialist}))
+            }
+        ).catch(async error => {
+            setIsError(error)
+        })
+        setIsLoading(false)
+    }
+    return {data, isLoading, changeTableData}
 }

@@ -10,14 +10,14 @@ import {ChartsWrapper} from "./styled";
 
 const AnalyticsPage = () => {
     const {data, isLoading} = useCertificationsStat();
-    const {data: info, isLoading: loading} = useTableData()
+    const {data: info, isLoading: loading, changeTableData} = useTableData()
     return (
         <>
             <Header/>
                 {(isLoading || loading) ? (<Loader/>) :
                 (<ChartsWrapper>
                         <CertificationsPieChart employeesPedagogicalCertification={data}/>
-                        <SpecialistsInfoTable tableData={info}/>
+                        <SpecialistsInfoTable tableData={info} handleChange={changeTableData}/>
                 </ChartsWrapper>)
                 }
         </>
