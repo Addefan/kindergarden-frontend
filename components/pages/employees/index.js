@@ -10,6 +10,11 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { MainContent } from '../kid/components/LeftUserInfo/styled';
 import EmployeesInfo from './components/EmployeesInfo';
 
+export const certificationsCategory = {
+  'First category': 'Первая категория',
+  'High category': 'Высшая категория',
+  'Fitness for the job': 'Соответствие занимаемой должности',
+}
 export const EmployeeInfo = (specialist) => [
   {
     type: 'line',
@@ -115,6 +120,14 @@ export const EmployeeInfo = (specialist) => [
       initialValue: item.type,
     }))
   },
+  {
+    type: 'block',
+    title: 'Педагогические аттестации',
+    values: specialist?.pedagogical_certifications?.map((item) => ({
+      date: item.year,
+      initialValue: certificationsCategory[item.category],
+    }))
+  }
 ].filter(Boolean)
 
 const EmployeesPage = () => (
