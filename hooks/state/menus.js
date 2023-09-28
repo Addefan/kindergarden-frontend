@@ -25,12 +25,8 @@ export const useMenus = () => {
             'Authorization': `Token ${getToken()}`,
           },
         })
-        console.log(result)
-        setData(
-          result?.data
-        );
+        setData(result?.data);
       } catch (error) {
-        console.log(error)
         invalidTokenHandler(error?.response?.status);
         setIsError(true);
       }
