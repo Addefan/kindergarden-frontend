@@ -731,9 +731,9 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                               value={values.pedagogical_certifications[index].category}
                               autoComplete="new-password">
                             <option>Выберите категорию</option>
-                            <option value="First category">Первая категория</option>
-                            <option value="High category">Высшая категория</option>
-                            <option value="Fitness for the job">СЗД</option>
+                            <option value="Первая категория">Первая категория</option>
+                            <option value="Высшая категория">Высшая категория</option>
+                            <option value="Соответствие занимаемой должности">Соответствие занимаемой должностиf</option>
                           </Form.Select>
                           { touched.all_pedagogical_certification && errors.all_pedagogical_certification &&
                               touched.all_pedagogical_certification[index] && errors.all_pedagogical_certification[index] ?
