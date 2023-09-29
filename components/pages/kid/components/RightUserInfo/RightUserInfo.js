@@ -178,22 +178,22 @@ const RightUserInfo = ({ child, userId }) => {
     };
 
     const listTestings = data.map((testing, index) =>
-
-        <VbmappLink>
-            <form method="get" action={`${apiHost}/testing_system/auth/`} id={`test_${index}`}>
-                <input type="hidden"
-                       name="token"
-                       value={accessToken} />
-                <input type="hidden"
-                       name="next"
-                       value={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`} />
-                <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`}
-                   rel="noreferrer noopener" title={testing.description} target='_blank'
-                   id={`test_${index}`}
-                   onClick={(e) => authTestingSystem(e, index)}>
-                    {testing.name}</a>
-            </form>
-        </VbmappLink>
+        (testing.is_main ?
+            <VbmappLink>
+                <form method="get" action={`${apiHost}/testing_system/auth/`} id={`test_${index}`}>
+                    <input type="hidden"
+                           name="token"
+                           value={accessToken} />
+                    <input type="hidden"
+                           name="next"
+                           value={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`} />
+                    <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`}
+                       rel="noreferrer noopener" title={testing.description} target='_blank'
+                       id={`test_${index}`}
+                       onClick={(e) => authTestingSystem(e, index)}>
+                        {testing.name}</a>
+                </form>
+            </VbmappLink> : null)
     );
   const { portrait } = usePortrait();
   const listPortraitTestings = portrait.map((testing) =>
