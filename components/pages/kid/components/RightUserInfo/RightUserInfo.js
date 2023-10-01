@@ -45,18 +45,21 @@ const RightUserInfo = ({ child, userId }) => {
   }
 
   const listPassedTestings = radarChartData.map((testing) => {
-      let nowMonth = getCurrentPeriodMonth()
+    const nowMonth = getCurrentPeriodMonth();
+    const score = testing.sessions_grouped_by_month
+      .filter((result) => result.month === nowMonth)[0]
+      ?.sessions?.[0]?.score_count;
 
-      return (
-        <div>
-          <h5>
-            {testing.test_name}
-          </h5>
-          <ModalContent>
-            {testing.sessions_grouped_by_month[nowMonth].score_count}
-          </ModalContent>
-        </div>
-      )
+    return (
+      <div>
+        <h5>
+          {testing.test_name}
+        </h5>
+        <ModalContent>
+          {score != null ? `Результат интерпретации: ${score}` : "Тестирование еще не пройдено" }
+        </ModalContent>
+      </div>
+    )
   });
 
   // const listPassedTestings = testings.map((testing) => {
@@ -87,7 +90,8 @@ const RightUserInfo = ({ child, userId }) => {
   const labelsName = [];
 
   radarChartData?.forEach((testing) => {
-    labelsName.push(testing.test_name)
+    labelsName.push(testing.test_name.split(/\s|-/));
+
     testing.sessions_grouped_by_month.forEach((result) => {
       if (!result.sessions) {
         month[result.month].push({r: 0, id: null});
