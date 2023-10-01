@@ -234,7 +234,7 @@ export const useCertificate = ({ id }) => {
 }
 
 export const useRadarChartData = ({ id }) => {
-  const url = `${apiUrlTestingSystem}/radar_chart/`;
+  const url = `${apiUrlTestingSystem}/radarChart/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -254,6 +254,7 @@ export const useRadarChartData = ({ id }) => {
             'accept': 'application/json',
             'Authorization': `Token ${getToken()}`,
           },
+          params: {child_id: id},
         })
         setData(result?.data);
       } catch (error) {

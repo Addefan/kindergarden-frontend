@@ -2,7 +2,7 @@ import React from 'react';
 import { Radar } from 'react-chartjs-2';
 import { TESTRESULT, VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
-import moment from 'moment';
+// import moment from 'moment';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -17,6 +17,7 @@ import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
 import {apiHost} from "../../../../../hooks/utils";
 import {useRadarChartData} from "../../../../../hooks/state/child";
+import {getCurrentPeriodMonth} from "../../../../../utils/date";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -28,10 +29,10 @@ const RightUserInfo = ({ child, userId }) => {
   const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id });
   const { data, isLoading } = useTestings(id);
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
-      const resultMonth = [
-      ['September', 'October', 'November'],
-      ['December', 'January', 'February', 'March', 'April'],
-      ['May', 'June', 'July', 'August']]
+      // const resultMonth = [
+      // ['September', 'October', 'November'],
+      // ['December', 'January', 'February', 'March', 'April'],
+      // ['May', 'June', 'July', 'August']]
   let firstLevel = <></>;
   let secondLevel = <></>;
   let thirdLevel = <></>;
@@ -43,31 +44,46 @@ const RightUserInfo = ({ child, userId }) => {
     thirdLevel = something.thirdLevel;
   }
 
-  const listPassedTestings = testings.map((testing) => {
-      let nowMonth = 0
-      if (resultMonth[0].includes(moment().format('MMM'))) {
-          nowMonth = 2
-      }
-      else if (resultMonth[1].includes(moment().format('MMM'))) {
-          nowMonth = 1
-      }
-      return(
-      testing?.is_active ? (
-          <div>
-              <h5>
-                  {testing.title}
-              </h5>
-              <ModalContent>
-                  {testing.survey_results[nowMonth].interpretation_results}
-              </ModalContent>
-          </div>
-      ) : null )});
+  const listPassedTestings = radarChartData.map((testing) => {
+      let nowMonth = getCurrentPeriodMonth()
+
+      return (
+        <div>
+          <h5>
+            {testing.test_name}
+          </h5>
+          <ModalContent>
+            {testing.sessions_grouped_by_month[nowMonth].score_count}
+          </ModalContent>
+        </div>
+      )
+  });
+
+  // const listPassedTestings = testings.map((testing) => {
+  //   let nowMonth = 0
+  //   if (resultMonth[0].includes(moment().format('MMM'))) {
+  //     nowMonth = 2
+  //   }
+  //   else if (resultMonth[1].includes(moment().format('MMM'))) {
+  //     nowMonth = 1
+  //   }
+  //   return(
+  //     testing?.is_active ? (
+  //       <div>
+  //         <h5>
+  //           {testing.title}
+  //         </h5>
+  //         <ModalContent>
+  //           {testing.survey_results[nowMonth].interpretation_results}
+  //         </ModalContent>
+  //       </div>
+  //     ) : null )});
+
 
 
     // const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title.split(/\s|-/)): null );
 
-    const month = {"9": [], "12": [], "5": []} // September, December, May
-
+  const month = {"9": [], "12": [], "5": []} // September, December, May
   const labelsName = [];
 
   radarChartData?.forEach((testing) => {
