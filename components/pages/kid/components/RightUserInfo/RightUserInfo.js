@@ -17,6 +17,7 @@ import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
 import {apiHost} from "../../../../../hooks/utils";
 import {useRadarChartData} from "../../../../../hooks/state/child";
 import {getCurrentPeriodMonth} from "../../../../../utils/date";
+import {useDiagnostics} from "../../../../../hooks/state/diagnostics";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -24,8 +25,9 @@ const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
   // TODO move to context, duplication (header.js)
   const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : '';
-  const { id, testings } = child;
+  const { id } = child;
   const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id });
+  const { diagnostics } = useDiagnostics();
   const { data, isLoading } = useTestings(id);
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
 
@@ -74,6 +76,24 @@ const RightUserInfo = ({ child, userId }) => {
     for (let remainMonth of remainMonths) {
       month[remainMonth].push({r: 0, id: null});
     }
+  });
+
+  const emptyDiagnostics = diagnostics.filter((diagnostic) => !radarChartData
+    .some(testing => diagnostic.name === testing.test_name));
+
+  emptyDiagnostics.forEach((diagnostic) => {
+    labelsName.push(diagnostic.name.split(/\s|-/));
+    listPassedTestings.push((
+      <div>
+        <h5>
+          {diagnostic.name}
+        </h5>
+        <ModalContent>
+          Тестирование еще не пройдено
+        </ModalContent>
+      </div>
+    ));
+    Object.keys(month).forEach((monthNumber) => month[monthNumber].push({r: 0, id: null}));
   });
 
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
