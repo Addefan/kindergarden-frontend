@@ -16,6 +16,7 @@ import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
 import {apiHost} from "../../../../../hooks/utils";
+import {useRadarChartData} from "../../../../../hooks/state/child";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -24,6 +25,7 @@ const RightUserInfo = ({ child, userId }) => {
   // TODO move to context, duplication (header.js)
   const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : '';
   const { id, testings } = child;
+  const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id });
   const { data, isLoading } = useTestings(id);
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
       const resultMonth = [
@@ -62,28 +64,42 @@ const RightUserInfo = ({ child, userId }) => {
       ) : null )});
 
 
-    const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title.split(/\s|-/)): null );
+    // const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title.split(/\s|-/)): null );
 
-    const month = [[], [], []] // September, December, May
+    const month = {"9": [], "12": [], "5": []} // September, December, May
 
-  testings?.forEach((testing) => {
-      if ( testing?.survey_results[0].id ) {
-          month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+  const labelsName = [];
+
+  radarChartData?.forEach((testing) => {
+    labelsName.push(testing.test_name)
+    testing.sessions_grouped_by_month.forEach((result) => {
+      if (!result.sessions) {
+        month[result.month].push({r: 0, id: null});
       } else {
-          month[2].push({r: 0, id: null});
+        const { id, level } = result.sessions;
+        month[result.month].push({r: level > 3 ? 3 : level, id: id});
       }
-      if ( testing?.survey_results[1].id ) {
-          month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
-      } else {
-          month[1].push({r: 0, id: null});
-      }
-      if ( testing?.survey_results[2].id ) {
-          month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
-      }
-      else {
-          month[0].push({r: 0, id: null});
-      }
+    })
   });
+
+  // testings?.forEach((testing) => {
+  //     if ( testing?.survey_results[0].id ) {
+  //         month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
+  //     } else {
+  //         month[2].push({r: 0, id: null});
+  //     }
+  //     if ( testing?.survey_results[1].id ) {
+  //         month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
+  //     } else {
+  //         month[1].push({r: 0, id: null});
+  //     }
+  //     if ( testing?.survey_results[2].id ) {
+  //         month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
+  //     }
+  //     else {
+  //         month[0].push({r: 0, id: null});
+  //     }
+  // });
 
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
 
@@ -92,7 +108,7 @@ const RightUserInfo = ({ child, userId }) => {
   labels: labelsName,
   datasets: [{
     label: 'Сентябрь',
-    data: month[0],
+    data: month["9"],
     fill: false,
     backgroundColor: dataColor[0],
     borderColor: dataColor[0],
@@ -103,7 +119,7 @@ const RightUserInfo = ({ child, userId }) => {
     },
       {
     label: 'Декабрь',
-    data: month[1],
+    data: month["12"],
     fill: false,
     backgroundColor: dataColor[1],
     borderColor: dataColor[1],
@@ -113,7 +129,7 @@ const RightUserInfo = ({ child, userId }) => {
     pointHoverBorderColor: dataColor[1],
     }, {
     label: 'Май',
-    data: month[2],
+    data: month["5"],
     fill: false,
     backgroundColor: dataColor[2],
     borderColor: dataColor[2],
@@ -220,13 +236,15 @@ const RightUserInfo = ({ child, userId }) => {
           )}
           {(listTestings && data) ? listTestings: <Loader/>}
           {(listPortraitTestings && portrait) ? listPortraitTestings : <Loader />}
+          { isRadarChartDataLoading ? <Loader /> : (
             <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>
               <Polar><Radar
-                  data={dataChart}
-                  options={lineOptions}
+                data={dataChart}
+                options={lineOptions}
               /></Polar>
             </div>
+          )}
           {firstLevel}
           {secondLevel}
           {thirdLevel}
