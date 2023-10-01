@@ -64,14 +64,16 @@ const RightUserInfo = ({ child, userId }) => {
   radarChartData?.forEach((testing) => {
     labelsName.push(testing.test_name.split(/\s|-/));
 
+    let remainMonths = ["9", "12", "5"];
     testing.sessions_grouped_by_month.forEach((result) => {
-      if (!result.sessions[0]) {
-        month[result.month].push({r: 0, id: null});
-      } else {
-        const { session_id, level } = result.sessions[0];
-        month[result.month].push({r: level > 3 ? 3 : level, id: session_id});
-      }
-    })
+      const { session_id, level } = result.sessions[0];
+      remainMonths = remainMonths.filter(month => month != result.month);
+      month[result.month].push({r: level > 3 ? 3 : level, id: session_id});
+    });
+
+    for (let remainMonth of remainMonths) {
+      month[remainMonth].push({r: 0, id: null});
+    }
   });
 
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
