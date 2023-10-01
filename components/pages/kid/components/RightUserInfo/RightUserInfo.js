@@ -2,7 +2,6 @@ import React from 'react';
 import { Radar } from 'react-chartjs-2';
 import { TESTRESULT, VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
-// import moment from 'moment';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -29,10 +28,7 @@ const RightUserInfo = ({ child, userId }) => {
   const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id });
   const { data, isLoading } = useTestings(id);
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
-      // const resultMonth = [
-      // ['September', 'October', 'November'],
-      // ['December', 'January', 'February', 'March', 'April'],
-      // ['May', 'June', 'July', 'August']]
+
   let firstLevel = <></>;
   let secondLevel = <></>;
   let thirdLevel = <></>;
@@ -62,30 +58,6 @@ const RightUserInfo = ({ child, userId }) => {
     )
   });
 
-  // const listPassedTestings = testings.map((testing) => {
-  //   let nowMonth = 0
-  //   if (resultMonth[0].includes(moment().format('MMM'))) {
-  //     nowMonth = 2
-  //   }
-  //   else if (resultMonth[1].includes(moment().format('MMM'))) {
-  //     nowMonth = 1
-  //   }
-  //   return(
-  //     testing?.is_active ? (
-  //       <div>
-  //         <h5>
-  //           {testing.title}
-  //         </h5>
-  //         <ModalContent>
-  //           {testing.survey_results[nowMonth].interpretation_results}
-  //         </ModalContent>
-  //       </div>
-  //     ) : null )});
-
-
-
-    // const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title.split(/\s|-/)): null );
-
   const month = {"9": [], "12": [], "5": []} // September, December, May
   const labelsName = [];
 
@@ -93,33 +65,14 @@ const RightUserInfo = ({ child, userId }) => {
     labelsName.push(testing.test_name.split(/\s|-/));
 
     testing.sessions_grouped_by_month.forEach((result) => {
-      if (!result.sessions) {
+      if (!result.sessions[0]) {
         month[result.month].push({r: 0, id: null});
       } else {
-        const { id, level } = result.sessions;
-        month[result.month].push({r: level > 3 ? 3 : level, id: id});
+        const { session_id, level } = result.sessions[0];
+        month[result.month].push({r: level > 3 ? 3 : level, id: session_id});
       }
     })
   });
-
-  // testings?.forEach((testing) => {
-  //     if ( testing?.survey_results[0].id ) {
-  //         month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
-  //     } else {
-  //         month[2].push({r: 0, id: null});
-  //     }
-  //     if ( testing?.survey_results[1].id ) {
-  //         month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
-  //     } else {
-  //         month[1].push({r: 0, id: null});
-  //     }
-  //     if ( testing?.survey_results[2].id ) {
-  //         month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
-  //     }
-  //     else {
-  //         month[0].push({r: 0, id: null});
-  //     }
-  // });
 
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
 
