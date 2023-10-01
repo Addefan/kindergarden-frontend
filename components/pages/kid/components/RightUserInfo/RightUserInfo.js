@@ -1,6 +1,6 @@
 import React from 'react';
 import { Radar } from 'react-chartjs-2';
-import { TESTRESULT, VBMAPP } from 'config/routes';
+import { VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
@@ -14,7 +14,7 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
-import {apiHost} from "../../../../../hooks/utils";
+import {apiHost, apiHostTestingSystem} from "../../../../../hooks/utils";
 import {useRadarChartData} from "../../../../../hooks/state/child";
 import {getCurrentPeriodMonth} from "../../../../../utils/date";
 import {useDiagnostics} from "../../../../../hooks/state/diagnostics";
@@ -61,6 +61,7 @@ const RightUserInfo = ({ child, userId }) => {
   });
 
   const month = {"9": [], "12": [], "5": []} // September, December, May
+  const idx2Month = {0: "9", 1: "12", 2: "5"};
   const labelsName = [];
 
   radarChartData?.forEach((testing) => {
@@ -68,14 +69,14 @@ const RightUserInfo = ({ child, userId }) => {
 
     let remainMonths = ["9", "12", "5"];
     testing.sessions_grouped_by_month.forEach((result) => {
-      const { session_id, level } = result.sessions[0];
-      remainMonths = remainMonths.filter(month => month != result.month);
-      month[result.month].push({r: level > 3 ? 3 : level, id: session_id});
+      const { id: session_id, level, test_id } = result.sessions[0];
+      remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
+      month[result.month].push({r: level > 3 ? 3 : level, id: session_id, test_id});
     });
 
-    for (let remainMonth of remainMonths) {
+    remainMonths.forEach((remainMonth) => {
       month[remainMonth].push({r: 0, id: null});
-    }
+    });
   });
 
   const emptyDiagnostics = diagnostics.filter((diagnostic) => !radarChartData
@@ -101,39 +102,39 @@ const RightUserInfo = ({ child, userId }) => {
 
   const dataChart = {
   labels: labelsName,
-  datasets: [{
-    label: 'Сентябрь',
-    data: month["9"],
-    fill: false,
-    backgroundColor: dataColor[0],
-    borderColor: dataColor[0],
-    pointBackgroundColor: dataColor[0],
-    pointBorderColor: '#fff',
-    pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[0],
+    datasets: [{
+      label: 'Сентябрь',
+      data: month["9"],
+      fill: false,
+      backgroundColor: dataColor[0],
+      borderColor: dataColor[0],
+      pointBackgroundColor: dataColor[0],
+      pointBorderColor: '#fff',
+      pointHoverBackgroundColor: '#fff',
+      pointHoverBorderColor: dataColor[0],
     },
       {
-    label: 'Декабрь',
-    data: month["12"],
-    fill: false,
-    backgroundColor: dataColor[1],
-    borderColor: dataColor[1],
-    pointBackgroundColor: dataColor[1],
-    pointBorderColor: '#fff',
-    pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[1],
-    }, {
-    label: 'Май',
-    data: month["5"],
-    fill: false,
-    backgroundColor: dataColor[2],
-    borderColor: dataColor[2],
-    pointBackgroundColor: dataColor[2],
-    pointBorderColor: '#fff',
-    pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[2],
-    }
-  ],
+        label: 'Декабрь',
+        data: month["12"],
+        fill: false,
+        backgroundColor: dataColor[1],
+        borderColor: dataColor[1],
+        pointBackgroundColor: dataColor[1],
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: dataColor[1],
+      }, {
+        label: 'Май',
+        data: month["5"],
+        fill: false,
+        backgroundColor: dataColor[2],
+        borderColor: dataColor[2],
+        pointBackgroundColor: dataColor[2],
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: dataColor[2],
+      }
+    ],
 };
 
     const authTestingSystem = (e, test_id) => {
@@ -143,19 +144,15 @@ const RightUserInfo = ({ child, userId }) => {
     }
 
     const lineOptions = {
-        onClick: (e, element) => {
-            const indices = []
-            element?.forEach((elem) => {
-                indices.push(month[elem.datasetIndex][elem.index])
-            })
-            if (indices.length && indices[0].r !==0) {
-                Router.pushRoute(TESTRESULT.name, {
-                    id,
-                    test_1: indices[0].id,
-                    test_2: indices[1]?.id,
-                    test_3: indices[2]?.id
-                });
-            }
+        onClick: (e, elements) => {
+          let element = elements[0];
+          element = month[idx2Month[element.datasetIndex]][element.index];
+
+          if (element.r === 0) {
+            return;
+          }
+
+          Router.push(`${apiHostTestingSystem}/tests/${element.test_id}/sessions/${element.id}`);
         },
         plugins: {
             legend: {
