@@ -47,7 +47,7 @@ const ProfileEventsPage = () => {
   return (
     <>
       <Header />
-      { !isEventsLoading ? <Calendar
+      {!isEventsLoading ? <Calendar
         className="p-4"
         localizer={localizer}
         events={events}
@@ -57,8 +57,9 @@ const ProfileEventsPage = () => {
         selectable
         startAccessor="started_at"
         endAccessor="ended_at"
-        style={{ height: 600 }}
-      /> : <Loader /> }
+        style={{height: 600}}
+        messages={{today: "Сегодня", previous: "Назад", next: "Вперёд", day: "День", week: "Неделя", month: "Месяц"}}
+      /> : <Loader/>}
       <ProfileCreateEventModal
         show={showCreateEvent}
         setShow={setShowCreateEvent}
