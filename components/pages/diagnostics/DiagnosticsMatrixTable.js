@@ -3,7 +3,7 @@ import {useSessions} from "../../../hooks/state/sessions";
 import {apiHost} from "../../../hooks/utils";
 import Loader from "../../shared/atoms/Loader";
 
-const DiagnosticsResultsTable = ({ groupId, diagnostics }) => {
+const DiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
   const { sessions, isLoading: isSessionsLoading } = useSessions({groupId});
 
   return !isSessionsLoading ? (
@@ -37,4 +37,4 @@ const DiagnosticsResultsTable = ({ groupId, diagnostics }) => {
   ) : ( <Loader/> );
 };
 
-export default DiagnosticsResultsTable;
+export default DiagnosticsMatrixTable;

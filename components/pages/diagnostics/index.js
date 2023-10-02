@@ -11,9 +11,9 @@ import Loader from "components/shared/atoms/Loader";
 import {Button} from "react-bootstrap";
 import {DiagnosticResult} from './DiagnosticResults'
 import {SelectContainer} from "./styled";
-import DiagnosticsResultsTable from "./DiagnosticsResultsTable";
+import DiagnosticsMatrixTable from "./DiagnosticsMatrixTable";
 import {useDiagnostics} from "../../../hooks/state/diagnostics";
-import DiagnosticsResultsList from "./DiagnosticsResultsList";
+import ChildDiagnosticsTable from "./ChildDiagnosticsTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -28,7 +28,6 @@ const DiagnosticsPage = ({ query }) => {
   const [childrenList, setChildrenList] = useState([]);
   const [searchActivated, setSearchActivated] = useState(false);
   const [searchingItems, setSearchingItems] = useState({diagnostic: "", group: "", child: ""});
-
 
   const handleChangeDiagnostic = (event) => {
     if (event.target.value){
@@ -131,10 +130,10 @@ const DiagnosticsPage = ({ query }) => {
                                     diagnostic={searchingItems.diagnostic}/>
                   )}
             {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
-              <DiagnosticsResultsList childId={searchingItems.child.id} diagnostics={diagnostics} />
+              <ChildDiagnosticsTable childId={searchingItems.child.id} diagnostics={diagnostics} />
             )}
             {searchingItems.diagnostic && searchingItems.group && !searchingItems.child && searchActivated && (
-              <DiagnosticsResultsTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
+              <DiagnosticsMatrixTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
             )}
             </>
           ) : ( <Loader />)}
