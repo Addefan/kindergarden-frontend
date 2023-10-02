@@ -19,7 +19,7 @@ const DiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
         </thead>
         <tbody>
         {sessions.map((session) => (
-          <tr>
+          <tr key={session.id}>
             <th>{session.full_name}</th>
             {diagnostics.map((diagnostic) => (
               <td key={diagnostic.id}>{session.results[diagnostic.name] ? session.results[diagnostic.name].result: (

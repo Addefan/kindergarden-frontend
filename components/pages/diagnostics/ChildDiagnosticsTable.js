@@ -15,7 +15,7 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
       <tr>
         <th>ФИО ребенка</th>
         {diagnostics.map((diagnostic) => (
-          <th>{ diagnostic.name }</th>
+          <th key={diagnostic.id}>{ diagnostic.name }</th>
         ))}
       </tr>
       </thead>
@@ -25,7 +25,7 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
             return (
-              <td>
+              <td key={diagnostic.id}>
                 <div>Тестирование ещё не пройдено</div>
                 <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${sessions[0]?.id}`}>Пройти</a></u></b>
               </td>
@@ -33,7 +33,7 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
           } else {
             const { score, result } = sessions[0].results[diagnostic.name];
             return (
-              <td>{ `${score} (${result})` }</td>
+              <td key={diagnostic.id}>{ `${score} (${result})` }</td>
             );
           }
         })}

@@ -14,6 +14,7 @@ import {SelectContainer} from "./styled";
 import DiagnosticsMatrixTable from "./DiagnosticsMatrixTable";
 import {useDiagnostics} from "../../../hooks/state/diagnostics";
 import ChildDiagnosticsTable from "./ChildDiagnosticsTable";
+import ChildDiagnosticTable from "./ChildDiagnosticTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -126,9 +127,8 @@ const DiagnosticsPage = ({ query }) => {
               )}
             </SelectContainer>
             {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
-                  <DiagnosticResult childId={searchingItems.child.id}
-                                    diagnostic={searchingItems.diagnostic}/>
-                  )}
+              <ChildDiagnosticTable childId={searchingItems.child.id} diagnostic={searchingItems.diagnostic}/>
+            )}
             {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
               <ChildDiagnosticsTable childId={searchingItems.child.id} diagnostics={diagnostics} />
             )}
