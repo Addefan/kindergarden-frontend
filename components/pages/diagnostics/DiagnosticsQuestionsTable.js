@@ -39,7 +39,7 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash
           </tbody>
         </Table>
       </div>
-      <h3 className="my-4">Тестирование ещё не пройдено для следующих детей</h3>
+      { missedChildren.length > 0 && <h3 className="my-4">Тестирование ещё не пройдено для следующих детей</h3> }
       { missedChildren.map((child) => (
         <div className="mb-4">
           { `${child.last_name} ${child.first_name} ${child.patronymic}:` }

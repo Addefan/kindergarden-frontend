@@ -76,4 +76,4 @@ const ProfileEventsPage = () => {
   );
 };
 
-export default withAuthSecurity(withRoutesRules(ProfileEventsPage));
+export default withRoutesRules(withAuthSecurity(ProfileEventsPage));
