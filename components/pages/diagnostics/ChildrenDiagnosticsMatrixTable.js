@@ -1,6 +1,6 @@
 import React from 'react';
 import {useSessions} from "../../../hooks/state/sessions";
-import {apiHost} from "../../../hooks/utils";
+import {apiHostTestingSystem} from "../../../hooks/utils";
 import Loader from "../../shared/atoms/Loader";
 
 const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
@@ -25,7 +25,7 @@ const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
               <td key={diagnostic.id}>{session.results[diagnostic.name] ? session.results[diagnostic.name].result: (
                 <>
                   <div>Тестирование ещё не пройдено</div>
-                  <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${session.id}`}>Пройти</a></u></b>
+                  <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${session.id}`}>Пройти</a></u></b>
                 </>
               )}</td>
             ))}

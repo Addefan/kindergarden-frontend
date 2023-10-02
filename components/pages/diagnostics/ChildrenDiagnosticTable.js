@@ -5,7 +5,7 @@ import DiagnosticsQuestionsTable from "./DiagnosticsQuestionsTable";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
 import {LinkTh} from "../groups/styled";
-import {apiHost} from "../../../hooks/utils";
+import {apiHostTestingSystem} from "../../../hooks/utils";
 
 const ChildrenDiagnosticTable = ({ group, diagnostic }) => {
   const {sessions, isLoading} = useSessions({ groupId: group.id, diagnosticId: diagnostic.id });
@@ -21,7 +21,7 @@ const ChildrenDiagnosticTable = ({ group, diagnostic }) => {
         <div className="mb-4">
           { `${child.last_name} ${child.first_name} ${child.patronymic}:` }
           <Link route={KID.name} params={{ id: child.id }}><LinkTh>Перейти на страницу ребёнка</LinkTh></Link>
-          <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${child.id}`}>Пройти диагностику</a></u></b>
+          <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${child.id}`}>Пройти диагностику</a></u></b>
         </div>
       )) }
     </>

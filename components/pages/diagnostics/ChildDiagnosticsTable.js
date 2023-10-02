@@ -2,7 +2,7 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {useSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {apiHost} from "../../../hooks/utils";
+import {apiHostTestingSystem} from "../../../hooks/utils";
 
 const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
   const {sessions, isLoading: isSessionsLoading} = useSessions({ childId });
@@ -26,7 +26,7 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
             return (
               <td key={diagnostic.id}>
                 <div>Тестирование ещё не пройдено</div>
-                <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти</a></u></b>
+                <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти</a></u></b>
               </td>
             );
           }

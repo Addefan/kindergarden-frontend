@@ -4,7 +4,7 @@ import Loader from "../../shared/atoms/Loader";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
 import {LinkTh} from "../groups/styled";
-import {apiHost} from "../../../hooks/utils";
+import {apiHostTestingSystem} from "../../../hooks/utils";
 import DiagnosticsQuestionsTable from "./DiagnosticsQuestionsTable";
 
 const ChildDiagnosticTable = ({ childId, diagnostic }) => {
@@ -17,7 +17,7 @@ const ChildDiagnosticTable = ({ childId, diagnostic }) => {
     <>
       <div>Тестирование ещё не пройдено</div>
       <Link route={KID.name} params={{ id: childId }}><LinkTh>Перейти на страницу ребёнка</LinkTh></Link>
-      <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти диагностику</a></u></b>
+      <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти диагностику</a></u></b>
     </>
   );
 };
