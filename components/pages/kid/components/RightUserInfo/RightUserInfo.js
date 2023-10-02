@@ -14,7 +14,7 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
-import {apiHost, apiHostTestingSystem} from "../../../../../hooks/utils";
+import {apiHostTestingSystem} from "../../../../../hooks/utils";
 import {useRadarChartData} from "../../../../../hooks/state/child";
 import {getCurrentPeriodMonth} from "../../../../../utils/date";
 import {useDiagnostics} from "../../../../../hooks/state/diagnostics";
@@ -188,14 +188,14 @@ const RightUserInfo = ({ child, userId }) => {
     const listTestings = data.map((testing, index) =>
         (testing.is_main ?
             <VbmappLink>
-                <form method="get" action={`${apiHost}/testing_system/auth/`} id={`test_${index}`}>
+                <form method="get" action={`${apiHostTestingSystem}/auth/`} id={`test_${index}`}>
                     <input type="hidden"
                            name="token"
                            value={accessToken} />
                     <input type="hidden"
                            name="next"
-                           value={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`} />
-                    <a href={`${apiHost}/testing_system/run_test/${testing.hash}/?child_id=${id}`}
+                           value={`${apiHostTestingSystem}/run_test/${testing.hash}/?child_id=${id}`} />
+                    <a href={`${apiHostTestingSystem}/run_test/${testing.hash}/?child_id=${id}`}
                        rel="noreferrer noopener" title={testing.description} target='_blank'
                        id={`test_${index}`}
                        onClick={(e) => authTestingSystem(e, index)}>

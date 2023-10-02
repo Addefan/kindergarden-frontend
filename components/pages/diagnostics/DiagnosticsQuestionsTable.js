@@ -3,7 +3,7 @@ import {Table} from "react-bootstrap";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
 import {LinkTh} from "../groups/styled";
-import {apiHost} from "../../../hooks/utils";
+import {apiHostTestingSystem} from "../../../hooks/utils";
 
 const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash = "" }) => {
   const missedChildren = [...childrenList];
@@ -39,12 +39,12 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash
           </tbody>
         </Table>
       </div>
-      <h3 className="my-4">Тестирование ещё не пройдено для следующих детей</h3>
+      { missedChildren.length > 0 && <h3 className="my-4">Тестирование ещё не пройдено для следующих детей</h3> }
       { missedChildren.map((child) => (
         <div className="mb-4">
           { `${child.last_name} ${child.first_name} ${child.patronymic}:` }
           <Link route={KID.name} params={{ id: child.id }}><LinkTh>Перейти на страницу ребёнка</LinkTh></Link>
-          <b><u><a href={`${apiHost}/testing_system/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти диагностику</a></u></b>
+          <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти диагностику</a></u></b>
         </div>
       )) }
     </>

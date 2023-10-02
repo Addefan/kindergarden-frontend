@@ -35,7 +35,7 @@ import { Person } from '@styled-icons/bootstrap';
 import { useTestings } from '../../../../hooks/state/testings';
 import {HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle} from './styled';
 import { Banner, BannerCarousel } from '../Banner/Banner';
-import {apiHost} from "../../../../hooks/utils";
+import {apiHost, apiHostTestingSystem} from "../../../../hooks/utils";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
@@ -174,7 +174,7 @@ export const Header = () => {
               )}
               {isShowTestingSystemButton && (
                 <li className="nav-item" style={{marginTop: '0.5rem'}}>
-                  <form action={`${apiHost}/testing_system/login/`}>
+                  <form action={`${apiHostTestingSystem}/login/`}>
                     <input type="hidden" name="token" value={accessToken} />
                     <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
                       Система тестирования
