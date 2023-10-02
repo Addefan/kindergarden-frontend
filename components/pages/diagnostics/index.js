@@ -9,7 +9,6 @@ import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import Loader from "components/shared/atoms/Loader";
 import {Button} from "react-bootstrap";
-import {DiagnosticResult} from './DiagnosticResults'
 import {SelectContainer} from "./styled";
 import ChildrenDiagnosticsMatrixTable from "./ChildrenDiagnosticsMatrixTable";
 import {useDiagnostics} from "../../../hooks/state/diagnostics";

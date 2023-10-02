@@ -1,7 +1,7 @@
-import React from 'react';
+import React from "react";
+import {Table} from "react-bootstrap";
 import {useSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {Table} from "react-bootstrap";
 import {apiHost} from "../../../hooks/utils";
 
 const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
@@ -30,12 +30,11 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
                 <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${sessions[0]?.id}`}>Пройти</a></u></b>
               </td>
             );
-          } else {
-            const { score, result } = sessions[0].results[diagnostic.name];
-            return (
-              <td key={diagnostic.id}>{ `${score} (${result})` }</td>
-            );
           }
+          const { score, result } = sessions[0].results[diagnostic.name];
+          return (
+            <td key={diagnostic.id}>{ `${score} (${result})` }</td>
+          );
         })}
       </tr>
       </tbody>

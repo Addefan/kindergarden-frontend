@@ -13,7 +13,7 @@ const ChildrenDiagnosticTable = ({ group, diagnostic }) => {
 
 
   return isLoading ? <Loader /> : hasAnyDiagnosticResult ? (
-    <DiagnosticsQuestionsTable sessions={sessions} />
+    <DiagnosticsQuestionsTable sessions={sessions} childrenList={group.child_set} diagnosticHash={diagnostic.hash} />
   ) : (
     <>
       <h3 className="mb-4">Тестирование ещё не пройдено ни для одного ребёнка</h3>
