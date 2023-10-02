@@ -9,11 +9,12 @@ import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import Loader from "components/shared/atoms/Loader";
 import {Button} from "react-bootstrap";
-import {DiagnosticResult} from './DiagnosticResults'
 import {SelectContainer} from "./styled";
-import DiagnosticsResultsTable from "./DiagnosticsResultsTable";
+import ChildrenDiagnosticsMatrixTable from "./ChildrenDiagnosticsMatrixTable";
 import {useDiagnostics} from "../../../hooks/state/diagnostics";
-import DiagnosticsResultsList from "./DiagnosticsResultsList";
+import ChildDiagnosticsTable from "./ChildDiagnosticsTable";
+import ChildDiagnosticTable from "./ChildDiagnosticTable";
+import ChildrenDiagnosticTable from "./ChildrenDiagnosticTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -28,7 +29,6 @@ const DiagnosticsPage = ({ query }) => {
   const [childrenList, setChildrenList] = useState([]);
   const [searchActivated, setSearchActivated] = useState(false);
   const [searchingItems, setSearchingItems] = useState({diagnostic: "", group: "", child: ""});
-
 
   const handleChangeDiagnostic = (event) => {
     if (event.target.value){
@@ -127,14 +127,16 @@ const DiagnosticsPage = ({ query }) => {
               )}
             </SelectContainer>
             {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
-                  <DiagnosticResult childId={searchingItems.child.id}
-                                    diagnostic={searchingItems.diagnostic}/>
-                  )}
-            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
-              <DiagnosticsResultsList childId={searchingItems.child.id} diagnostics={diagnostics} />
+              <ChildDiagnosticTable childId={searchingItems.child.id} diagnostic={searchingItems.diagnostic}/>
             )}
-            {searchingItems.diagnostic && searchingItems.group && !searchingItems.child && searchActivated && (
-              <DiagnosticsResultsTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
+            {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+              <ChildrenDiagnosticTable group={searchingItems.group} diagnostic={searchingItems.diagnostic} />
+            )}
+            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
+              <ChildDiagnosticsTable childId={searchingItems.child.id} diagnostics={diagnostics} />
+            )}
+            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+              <ChildrenDiagnosticsMatrixTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
             )}
             </>
           ) : ( <Loader />)}
