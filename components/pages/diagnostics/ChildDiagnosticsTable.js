@@ -6,8 +6,7 @@ import {apiHost} from "../../../hooks/utils";
 
 const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
   const {sessions, isLoading: isSessionsLoading} = useSessions({ childId });
-  console.log(diagnostics);
-  console.log(sessions);
+
 
   return !isSessionsLoading ? (
     <Table striped bordered hover>
@@ -27,7 +26,7 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
             return (
               <td key={diagnostic.id}>
                 <div>Тестирование ещё не пройдено</div>
-                <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${sessions[0]?.id}`}>Пройти</a></u></b>
+                <b><u><a href={`${apiHost}/testing_system/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти</a></u></b>
               </td>
             );
           }
