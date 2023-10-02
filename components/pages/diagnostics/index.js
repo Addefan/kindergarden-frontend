@@ -11,10 +11,11 @@ import Loader from "components/shared/atoms/Loader";
 import {Button} from "react-bootstrap";
 import {DiagnosticResult} from './DiagnosticResults'
 import {SelectContainer} from "./styled";
-import DiagnosticsMatrixTable from "./DiagnosticsMatrixTable";
+import ChildrenDiagnosticsMatrixTable from "./ChildrenDiagnosticsMatrixTable";
 import {useDiagnostics} from "../../../hooks/state/diagnostics";
 import ChildDiagnosticsTable from "./ChildDiagnosticsTable";
 import ChildDiagnosticTable from "./ChildDiagnosticTable";
+import ChildrenDiagnosticTable from "./ChildrenDiagnosticTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -129,11 +130,14 @@ const DiagnosticsPage = ({ query }) => {
             {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
               <ChildDiagnosticTable childId={searchingItems.child.id} diagnostic={searchingItems.diagnostic}/>
             )}
+            {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+              <ChildrenDiagnosticTable group={searchingItems.group} diagnostic={searchingItems.diagnostic} />
+            )}
             {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
               <ChildDiagnosticsTable childId={searchingItems.child.id} diagnostics={diagnostics} />
             )}
-            {searchingItems.diagnostic && searchingItems.group && !searchingItems.child && searchActivated && (
-              <DiagnosticsMatrixTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
+            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+              <ChildrenDiagnosticsMatrixTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
             )}
             </>
           ) : ( <Loader />)}

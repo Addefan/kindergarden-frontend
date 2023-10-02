@@ -1,7 +1,7 @@
 import React from "react";
 import {Table} from "react-bootstrap";
 
-const DiagnosticQuestionsTable = ({ sessions }) => {
+const DiagnosticsQuestionsTable = ({ sessions }) => {
   return (
     <div className="overflow-auto">
       <Table striped bordered hover>
@@ -30,4 +30,4 @@ const DiagnosticQuestionsTable = ({ sessions }) => {
   );
 };
 
-export default DiagnosticQuestionsTable;
+export default DiagnosticsQuestionsTable;
