@@ -21,14 +21,22 @@ const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
         {sessions.map((session) => (
           <tr key={session.id}>
             <th>{session.full_name}</th>
-            {diagnostics.map((diagnostic) => (
-              <td key={diagnostic.id}>{session.results[diagnostic.name] ? session.results[diagnostic.name].result: (
-                <>
-                  <div>Тестирование ещё не пройдено</div>
-                  <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${session.id}`}>Пройти</a></u></b>
-                </>
-              )}</td>
-            ))}
+            {diagnostics.map((diagnostic) => {
+              if (!sessions[0]?.results?.[diagnostic.name]) {
+                return (
+                  <td key={diagnostic.id}>
+                    <>
+                      <div>Тестирование ещё не пройдено</div>
+                      <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${session.id}`}>Пройти</a></u></b>
+                    </>
+                  </td>
+                )
+              }
+              const { score, result } = session.results[diagnostic.name];
+              return (
+              <td key={diagnostic.id}>{ `${score} (${result})` }</td>
+            )
+            })}
           </tr>
         ))}
         </tbody>
