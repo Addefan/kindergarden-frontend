@@ -2,6 +2,8 @@ import React from 'react';
 import {useSessions} from "../../../hooks/state/sessions";
 import {apiHostTestingSystem} from "../../../hooks/utils";
 import Loader from "../../shared/atoms/Loader";
+import {KID} from "../../../config/routes";
+import {Link} from "../../../routes";
 
 const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
   const { sessions, isLoading: isSessionsLoading } = useSessions({groupId});
@@ -20,9 +22,13 @@ const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
         <tbody>
         {sessions.map((session) => (
           <tr key={session.id}>
-            <th>{session.full_name}</th>
+            <th>
+              <Link route={KID.name} passHref params={{id: session.id}}>
+                <a style={{color: 'rgb(17, 85, 144)'}}>{session.full_name}</a>
+              </Link>
+            </th>
             {diagnostics.map((diagnostic) => {
-              if (!sessions[0]?.results?.[diagnostic.name]) {
+              if (!session.results?.[diagnostic.name]) {
                 return (
                   <td key={diagnostic.id}>
                     <>

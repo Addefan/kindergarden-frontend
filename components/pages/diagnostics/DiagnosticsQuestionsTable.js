@@ -1,5 +1,7 @@
 import React from "react";
 import {Table} from "react-bootstrap";
+import {Link} from "../../../routes";
+import {KID} from "../../../config/routes";
 
 const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash = "" }) => {
   const missedChildren = [...childrenList];
@@ -23,7 +25,11 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash
 
           return (
             <tr>
-              <td>{session.full_name}</td>
+              <td>
+                <Link route={KID.name} passHref params={{id: session.id}}>
+                  <a style={{color: 'rgb(17, 85, 144)'}}>{session.full_name}</a>
+                </Link>
+              </td>
               {Object.keys(session.results).map((question) => (
                 <td>{session.results[question]}</td>
               ))}

@@ -3,6 +3,8 @@ import {Table} from "react-bootstrap";
 import {useSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
 import {apiHostTestingSystem} from "../../../hooks/utils";
+import {Link} from "../../../routes";
+import {KID} from "../../../config/routes";
 
 const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
   const {sessions, isLoading: isSessionsLoading} = useSessions({ childId });
@@ -20,7 +22,11 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
       </thead>
       <tbody>
       <tr>
-        <td>{ sessions[0]?.full_name }</td>
+        <td>
+          <Link route={KID.name} passHref params={{id: childId}}>
+            <a style={{color: 'rgb(17, 85, 144)'}}>{ sessions[0]?.full_name }</a>
+          </Link>
+        </td>
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
             return (
