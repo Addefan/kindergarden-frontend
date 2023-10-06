@@ -39,9 +39,9 @@ const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
                   </td>
                 )
               }
-              const { score, result } = session.results[diagnostic.name];
+              const { score, level } = session.results[diagnostic.name];
               return (
-              <td key={diagnostic.id}>{ `${score} (${result})` }</td>
+              <td key={diagnostic.id}>{ `${score} (уровень ${level})` }</td>
             )
             })}
           </tr>
