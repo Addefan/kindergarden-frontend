@@ -4,7 +4,7 @@ import {apiHostTestingSystem} from "../../../hooks/utils";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
 
-const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash = "" }) => {
+const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, conclusions }) => {
   const missedChildren = [...childrenList];
 
   return (
@@ -56,6 +56,18 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash
             </tr>
           )
         )}
+        <tr>
+          <th>Общий балл</th>
+          {conclusions.map((conclusion) => (
+            <td>{ `${conclusion.score} (уровень ${conclusion.level})` }</td>
+          ))}
+          {JSON.stringify(missedChildren) === JSON.stringify(childrenList) && missedChildren.map(child => (
+            <td key={child.id}>
+              <div>Тестирование ещё не пройдено</div>
+              <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
+            </td>
+          ))}
+        </tr>
         </tbody>
       </Table>
     </div>
