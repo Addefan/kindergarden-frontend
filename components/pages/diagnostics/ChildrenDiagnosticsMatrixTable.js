@@ -4,16 +4,17 @@ import {apiHostTestingSystem} from "../../../hooks/utils";
 import Loader from "../../shared/atoms/Loader";
 import {KID} from "../../../config/routes";
 import {Link} from "../../../routes";
+import {Table} from "react-bootstrap";
 
 const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
   const { sessions, isLoading: isSessionsLoading } = useSessions({groupId});
 
   return !isSessionsLoading ? (
     <div className="overflow-auto">
-      <table className="table table-light table-bordered">
+      <Table striped bordered hover>
         <thead>
           <tr>
-            <th aria-label="Diagnostics\Children" />
+            <th>ФИО ребёнка</th>
             {diagnostics.map((diagnostic) => (
               <th key={diagnostic.id}>{diagnostic.name}</th>
             ))}
@@ -22,11 +23,11 @@ const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
         <tbody>
         {sessions.map((session) => (
           <tr key={session.id}>
-            <th>
+            <td>
               <Link route={KID.name} passHref params={{id: session.id}}>
                 <a style={{color: 'rgb(17, 85, 144)'}}>{session.full_name}</a>
               </Link>
-            </th>
+            </td>
             {diagnostics.map((diagnostic) => {
               if (!session.results?.[diagnostic.name]) {
                 return (
@@ -46,7 +47,7 @@ const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
           </tr>
         ))}
         </tbody>
-      </table>
+      </Table>
     </div>
   ) : ( <Loader/> );
 };

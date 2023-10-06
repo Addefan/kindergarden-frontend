@@ -1,5 +1,6 @@
 import React from "react";
 import {Table} from "react-bootstrap";
+import {apiHostTestingSystem} from "../../../hooks/utils";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
 
@@ -10,33 +11,51 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList = [], diagnosticHash
     <div className="overflow-auto">
       <Table striped bordered hover>
         <thead>
-        <tr>
-          <th>ФИО ребёнка</th>
-          {sessions?.[0]?.results && Object.keys(sessions?.[0]?.results).map((question) => (
-            <th>{ question }</th>
-          ))}
-          <th>Общий балл</th>
-        </tr>
-        </thead>
-        <tbody>
-        {sessions.map((session) => {
-          const childIndex = missedChildren.find((child) => `${child.first_name} ${child.last_name}` === session.full_name);
-          missedChildren.splice(childIndex, 1);
+          <tr>
+            <th>ФИО ребёнка</th>
+            {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
+              const childIndex = missedChildren.findIndex((child) => `${child.first_name} ${child.last_name}` === result.child);
+              if (childIndex !== -1) {
+                const currentChild = missedChildren.splice(childIndex, 1)[0];
 
-          return (
-            <tr>
-              <td>
-                <Link route={KID.name} passHref params={{id: session.id}}>
-                  <a style={{color: 'rgb(17, 85, 144)'}}>{session.full_name}</a>
+                return (
+                  <td key={index}>
+                    <Link route={KID.name} passHref params={{id: currentChild.id}}>
+                      <a style={{color: 'rgb(17, 85, 144)'}}>
+                        { `${currentChild.first_name} ${currentChild.last_name} ${currentChild.patronymic || "" }` }
+                      </a>
+                    </Link>
+                  </td>
+                )
+              }
+            })}
+            {missedChildren.map(child => (
+              <td key={child.id}>
+                <Link route={KID.name} passHref params={{id: child.id}}>
+                  <a style={{color: 'rgb(17, 85, 144)'}}>
+                    { `${child.first_name} ${child.last_name} ${child.patronymic || "" }` }
+                  </a>
                 </Link>
               </td>
-              {Object.keys(session.results).map((question) => (
-                <td>{session.results[question]}</td>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+        {sessions.map((session, index) => (
+            <tr key={index}>
+              <th>{session.question}</th>
+              {session.results.map((result, index) => (
+                <td key={index}>{result.score}</td>
               ))}
-              <td>{`${session.score} (${session.result})`}</td>
+              {index === 0 && missedChildren.map(child => (
+                <td key={child.id} rowSpan={999}>
+                  <div>Тестирование ещё не пройдено</div>
+                  <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
+                </td>
+              ))}
             </tr>
           )
-        })}
+        )}
         </tbody>
       </Table>
     </div>

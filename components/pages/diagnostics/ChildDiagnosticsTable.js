@@ -14,7 +14,7 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
     <Table striped bordered hover>
       <thead>
       <tr>
-        <th>ФИО ребенка</th>
+        <th>ФИО ребёнка</th>
         {diagnostics.map((diagnostic) => (
           <th key={diagnostic.id}>{ diagnostic.name }</th>
         ))}
