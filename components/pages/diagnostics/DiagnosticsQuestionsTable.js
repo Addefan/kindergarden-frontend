@@ -28,6 +28,7 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, con
                   </td>
                 )
               }
+              return (<></>);
             })}
             {missedChildren.map(child => (
               <td key={child.id}>
@@ -44,8 +45,8 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, con
         {sessions.map((session, index) => (
             <tr key={index}>
               <th>{session.question}</th>
-              {session.results.map((result, index) => (
-                <td key={index}>{result.score}</td>
+              {session.results.map((result, result_index) => (
+                <td key={result_index}>{result.score}</td>
               ))}
               {index === 0 && missedChildren.map(child => (
                 <td key={child.id} rowSpan={999}>
