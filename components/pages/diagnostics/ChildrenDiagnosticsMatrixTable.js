@@ -1,10 +1,10 @@
 import React from 'react';
+import {Table} from "react-bootstrap";
 import {useSessions} from "../../../hooks/state/sessions";
 import {apiHostTestingSystem} from "../../../hooks/utils";
 import Loader from "../../shared/atoms/Loader";
 import {KID} from "../../../config/routes";
 import {Link} from "../../../routes";
-import {Table} from "react-bootstrap";
 
 const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
   const { sessions, isLoading: isSessionsLoading } = useSessions({groupId});
