@@ -14,7 +14,7 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, con
           <tr>
             <th>ФИО ребёнка</th>
             {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
-              const childIndex = missedChildren.findIndex((child) => `${child.first_name} ${child.last_name}` === result.child);
+              const childIndex = missedChildren.findIndex((child) => `${child.last_name} ${child.first_name} ${child.patronymic || "" }`.trim() === result.child.trim());
               if (childIndex !== -1) {
                 const currentChild = missedChildren.splice(childIndex, 1)[0];
 
@@ -22,7 +22,7 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, con
                   <td key={index}>
                     <Link route={KID.name} passHref params={{id: currentChild.id}}>
                       <a style={{color: 'rgb(17, 85, 144)'}}>
-                        { `${currentChild.first_name} ${currentChild.last_name} ${currentChild.patronymic || "" }` }
+                        { `${currentChild.last_name} ${currentChild.first_name} ${currentChild.patronymic || "" }` }
                       </a>
                     </Link>
                   </td>
@@ -33,7 +33,7 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, con
               <td key={child.id}>
                 <Link route={KID.name} passHref params={{id: child.id}}>
                   <a style={{color: 'rgb(17, 85, 144)'}}>
-                    { `${child.first_name} ${child.last_name} ${child.patronymic || "" }` }
+                    { `${currentChild.last_name} ${currentChild.first_name} ${currentChild.patronymic || "" }` }
                   </a>
                 </Link>
               </td>

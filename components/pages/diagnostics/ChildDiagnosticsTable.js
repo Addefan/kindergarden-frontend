@@ -9,7 +9,6 @@ import {KID} from "../../../config/routes";
 const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
   const {sessions, isLoading: isSessionsLoading} = useSessions({ childId });
 
-
   return !isSessionsLoading ? (
     <Table striped bordered hover>
       <thead>
@@ -36,9 +35,9 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
               </td>
             );
           }
-          const { score, result } = sessions[0].results[diagnostic.name];
+          const { score, level } = sessions[0].results[diagnostic.name];
           return (
-            <td key={diagnostic.id}>{ `${score} (${result})` }</td>
+            <td key={diagnostic.id}>{ `${score} (уровень ${level})` }</td>
           );
         })}
       </tr>
