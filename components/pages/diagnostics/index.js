@@ -127,7 +127,7 @@ const DiagnosticsPage = ({ query }) => {
               )}
             </SelectContainer>
             {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
-              <ChildDiagnosticTable childId={searchingItems.child.id} diagnostic={searchingItems.diagnostic}/>
+              <ChildDiagnosticTable child={searchingItems.child} diagnostic={searchingItems.diagnostic}/>
             )}
             {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && !searchingItems.child && searchActivated && (
               <ChildrenDiagnosticTable group={searchingItems.group} diagnostic={searchingItems.diagnostic} />

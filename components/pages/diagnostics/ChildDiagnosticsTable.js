@@ -3,16 +3,17 @@ import {Table} from "react-bootstrap";
 import {useSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
 import {apiHostTestingSystem} from "../../../hooks/utils";
+import {Link} from "../../../routes";
+import {KID} from "../../../config/routes";
 
 const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
   const {sessions, isLoading: isSessionsLoading} = useSessions({ childId });
-
 
   return !isSessionsLoading ? (
     <Table striped bordered hover>
       <thead>
       <tr>
-        <th>ФИО ребенка</th>
+        <th>ФИО ребёнка</th>
         {diagnostics.map((diagnostic) => (
           <th key={diagnostic.id}>{ diagnostic.name }</th>
         ))}
@@ -20,7 +21,11 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
       </thead>
       <tbody>
       <tr>
-        <td>{ sessions[0]?.full_name }</td>
+        <td>
+          <Link route={KID.name} passHref params={{id: childId}}>
+            <a style={{color: 'rgb(17, 85, 144)'}}>{ sessions[0]?.full_name }</a>
+          </Link>
+        </td>
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
             return (
@@ -30,9 +35,9 @@ const ChildDiagnosticsTable = ({ childId, diagnostics }) => {
               </td>
             );
           }
-          const { score, result } = sessions[0].results[diagnostic.name];
+          const { score, level } = sessions[0].results[diagnostic.name];
           return (
-            <td key={diagnostic.id}>{ `${score} (${result})` }</td>
+            <td key={diagnostic.id}>{ `${score} (уровень ${level})` }</td>
           );
         })}
       </tr>

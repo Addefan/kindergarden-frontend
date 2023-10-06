@@ -42,3 +42,81 @@ export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => 
 
   return {sessions: data, isLoading, isError};
 }
+
+export const useSessionsWithQuestions = ({diagnosticId, groupId = "", childId = ""}) => {
+  const url = `${apiUrlTestingSystem}/sessions/${diagnosticId}`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+          params: {
+            group: groupId,
+            child: childId,
+          }
+        })
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error.response.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    fetchData();
+  }, [groupId, childId, diagnosticId]);
+
+  return {data, isLoading, isError};
+}
+
+export const useConclusions = ({diagnosticId, groupId = "", childId = ""}) => {
+  const url = `${apiUrlTestingSystem}/conclusions/${diagnosticId}`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+          params: {
+            group: groupId,
+            child: childId,
+          }
+        })
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error.response.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    fetchData();
+  }, [groupId, childId, diagnosticId]);
+
+  return {data, isLoading, isError};
+}

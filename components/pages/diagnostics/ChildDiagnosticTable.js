@@ -1,25 +1,16 @@
 import React from "react";
-import {useSessions} from "../../../hooks/state/sessions";
+import {useConclusions, useSessionsWithQuestions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
-import {LinkTh} from "../groups/styled";
-import {apiHostTestingSystem} from "../../../hooks/utils";
 import DiagnosticsQuestionsTable from "./DiagnosticsQuestionsTable";
 
-const ChildDiagnosticTable = ({ childId, diagnostic }) => {
-  const {sessions, isLoading} = useSessions({ childId, diagnosticId: diagnostic.id });
-  const hasDiagnosticResult = sessions[0]?.results && !(Object.keys(sessions[0]?.results).length === 0);
+const ChildDiagnosticTable = ({child, diagnostic}) => {
+  const {data: sessions, isLoading: isSessionsLoading} = useSessionsWithQuestions({childId: child.id, diagnosticId: diagnostic.id});
+  const {data: conclusions, isLoading: isConclusionsLoading} = useConclusions({childId: child.id, diagnosticId: diagnostic.id});
 
-  return isLoading ? <Loader /> : hasDiagnosticResult ? (
-    <DiagnosticsQuestionsTable sessions={sessions} />
-  ) : (
-    <>
-      <div>Тестирование ещё не пройдено</div>
-      <Link route={KID.name} params={{ id: childId }}><LinkTh>Перейти на страницу ребёнка</LinkTh></Link>
-      <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти диагностику</a></u></b>
-    </>
-  );
+  return (isSessionsLoading || isConclusionsLoading) ? <Loader/> :
+    (
+      <DiagnosticsQuestionsTable sessions={sessions} childrenList={[child]} diagnosticHash={diagnostic.hash} conclusions={conclusions} />
+    )
 };
 
 export default ChildDiagnosticTable;
