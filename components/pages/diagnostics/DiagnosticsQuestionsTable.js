@@ -33,7 +33,7 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, con
               <td key={child.id}>
                 <Link route={KID.name} passHref params={{id: child.id}}>
                   <a style={{color: 'rgb(17, 85, 144)'}}>
-                    { `${currentChild.last_name} ${currentChild.first_name} ${currentChild.patronymic || "" }` }
+                    { `${child.last_name} ${child.first_name} ${child.patronymic || "" }` }
                   </a>
                 </Link>
               </td>
