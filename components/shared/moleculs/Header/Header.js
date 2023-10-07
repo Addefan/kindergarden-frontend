@@ -186,7 +186,7 @@ export const Header = () => {
                <Nav.Link className="nav-item">
                  <Link passHref route={ANALYTICS.pattern}>
                    <LinTitle className="nav-link" rel="noreferrer">
-                     Аналитика руководитея
+                     Аналитика руководителя
                    </LinTitle>
                  </Link>
                </Nav.Link>
