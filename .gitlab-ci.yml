@@ -4,14 +4,16 @@ stages:
 deploy_prod:
   stage: deploy
   script:
-    - docker-compose -f deploy/docker-compose.prod.yml -p ds_frontend build
-    - docker-compose -f deploy/docker-compose.prod.yml -p ds_frontend rm -f
-    - docker-compose -f deploy/docker-compose.prod.yml -p ds_frontend up -d
+    - docker build --build-arg SENTRY_DSN=$SENTRY_DSN -t ds_frontend:latest
+    - >
+      docker run -ti --rm 
+      -v /srv/ds_frontend:/app/out_on_host 
+      ds_frontend:latest 
+      cp /app/out /app/out_on_host
   tags:
     - docker
     - sel_dis_prod
   variables:
-    VIRTUAL_HOST: asd.kpfu.ru
     API_URL: https://api-asd.kpfu.ru/api/v1
   only:
     - prod
@@ -21,8 +23,7 @@ yc_deploy:
   script:
     - >
       docker build 
-      --build-arg API_URL=$API_URL
-      --build-arg BACKEND_OAUTH_URL=$BACKEND_OAUTH_URL
+      --build-arg SENTRY_DSN=$SENTRY_DSN
       --build-arg AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
       --build-arg AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
       --build-arg AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY

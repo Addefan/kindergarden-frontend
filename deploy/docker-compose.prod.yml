@@ -8,12 +8,6 @@ services:
       args:
         API_URL: $API_URL
         SENTRY_DSN: $SENTRY_DSN
-    ports:
-      - 80
-    networks:
-      - web
-    environment:
-      VIRTUAL_HOST: $VIRTUAL_HOST
     restart: always
 
 networks:
