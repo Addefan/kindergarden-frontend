@@ -1,12 +1,15 @@
-import React from "react";
+import React, {useState} from "react";
 import * as Yup from "yup";
 import { Router } from "routes";
 import {PROFILE} from "config/routes";
 import { Formik } from "formik";
-import { Button, Form } from "react-bootstrap";
-import { useCreateEmployeeData } from "hooks/action/employee";
+import {Button, Col, Form, Row} from "react-bootstrap";
+import { useCreateEmployeeData, useManipulationCertification } from "hooks/action/employee";
+import Spinner from "../../../../shared/atoms/Spinner";
+
 
 import { FormWrapper } from "./styled";
+import {customSpinnerStyles} from "../../../../shared/atoms/Loader/styled";
 
 const validationSchema = Yup.object().shape({
   university_organization: Yup.string()
@@ -17,14 +20,14 @@ const validationSchema = Yup.object().shape({
     .required("Это обязательное поле"),
   date_of_birth: Yup.string()
     .required("Это обязательное поле"),
-  employee_category: Yup.string()
-    .required("Это обязательное поле"),
   position: Yup.string()
     .required("Это обязательное поле"),
 });
 
 const CreateEmployeeData = ({ specialist, hasData }) => {
+  const [loading, setLoading] = useState(false)
   const [createEmployeeData] = useCreateEmployeeData({onSubmit: () => Router.push(PROFILE.pattern), isEdit: hasData})
+  const [addEditCertificationAPI, deleteCertificationAPI] = useManipulationCertification(specialist.id, setLoading)
 
   const initialValues = !specialist ? {
     university_organization: "",
@@ -33,6 +36,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     date_of_birth: "",
     employee_category: "",
     position: "",
+    pedagogical_certifications: [{category: '', year: ''}]
   } : {
     university_organization: specialist.university_organization,
     university_year: specialist.university_year,
@@ -67,7 +71,37 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
     science_exp_date_from: specialist.science_exp_date_from,
     science_exp_years_count: specialist.science_exp_years_count,
     current_organization_exp_years_count: specialist.current_organization_exp_years_count,
+    pedagogical_certifications: specialist.pedagogical_certifications,
 }
+  const createCertification = (values, setValues) => {
+    const newCertification = { id: Date.now(), year: null, category: null, specialist: specialist.id, isCreated:true, isEditing: true}; // Измените значения по умолчанию, если нужно
+    const newValues = { ...values };
+    newValues.pedagogical_certifications.push(newCertification);
+    setValues(newValues);
+  }
+  const changeEditing = (certification, values, setValues) => {
+    const certificationValues = values.pedagogical_certifications.map((obj) =>
+        obj.id === certification.id ? { ...obj, isEditing: !certification.isEditing } : obj);
+    setValues({...values, pedagogical_certifications: [...certificationValues]})
+  }
+
+  const deleteCertification = (certification, values, setValues) => {
+    if (certification.isCreated){
+      const certificationValues = values.pedagogical_certifications.filter(obj =>
+          obj.id !== certification.id);
+      setValues({...values, pedagogical_certifications: [...certificationValues]})
+    }
+    else {
+      deleteCertificationAPI(certification, values, setValues)
+    }
+  }
+
+  const checkFormSubmit = (values) => {
+    if (values?.pedagogical_certifications){
+      return values.pedagogical_certifications.some(certification => certification.isEditing === true);
+    }
+    return false
+  }
 
   return (
     <FormWrapper className="roles">
@@ -83,7 +117,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
             touched,
             handleChange,
             handleBlur,
-            handleSubmit }) => (
+            handleSubmit, setValues }) => (
           <Form onSubmit={handleSubmit}>
             <h3>Введите свои данные</h3>
             <Form.Group className="mb-3" controlId="formBasicEmail">
@@ -96,6 +130,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.position}
                 placeholder="Введите должность"
+                autoComplete="new-password"
                 className={touched.position && errors.position ? "error" : null}
               />
               {touched.position && errors.position ? (
@@ -113,6 +148,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.date_of_birth}
                 placeholder="Введите дату рождения"
+                autoComplete="new-password"
                 className={touched.date_of_birth && errors.date_of_birth ? "error" : null}
               />
               {touched.date_of_birth && errors.date_of_birth ? (
@@ -131,6 +167,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.university_organization}
                 placeholder="Введите организацию"
+                autoComplete="new-password"
                 className={touched.university_organization && errors.university_organization ? "error" : null}
               />
               {touched.university_organization && errors.university_organization ? (
@@ -147,6 +184,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_year}
+                autoComplete="new-password"
                 className={touched.university_year && errors.university_year ? 'error' : null}
               />
               {touched.university_year && errors.university_year ? (
@@ -163,6 +201,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_speciality}
+                autoComplete="new-password"
                 className={touched.university_speciality && errors.university_speciality ? 'error' : null}
               />
               {touched.university_speciality && errors.university_speciality ? (
@@ -179,6 +218,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_qualification}
+                autoComplete="new-password"
                 className={touched.university_qualification && errors.university_qualification ? 'error' : null}
               />
               {touched.university_qualification && errors.university_qualification ? (
@@ -193,6 +233,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.university_degree}
+                autoComplete="new-password"
                 className={touched.university_degree && errors.university_degree ? 'error' : null}
               >
                 <option>Выберите уровень образования</option>
@@ -217,6 +258,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.additional_organization}
                 placeholder="Введите организацию"
+                autoComplete="new-password"
                 className={touched.additional_organization && errors.additional_organization ? "error" : null}
               />
               {touched.additional_organization && errors.additional_organization ? (
@@ -233,6 +275,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_year}
+                autoComplete="new-password"
                 className={touched.additional_year && errors.additional_year ? 'error' : null}
               />
               {touched.additional_year && errors.additional_year ? (
@@ -249,6 +292,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_speciality}
+                autoComplete="new-password"
                 className={touched.additional_speciality && errors.additional_speciality ? 'error' : null}
               />
               {touched.additional_speciality && errors.additional_speciality ? (
@@ -265,6 +309,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_qualification}
+                autoComplete="new-password"
                 className={touched.additional_qualification && errors.additional_qualification ? 'error' : null}
               />
               {touched.additional_qualification && errors.additional_qualification ? (
@@ -279,6 +324,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.additional_degree}
+                autoComplete="new-password"
                 className={touched.additional_degree && errors.additional_degree ? 'error' : null}
               >
                 <option>Выберите уровень образования</option>
@@ -303,6 +349,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.start_of_training}
+                autoComplete="new-password"
                 className={touched.start_of_training && errors.start_of_training ? 'error' : null}
               />
               {touched.start_of_training && errors.start_of_training ? (
@@ -319,6 +366,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.completion_of_training}
+                autoComplete="new-password"
                 className={touched.completion_of_training && errors.completion_of_training ? 'error' : null}
               />
               {touched.completion_of_training && errors.completion_of_training ? (
@@ -335,6 +383,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onBlur={handleBlur}
                 value={values.retraining_organization}
                 placeholder="Введите организацию"
+                autoComplete="new-password"
                 className={touched.retraining_organization && errors.retraining_organization ? "error" : null}
               />
               {touched.retraining_organization && errors.retraining_organization ? (
@@ -351,6 +400,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.retraining_year}
+                autoComplete="new-password"
                 className={touched.retraining_year && errors.retraining_year ? 'error' : null}
               />
               {touched.retraining_year && errors.retraining_year ? (
@@ -367,6 +417,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.retraining_program}
+                autoComplete="new-password"
                 className={touched.retraining_program && errors.retraining_program ? 'error' : null}
               />
               {touched.retraining_program && errors.retraining_program ? (
@@ -383,6 +434,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.retraining_hours}
+                autoComplete="new-password"
                 className={touched.retraining_hours && errors.retraining_hours ? 'error' : null}
               />
               {touched.retraining_hours && errors.retraining_hours ? (
@@ -390,7 +442,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
               ): null}
             </Form.Group>
 
-            <b>Квалификационная категори</b>
+            <b>Квалификационная категория</b>
             <Form.Group className="mb-3" controlId="formBasicPassword">
               <Form.Label>Категория</Form.Label>
               <Form.Select
@@ -399,6 +451,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.category_category}
+                autoComplete="new-password"
                 className={touched.category_category && errors.category_category ? 'error' : null}
               >
                 <option>Выберите категорию</option>
@@ -420,6 +473,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.category_year}
+                autoComplete="new-password"
                 className={touched.category_year && errors.category_year ? 'error' : null}
               />
               {touched.category_year && errors.category_year ? (
@@ -436,6 +490,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.category_proof}
+                autoComplete="new-password"
                 className={touched.category_proof && errors.category_proof ? 'error' : null}
               />
               {touched.category_proof && errors.category_proof ? (
@@ -454,6 +509,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.overall_exp_date_from}
+                autoComplete="new-password"
                 className={touched.overall_exp_date_from && errors.overall_exp_date_from ? 'error' : null}
               />
               {touched.overall_exp_date_from && errors.overall_exp_date_from ? (
@@ -470,6 +526,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.overall_exp_years_count}
+                autoComplete="new-password"
                 className={touched.overall_exp_years_count && errors.overall_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -490,6 +547,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.profile_exp_date_from}
+                autoComplete="new-password"
                 className={touched.profile_exp_date_from && errors.profile_exp_date_from ? 'error' : null}
               />
               {touched.profile_exp_date_from && errors.profile_exp_date_from ? (
@@ -506,6 +564,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.profile_exp_years_count}
+                autoComplete="new-password"
                 className={touched.profile_exp_years_count && errors.profile_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -526,6 +585,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.current_position_exp_date_from}
+                autoComplete="new-password"
                 className={touched.current_position_exp_date_from && errors.current_position_exp_date_from ? 'error' : null}
               />
               {touched.current_position_exp_date_from && errors.current_position_exp_date_from ? (
@@ -543,6 +603,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.current_position_exp_years_count}
+                autoComplete="new-password"
                 className={touched.current_position_exp_years_count && errors.current_position_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -563,6 +624,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.kpfu_exp_date_from}
+                autoComplete="new-password"
                 className={touched.kpfu_exp_date_from && errors.kpfu_exp_date_from ? 'error' : null}
               />
               {touched.kpfu_exp_date_from && errors.kpfu_exp_date_from ? (
@@ -579,6 +641,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.kpfu_exp_years_count}
+                autoComplete="new-password"
                 className={touched.kpfu_exp_years_count && errors.kpfu_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -599,6 +662,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.science_exp_date_from}
+                autoComplete="new-password"
                 className={touched.science_exp_date_from && errors.science_exp_date_from ? 'error' : null}
               />
               {touched.science_exp_date_from && errors.science_exp_date_from ? (
@@ -616,6 +680,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.science_exp_years_count}
+                autoComplete="new-password"
                 className={touched.science_exp_years_count && errors.science_exp_years_count ? 'error' : null}
                 readOnly
                 disabled
@@ -634,6 +699,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 placeholder='Выберите дату'
                 onChange={handleChange}
                 onBlur={handleBlur}
+                autoComplete="new-password"
                 value={values.current_organization_exp_years_count}
                 className={touched.current_organization_exp_years_count && errors.current_organization_exp_years_count ? 'error' : null}
                 readOnly
@@ -643,8 +709,90 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 <div className='error-message'>{errors.current_organization_exp_years_count}</div>
               ): null}
             </Form.Group>
-
-            <Button variant="primary" type="submit">
+              {loading ?
+                  <div style={{marginBottom: "10px"}}>
+                    <Spinner customStyles={customSpinnerStyles} />
+                  </div>
+                  :
+                  <div>
+              {values?.pedagogical_certifications &&
+                <>
+                  <b>Педагогическая аттестация</b>
+                  {values.pedagogical_certifications.sort((a, b) => a.id - b.id).map((certification, index) =>
+                      (<>
+                        <Form.Group className="mb-3" controlId="formBasicPassword">
+                          <Form.Label>Категория</Form.Label>
+                          <Form.Select
+                              name={`pedagogical_certifications[${index}].category`}
+                              disabled={(certification?.isEditing !== true)}
+                              defaultValue={values.pedagogical_certifications[index].category}
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              value={values.pedagogical_certifications[index].category}
+                              autoComplete="new-password">
+                            <option>Выберите категорию</option>
+                            <option value="Первая категория">Первая категория</option>
+                            <option value="Высшая категория">Высшая категория</option>
+                            <option value="Соответствие занимаемой должности">Соответствие занимаемой должностиf</option>
+                          </Form.Select>
+                          { touched.all_pedagogical_certification && errors.all_pedagogical_certification &&
+                              touched.all_pedagogical_certification[index] && errors.all_pedagogical_certification[index] ?
+                              (<div className='error-message'>{errors.all_pedagogical_certification[index].category}</div>) : null}
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="formBasicPassword">
+                          <Form.Label>Год присвоения</Form.Label>
+                          <Form.Control
+                              type='number'
+                              name={`pedagogical_certifications[${index}].year`}
+                              disabled={(certification?.isEditing !== true)}
+                              defaultValue={values.pedagogical_certifications[index].year}
+                              placeholder='Введите год присвоения'
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              value={values.pedagogical_certifications[index].year}
+                              autoComplete="new-password"
+                          />
+                           {touched.all_pedagogical_certification && errors.all_pedagogical_certification &&
+                           touched.all_pedagogical_certification[index] &&
+                           errors.all_pedagogical_certification[index] ? (
+                              <div className='error-message'>{errors.all_pedagogical_certification[index].year}</div>
+                           ) : null}
+                        </Form.Group>
+                        <container>
+                          <Row>
+                            <Col>
+                              <Button disabled={certification.isEditing === true} variant="primary" type="button" onClick={() => changeEditing(certification, values, setValues)}>
+                                Изменить
+                              </Button>
+                            </Col>
+                            <Col>
+                              <Button variant="primary" type="button"
+                                      onClick={() => deleteCertification(values.pedagogical_certifications[index], values, setValues)}>
+                                Удалить
+                              </Button>
+                            </Col>
+                            <Col>
+                              {(certification.isCreated && certification.isEditing) &&
+                                  <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
+                                          onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues)}>
+                                    Добавить</Button>}
+                              {(!certification.isCreated && certification.isEditing) &&
+                                  <Button variant="primary" type="button" disabled={!(values.pedagogical_certifications[index].category && values.pedagogical_certifications[index].year)}
+                                          onClick={() => addEditCertificationAPI(values.pedagogical_certifications[index], values, setValues, true)}>
+                                    Подтвердить</Button>}
+                            </Col>
+                          </Row>
+                        </container>
+                      </>))
+                  }
+                  <Button variant="primary" type="button" onClick={() => createCertification(values, setValues)}>
+                    Добавить аттестацию
+                  </Button>
+                  <hr/>
+                </>
+                }
+                </div>}
+            <Button disabled={checkFormSubmit(values)} variant="primary" type="submit">
               Сохранить
             </Button>
           </Form>

@@ -44,6 +44,10 @@ export const VbmappLink = styled.div`
   &:hover {
     text-decoration: underline;
   }
+  a {
+    color: inherit; /* Цвет текста будет унаследован от родительского элемента */
+    text-decoration: none; /* Убираем подчеркивание ссылки */
+  }
 `
 
 export const Polar = styled.div`

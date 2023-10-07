@@ -17,6 +17,7 @@ module.exports = {
     PROFILE: { name: 'profile', pattern: '/profile', page: 'profile/index'},
     PROFILE_EDIT: { name: 'editProfile', pattern: '/profile/edit', page: 'profile/edit'},
     PROFILE_PARENT: { name: 'profile_parent', pattern: '/profile/:name', page: 'parent/name'},
+    PROFILE_EVENTS: {name: 'profile_events', pattern: '/profile/events', page: 'profile/events'},
     SHOW_HOMEWORK: {name: 'show_homework', pattern: '/groups/homework', page: 'groups/homework'},
     EDIT_HOMEWORK: {name: 'edit_homework', pattern: '/groups/homework/edit', page: 'groups/homework/edit'},
     PARENT_HOMEWORK: {name: 'parent_homework', pattern: '/parents/kids/homework/:id', page: 'parents/kids/homework/[id]'},
@@ -32,4 +33,5 @@ module.exports = {
     EDIT_LESSON: {name: 'edit_lesson', pattern: '/schedule/lesson/edit', page: 'schedule/lesson/edit'},
     SHOW_LESSON: {name: 'show_lesson', pattern: '/schedule/lesson/:id', page: 'schedule/lesson/[id]'},
     EDIT_LESSONS_HOMEWORK: {name: 'edit_lessons_homework', pattern: '/schedule/lesson/homework/:id', page: 'schedule/lesson/homework/[id]'},
+    ANALYTICS: { name: 'analytics', pattern: '/analytics', page: 'analytics'},
 };

@@ -1,10 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import AuthContext from 'contexts/auth-context';
-import { apiUrl } from "../utils";
+import {apiUrlTestingSystem} from "../utils";
 
-export const useTestings = () => {
-  const url = `${apiUrl}/tests/common/`;
+export const useTestings = (id=null) => {
+  const url = `${apiUrlTestingSystem}/tests/?child_id=${id}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -25,7 +25,6 @@ export const useTestings = () => {
             'Authorization': `Token ${getToken()}`,
           }
         });
-
         setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response?.status)

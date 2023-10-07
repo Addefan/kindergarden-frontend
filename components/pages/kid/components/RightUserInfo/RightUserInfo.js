@@ -1,8 +1,7 @@
 import React from 'react';
 import { Radar } from 'react-chartjs-2';
-import { TESTRESULT, VBMAPP } from 'config/routes';
+import { VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
-import moment from 'moment';
 import userHasAccess from 'roles/userHasAccess';
 import { showVbmappButton } from 'roles/rules/pages';
 import FeedbackFeed from 'components/shared/moleculs/FeedbackFeed';
@@ -15,18 +14,23 @@ import Loader from '../../../../shared/atoms/Loader';
 import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
+import {apiHostTestingSystem} from "../../../../../hooks/utils";
+import {useRadarChartData} from "../../../../../hooks/state/child";
+import {getCurrentPeriodMonth} from "../../../../../utils/date";
+import {useDiagnostics} from "../../../../../hooks/state/diagnostics";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
 const RightUserInfo = ({ child, userId }) => {
   const isShowVbmappButton = userHasAccess({ role: window.localStorage.getItem('role') }, showVbmappButton);
-  const { id, testings } = child;
-  const { data, isLoading } = useTestings();
+  // TODO move to context, duplication (header.js)
+  const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : '';
+  const { id } = child;
+  const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id });
+  const { diagnostics } = useDiagnostics();
+  const { data, isLoading } = useTestings(id);
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
-      const resultMonth = [
-      ['September', 'October', 'November'],
-      ['December', 'January', 'February', 'March', 'April'],
-      ['May', 'June', 'July', 'August']]
+
   let firstLevel = <></>;
   let secondLevel = <></>;
   let thirdLevel = <></>;
@@ -38,48 +42,59 @@ const RightUserInfo = ({ child, userId }) => {
     thirdLevel = something.thirdLevel;
   }
 
-  const listPassedTestings = testings.map((testing) => {
-      let nowMonth = 0
-      if (resultMonth[0].includes(moment().format('MMM'))) {
-          nowMonth = 2
-      }
-      else if (resultMonth[1].includes(moment().format('MMM'))) {
-          nowMonth = 1
-      }
-      return(
-      testing?.is_active ? (
-          <div>
-              <h5>
-                  {testing.title}
-              </h5>
-              <ModalContent>
-                  {testing.survey_results[nowMonth].interpretation_results}
-              </ModalContent>
-          </div>
-      ) : null )});
+  const listPassedTestings = radarChartData.map((testing) => {
+    const nowMonth = getCurrentPeriodMonth();
+    const score = testing.sessions_grouped_by_month
+      .filter((result) => result.month === nowMonth)[0]
+      ?.sessions?.[0]?.score_count;
 
+    return (
+      <div>
+        <h5>
+          {testing.test_name}
+        </h5>
+        <ModalContent>
+          {score != null ? `Результат интерпретации: ${score}` : "Тестирование еще не пройдено" }
+        </ModalContent>
+      </div>
+    )
+  });
 
-    const labelsName = testings?.map((testing) => testing?.is_active ? (testing.title.split(/\s|-/)): null );
+  const month = {"9": [], "12": [], "5": []} // September, December, May
+  const idx2Month = {0: "9", 1: "12", 2: "5"};
+  const labelsName = [];
 
-    const month = [[], [], []] // September, December, May
+  radarChartData?.forEach((testing) => {
+    labelsName.push(testing.test_name.split(/\s|-/));
 
-  testings?.forEach((testing) => {
-      if ( testing?.survey_results[0].id ) {
-          month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
-      } else {
-          month[2].push({r: 0, id: null});
-      }
-      if ( testing?.survey_results[1].id ) {
-          month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
-      } else {
-          month[1].push({r: 0, id: null});
-      }
-      if ( testing?.survey_results[2].id ) {
-          month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
-      }
-      else {
-          month[0].push({r: 0, id: null});
-      }
+    let remainMonths = ["9", "12", "5"];
+    testing.sessions_grouped_by_month.forEach((result) => {
+      const { id: session_id, level, test_id } = result.sessions[0];
+      remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
+      month[result.month].push({r: level > 3 ? 3 : level, id: session_id, test_id});
+    });
+
+    remainMonths.forEach((remainMonth) => {
+      month[remainMonth].push({r: 0, id: null});
+    });
+  });
+
+  const emptyDiagnostics = diagnostics.filter((diagnostic) => !radarChartData
+    .some(testing => diagnostic.name === testing.test_name));
+
+  emptyDiagnostics.forEach((diagnostic) => {
+    labelsName.push(diagnostic.name.split(/\s|-/));
+    listPassedTestings.push((
+      <div>
+        <h5>
+          {diagnostic.name}
+        </h5>
+        <ModalContent>
+          Тестирование еще не пройдено
+        </ModalContent>
+      </div>
+    ));
+    Object.keys(month).forEach((monthNumber) => month[monthNumber].push({r: 0, id: null}));
   });
 
  const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
@@ -87,57 +102,59 @@ const RightUserInfo = ({ child, userId }) => {
 
   const dataChart = {
   labels: labelsName,
-  datasets: [{
-    label: 'Сентябрь',
-    data: month[0],
-    fill: false,
-    backgroundColor: dataColor[0],
-    borderColor: dataColor[0],
-    pointBackgroundColor: dataColor[0],
-    pointBorderColor: '#fff',
-    pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[0],
+    datasets: [{
+      label: 'Сентябрь',
+      data: month["9"],
+      fill: false,
+      backgroundColor: dataColor[0],
+      borderColor: dataColor[0],
+      pointBackgroundColor: dataColor[0],
+      pointBorderColor: '#fff',
+      pointHoverBackgroundColor: '#fff',
+      pointHoverBorderColor: dataColor[0],
     },
       {
-    label: 'Декабрь',
-    data: month[1],
-    fill: false,
-    backgroundColor: dataColor[1],
-    borderColor: dataColor[1],
-    pointBackgroundColor: dataColor[1],
-    pointBorderColor: '#fff',
-    pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[1],
-    }, {
-    label: 'Май',
-    data: month[2],
-    fill: false,
-    backgroundColor: dataColor[2],
-    borderColor: dataColor[2],
-    pointBackgroundColor: dataColor[2],
-    pointBorderColor: '#fff',
-    pointHoverBackgroundColor: '#fff',
-    pointHoverBorderColor: dataColor[2],
-    }
-  ],
+        label: 'Декабрь',
+        data: month["12"],
+        fill: false,
+        backgroundColor: dataColor[1],
+        borderColor: dataColor[1],
+        pointBackgroundColor: dataColor[1],
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: dataColor[1],
+      }, {
+        label: 'Май',
+        data: month["5"],
+        fill: false,
+        backgroundColor: dataColor[2],
+        borderColor: dataColor[2],
+        pointBackgroundColor: dataColor[2],
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: dataColor[2],
+      }
+    ],
 };
 
-const lineOptions = {
-  onClick: (e, element) => {
-      const indices = []
-      element?.forEach((elem) => {
-          indices.push(month[elem.datasetIndex][elem.index])
-      })
-      if (indices.length && indices[0].r !==0) {
-          Router.pushRoute(TESTRESULT.name, {
-              id,
-              test_1: indices[0].id,
-              test_2: indices[1]?.id,
-              test_3: indices[2]?.id
-          });
-      }
-  },
-     plugins: {
+    const authTestingSystem = (e, test_id) => {
+        e.preventDefault()
+        const formElement = document.querySelector(`#test_${test_id}`);
+        formElement.submit()
+    }
+
+    const lineOptions = {
+        onClick: (e, elements) => {
+          let element = elements[0];
+          element = month[idx2Month[element.datasetIndex]][element.index];
+
+          if (element.r === 0) {
+            return;
+          }
+
+          Router.push(`${apiHostTestingSystem}/tests/${element.test_id}/sessions/${element.id}`);
+        },
+        plugins: {
             legend: {
                 display: true,
                 labels: {
@@ -147,37 +164,45 @@ const lineOptions = {
                     }
                 }
             }
-     },
-    responsive: true,
-    scales: {
-      r: {
-        pointLabels: {
-          display: true,
-            color: 'black',
-          font: {
-            size: 14,
-            wordBreak: true
-          },
         },
-         suggestedMin: 0,
-         suggestedMax: 3,
-         ticks: {
-            stepSize: 1
-           }
-      }
-  }
-};
+        responsive: true,
+        scales: {
+            r: {
+                pointLabels: {
+                    display: true,
+                    color: 'black',
+                    font: {
+                        size: 14,
+                        wordBreak: true
+                    },
+                },
+                suggestedMin: 0,
+                suggestedMax: 3,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    };
 
-  const listTestings = data.map((testing) =>
-    testing.is_active ? (
-      <VbmappLink>
-        {' '}
-        <a href={`${testing.url}?question_child_id=${id}&question_user_id=${userId}`} target="_blank" rel="noreferrer noopener">
-          {testing.title}
-        </a>{' '}
-      </VbmappLink>
-    ) : null,
-  );
+    const listTestings = data.map((testing, index) =>
+        (testing.is_main ?
+            <VbmappLink>
+                <form method="get" action={`${apiHostTestingSystem}/auth/`} id={`test_${index}`}>
+                    <input type="hidden"
+                           name="token"
+                           value={accessToken} />
+                    <input type="hidden"
+                           name="next"
+                           value={`${apiHostTestingSystem}/run_test/${testing.hash}/?child_id=${id}`} />
+                    <a href={`${apiHostTestingSystem}/run_test/${testing.hash}/?child_id=${id}`}
+                       rel="noreferrer noopener" title={testing.description} target='_blank'
+                       id={`test_${index}`}
+                       onClick={(e) => authTestingSystem(e, index)}>
+                        {testing.name}</a>
+                </form>
+            </VbmappLink> : null)
+    );
   const { portrait } = usePortrait();
   const listPortraitTestings = portrait.map((testing) =>
     testing.is_active ? (
@@ -201,15 +226,17 @@ const lineOptions = {
               <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
             </Link>
           )}
-          {listTestings}
+          {(listTestings && data) ? listTestings: <Loader/>}
           {(listPortraitTestings && portrait) ? listPortraitTestings : <Loader />}
+          { isRadarChartDataLoading ? <Loader /> : (
             <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>
               <Polar><Radar
-                  data={dataChart}
-                  options={lineOptions}
+                data={dataChart}
+                options={lineOptions}
               /></Polar>
             </div>
+          )}
           {firstLevel}
           {secondLevel}
           {thirdLevel}

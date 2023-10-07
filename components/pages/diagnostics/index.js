@@ -8,25 +8,35 @@ import Notifier from 'components/shared/atoms/Notifier/Notifier';
 import Header from 'components/shared/moleculs/Header';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import Loader from "components/shared/atoms/Loader";
-import {DiagnosticResult} from './DiagnosticResults'
-import {usePortrait} from "../../../hooks/state/portrait_tests";
+import {Button} from "react-bootstrap";
 import {SelectContainer} from "./styled";
+import ChildrenDiagnosticsMatrixTable from "./ChildrenDiagnosticsMatrixTable";
+import {useDiagnostics} from "../../../hooks/state/diagnostics";
+import ChildDiagnosticsTable from "./ChildDiagnosticsTable";
+import ChildDiagnosticTable from "./ChildDiagnosticTable";
+import ChildrenDiagnosticTable from "./ChildrenDiagnosticTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
   const { group: defaultGroup } = query;
   const { child: defaultChild} = query;
 
-  const { portrait: diagnostics, isLoading: isDiagnosticLoading } = usePortrait();
+  const { diagnostics, isLoading: isDiagnosticLoading } = useDiagnostics();
   const { data: groups, isLoading: isGroupLoading } = useGroups();
   const [selectedDiagnostic, setSelectedDiagnostic] = useState("");
   const [selectedGroup, setSelectedGroup] = useState("");
   const [selectedChild, setSelectedChild] = useState("");
   const [childrenList, setChildrenList] = useState([]);
+  const [searchActivated, setSearchActivated] = useState(false);
+  const [searchingItems, setSearchingItems] = useState({diagnostic: "", group: "", child: ""});
 
-  
   const handleChangeDiagnostic = (event) => {
     if (event.target.value){
+      if (event.target.value === "all") {
+        setSelectedDiagnostic("all");
+        return;
+      }
+
       const id = +event.target.value;
       const newDiagnostic = diagnostics.find((diagnostic) => diagnostic.id === id);
 
@@ -43,12 +53,12 @@ const DiagnosticsPage = ({ query }) => {
 
       const { child_set } = newGroup;
       setChildrenList(child_set);
-      setSelectedChild("");
 
       setSelectedGroup(newGroup);
     } else {
       setSelectedGroup("");
     }
+    setSelectedChild("");
   }
 
   const handleChangeChild = (event) => {
@@ -60,6 +70,11 @@ const DiagnosticsPage = ({ query }) => {
     } else {
       setSelectedChild("");
     }
+  }
+
+  const activateSearch = () => {
+    setSearchingItems({diagnostic: selectedDiagnostic, group: selectedGroup, child: selectedChild});
+    setSearchActivated(true);
   }
   
   return (
@@ -75,8 +90,9 @@ const DiagnosticsPage = ({ query }) => {
                 <label className="input-group-text btn-group-header" htmlFor="diagnostic">Диагностика</label>
                   <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
                     <option value="">Не выбрано</option>
+                    <option value="all">Все диагностики</option>
                     {diagnostics.map((diagnostic) => (
-                      <option value={diagnostic.id}>{diagnostic.title}</option>
+                      <option key={diagnostic.id} value={diagnostic.id}>{diagnostic.name}</option>
                     ))}
                   </select>
               </div>
@@ -87,29 +103,41 @@ const DiagnosticsPage = ({ query }) => {
                     <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
                       <option value="">Не выбрано</option>
                       {groups.map((group) => (
-                        <option value={group.id}>{group.name}</option>
+                        <option key={group.id} value={group.id}>{group.name}</option>
                       ))}
                     </select>
                   </div>
               )}
               {selectedDiagnostic && selectedGroup && (
+                <>
                   <div className="input-group me-2 mb-2" role="group" aria-label="First group">
                     {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
                     <label className="input-group-text btn-group-header" htmlFor="child">Ребенок</label>
                     <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
                       <option value="">Не выбрано</option>
                       {childrenList.map((child) => (
-                        <option value={child.id}>{child.first_name} {child.last_name}</option>
+                        <option key={child.id} value={child.id}>{child.first_name} {child.last_name}</option>
                       ))}
                     </select>
                   </div>
+                  <div className="me-2 mb-2">
+                    <Button variant="primary" type="button" onClick={activateSearch}>Найти</Button>
+                  </div>
+                </>
               )}
             </SelectContainer>
-            {selectedDiagnostic && selectedGroup && selectedChild && (
-                  <DiagnosticResult childId={selectedChild.id}
-                                    diagnosticId={selectedDiagnostic.id}
-                                    diagnosticLink={selectedDiagnostic.url}/>
-                  )}
+            {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
+              <ChildDiagnosticTable child={searchingItems.child} diagnostic={searchingItems.diagnostic}/>
+            )}
+            {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+              <ChildrenDiagnosticTable group={searchingItems.group} diagnostic={searchingItems.diagnostic} />
+            )}
+            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
+              <ChildDiagnosticsTable childId={searchingItems.child.id} diagnostics={diagnostics} />
+            )}
+            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+              <ChildrenDiagnosticsMatrixTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
+            )}
             </>
           ) : ( <Loader />)}
           

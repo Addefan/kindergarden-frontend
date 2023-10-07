@@ -7,8 +7,14 @@ const withoutAuthSecurity = (Page) => (props) => {
     const Router = useRouter();
 
     const accessToken = localStorage.getItem("accessToken");
+    const queryParams = new URLSearchParams(window.location.search);
 
     if (accessToken) {
+      const redirectPage = queryParams.get('next');
+      if (redirectPage) {
+        Router.push(redirectPage);
+        return null;
+      }
       Router.push(DASHBOARD.pattern);
       return null;
     }

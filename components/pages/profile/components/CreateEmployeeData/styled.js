@@ -3,9 +3,28 @@ import styled, {css} from "styled-components";
 export const FormWrapper = styled.div(
   ({ theme: { colors } }) => css`
     background: ${colors.white};
-    padding: 4rem;
     border-radius: 0.6rem;
-    max-width: 30rem;
+    
+    @media screen and (max-width: 700px) {
+        max-width: 50rem;
+        padding: 2rem;
+  
+        @media screen and (max-width: 520px) {
+            margin-right: 0rem;
+            max-width: 60rem;
+            padding: 0rem;
+       
+        } 
+        @media screen and (min-width: 520px) {
+            padding: 2rem;
+            
+        }
+    } 
+    @media screen and (min-width: 700px) {
+        padding: 4rem;
+        max-width: 30rem;
+    }
+
 
     h3 {
       font-size: 1.5rem;

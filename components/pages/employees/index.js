@@ -115,6 +115,14 @@ export const EmployeeInfo = (specialist) => [
       initialValue: item.type,
     }))
   },
+  {
+    type: 'block',
+    title: 'Педагогические аттестации',
+    values: specialist?.pedagogical_certifications?.sort((a, b) => a.year - b.year).map((item) => ({
+      date: item.year,
+      initialValue: item.category,
+    }))
+  }
 ].filter(Boolean)
 
 const EmployeesPage = () => (

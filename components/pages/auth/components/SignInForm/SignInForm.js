@@ -1,14 +1,13 @@
 import React, {useEffect, useState} from 'react';
 
-// import { Link } from 'routes';
 import { useRouter } from 'next/router'
-// import { SIGN_UP } from 'config/routes';
 import * as Yup from 'yup';
 
 import { Button, Form } from 'react-bootstrap';
 import { Formik } from 'formik';
 import { useSignIn } from 'hooks/action/auth';
 import useNotifier from 'hooks/notifier';
+import {apiUrl, backendOAuthUrl} from 'hooks/utils';
 import Loader from "components/shared/atoms/Loader";
 import { FormWrapper } from '../SignUpForm/styled';
 
@@ -91,9 +90,15 @@ const SignInForm = () => {
                 <div className='error-message'>{errors.password}</div>
               ): null}
           </Form.Group>
-          <Button variant="primary" type="submit">
+          <Button variant="primary" type="submit" style={{marginRight: 55}}>
             Войти
           </Button>
+
+          <a href={`${apiUrl}/${backendOAuthUrl}`}>
+              <Button variant="primary" className="mt-3">
+                Войти через сайт КФУ
+              </Button>
+          </a>
         </Form>
         )}
       </Formik>

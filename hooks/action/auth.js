@@ -98,6 +98,10 @@ export const useSignIn = () => {
         window.localStorage.setItem('user_id', user_id);
         window.localStorage.setItem('accessToken', token);
         window.localStorage.setItem('role', role);
+        const redirectPage = new URLSearchParams(window.location.search).get("next");
+        if (redirectPage) {
+          Router.push(redirectPage);
+        } else {
         switch(role) {
           case PARENT: {
             Router.push(PARENTS_KIDS.pattern) ;
@@ -113,6 +117,7 @@ export const useSignIn = () => {
           }
           default: {
             Router.push(PROFILE.pattern);
+            }
           }
         }
       }
