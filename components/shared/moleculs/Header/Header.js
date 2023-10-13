@@ -23,7 +23,6 @@ import {
   showKidsPage,
   showKidsResultsPage,
   showParentVisitingButton,
-  showCoursesButton,
   showDiagnosticsButton,
   showLessonHistoryButton,
   showScheduleButton,
@@ -32,22 +31,18 @@ import {
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
-import { useTestings } from '../../../../hooks/state/testings';
 import {HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle} from './styled';
-import { Banner, BannerCarousel } from '../Banner/Banner';
 import {apiHost} from "../../../../hooks/utils";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
   const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : '';
-  const { data } = useTestings();
   const isShowGroupsButton = userHasAccess({ role }, showGroupsButton);
   const isShowAdministrationButton = userHasAccess({ role }, showAdministrationButton);
   const isShowAnalyticsButton = userHasAccess({ role }, showAnalyticsButton);
   const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
   const isShowKidsPage = userHasAccess({ role }, showKidsPage);
   const isShowKidsResultsPage = userHasAccess({ role }, showKidsResultsPage);
-  const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
   const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
@@ -55,25 +50,9 @@ export const Header = () => {
   const isShowExploreDataButton = userHasAccess({role}, showExploreDataButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
-  let isShowBanner = false;
-  if (Boolean(data.length) === true && isShowCoursesButton === true){
-    isShowBanner = true
-  }
 
   const { profile, isLoading } = useProfile();
 
-  const listTestings = data.map((testing) =>
-    testing.is_active ? (
-      <BannerCarousel.Item>
-        <Banner>
-          Просим вас пройти&nbsp;
-          <Banner.Link href={testing.url} target="_blank">
-            <u>{testing.title}</u>
-          </Banner.Link>
-        </Banner>
-      </BannerCarousel.Item>
-    ) : null,
-  );
 
   // TODO move outside
   const user =
@@ -206,7 +185,6 @@ export const Header = () => {
            </Navbar.Collapse>
         </HeaderContainer>
       </StyledNavbar>
-      { isShowBanner && <BannerCarousel>{listTestings}</BannerCarousel>}
     </>
   );
 };
