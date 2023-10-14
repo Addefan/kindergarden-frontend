@@ -1,19 +1,15 @@
 import React, {useEffect, useState} from 'react';
 
-// import { Link } from 'routes';
 import { useRouter } from 'next/router'
-// import { SIGN_UP } from 'config/routes';
 import * as Yup from 'yup';
 
 import { Button, Form } from 'react-bootstrap';
 import { Formik } from 'formik';
 import { useSignIn } from 'hooks/action/auth';
 import useNotifier from 'hooks/notifier';
+import {apiUrl, backendOAuthUrl} from 'hooks/utils';
 import Loader from "components/shared/atoms/Loader";
 import { FormWrapper } from '../SignUpForm/styled';
-
-const apiUrl = process.env.API_URL;
-const backendOAuthUrl = process.env.BACKEND_OAUTH_URL;
 
 const validationSchema = Yup.object().shape({
   password: Yup.string()

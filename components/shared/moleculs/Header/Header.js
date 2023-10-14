@@ -153,7 +153,7 @@ export const Header = () => {
               )}
               {isShowTestingSystemButton && (
                 <li className="nav-item" style={{marginTop: '0.5rem'}}>
-                  <form action={`${apiHost}/testing_system/login/`}>
+                  <form action={`${apiHostTestingSystem}/login/`}>
                     <input type="hidden" name="token" value={accessToken} />
                     <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
                       Система тестирования
@@ -165,7 +165,7 @@ export const Header = () => {
                <Nav.Link className="nav-item">
                  <Link passHref route={ANALYTICS.pattern}>
                    <LinTitle className="nav-link" rel="noreferrer">
-                     Аналитика руководитея
+                     Аналитика руководителя
                    </LinTitle>
                  </Link>
                </Nav.Link>

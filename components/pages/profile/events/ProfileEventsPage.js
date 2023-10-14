@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+/* eslint-disable */
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import {Calendar, momentLocalizer} from 'react-big-calendar'
 import moment from "moment";
@@ -47,7 +48,7 @@ const ProfileEventsPage = () => {
   return (
     <>
       <Header />
-      { !isEventsLoading ? <Calendar
+      {!isEventsLoading ? <Calendar
         className="p-4"
         localizer={localizer}
         events={events}
@@ -57,8 +58,9 @@ const ProfileEventsPage = () => {
         selectable
         startAccessor="started_at"
         endAccessor="ended_at"
-        style={{ height: 600 }}
-      /> : <Loader /> }
+        style={{height: 600}}
+        messages={{today: "Сегодня", previous: "Назад", next: "Вперёд", day: "День", week: "Неделя", month: "Месяц"}}
+      /> : <Loader/>}
       <ProfileCreateEventModal
         show={showCreateEvent}
         setShow={setShowCreateEvent}
@@ -75,4 +77,4 @@ const ProfileEventsPage = () => {
   );
 };
 
-export default withAuthSecurity(withRoutesRules(ProfileEventsPage));
+export default withRoutesRules(withAuthSecurity(ProfileEventsPage));
