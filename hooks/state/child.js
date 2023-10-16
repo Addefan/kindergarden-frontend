@@ -263,8 +263,10 @@ export const useRadarChartData = ({ id }) => {
       }
       setIsLoading(false);
     };
-    fetchData();
-  }, [url]);
+    if (id) {
+      fetchData();
+    }
+  }, [url, id]);
 
   return {data, isLoading, isError};
 }
