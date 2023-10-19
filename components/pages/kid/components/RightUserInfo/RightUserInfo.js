@@ -223,7 +223,7 @@ const RightUserInfo = ({ child, userId }) => {
           <Title> Диагностика </Title>
           {isShowVbmappButton && (
             <Link route={VBMAPP.name} params={{ id }}>
-              <VbmappLink> Пройти Vbmapp тестирование </VbmappLink>
+              <VbmappLink> Пройти VB-MAPP тестирование </VbmappLink>
             </Link>
           )}
           {(listTestings && data) ? listTestings: <Loader/>}
