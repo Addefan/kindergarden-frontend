@@ -15,7 +15,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
 import Table from './Table';
 import {SelectContainer, PrintArea} from "./styled";
-import {checkDateYearAndMonthEqual, dateStringToMonthAndYear, getMonthsByRange} from "../../../utils/date";
+import {checkDateYearAndMonthEqual, dateToMonthAndYearString, getMonthsByRange} from "../../../utils/date";
 
 
 const GroupsPage = ({ query }) => {
@@ -25,12 +25,13 @@ const GroupsPage = ({ query }) => {
   // const { children: childrenData, isLoading: isChildrenLoading} = useChildren();
   const [selectedGroup, setSelectedGroup] = useState(null);
 
+  const currentDate = new Date();
   let range = [];
   const getDefaultMonth = () => {
-    const currentDate = new Date();
-
     const isCurrentDateInRange = !!range.filter((date) => checkDateYearAndMonthEqual(date, currentDate)).length;
-    return isCurrentDateInRange ? currentDate : range.at(-1);
+    console.log(process.versions.v8);
+
+    return isCurrentDateInRange ? currentDate : range.at(-1) ?? currentDate;
   }
 
   let specStr = '';
@@ -120,9 +121,10 @@ const GroupsPage = ({ query }) => {
               <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
               </label>
-              <select id="month" className="form-control float-right" onChange={handleChangeMonth}>
+              <select id="month" className="form-control float-right" onChange={handleChangeMonth} defaultValue={currentDate}>
+                {!range.length && <option value={currentDate}>{dateToMonthAndYearString(currentDate)}</option>}
                 {range.map((date) => (
-                    <option key={date.getTime()} value={date} selected={date.getTime() === selectedMonth.getTime()}>{dateStringToMonthAndYear(date)}</option>
+                    <option key={date.getTime()} value={date} selected={checkDateYearAndMonthEqual(date, selectedMonth)}>{dateToMonthAndYearString(date)}</option>
                   )
                 )}
               </select>

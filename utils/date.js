@@ -20,7 +20,7 @@ export const getCurrentPeriodMonth = () => {
   return +periodMonth;
 };
 
-export const dateStringToMonthAndYear = (date) => {
+export const dateToMonthAndYearString = (date) => {
   return capitalize(date.toLocaleDateString("ru", { month: "long", year: "numeric" }));
 };
 
@@ -38,5 +38,8 @@ export const getMonthsByRange = (startDate, endDate) => {
 };
 
 export const checkDateYearAndMonthEqual = (date1, date2) => {
+  if (!date1 || !date2) {
+    return false;
+  }
   return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth()
 }
