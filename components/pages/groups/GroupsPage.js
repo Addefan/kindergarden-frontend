@@ -15,7 +15,7 @@ import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
 import Table from './Table';
 import {SelectContainer, PrintArea} from "./styled";
-import {dateStringToMonthAndYear, getMonthsByRange} from "../../../utils/date";
+import {checkDateYearAndMonthEqual, dateStringToMonthAndYear, getMonthsByRange} from "../../../utils/date";
 
 
 const GroupsPage = ({ query }) => {
@@ -27,9 +27,9 @@ const GroupsPage = ({ query }) => {
 
   let range = [];
   const getDefaultMonth = () => {
-    const currentDate = new Date(new Date().setDate(1));
+    const currentDate = new Date();
 
-    const isCurrentDateInRange = range.includes(currentDate);
+    const isCurrentDateInRange = !!range.filter((date) => checkDateYearAndMonthEqual(date, currentDate)).length;
     return isCurrentDateInRange ? currentDate : range.at(-1);
   }
 

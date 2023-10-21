@@ -36,3 +36,7 @@ export const getMonthsByRange = (startDate, endDate) => {
 
   return months;
 };
+
+export const checkDateYearAndMonthEqual = (date1, date2) => {
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth()
+}
