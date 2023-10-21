@@ -40,7 +40,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   }
 
   const getAbsence = (childId) => {
-    const childAbsence = groupAbsence.find((absence) => absence.child === childId && absence.date === selectedMonth);
+    const childAbsence = groupAbsence.find((absence) => absence.child === childId && absence.date === moment(selectedMonth).format('YYYY-MM-DD'));
     return typeof childAbsence !== 'undefined' ? childAbsence.reasons : [];
   }
 
@@ -52,13 +52,13 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
 
   const getMissingCount = (childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7) && visit.status === 'Н');
+    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === moment(selectedMonth).format('YYYY-MM') && visit.status === 'Н');
     return typeof res !== 'undefined' ? res.length : 0;
   }
 
   const getVisitsCount = (childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7) && visit.status === 'П');
+    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === moment(selectedMonth).format('YYYY-MM') && visit.status === 'П');
     return typeof res !== 'undefined' ? res.length : 0;
   }
 

@@ -1,6 +1,5 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useState } from 'react';
-import moment from 'moment';
 import { Router } from 'routes';
 import { GROUPS } from 'config/routes';
 import withAuthSecurity from 'hocs/withAuthSecurity';
@@ -14,11 +13,10 @@ import Header from 'components/shared/moleculs/Header';
 import ChildrenSearch from 'components/shared/atoms/ChildrenSearch';
 import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
 import { Calendar, PrinterFill } from '@styled-icons/bootstrap';
-import { dateRange } from 'config/utils';
 import Table from './Table';
 import {SelectContainer, PrintArea} from "./styled";
+import {dateStringToMonthAndYear, getMonthsByRange} from "../../../utils/date";
 
-const dateOptions = { month: 'long', year: 'numeric' };
 
 const GroupsPage = ({ query }) => {
   const { group: defaultGroup } = query;
@@ -27,17 +25,21 @@ const GroupsPage = ({ query }) => {
   // const { children: childrenData, isLoading: isChildrenLoading} = useChildren();
   const [selectedGroup, setSelectedGroup] = useState(null);
 
-  const currentDate = new Date();
-  const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
+  let range = [];
+  const getDefaultMonth = () => {
+    const currentDate = new Date(new Date().setDate(1));
 
-  let range = [currentDateStr];
+    const isCurrentDateInRange = range.includes(currentDate);
+    return isCurrentDateInRange ? currentDate : range.at(-1);
+  }
+
   let specStr = '';
-  const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
+  const [selectedMonth, setSelectedMonth] = useState(getDefaultMonth);
 
   if (selectedGroup) {
     const { created_at, graduated_at, specialists } = selectedGroup;
 
-    range = dateRange(created_at, graduated_at);
+    range = getMonthsByRange(created_at, graduated_at);
 
     specStr = specialists.map((spec) => {
       const { first_name, last_name, patronymic } = spec.user;
@@ -60,14 +62,9 @@ const GroupsPage = ({ query }) => {
         Router.pushRoute(GROUPS.name, {group: id});
 
         const {created_at, graduated_at} = newGroup;
-        range = dateRange(created_at, graduated_at);
-        const selectedStr = selectedMonth.slice(0, 8) + created_at.slice(8, 10);
+        range = getMonthsByRange(created_at, graduated_at);
 
-        if (!range.includes(selectedStr)) {
-          setSelectedMonth(created_at);
-        } else if (range.includes(currentDateStr)) {
-          setSelectedMonth(currentDateStr);
-        }
+        setSelectedMonth(getDefaultMonth());
         setSelectedGroup(newGroup);
       }
     } else {
@@ -76,7 +73,7 @@ const GroupsPage = ({ query }) => {
   }
 
   const handleChangeMonth = (event) => {
-    setSelectedMonth(event.target.value);
+    setSelectedMonth(new Date(event.target.value));
   }
 
   const handleChangeSearch = (event) => {
@@ -123,14 +120,11 @@ const GroupsPage = ({ query }) => {
               <label className="input-group-text" htmlFor="month">
                 <Calendar width={16} height={16} />
               </label>
-              <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth} defaultValue={currentDateStr.substring(0, 7)}>
-                <option value={currentDateStr.substring(0, 7)} >{currentDate.toLocaleDateString('ru', dateOptions)[0].toUpperCase()}{currentDate.toLocaleDateString('ru', dateOptions).slice(1)}</option>
-                {range.map((date) => {
-                  const dateStr = new Date(date).toLocaleDateString('ru', dateOptions);
-                    return (
-                      <option value={date} selected={selectedMonth.substring(0, 7) === date.substring(0, 7)}>{dateStr[0].toUpperCase()}{dateStr.slice(1)}</option>
-                    )
-                })}
+              <select id="month" className="form-control float-right" onChange={handleChangeMonth}>
+                {range.map((date) => (
+                    <option key={date.getTime()} value={date} selected={date.getTime() === selectedMonth.getTime()}>{dateStringToMonthAndYear(date)}</option>
+                  )
+                )}
               </select>
             </div>
             <div className="input-group mb-2">
