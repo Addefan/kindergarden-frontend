@@ -61,9 +61,10 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
                   value={values.title}
                   placeholder="Введите название"
                   className={touched.title && errors.title ? "error" : null}
+                  isInvalid={touched.title && !!errors.title}
                 />
                 {touched.title && errors.title ? (
-                  <div className="error-message" style={{ color: "red"}}>{errors.title}</div>
+                  <Form.Control.Feedback type="invalid">{errors.title}</Form.Control.Feedback>
                 ): null}
               </Form.Group>
               <Form.Group className="mb-3">
@@ -96,9 +97,10 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
                   onBlur={handleBlur}
                   value={values.description}
                   className={touched.description && errors.description ? 'error' : null}
+                  isInvalid={touched.description && !!errors.description}
                 />
                 {touched.description && errors.description ? (
-                  <div className='error-message'>{errors.description}</div>
+                  <Form.Control.Feedback type="invalid">{errors.description}</Form.Control.Feedback>
                 ): null}
               </Form.Group>
                 <div className="form-check mb-2 mt-2">
@@ -168,9 +170,10 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
                     value={values.start_date}
                     placeholder="Введите дату занятия"
                     className={touched.start_date && errors.start_date ? "error" : null}
+                    isInvalid={touched.start_date && !!errors.start_date}
                   />
                   {touched.start_date && errors.start_date ? (
-                    <div className="error-message">{errors.start_date}</div>
+                    <Form.Control.Feedback type="invalid">{errors.start_date}</Form.Control.Feedback>
                   ): null}
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicPassword">
