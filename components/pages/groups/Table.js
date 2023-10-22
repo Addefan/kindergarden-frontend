@@ -7,6 +7,7 @@ import Loader from 'components/shared/atoms/Loader';
 import { Cell } from './Cell';
 import { LinkTh } from "./styled";
 import {ReasonsForSkipping} from "./ReasonsForSkipping";
+import {checkDateYearAndMonthEqual} from "../../../utils/date";
 
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
@@ -40,7 +41,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   }
 
   const getAbsence = (childId) => {
-    const childAbsence = groupAbsence.find((absence) => absence.child === childId && absence.date === selectedMonth);
+    const childAbsence = groupAbsence.find((absence) => absence.child === childId && absence.date === moment(selectedMonth).format('YYYY-MM-DD'));
     return typeof childAbsence !== 'undefined' ? childAbsence.reasons : [];
   }
 
@@ -50,15 +51,9 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
     return newDay.toISOString().split('T')[0];
   }
 
-  const getMissingCount = (childId) => {
+  const getDaysCount = (childId, visitStatus) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7) && visit.status === 'Н');
-    return typeof res !== 'undefined' ? res.length : 0;
-  }
-
-  const getVisitsCount = (childId) => {
-    const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === selectedMonth.slice(0, 7) && visit.status === 'П');
+    const res = personalVisits.group_visits.filter((visit) => checkDateYearAndMonthEqual(visit.date, selectedMonth) && visit.status === visitStatus);
     return typeof res !== 'undefined' ? res.length : 0;
   }
 
@@ -105,8 +100,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                               isHoliday={isHoliday}/>
                     )
                   })}
-                  <td id={`${child.id}missing`}>{getMissingCount(child.id)}</td>
-                  <td id={`${child.id}visiting`}>{getVisitsCount(child.id)}</td>
+                  <td id={`${child.id}missing`}>{getDaysCount(child.id, 'Н')}</td>
+                  <td id={`${child.id}visiting`}>{getDaysCount(child.id, 'П')}</td>
                   <td>
                     <ReasonsForSkipping childId={child.id} selectedMonth={selectedMonth} absenceData={getAbsence(child.id)}/>
                   </td>
