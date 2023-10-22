@@ -1,3 +1,4 @@
+// TODO: use getMonthsByRange instead of usages dataRange and then delete this file
 export const dateRange = (from, to) => {
   const result = [];
 

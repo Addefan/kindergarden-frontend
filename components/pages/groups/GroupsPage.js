@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import { Router } from 'routes';
 import { GROUPS } from 'config/routes';
 import withAuthSecurity from 'hocs/withAuthSecurity';
@@ -25,13 +25,22 @@ const GroupsPage = ({ query }) => {
   // const { children: childrenData, isLoading: isChildrenLoading} = useChildren();
   const [selectedGroup, setSelectedGroup] = useState(null);
 
+  useEffect(() => {
+    if (!isLoading && groups.length > 0 && +defaultGroup) {
+      const newGroup = groups.find((group) => group.id === +defaultGroup);
+      const {created_at, graduated_at} = newGroup;
+      range = getMonthsByRange(created_at, graduated_at).reverse();
+
+      setSelectedMonth(getDefaultMonth());
+      setSelectedGroup(newGroup);
+    }
+  }, [defaultGroup, groups, isLoading]);
+
   const currentDate = new Date();
   let range = [];
   const getDefaultMonth = () => {
     const isCurrentDateInRange = !!range.filter((date) => checkDateYearAndMonthEqual(date, currentDate)).length;
-    console.log(process.versions.v8);
-
-    return isCurrentDateInRange ? currentDate : range.at(-1) ?? currentDate;
+    return isCurrentDateInRange ? currentDate : range[0] ?? currentDate;
   }
 
   let specStr = '';
@@ -40,7 +49,7 @@ const GroupsPage = ({ query }) => {
   if (selectedGroup) {
     const { created_at, graduated_at, specialists } = selectedGroup;
 
-    range = getMonthsByRange(created_at, graduated_at);
+    range = getMonthsByRange(created_at, graduated_at).reverse();
 
     specStr = specialists.map((spec) => {
       const { first_name, last_name, patronymic } = spec.user;
@@ -63,7 +72,7 @@ const GroupsPage = ({ query }) => {
         Router.pushRoute(GROUPS.name, {group: id});
 
         const {created_at, graduated_at} = newGroup;
-        range = getMonthsByRange(created_at, graduated_at);
+        range = getMonthsByRange(created_at, graduated_at).reverse();
 
         setSelectedMonth(getDefaultMonth());
         setSelectedGroup(newGroup);
@@ -112,7 +121,7 @@ const GroupsPage = ({ query }) => {
               <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
                 <option value={0}>Не выбрано</option>
                 {groups.map((group) => (
-                  <option value={group.id}>{group.name}</option>
+                  <option key={group.id} value={group.id}>{group.name}</option>
                 ))}
               </select>
             </div>
@@ -162,7 +171,7 @@ const GroupsPage = ({ query }) => {
           ) : (
               searchChild && (
                   groups.map((group) =>
-                    <Table defaultGroup={group.id} data={group} selectedMonth={selectedMonth} searchChild={searchChild} />
+                    <Table key={group.id} defaultGroup={group.id} data={group} selectedMonth={selectedMonth} searchChild={searchChild} />
                   ))
           )}
         </div>
