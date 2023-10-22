@@ -17,13 +17,13 @@ const validationSchema = Yup.object().shape({
 const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) => {
     const initialValue = !lesson ? {
       title: "",
-      educational_area: 1,
+      educational_area: 0,
       description: "",
       is_individual: false,
       start_date: "",
       start_time: "09:00",
       finish_time: "09:15",
-      group: 1,
+      group: 0,
       child: null,
     } : {
       title: lesson.title,
@@ -70,18 +70,17 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
               <Form.Group className="mb-3">
                 <Form.Label> Образовательная область </Form.Label>
                 <Form.Select
-                    name='educational_area'
-                    defaultValue={initialValue.educational_area}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    value={values.educational_area}
-                    className={touched.educational_area && errors.educational_area ? 'error' : null}
-                  >
-                    <option value={0}>Не выбрано</option>
-                        {educationalAreas.map((area) => (
-                          <option value={area.id}> {area.title} </option>
-                        ))}
-                  </Form.Select>
+                  name='educational_area'
+                  defaultValue={initialValue.educational_area}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.educational_area}
+                  className={touched.educational_area && errors.educational_area ? 'error' : null}
+                >
+                  {educationalAreas.map((area) => (
+                    <option value={area.id}> {area.title} </option>
+                  ))}
+                </Form.Select>
                 {touched.educational_area && errors.educational_area ? (
                   <div className="error-message">{errors.educational_area}</div>
                 ): null}
