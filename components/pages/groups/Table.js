@@ -7,6 +7,7 @@ import Loader from 'components/shared/atoms/Loader';
 import { Cell } from './Cell';
 import { LinkTh } from "./styled";
 import {ReasonsForSkipping} from "./ReasonsForSkipping";
+import {checkDateYearAndMonthEqual} from "../../../utils/date";
 
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
@@ -52,13 +53,13 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
 
   const getMissingCount = (childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === moment(selectedMonth).format('YYYY-MM') && visit.status === 'Н');
+    const res = personalVisits.group_visits.filter((visit) => checkDateYearAndMonthEqual(visit.date, selectedMonth) && visit.status === 'Н');
     return typeof res !== 'undefined' ? res.length : 0;
   }
 
   const getVisitsCount = (childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => visit.date.slice(0, 7) === moment(selectedMonth).format('YYYY-MM') && visit.status === 'П');
+    const res = personalVisits.group_visits.filter((visit) => checkDateYearAndMonthEqual(visit.date, selectedMonth) && visit.status === 'П');
     return typeof res !== 'undefined' ? res.length : 0;
   }
 

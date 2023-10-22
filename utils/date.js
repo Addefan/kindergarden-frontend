@@ -38,7 +38,10 @@ export const getMonthsByRange = (startDate, endDate) => {
 };
 
 export const checkDateYearAndMonthEqual = (date1, date2) => {
-  if (!date1 || !date2) {
+  date1 = new Date(date1);
+  date2 = new Date(date2);
+
+  if (isNaN(date1) || isNaN(date2) || !date1 || !date2) {
     return false;
   }
   return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth()
