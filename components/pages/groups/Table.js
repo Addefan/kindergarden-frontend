@@ -51,15 +51,9 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
     return newDay.toISOString().split('T')[0];
   }
 
-  const getMissingCount = (childId) => {
+  const getDaysCount = (childId, visitStatus) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => checkDateYearAndMonthEqual(visit.date, selectedMonth) && visit.status === 'Н');
-    return typeof res !== 'undefined' ? res.length : 0;
-  }
-
-  const getVisitsCount = (childId) => {
-    const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter((visit) => checkDateYearAndMonthEqual(visit.date, selectedMonth) && visit.status === 'П');
+    const res = personalVisits.group_visits.filter((visit) => checkDateYearAndMonthEqual(visit.date, selectedMonth) && visit.status === visitStatus);
     return typeof res !== 'undefined' ? res.length : 0;
   }
 
@@ -106,8 +100,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                               isHoliday={isHoliday}/>
                     )
                   })}
-                  <td id={`${child.id}missing`}>{getMissingCount(child.id)}</td>
-                  <td id={`${child.id}visiting`}>{getVisitsCount(child.id)}</td>
+                  <td id={`${child.id}missing`}>{getDaysCount(child.id, 'Н')}</td>
+                  <td id={`${child.id}visiting`}>{getDaysCount(child.id, 'П')}</td>
                   <td>
                     <ReasonsForSkipping childId={child.id} selectedMonth={selectedMonth} absenceData={getAbsence(child.id)}/>
                   </td>
