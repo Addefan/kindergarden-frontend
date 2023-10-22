@@ -12,8 +12,8 @@ export const useCreateLesson = ({ onSubmit }) => {
     const createLesson = async (lessonData) => {
         setLoading(true);
         const jsonData = lessonData.is_individual ?
-            JSON.stringify({...lessonData, group: undefined, child: [+lessonData.child]}) :
-            JSON.stringify({...lessonData, child: undefined, group: [+lessonData.group]});
+            JSON.stringify({...lessonData, group: undefined, child: +lessonData.child || undefined}) :
+            JSON.stringify({...lessonData, child: undefined, group: +lessonData.group || undefined});
 
 
         fetch(
@@ -52,8 +52,8 @@ export const useUpdateLesson = ({ onSubmit, id }) => {
     setLoading(true);
 
     const jsonData = lessonData.is_individual ?
-        JSON.stringify({...lessonData, group: undefined, child: [lessonData.child]}) :
-        JSON.stringify({...lessonData, child: undefined, group: [lessonData.group]});
+        JSON.stringify({...lessonData, group: undefined, child: lessonData.child}) :
+        JSON.stringify({...lessonData, child: undefined, group: lessonData.group});
 
     fetch(
       url,

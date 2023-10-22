@@ -17,13 +17,13 @@ const validationSchema = Yup.object().shape({
 const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) => {
     const initialValue = !lesson ? {
       title: "",
-      educational_area: 1,
+      educational_area: 0,
       description: "",
       is_individual: false,
       start_date: "",
       start_time: "09:00",
       finish_time: "09:15",
-      group: 1,
+      group: 0,
       child: null,
     } : {
       title: lesson.title,
@@ -33,8 +33,8 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
       start_date: lesson.start_date,
       start_time: lesson.start_time,
       finish_time: lesson.finish_time,
-      group: (lesson.group && lesson.group[0]) && lesson.group[0].id,
-      child: (lesson.child && lesson.child[0]) && lesson.child[0].id,
+      group: lesson?.group?.id,
+      child: lesson?.child?.id,
     }
 
     return (
@@ -61,26 +61,26 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
                   value={values.title}
                   placeholder="Введите название"
                   className={touched.title && errors.title ? "error" : null}
+                  isInvalid={touched.title && !!errors.title}
                 />
                 {touched.title && errors.title ? (
-                  <div className="error-message" style={{ color: "red"}}>{errors.title}</div>
+                  <Form.Control.Feedback type="invalid">{errors.title}</Form.Control.Feedback>
                 ): null}
               </Form.Group>
               <Form.Group className="mb-3">
                 <Form.Label> Образовательная область </Form.Label>
                 <Form.Select
-                    name='educational_area'
-                    defaultValue={initialValue.educational_area}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    value={values.educational_area}
-                    className={touched.educational_area && errors.educational_area ? 'error' : null}
-                  >
-                    <option value={0}>Не выбрано</option>
-                        {educationalAreas.map((area) => (
-                          <option value={area.id}> {area.title} </option>
-                        ))}
-                  </Form.Select>
+                  name='educational_area'
+                  defaultValue={initialValue.educational_area}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.educational_area}
+                  className={touched.educational_area && errors.educational_area ? 'error' : null}
+                >
+                  {educationalAreas.map((area) => (
+                    <option value={area.id}> {area.title} </option>
+                  ))}
+                </Form.Select>
                 {touched.educational_area && errors.educational_area ? (
                   <div className="error-message">{errors.educational_area}</div>
                 ): null}
@@ -96,9 +96,10 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
                   onBlur={handleBlur}
                   value={values.description}
                   className={touched.description && errors.description ? 'error' : null}
+                  isInvalid={touched.description && !!errors.description}
                 />
                 {touched.description && errors.description ? (
-                  <div className='error-message'>{errors.description}</div>
+                  <Form.Control.Feedback type="invalid">{errors.description}</Form.Control.Feedback>
                 ): null}
               </Form.Group>
                 <div className="form-check mb-2 mt-2">
@@ -168,9 +169,10 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
                     value={values.start_date}
                     placeholder="Введите дату занятия"
                     className={touched.start_date && errors.start_date ? "error" : null}
+                    isInvalid={touched.start_date && !!errors.start_date}
                   />
                   {touched.start_date && errors.start_date ? (
-                    <div className="error-message">{errors.start_date}</div>
+                    <Form.Control.Feedback type="invalid">{errors.start_date}</Form.Control.Feedback>
                   ): null}
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicPassword">
