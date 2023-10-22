@@ -33,8 +33,8 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
       start_date: lesson.start_date,
       start_time: lesson.start_time,
       finish_time: lesson.finish_time,
-      group: (lesson.group && lesson.group[0]) && lesson.group[0].id,
-      child: (lesson.child && lesson.child[0]) && lesson.child[0].id,
+      group: lesson?.group?.id,
+      child: lesson?.child?.id,
     }
 
     return (
