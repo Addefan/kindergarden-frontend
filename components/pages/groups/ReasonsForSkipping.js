@@ -2,9 +2,9 @@ import React, {useContext, useState,} from 'react';
 import {Form} from "react-bootstrap";
 import { Typeahead, } from 'react-bootstrap-typeahead';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
+import moment from "moment/moment";
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
-import moment from "moment/moment";
 
 export const ReasonsForSkipping = ({ childId, selectedMonth, absenceData }) => {
   const [selected, setSelected] = useState(absenceData);

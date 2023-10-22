@@ -25,6 +25,16 @@ const GroupsPage = ({ query }) => {
   // const { children: childrenData, isLoading: isChildrenLoading} = useChildren();
   const [selectedGroup, setSelectedGroup] = useState(null);
 
+  const currentDate = new Date();
+  let range = [];
+  const getDefaultMonth = () => {
+    const isCurrentDateInRange = !!range.filter((date) => checkDateYearAndMonthEqual(date, currentDate)).length;
+    return isCurrentDateInRange ? currentDate : range[0] ?? currentDate;
+  }
+
+  let specStr = '';
+  const [selectedMonth, setSelectedMonth] = useState(getDefaultMonth);
+
   useEffect(() => {
     if (!isLoading && groups.length > 0 && +defaultGroup) {
       const newGroup = groups.find((group) => group.id === +defaultGroup);
@@ -35,16 +45,6 @@ const GroupsPage = ({ query }) => {
       setSelectedGroup(newGroup);
     }
   }, [defaultGroup, groups, isLoading]);
-
-  const currentDate = new Date();
-  let range = [];
-  const getDefaultMonth = () => {
-    const isCurrentDateInRange = !!range.filter((date) => checkDateYearAndMonthEqual(date, currentDate)).length;
-    return isCurrentDateInRange ? currentDate : range[0] ?? currentDate;
-  }
-
-  let specStr = '';
-  const [selectedMonth, setSelectedMonth] = useState(getDefaultMonth);
 
   if (selectedGroup) {
     const { created_at, graduated_at, specialists } = selectedGroup;
