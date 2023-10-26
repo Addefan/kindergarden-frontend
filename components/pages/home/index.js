@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import withAuthSecurity from 'hocs/withAuthSecurity';
+import withOAuthFinish from 'hocs/withOAuthFinish';
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 import { Router } from "routes";
 import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
@@ -30,4 +31,4 @@ const HomePage = () => {
   return null
 }
 
-export default withAuthSecurity(HomePage);
+export default withOAuthFinish(withAuthSecurity(HomePage));

@@ -5,7 +5,6 @@ import AuthContext from 'contexts/auth-context';
 import { apiUrl } from '../utils';
 
 export const useProfile = () => {
-
   const urlProfile = `${apiUrl}/profile/`;
 
   const [data, setData] = useState({});
