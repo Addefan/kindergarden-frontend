@@ -4,8 +4,7 @@ import axios from 'axios';
 import AuthContext from 'contexts/auth-context';
 import { apiUrl } from '../utils';
 
-export const useProfile = () => {
-
+export const useProfile = (token = null) => {
   const urlProfile = `${apiUrl}/profile/`;
 
   const [data, setData] = useState({});
@@ -21,7 +20,7 @@ export const useProfile = () => {
       const headers = {
         'Content-Type': 'application/json',
         'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
+        'Authorization': `Token ${token || getToken()}`,
       }
 
       try {
@@ -34,17 +33,14 @@ export const useProfile = () => {
         setData({
           ...result?.data,
         });
-
-
       } catch (error) {
-        invalidTokenHandler(error.response?.status)
         setIsError(true);
       }
       setIsLoading(false);
     };
 
     fetchData();
-  }, [urlProfile]);
+  }, [urlProfile, token]);
 
   return { profile: data, isLoading, isError };
 };

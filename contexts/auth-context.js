@@ -32,13 +32,14 @@ export const AuthContextProvider = (props) => {
 
   const getToken = () => window.localStorage.getItem('accessToken');
 
-  const contextValue =useMemo(() => ({
+  const contextValue = useMemo(() => ({
     token,
     isLoggedIn: userIsLogIn,
     login: loginHandler,
     logout: logoutHandler,
     invalidTokenHandler,
     getToken,
+    setToken,
   }), [userIsLogIn, loginHandler, logoutHandler]);
 
   return <AuthContext.Provider value={contextValue}> {props.children} </AuthContext.Provider>
