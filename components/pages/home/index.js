@@ -6,6 +6,7 @@ import { Router } from "routes";
 import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
 
 const HomePage = () => {
+  // TODO: брать из API
   const role = localStorage.getItem("role");
 
   useEffect(() => {
