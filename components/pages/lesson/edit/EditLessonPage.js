@@ -37,7 +37,7 @@ const EditLessonPage = ({ query }) => {
     Router.pushRoute(SHOW_SCHEDULE.name)
   }
 
-  const [action] = +id !== 0 ? useUpdateLesson({ onSubmit, id }) : useCreateLesson({ onSubmit });
+  const [action, isLessonLoading] = +id !== 0 ? useUpdateLesson({ onSubmit, id }) : useCreateLesson({ onSubmit });
 
 
   return (
@@ -49,7 +49,7 @@ const EditLessonPage = ({ query }) => {
             <Breadcrumbs links={breadcrumbs} />
           </div>
           {(!isGroupsLoading && !isLoading && !isChildrenLoading && !isAreasLoading) ?
-              <LessonForm lesson={+id !== 0 ? lesson : null} submit={action} groups={groups} childrenList={childrenList} educationalAreas={educationalAreas} /> : <Loader />}
+              <LessonForm lesson={+id !== 0 ? lesson : null} submit={action} isLessonLoading={isLessonLoading} groups={groups} childrenList={childrenList} educationalAreas={educationalAreas} /> : <Loader />}
         </MainContent>
       </MainWrapper>
     </>

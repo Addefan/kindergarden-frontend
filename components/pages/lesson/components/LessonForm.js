@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 import {Formik} from "formik";
 import React from "react";
-import {Form} from "react-bootstrap";
+import {Form, Spinner} from "react-bootstrap";
 import {StyledButton} from "../../homework/components/TaskForm/styled";
 
 const validationSchema = Yup.object().shape({
@@ -14,7 +14,7 @@ const validationSchema = Yup.object().shape({
 });
 
 
-const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) => {
+const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas, isLessonLoading }) => {
     const initialValue = !lesson ? {
       title: "",
       educational_area: 0,
@@ -207,8 +207,16 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas }) 
                     <div className='error-message'>{errors.finish_time}</div>
                   ): null}
                 </Form.Group>
-              <StyledButton variant="primary" type="submit">
-                Сохранить
+              <StyledButton variant="primary" type="submit" disabled={isLessonLoading}>
+                {isLessonLoading && <Spinner
+                  as="span"
+                  animation="border"
+                  size="sm"
+                  role="status"
+                  aria-hidden="true"
+                  className="me-2"
+                />}
+                <span>Сохранить</span>
               </StyledButton>
             </Form>
           )}

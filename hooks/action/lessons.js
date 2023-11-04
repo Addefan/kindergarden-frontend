@@ -5,12 +5,12 @@ import useNotifier from "../notifier";
 
 export const useCreateLesson = ({ onSubmit }) => {
     const url = `${apiUrl}/lesson/`;
-    const [loading, setLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const {getToken} = useContext(AuthContext);
     const [errors, setErrors] = useState(false);
 
     const createLesson = async (lessonData) => {
-        setLoading(true);
+        setIsLoading(true);
         const jsonData = lessonData.is_individual ?
             JSON.stringify({...lessonData, group: undefined, child: +lessonData.child || undefined}) :
             JSON.stringify({...lessonData, child: undefined, group: +lessonData.group || undefined});
@@ -36,20 +36,20 @@ export const useCreateLesson = ({ onSubmit }) => {
                 console.log(data);
             }
             else onSubmit()
-            setLoading(false);
+            setIsLoading(false);
         })
     };
 
-    return [createLesson, loading];
+    return [createLesson, isLoading];
 };
 
 export const useUpdateLesson = ({ onSubmit, id }) => {
   const url = `${apiUrl}/lesson/${id}/`;
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { getToken } = useContext(AuthContext);
 
   const updateLesson = async (lessonData) => {
-    setLoading(true);
+    setIsLoading(true);
 
     const jsonData = lessonData.is_individual ?
         JSON.stringify({...lessonData, group: undefined, child: lessonData.child}) :
@@ -75,11 +75,11 @@ export const useUpdateLesson = ({ onSubmit, id }) => {
         console.log(data);
       }
       else onSubmit()
-      setLoading(false);
+      setIsLoading(false);
     })
   };
 
-  return [updateLesson, loading];
+  return [updateLesson, isLoading];
 };
 
 export const useDeleteLesson = ({ id }) => {
