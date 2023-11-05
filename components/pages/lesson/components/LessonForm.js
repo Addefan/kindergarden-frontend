@@ -2,6 +2,7 @@ import * as Yup from "yup";
 import {Formik} from "formik";
 import React from "react";
 import {Form, Spinner} from "react-bootstrap";
+import Alert from "react-bootstrap/Alert";
 import {StyledButton} from "../../homework/components/TaskForm/styled";
 
 const validationSchema = Yup.object().shape({
@@ -14,7 +15,7 @@ const validationSchema = Yup.object().shape({
 });
 
 
-const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas, isLessonLoading }) => {
+const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas, isLessonLoading, errors: backendErrors }) => {
     const initialValue = !lesson ? {
       title: "",
       educational_area: 0,
@@ -50,6 +51,9 @@ const LessonForm = ({ submit, lesson, groups, childrenList, educationalAreas, is
               handleBlur,
               handleSubmit }) => (
             <Form onSubmit={handleSubmit}>
+              {backendErrors.non_field_errors && backendErrors.non_field_errors.map((error) => (
+                <Alert variant="danger">{error}</Alert>
+              ))}
               <Form.Group className="mb-3">
                 <Form.Label> Название </Form.Label>
                 <Form.Control
