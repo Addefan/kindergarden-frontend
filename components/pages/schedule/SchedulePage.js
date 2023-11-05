@@ -26,7 +26,7 @@ const SchedulePage = () => {
             return data.map((lesson) =>
                 ({
                 id: lesson.id,
-                title: `${lesson.title} (${lesson.is_individual ? (lesson.child.first_name+lesson.child.last_name) : lesson.group.name})`,
+                title: `${lesson.title} (${lesson.is_individual ? (`${lesson.child.first_name} ${lesson.child.last_name}`) : lesson.group.name})`,
                 start: `${lesson.start_date}T${lesson.start_time}`,
                 end: `${lesson.start_date}T${lesson.finish_time}`,
                 backgroundColor: lesson.is_individual ? '#115590' : '#965EBC',

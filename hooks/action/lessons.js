@@ -3,83 +3,83 @@ import {apiUrl} from "../utils";
 import AuthContext from "../../contexts/auth-context";
 import useNotifier from "../notifier";
 
-export const useCreateLesson = ({ onSubmit }) => {
-    const url = `${apiUrl}/lesson/`;
-    const [isLoading, setIsLoading] = useState(false);
-    const {getToken} = useContext(AuthContext);
-    const [errors, setErrors] = useState(false);
+export const useCreateLesson = ({onSubmit}) => {
+  const url = `${apiUrl}/lesson/`;
+  const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState({});
+  const {getToken} = useContext(AuthContext);
 
-    const createLesson = async (lessonData) => {
-        setIsLoading(true);
-        const jsonData = lessonData.is_individual ?
-            JSON.stringify({...lessonData, group: undefined, child: +lessonData.child || undefined}) :
-            JSON.stringify({...lessonData, child: undefined, group: +lessonData.group || undefined});
+  const createLesson = async (lessonData) => {
+    setErrors({});
+    setIsLoading(true);
 
+    const jsonData = lessonData.is_individual ?
+      JSON.stringify({...lessonData, group: undefined, child: +lessonData.child || undefined}) :
+      JSON.stringify({...lessonData, child: undefined, group: +lessonData.group || undefined});
 
-        fetch(
-            url,
-            {
-                method: 'POST',
-                body: jsonData,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'accept': 'application/json',
-                    'Authorization': `Token ${getToken()}`,
-                },
-            }
-        ).then(async response => {
-            if (!response.ok) {
-                const data = await response.json();
-                if (data.non_field_errors) {
-                    alert(data.non_field_errors);
-                }
-                console.log(data);
-            }
-            else onSubmit()
-            setIsLoading(false);
-        })
-    };
+    const response = await fetch(
+      url,
+      {
+        method: 'POST',
+        body: jsonData,
+        headers:
+          {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+      }
+    )
 
-    return [createLesson, isLoading];
+    if (!response.ok) {
+      setErrors({non_field_errors: ["Произошла незвестная ошибка"]});
+      const data = await response.json();
+      setErrors(data);
+    } else onSubmit()
+
+    setIsLoading(false);
+  };
+
+  return [createLesson, isLoading, errors];
 };
 
 export const useUpdateLesson = ({ onSubmit, id }) => {
-  const url = `${apiUrl}/lesson/${id}/`;
+  const url = `${apiUrl}/les2son/${id}/`;
   const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState({});
   const { getToken } = useContext(AuthContext);
 
   const updateLesson = async (lessonData) => {
+    setErrors({});
     setIsLoading(true);
 
     const jsonData = lessonData.is_individual ?
         JSON.stringify({...lessonData, group: undefined, child: lessonData.child}) :
         JSON.stringify({...lessonData, child: undefined, group: lessonData.group});
 
-    fetch(
+    const response = await fetch(
       url,
       {
         method: 'PUT',
         body: jsonData,
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-          'Authorization': `Token ${getToken()}`,
-        },
+        headers:
+          {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
       }
-    ).then( async response => {
-      if(!response.ok) {
-        const data = await response.json();
-        if (data.non_field_errors) {
-                alert(data.non_field_errors);
-            }
-        console.log(data);
-      }
-      else onSubmit()
-      setIsLoading(false);
-    })
+    )
+    if (!response.ok) {
+      setErrors({non_field_errors: ["Произошла незвестная ошибка"]});
+      const data = await response.json();
+      setErrors(data);
+    } else onSubmit()
+
+    setIsLoading(false);
   };
 
-  return [updateLesson, isLoading];
+  return [updateLesson, isLoading, errors];
 };
 
 export const useDeleteLesson = ({ id }) => {
