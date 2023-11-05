@@ -44,7 +44,7 @@ export const useCreateLesson = ({onSubmit}) => {
 };
 
 export const useUpdateLesson = ({ onSubmit, id }) => {
-  const url = `${apiUrl}/les2son/${id}/`;
+  const url = `${apiUrl}/lesson/${id}/`;
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const { getToken } = useContext(AuthContext);
