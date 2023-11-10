@@ -134,7 +134,7 @@ const LessonHistory = ( ) => {
         resultTable.labels = []
         const checkOrderName = document.getElementsByName(   `iam`);
         for (let i = 0; i < checkOrderName.length; i+=1){
-            checkOrderName[i].innerText = "Столбец №" + 0;
+            checkOrderName[i].innerText = "Столбец №0";
             const checkOrder = document.getElementById(i);
             checkOrder.disabled = false
             checkOrder.checked = false
@@ -147,7 +147,7 @@ const LessonHistory = ( ) => {
             queue += 1;
             buttonDict[event.target.id].order = queue;
             const checkOrder = document.getElementById(   `order${buttonDict[event.target.id].id}`);
-            checkOrder.innerText = "Столбец №" + queue;
+            checkOrder.innerText = `Столбец № ${queue}`;
         } else {
             const checkOrder = document.getElementById(   `order${buttonDict[event.target.id].id}`);
             const checkOrderName = document.getElementsByName(   `iam`);
@@ -159,7 +159,7 @@ const LessonHistory = ( ) => {
             }
             queue -= 1;
             buttonDict[event.target.id].order = 0;
-            checkOrder.innerText = "Столбец №" + 0;
+            checkOrder.innerText = "Столбец №0";
         }
         buttonDict[event.target.id].value = !buttonDict[event.target.id].value;
     };
