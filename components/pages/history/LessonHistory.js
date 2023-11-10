@@ -18,6 +18,7 @@ import AuthContext from "../../../contexts/auth-context";
 import {lessonHistory} from "../../../hooks/state/history";
 import ElementTable from "./ElementTable";
 import { PrintArea } from "./styled";
+import Loader from "../../shared/atoms/Loader";
 
 const dateOptions = { month: 'long', year: 'numeric' };
 const resultTable = {labels: []}
@@ -26,7 +27,7 @@ const LessonHistory = ( ) => {
     const currentDate = new Date();
     const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
     const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
-    const range = dateRange(`${moment().subtract(1, 'years').format('yyyy')}-09-01`, `${moment().format('yyyy')}-08-31`);
+    const range = dateRange(`${moment().subtract(1, 'years').format('yyyy')}-09-01`, currentDate);
     const {getToken} = useContext(AuthContext);
 
     const handlePrint = () => {
@@ -133,7 +134,7 @@ const LessonHistory = ( ) => {
         resultTable.labels = []
         const checkOrderName = document.getElementsByName(   `iam`);
         for (let i = 0; i < checkOrderName.length; i+=1){
-            checkOrderName[i].innerText = 0;
+            checkOrderName[i].innerText = "Столбец №" + 0;
             const checkOrder = document.getElementById(i);
             checkOrder.disabled = false
             checkOrder.checked = false
@@ -146,7 +147,7 @@ const LessonHistory = ( ) => {
             queue += 1;
             buttonDict[event.target.id].order = queue;
             const checkOrder = document.getElementById(   `order${buttonDict[event.target.id].id}`);
-            checkOrder.innerText = queue;
+            checkOrder.innerText = "Столбец №" + queue;
         } else {
             const checkOrder = document.getElementById(   `order${buttonDict[event.target.id].id}`);
             const checkOrderName = document.getElementsByName(   `iam`);
@@ -158,7 +159,7 @@ const LessonHistory = ( ) => {
             }
             queue -= 1;
             buttonDict[event.target.id].order = 0;
-            checkOrder.innerText = 0;
+            checkOrder.innerText = "Столбец №" + 0;
         }
         buttonDict[event.target.id].value = !buttonDict[event.target.id].value;
     };
@@ -198,7 +199,7 @@ const LessonHistory = ( ) => {
             </div>
         <div className="input-group me-2 noPrint" style={{marginBottom: '1rem'}}>
             <label className="input-group-text" htmlFor="month">
-                <Calendar width={16} height={16} />
+                <Calendar width={16} height={16} className="me-2"/>
                 <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
                 {range.map((_date) => {
                   const dateStr = new Date(_date).toLocaleDateString('ru', dateOptions);
@@ -219,7 +220,7 @@ const LessonHistory = ( ) => {
                 type="checkbox"
                 label={element.label}
               />
-                <p id={`order${element.id}`} name='iam'>{element.order}</p>
+                <p id={`order${element.id}`} name='iam'>Столбец №{element.order}</p>
             </div>
                   ))}
                   <Button className="btn btn-primary" style={{marginRight: '2rem'}} onClick={onChangeElement}>
