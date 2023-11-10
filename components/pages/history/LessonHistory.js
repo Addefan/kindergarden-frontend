@@ -37,7 +37,7 @@ const LessonHistory = ( ) => {
         scrollItem.style.overflowX = 'auto'
     }
 
-    const { lesson } = lessonHistory();
+    const { lesson, isLoading } = lessonHistory();
     const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
     let queue = 0
     const [renderingTable, setRenderingTable] = useState(false)
@@ -171,6 +171,7 @@ const LessonHistory = ( ) => {
     <NotifierProvider>
       <Header />
         <MainWrapper>
+            {isLoading ? <Loader/> :
         <PrintArea className="container-fluid">
             <div className="btn-toolbar mb-3 mt-2">
                 <div className="input-group">
@@ -265,7 +266,7 @@ const LessonHistory = ( ) => {
             </table>
                   </div>
           ) : ( <div>Выберите поля</div>)}
-            </PrintArea>
+            </PrintArea>}
       </MainWrapper>
     </NotifierProvider>
   )

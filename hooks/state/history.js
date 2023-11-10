@@ -7,7 +7,7 @@ export const lessonHistory = () => {
   const url = `${apiUrl}/profile/specialist/timetable/`;
 
   const [lesson, setData] = useState({});
-  const [isLoadings, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
@@ -40,5 +40,5 @@ export const lessonHistory = () => {
     fetchData();
   }, [url]);
 
-  return { lesson, isLoadings, isError };
+  return { lesson, isLoading, isError };
 };
