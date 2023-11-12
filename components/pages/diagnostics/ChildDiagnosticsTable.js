@@ -1,34 +1,15 @@
-import React, {useEffect, useState} from "react";
+import React from "react";
 import {Table} from "react-bootstrap";
-import {useSessions, useVbmappSessions} from "../../../hooks/state/sessions";
+import {useVbmappAndMainDiagnosticsSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {apiHostTestingSystem} from "../../../hooks/utils";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
+import {getPassTestLink} from "./utils";
 
 const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
-  const diagnostics = [{id: 0, name: "VBMAPP"}, ...mainDiagnostics];
-  const {sessions: diagnosticsSessions, isLoading: isSessionsLoading} = useSessions({childId});
-  const {data: vbmappSessions, isLoading: isVbmappSessionsLoading} = useVbmappSessions({childId});
-  const [sessions, setSessions] = useState([]);
+  const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({childId, mainDiagnostics});
 
-  useEffect(() => {
-    if (isSessionsLoading || isVbmappSessionsLoading) {
-      return;
-    }
-
-    const sessions = diagnosticsSessions.map((session) => {
-      const vbmappSession = vbmappSessions.find((vbmappSession) => vbmappSession.full_name === session.full_name);
-      return {
-        ...session, results: {
-          "VBMAPP": {...vbmappSession.results}, ...session.results
-        }
-      }
-    });
-    setSessions(sessions);
-  }, [isSessionsLoading, isVbmappSessionsLoading])
-
-  return (!isVbmappSessionsLoading && !isSessionsLoading) ? (
+  return (!isLoading) ? (
     <Table striped bordered hover>
       <thead>
       <tr>
@@ -47,22 +28,7 @@ const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
         </td>
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
-            if (diagnostic.name === "VBMAPP") {
-              return (
-                <td key={diagnostic.id}>
-                  <div>Тестирование ещё не пройдено</div>
-                  <b><u><Link route={VBMAPP.name} passHref params={{ id: childId }}>Пройти</Link></u></b>
-                </td>
-              )
-            }
-
-            return (
-              <td key={diagnostic.id}>
-                <div>Тестирование ещё не пройдено</div>
-                <b><u><a
-                  href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти</a></u></b>
-              </td>
-            );
+            return getPassTestLink({diagnostic, childId});
           }
           const {score, level} = sessions[0].results[diagnostic.name];
           return (

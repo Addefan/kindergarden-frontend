@@ -159,3 +159,29 @@ export const useVbmappSessions = ({groupId = "", childId = ""}) => {
 
   return {data, isLoading, isError};
 }
+
+export const useVbmappAndMainDiagnosticsSessions = ({childId = "", groupId = "", mainDiagnostics}) => {
+  const diagnostics = [{id: 0, name: "VBMAPP"}, ...mainDiagnostics];
+  const {sessions: diagnosticsSessions, isLoading: isSessionsLoading} = useSessions({childId, groupId});
+  const {data: vbmappSessions, isLoading: isVbmappSessionsLoading} = useVbmappSessions({childId, groupId});
+  const [sessions, setSessions] = useState([]);
+  const isLoading = isSessionsLoading || isVbmappSessionsLoading;
+
+  useEffect(() => {
+    if (isLoading) {
+      return;
+    }
+
+    const sessions = diagnosticsSessions.map((session) => {
+      const vbmappSession = vbmappSessions.find((vbmappSession) => vbmappSession.full_name === session.full_name);
+      return {
+        ...session, results: {
+          "VBMAPP": {...vbmappSession.results}, ...session.results
+        }
+      }
+    });
+    setSessions(sessions);
+  }, [isLoading])
+
+  return [diagnostics, sessions, isLoading];
+}
