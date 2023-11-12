@@ -21,3 +21,22 @@ export const getPassTestLink = ({diagnostic, childId}) => {
     </td>
   );
 }
+
+export const milestoneTranslatedMap = {
+  mand: "Манд",
+  visual_perception: "Визуальное восприятие",
+  imitation: "Имитация",
+  spontaneous_vocal_behavior: "Спонтанное вокальное поведение",
+  game: "Игра",
+  linguistic: "Лингвистика",
+  social_skills: "Социальные навыки",
+  behavior: "Поведение слушателя",
+  math: "Математика",
+  in_group_behavior: "Поведение в группе",
+  tact: "Такт",
+  intra_verbal_skills: "Интра-вербальные навыки",
+  fhk_difference: "Различение по ФХК",
+  echo: "Эхо",
+  reading: "Чтение",
+  writing: "Письмо",
+}

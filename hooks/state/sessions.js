@@ -2,6 +2,7 @@ import {apiUrl, apiUrlTestingSystem} from "../utils";
 import {useContext, useEffect, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
+import {milestoneTranslatedMap} from "../../components/pages/diagnostics/utils";
 
 export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => {
   const url = `${apiUrlTestingSystem}/sessions/`;
@@ -184,4 +185,56 @@ export const useVbmappAndMainDiagnosticsSessions = ({childId = "", groupId = "",
   }, [isLoading])
 
   return [diagnostics, sessions, isLoading];
+}
+
+export const useVbmappDetails = ({childId = "", groupId = ""}) => {
+  const url = `${apiUrl}/vbmapps/details`;
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+          params: {
+            group: groupId,
+            child: childId,
+          }
+        })
+
+        const modifiedSessions = Object.keys(milestoneTranslatedMap).map((milestone) => (
+          {
+            question: milestoneTranslatedMap[milestone],
+            results: result?.data?.map((detail) => (
+              {child: detail.full_name, score: detail.results[milestone]}
+            ))
+          }
+        ));
+        const modifiedConclusions = result?.data?.map((detail) => (
+          {child: detail.full_name, level: detail.results.summary.level, score: detail.results.summary.score}
+        ));
+
+        setData({sessions: modifiedSessions, conclusions: modifiedConclusions});
+      } catch (error) {
+        invalidTokenHandler(error.response?.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    fetchData();
+  }, [groupId, childId]);
+
+  return {data, isLoading, isError};
 }
