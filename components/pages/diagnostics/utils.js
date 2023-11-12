@@ -3,10 +3,10 @@ import {Link} from "../../../routes";
 import {VBMAPP} from "../../../config/routes";
 import {apiHostTestingSystem} from "../../../hooks/utils";
 
-export const getPassTestLink = ({diagnostic, childId}) => {
-  if (diagnostic.name === "VBMAPP") {
+export const getPassTestLink = ({isVbmapp, diagnosticHash, childId, tdKey, tdAttrs = {}}) => {
+  if (isVbmapp) {
     return (
-      <td key={diagnostic.id}>
+      <td key={tdKey} {...tdAttrs}>
         <div>Тестирование ещё не пройдено</div>
         <b><u><Link route={VBMAPP.name} passHref params={{id: childId}}>Пройти</Link></u></b>
       </td>
@@ -14,29 +14,29 @@ export const getPassTestLink = ({diagnostic, childId}) => {
   }
 
   return (
-    <td key={diagnostic.id}>
+    <td key={tdKey} {...tdAttrs}>
       <div>Тестирование ещё не пройдено</div>
       <b><u><a
-        href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${childId}`}>Пройти</a></u></b>
+        href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${childId}`}>Пройти</a></u></b>
     </td>
   );
 }
 
 export const milestoneTranslatedMap = {
   mand: "Манд",
-  visual_perception: "Визуальное восприятие",
-  imitation: "Имитация",
-  spontaneous_vocal_behavior: "Спонтанное вокальное поведение",
-  game: "Игра",
-  linguistic: "Лингвистика",
-  social_skills: "Социальные навыки",
-  behavior: "Поведение слушателя",
-  math: "Математика",
-  in_group_behavior: "Поведение в группе",
   tact: "Такт",
-  intra_verbal_skills: "Интра-вербальные навыки",
-  fhk_difference: "Различение по ФХК",
+  behavior: "Поведение слушателя",
+  visual_perception: "Визуальное восприятие",
+  game: "Игра",
+  social_skills: "Социальные навыки",
+  imitation: "Имитация",
   echo: "Эхо",
+  spontaneous_vocal_behavior: "Спонтанное вокальное поведение",
+  in_group_behavior: "Поведение в группе",
+  fhk_difference: "Различение по ФХК",
+  intra_verbal_skills: "Интра-вербальные навыки",
+  linguistic: "Лингвистика",
   reading: "Чтение",
   writing: "Письмо",
+  math: "Математика",
 }
