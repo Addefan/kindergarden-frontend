@@ -16,6 +16,7 @@ import ChildDiagnosticsTable from "./ChildDiagnosticsTable";
 import ChildDiagnosticTable from "./ChildDiagnosticTable";
 import ChildrenDiagnosticTable from "./ChildrenDiagnosticTable";
 import ChildrenVbmappTable from "./ChildrenVbmappTable";
+import ChildVbmappTable from "./ChildVbmappTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -134,7 +135,9 @@ const DiagnosticsPage = ({ query }) => {
             {searchingItems.diagnostic && !["all", "vbmapp"].includes(searchingItems.diagnostic) && searchingItems.group && !searchingItems.child && searchActivated && (
               <ChildrenDiagnosticTable group={searchingItems.group} diagnostic={searchingItems.diagnostic} />
             )}
-            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
+            {searchingItems.diagnostic === "vbmapp" && searchingItems.group && searchingItems.child && searchActivated && (
+              <ChildVbmappTable child={searchingItems.child} />
+            )}
             {searchingItems.diagnostic === "vbmapp" && searchingItems.group && !searchingItems.child && searchActivated && (
               <ChildrenVbmappTable group={searchingItems.group} />
             )}
