@@ -32,8 +32,8 @@ const DiagnosticsPage = ({ query }) => {
 
   const handleChangeDiagnostic = (event) => {
     if (event.target.value){
-      if (event.target.value === "all") {
-        setSelectedDiagnostic("all");
+      if (["all", "vbmapp"].includes(event.target.value)) {
+        setSelectedDiagnostic(event.target.value);
         return;
       }
 
@@ -91,6 +91,7 @@ const DiagnosticsPage = ({ query }) => {
                   <select className="form-select" id="diagnostic" defaultValue={defaultDiagnostic} onChange={handleChangeDiagnostic}>
                     <option value="">Не выбрано</option>
                     <option value="all">Все диагностики</option>
+                    <option value="vbmapp">VB-MAPP</option>
                     {diagnostics.map((diagnostic) => (
                       <option key={diagnostic.id} value={diagnostic.id}>{diagnostic.name}</option>
                     ))}

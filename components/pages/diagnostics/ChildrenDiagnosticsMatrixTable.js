@@ -1,15 +1,34 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Table} from "react-bootstrap";
-import {useSessions} from "../../../hooks/state/sessions";
+import {useSessions, useVbmappSessions} from "../../../hooks/state/sessions";
 import {apiHostTestingSystem} from "../../../hooks/utils";
 import Loader from "../../shared/atoms/Loader";
-import {KID} from "../../../config/routes";
+import {KID, VBMAPP} from "../../../config/routes";
 import {Link} from "../../../routes";
 
-const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
-  const { sessions, isLoading: isSessionsLoading } = useSessions({groupId});
+const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics: mainDiagnostics }) => {
+  const diagnostics = [{id: 0, name: "VBMAPP"}, ...mainDiagnostics];
+  const { sessions: diagnosticsSessions, isLoading: isSessionsLoading } = useSessions({groupId});
+  const { data: vbmappSessions, isLoading: isVbmappSessionsLoading } = useVbmappSessions({groupId});
+  const [sessions, setSessions] = useState([]);
 
-  return !isSessionsLoading ? (
+  useEffect(() => {
+    if (isSessionsLoading || isVbmappSessionsLoading) {
+      return;
+    }
+
+    const sessions = diagnosticsSessions.map((session) => {
+      const vbmappSession = vbmappSessions.find((vbmappSession) => vbmappSession.full_name === session.full_name);
+      return {
+        ...session, results: {
+          "VBMAPP": {...vbmappSession.results}, ...session.results
+        }
+      }
+    });
+    setSessions(sessions);
+  }, [isSessionsLoading, isVbmappSessionsLoading])
+
+  return (!isSessionsLoading && !isVbmappSessionsLoading) ? (
     <div className="overflow-auto">
       <Table striped bordered hover>
         <thead>
@@ -30,12 +49,19 @@ const ChildrenDiagnosticsMatrixTable = ({ groupId, diagnostics }) => {
             </td>
             {diagnostics.map((diagnostic) => {
               if (!session.results?.[diagnostic.name]) {
+                if (diagnostic.name === "VBMAPP") {
+                  return (
+                    <td key={diagnostic.id}>
+                      <div>Тестирование ещё не пройдено</div>
+                      <b><u><Link route={VBMAPP.name} passHref params={{ id: session.id }}>Пройти</Link></u></b>
+                    </td>
+                  )
+                }
+
                 return (
                   <td key={diagnostic.id}>
-                    <>
-                      <div>Тестирование ещё не пройдено</div>
-                      <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${session.id}`}>Пройти</a></u></b>
-                    </>
+                    <div>Тестирование ещё не пройдено</div>
+                    <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnostic.hash}/?child_id=${session.id}`}>Пройти</a></u></b>
                   </td>
                 )
               }
