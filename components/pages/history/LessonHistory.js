@@ -13,13 +13,13 @@ import {dateRange} from "config/utils";
 import axios from "axios";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+import Alert from "react-bootstrap/Alert";
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
 import {lessonHistory} from "../../../hooks/state/history";
 import ElementTable from "./ElementTable";
 import {PrintArea} from "./styled";
 import Loader from "../../shared/atoms/Loader";
-import Alert from "react-bootstrap/Alert";
 
 const dateOptions = {month: 'long', year: 'numeric'};
 const resultTable = {labels: []}
@@ -73,8 +73,7 @@ const LessonHistory = () => {
 
     const checkLessonsInCurrentMonth = () => {
         if (lesson?.length) {
-            let countLessonsFromAnotherMonth = 0;
-            for (let index = 0; index < lesson.length; index++) {
+            for (let index = 0; index < lesson.length; index += 1) {
                 const element = lesson[index];
                 const cellDate = moment(date).format('YYYY-MM');
                 if (moment(cellDate).isSame(moment(moment(element?.start_date).format('YYYY-MM')))) {
@@ -100,7 +99,6 @@ const LessonHistory = () => {
                 resultTable.labels = new Array(queueRef.current)
             }
             setRenderingTable(true)
-            console.log(buttonDictRef.current)
             for (let i = 0; i < buttonDictRef.current.length; i += 1) {
                 const checkOrder = document.getElementById(i);
                 checkOrder.disabled = true
@@ -121,10 +119,6 @@ const LessonHistory = () => {
                     resultTable.labels[Number(buttonDictRef.current[i].order) - 1] = buttonDictRef.current[i].name
                 }
             }
-            console.log(resultTable, 'labels')
-        }
-        else {
-            console.log(`Я тут ${queueRef.current}`)
         }
     };
 
@@ -174,7 +168,6 @@ const LessonHistory = () => {
             {label: 'Группа или ФИО', value: false, id: '4', order: 0, name: 'group_or_child'},
         ]
         queueRef.current = 0;
-        console.log('Я тут delete')
     };
 
     const onClick = event => {
@@ -197,13 +190,10 @@ const LessonHistory = () => {
             checkOrder.innerText = "Столбец №0";
         }
         buttonDictRef.current[event.target.id].value = !buttonDictRef.current[event.target.id].value;
-        console.log(queueRef.current, 'click')
-        console.log(buttonDictRef.current, 'click dict')
 
     };
 
     const handleChangeMonth = (event) => {
-        console.log(queueRef.current, 'handelechangemonth')
         setSelectedMonth(event.target.value);
     }
     return (
@@ -252,7 +242,7 @@ const LessonHistory = () => {
                                 </select>
                             </label>
                         </div>
-                        <p id="error"></p>
+                        <p id="error"/>
                         <Form className="noPrint" style={{marginTop: '2rem', marginBottom: '2rem'}}>
                             {buttonDictRef.current.map((element) => (
                                 <div key={element.label} className="mb-3">
