@@ -72,19 +72,19 @@ const LessonHistory = () => {
     }
 
     const checkLessonsInCurrentMonth = () => {
-        if (lesson?.length) {
-            for (let index = 0; index < lesson.length; index += 1) {
-                const element = lesson[index];
-                const cellDate = moment(date).format('YYYY-MM');
-                if (moment(cellDate).isSame(moment(moment(element?.start_date).format('YYYY-MM')))) {
-                    setHasLessonInCurrentMonth(true);
-                    return; // теперь return остановит выполнение функции
-                }
-            }
-            setHasLessonInCurrentMonth(false);
-        } else {
+        if (!lesson?.length) {
             setHasLessonInCurrentMonth(true);
+            return;
         }
+        for (let index = 0; index < lesson.length; index += 1) {
+            const element = lesson[index];
+            const cellDate = moment(date).format('YYYY-MM');
+            if (moment(cellDate).isSame(moment(moment(element?.start_date).format('YYYY-MM')))) {
+                setHasLessonInCurrentMonth(true);
+                return;
+            }
+        }
+        setHasLessonInCurrentMonth(false);
     };
 
     useEffect(() => {
