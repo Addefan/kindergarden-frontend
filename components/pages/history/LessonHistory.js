@@ -90,7 +90,6 @@ const LessonHistory = () => {
 
     useEffect(() => {
         checkLessonsInCurrentMonth()
-        console.log('Ясработал 1')
     }, [selectedMonth]);
 
     const onChangeElement = () => {
