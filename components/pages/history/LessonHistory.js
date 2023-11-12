@@ -1,4 +1,4 @@
-import React, {useCallback, useContext, useEffect, useMemo, useState} from "react";
+import React, {useCallback, useContext, useEffect, useMemo, useRef, useState} from "react";
 
 import moment from 'moment';
 
@@ -41,16 +41,16 @@ const LessonHistory = () => {
 
     const {lesson, isLoading} = lessonHistory();
     const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
-    let queue = 0
+    const queueRef = useRef(0);
     const [renderingTable, setRenderingTable] = useState(false)
     const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
-    const buttonDict = [
+    const buttonDictRef = useRef([
         {label: 'Образовательная деятельность', value: false, id: '0', order: 0, name: 'educational_area'},
         {label: 'Дата', value: false, id: '1', order: 0, name: 'date'},
         {label: 'Время', value: false, id: '2', order: 0, name: 'time'},
         {label: 'Название', value: false, id: '3', order: 0, name: 'title'},
         {label: 'Группа или ФИО', value: false, id: '4', order: 0, name: 'group_or_child'},
-    ]
+    ])
 
     const educationalActivitiesFields = {
         title: {label: 'Название организованной образовательной деятельности (ООД)', name: 'edArea_title'},
@@ -93,33 +93,38 @@ const LessonHistory = () => {
     }, [selectedMonth]);
 
     const onChangeElement = () => {
-        if (queue) {
-            if (buttonDict[0].value) {
-                resultTable.labels = new Array(queue + 4)
+        if (queueRef.current) {
+            if (buttonDictRef.current[0].value) {
+                resultTable.labels = new Array(queueRef.current + 4)
             } else {
-                resultTable.labels = new Array(queue)
+                resultTable.labels = new Array(queueRef.current)
             }
             setRenderingTable(true)
-            for (let i = 0; i < buttonDict.length; i += 1) {
+            console.log(buttonDictRef.current)
+            for (let i = 0; i < buttonDictRef.current.length; i += 1) {
                 const checkOrder = document.getElementById(i);
                 checkOrder.disabled = true
-                if (buttonDict[0].value) {
-                    const localOrder = buttonDict[0].order
-                    if (buttonDict[i].value) {
-                        if (Number(buttonDict[i].order) > localOrder) {
+                if (buttonDictRef.current[0].value) {
+                    const localOrder = buttonDictRef.current[0].order
+                    if (buttonDictRef.current[i].value) {
+                        if (Number(buttonDictRef.current[i].order) > localOrder) {
                             // resultTable.labels[Number(buttonDict[i].order) + 3] = buttonDict[i].label
-                            resultTable.labels[Number(buttonDict[i].order) + 3] = buttonDict[i].name
+                            resultTable.labels[Number(buttonDictRef.current[i].order) + 3] = buttonDictRef.current[i].name
                         }
-                        resultTable.labels[Number(buttonDict[i].order) - 1] = buttonDict[i].name
+                        resultTable.labels[Number(buttonDictRef.current[i].order) - 1] = buttonDictRef.current[i].name
                     }
                     resultTable.labels[localOrder] = educationalActivitiesFields.title.name
                     resultTable.labels[localOrder + 1] = educationalActivitiesFields.purpose.name
                     resultTable.labels[localOrder + 2] = educationalActivitiesFields.theme.name
                     resultTable.labels[localOrder + 3] = educationalActivitiesFields.literature.name
-                } else if (buttonDict[i].value) {
-                    resultTable.labels[Number(buttonDict[i].order) - 1] = buttonDict[i].name
+                } else if (buttonDictRef.current[i].value) {
+                    resultTable.labels[Number(buttonDictRef.current[i].order) - 1] = buttonDictRef.current[i].name
                 }
             }
+            console.log(resultTable, 'labels')
+        }
+        else {
+            console.log(`Я тут ${queueRef.current}`)
         }
     };
 
@@ -161,32 +166,44 @@ const LessonHistory = () => {
             checkOrder.disabled = false
             checkOrder.checked = false
         }
-        queue = 0;
+        buttonDictRef.current = [
+            {label: 'Образовательная деятельность', value: false, id: '0', order: 0, name: 'educational_area'},
+            {label: 'Дата', value: false, id: '1', order: 0, name: 'date'},
+            {label: 'Время', value: false, id: '2', order: 0, name: 'time'},
+            {label: 'Название', value: false, id: '3', order: 0, name: 'title'},
+            {label: 'Группа или ФИО', value: false, id: '4', order: 0, name: 'group_or_child'},
+        ]
+        queueRef.current = 0;
+        console.log('Я тут delete')
     };
 
     const onClick = event => {
         if (event.target.checked) {
-            queue += 1;
-            buttonDict[event.target.id].order = queue;
-            const checkOrder = document.getElementById(`order${buttonDict[event.target.id].id}`);
-            checkOrder.innerText = `Столбец № ${queue}`;
+            queueRef.current += 1;
+            buttonDictRef.current[event.target.id].order = queueRef.current;
+            const checkOrder = document.getElementById(`order${buttonDictRef.current[event.target.id].id}`);
+            checkOrder.innerText = `Столбец № ${queueRef.current}`;
         } else {
-            const checkOrder = document.getElementById(`order${buttonDict[event.target.id].id}`);
+            const checkOrder = document.getElementById(`order${buttonDictRef.current[event.target.id].id}`);
             const checkOrderName = document.getElementsByName(`iam`);
             for (let i = 0; i < checkOrderName.length; i += 1) {
                 if (Number(checkOrderName[i].innerText) > Number(checkOrder.innerText)) {
                     checkOrderName[i].innerText = Number(checkOrderName[i].innerText) - 1;
-                    buttonDict[i].order -= 1;
+                    buttonDictRef.current[i].order -= 1;
                 }
             }
-            queue -= 1;
-            buttonDict[event.target.id].order = 0;
+            queueRef.current -= 1;
+            buttonDictRef.current[event.target.id].order = 0;
             checkOrder.innerText = "Столбец №0";
         }
-        buttonDict[event.target.id].value = !buttonDict[event.target.id].value;
+        buttonDictRef.current[event.target.id].value = !buttonDictRef.current[event.target.id].value;
+        console.log(queueRef.current, 'click')
+        console.log(buttonDictRef.current, 'click dict')
+
     };
 
     const handleChangeMonth = (event) => {
+        console.log(queueRef.current, 'handelechangemonth')
         setSelectedMonth(event.target.value);
     }
     return (
@@ -224,7 +241,7 @@ const LessonHistory = () => {
                             <label className="input-group-text" htmlFor="month">
                                 <Calendar width={16} height={16} className="me-2"/>
                                 <select name="" id="month" className="form-control float-right"
-                                        onChange={handleChangeMonth}>
+                                        onChange={(e) => handleChangeMonth(e)}>
                                     {range.map((_date) => {
                                         const dateStr = new Date(_date).toLocaleDateString('ru', dateOptions);
                                         return (
@@ -237,7 +254,7 @@ const LessonHistory = () => {
                         </div>
                         <p id="error"></p>
                         <Form className="noPrint" style={{marginTop: '2rem', marginBottom: '2rem'}}>
-                            {buttonDict.map((element) => (
+                            {buttonDictRef.current.map((element) => (
                                 <div key={element.label} className="mb-3">
                                     <Form.Check
                                         id={element.id}
@@ -248,7 +265,7 @@ const LessonHistory = () => {
                                     <p id={`order${element.id}`} name='iam'>Столбец №{element.order}</p>
                                 </div>
                             ))}
-                            <Button className="btn btn-primary" style={{marginRight: '2rem'}} onClick={onChangeElement}>
+                            <Button type="button" className="btn btn-primary" style={{marginRight: '2rem'}} onClick={onChangeElement}>
                                 Применить
                             </Button>
                             <Button className="btn btn-primary" onClick={onDeleteElement}>
