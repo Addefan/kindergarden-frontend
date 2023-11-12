@@ -48,7 +48,6 @@ export const useChildren = ( ) => {
 export const useChild = ({ id }) => {
   const urlChild = `${apiUrl}/children/${  id  }/`;
   const urlApplication = `${apiUrl}/children/application/`;
-  const urlChildTestings = `${apiUrl}/children/${  id  }/tests/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -80,12 +79,6 @@ export const useChild = ({ id }) => {
           headers,
         });
 
-        const testings = await axios({
-          method: 'get',
-          url: urlChildTestings,
-          headers,
-        });
-
         setData({
           ...result?.data,
           parent: result?.data?.user?.parent_set,
@@ -94,7 +87,6 @@ export const useChild = ({ id }) => {
           notAttended: result?.data?.group_truancies,
           individualAttended: result?.data?.individual_visits,
           individualNotAttended: result?.data?.individual_truancies,
-          testings: testings?.data,
         });
 
 
