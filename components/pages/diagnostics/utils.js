@@ -40,3 +40,5 @@ export const milestoneTranslatedMap = {
   writing: "Письмо",
   math: "Математика",
 }
+
+export const specialDiagnosticsChoices = ["all", "vbmapp"];
