@@ -1,4 +1,4 @@
-import {apiUrlTestingSystem} from "../utils";
+import {apiUrl, apiUrlTestingSystem} from "../utils";
 import {useContext, useEffect, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
@@ -32,7 +32,7 @@ export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => 
         })
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status);
+        invalidTokenHandler(error.response?.status);
         setIsError(true);
       }
       setIsLoading(false);
@@ -71,7 +71,7 @@ export const useSessionsWithQuestions = ({diagnosticId, groupId = "", childId = 
         })
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status);
+        invalidTokenHandler(error.response?.status);
         setIsError(true);
       }
       setIsLoading(false);
@@ -110,13 +110,52 @@ export const useConclusions = ({diagnosticId, groupId = "", childId = ""}) => {
         })
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status);
+        invalidTokenHandler(error.response?.status);
         setIsError(true);
       }
       setIsLoading(false);
     };
     fetchData();
   }, [groupId, childId, diagnosticId]);
+
+  return {data, isLoading, isError};
+}
+
+export const useVbmappSessions = ({groupId = "", childId = ""}) => {
+  const url = `${apiUrl}/vbmapps/sessions`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+          params: {
+            group: groupId,
+            child: childId,
+          }
+        })
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error.response?.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    fetchData();
+  }, [groupId, childId]);
 
   return {data, isLoading, isError};
 }
