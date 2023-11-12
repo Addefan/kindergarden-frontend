@@ -15,6 +15,7 @@ import {useDiagnostics} from "../../../hooks/state/diagnostics";
 import ChildDiagnosticsTable from "./ChildDiagnosticsTable";
 import ChildDiagnosticTable from "./ChildDiagnosticTable";
 import ChildrenDiagnosticTable from "./ChildrenDiagnosticTable";
+import ChildrenVbmappTable from "./ChildrenVbmappTable";
 
 const DiagnosticsPage = ({ query }) => {
   const { diagnostic: defaultDiagnostic } = query;
@@ -127,16 +128,20 @@ const DiagnosticsPage = ({ query }) => {
                 </>
               )}
             </SelectContainer>
-            {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && searchingItems.child && searchActivated && (
+            {searchingItems.diagnostic && !["all", "vbmapp"].includes(searchingItems.diagnostic) && searchingItems.group && searchingItems.child && searchActivated && (
               <ChildDiagnosticTable child={searchingItems.child} diagnostic={searchingItems.diagnostic}/>
             )}
-            {searchingItems.diagnostic && searchingItems.diagnostic !== "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+            {searchingItems.diagnostic && !["all", "vbmapp"].includes(searchingItems.diagnostic) && searchingItems.group && !searchingItems.child && searchActivated && (
               <ChildrenDiagnosticTable group={searchingItems.group} diagnostic={searchingItems.diagnostic} />
             )}
             {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
+            {searchingItems.diagnostic === "vbmapp" && searchingItems.group && !searchingItems.child && searchActivated && (
+              <ChildrenVbmappTable group={searchingItems.group} />
+            )}
+            {searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
               <ChildDiagnosticsTable childId={searchingItems.child.id} diagnostics={diagnostics} />
             )}
-            {searchingItems.diagnostic && searchingItems.diagnostic === "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+            {searchingItems.diagnostic === "all" && searchingItems.group && !searchingItems.child && searchActivated && (
               <ChildrenDiagnosticsMatrixTable groupId={searchingItems.group.id} diagnostics={diagnostics} />
             )}
             </>

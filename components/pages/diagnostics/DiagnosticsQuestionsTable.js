@@ -2,9 +2,9 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {apiHostTestingSystem} from "../../../hooks/utils";
 import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
+import {KID, VBMAPP} from "../../../config/routes";
 
-const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, conclusions }) => {
+const DiagnosticsQuestionsTable = ({ sessions, childrenList, conclusions, diagnosticHash = "" }) => {
   const missedChildren = [...childrenList];
 
   return (
@@ -42,32 +42,58 @@ const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, con
           </tr>
         </thead>
         <tbody>
-        {sessions.map((session, index) => (
+        {sessions?.map((session, index) => {
+          if (!session.results.length) {
+            return;
+          }
+          return (
             <tr key={index}>
               <th>{session.question}</th>
               {session.results.map((result, result_index) => (
                 <td key={result_index}>{result.score}</td>
               ))}
-              {index === 0 && missedChildren.map(child => (
-                <td key={child.id} rowSpan={999}>
-                  <div>Тестирование ещё не пройдено</div>
-                  <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
-                </td>
-              ))}
+              {index === 0 && missedChildren.map(child => {
+                if (!diagnosticHash) {
+                  return (
+                    <td key={child.id} rowSpan={999}>
+                      <div>Тестирование ещё не пройдено</div>
+                      <b><u><Link route={VBMAPP.name} passHref params={{id: child.id}}>Пройти</Link></u></b>
+                    </td>
+                  )
+                }
+
+                return (
+                  <td key={child.id} rowSpan={999}>
+                    <div>Тестирование ещё не пройдено</div>
+                    <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
+                  </td>
+                )
+              })}
             </tr>
-          )
+          )}
         )}
         <tr>
           <th>Общий балл</th>
-          {conclusions.map((conclusion) => (
+          {conclusions?.map((conclusion) => (
             <td>{ `${conclusion.score} (уровень ${conclusion.level})` }</td>
           ))}
-          {JSON.stringify(missedChildren) === JSON.stringify(childrenList) && missedChildren.map(child => (
-            <td key={child.id}>
-              <div>Тестирование ещё не пройдено</div>
-              <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
-            </td>
-          ))}
+          {JSON.stringify(missedChildren) === JSON.stringify(childrenList) && missedChildren.map(child => {
+            if (!diagnosticHash) {
+              return (
+                <td key={child.id} rowSpan={999}>
+                  <div>Тестирование ещё не пройдено</div>
+                  <b><u><Link route={VBMAPP.name} passHref params={{id: child.id}}>Пройти</Link></u></b>
+                </td>
+              )
+            }
+
+            return (
+              <td key={child.id}>
+                <div>Тестирование ещё не пройдено</div>
+                <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
+              </td>
+            )
+          })}
         </tr>
         </tbody>
       </Table>
