@@ -1,4 +1,4 @@
-import React, {useCallback, useContext, useMemo, useState} from "react";
+import React, {useCallback, useContext, useEffect, useMemo, useRef, useState} from "react";
 
 import moment from 'moment';
 
@@ -8,23 +8,25 @@ import NotifierProvider from 'contexts/NotifierContext';
 
 import Header from 'components/shared/moleculs/Header';
 import {Calendar, PrinterFill} from "@styled-icons/bootstrap";
-import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
+import {MainWrapper} from 'components/shared/atoms/MainWrapper/styled';
 import {dateRange} from "config/utils";
 import axios from "axios";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+import Alert from "react-bootstrap/Alert";
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
 import {lessonHistory} from "../../../hooks/state/history";
 import ElementTable from "./ElementTable";
-import { PrintArea } from "./styled";
+import {PrintArea} from "./styled";
 import Loader from "../../shared/atoms/Loader";
 
-const dateOptions = { month: 'long', year: 'numeric' };
+const dateOptions = {month: 'long', year: 'numeric'};
 const resultTable = {labels: []}
 
-const LessonHistory = ( ) => {
+const LessonHistory = () => {
     const currentDate = new Date();
+    const [hasLessonInCurrentMonth, setHasLessonInCurrentMonth] = useState(false)
     const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
     const [selectedMonth, setSelectedMonth] = useState(currentDateStr);
     const range = dateRange(`${moment().subtract(1, 'years').format('yyyy')}-09-01`, currentDate);
@@ -37,18 +39,18 @@ const LessonHistory = ( ) => {
         scrollItem.style.overflowX = 'auto'
     }
 
-    const { lesson, isLoading } = lessonHistory();
+    const {lesson, isLoading} = lessonHistory();
     const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
-    let queue = 0
+    const queueRef = useRef(0);
     const [renderingTable, setRenderingTable] = useState(false)
     const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
-    const buttonDict = [
-        { label: 'Образовательная деятельность',  value: false, id: '0', order: 0, name: 'educational_area'},
-        { label: 'Дата', value: false, id: '1', order: 0, name: 'date'},
-        { label: 'Время', value: false, id: '2', order: 0, name: 'time'},
-        { label: 'Название', value: false, id: '3', order: 0, name: 'title'},
-        { label: 'Группа или ФИО',  value: false, id: '4', order: 0, name: 'group_or_child'},
-    ]
+    const buttonDictRef = useRef([
+        {label: 'Образовательная деятельность', value: false, id: '0', order: 0, name: 'educational_area'},
+        {label: 'Дата', value: false, id: '1', order: 0, name: 'date'},
+        {label: 'Время', value: false, id: '2', order: 0, name: 'time'},
+        {label: 'Название', value: false, id: '3', order: 0, name: 'title'},
+        {label: 'Группа или ФИО', value: false, id: '4', order: 0, name: 'group_or_child'},
+    ])
 
     const educationalActivitiesFields = {
         title: {label: 'Название организованной образовательной деятельности (ООД)', name: 'edArea_title'},
@@ -69,32 +71,52 @@ const LessonHistory = ( ) => {
         edArea_literature: 'Используемая литература (автор, название, № ООД, страница)'
     }
 
+    const checkLessonsInCurrentMonth = () => {
+        if (!lesson?.length) {
+            setHasLessonInCurrentMonth(true);
+            return;
+        }
+        for (let index = 0; index < lesson.length; index += 1) {
+            const element = lesson[index];
+            const cellDate = moment(date).format('YYYY-MM');
+            if (moment(cellDate).isSame(moment(moment(element?.start_date).format('YYYY-MM')))) {
+                setHasLessonInCurrentMonth(true);
+                return;
+            }
+        }
+        setHasLessonInCurrentMonth(false);
+    };
+
+    useEffect(() => {
+        checkLessonsInCurrentMonth()
+    }, [selectedMonth]);
+
     const onChangeElement = () => {
-        if (queue) {
-            if (buttonDict[0].value) {
-                resultTable.labels = new Array(queue + 4)
+        if (queueRef.current) {
+            if (buttonDictRef.current[0].value) {
+                resultTable.labels = new Array(queueRef.current + 4)
             } else {
-                resultTable.labels = new Array(queue)
+                resultTable.labels = new Array(queueRef.current)
             }
             setRenderingTable(true)
-            for (let i = 0; i < buttonDict.length; i+=1){
+            for (let i = 0; i < buttonDictRef.current.length; i += 1) {
                 const checkOrder = document.getElementById(i);
                 checkOrder.disabled = true
-                if (buttonDict[0].value) {
-                    const localOrder = buttonDict[0].order
-                     if (buttonDict[i].value) {
-                         if (Number(buttonDict[i].order)  > localOrder){
-                             // resultTable.labels[Number(buttonDict[i].order) + 3] = buttonDict[i].label
-                             resultTable.labels[Number(buttonDict[i].order) + 3] = buttonDict[i].name
-                         }
-                        resultTable.labels[Number(buttonDict[i].order) - 1] = buttonDict[i].name
+                if (buttonDictRef.current[0].value) {
+                    const localOrder = buttonDictRef.current[0].order
+                    if (buttonDictRef.current[i].value) {
+                        if (Number(buttonDictRef.current[i].order) > localOrder) {
+                            // resultTable.labels[Number(buttonDict[i].order) + 3] = buttonDict[i].label
+                            resultTable.labels[Number(buttonDictRef.current[i].order) + 3] = buttonDictRef.current[i].name
+                        }
+                        resultTable.labels[Number(buttonDictRef.current[i].order) - 1] = buttonDictRef.current[i].name
                     }
-                     resultTable.labels[localOrder ] = educationalActivitiesFields.title.name
-                     resultTable.labels[localOrder + 1] = educationalActivitiesFields.purpose.name
-                     resultTable.labels[localOrder + 2] = educationalActivitiesFields.theme.name
-                     resultTable.labels[localOrder + 3] = educationalActivitiesFields.literature.name
-                } else if (buttonDict[i].value) {
-                        resultTable.labels[Number(buttonDict[i].order) - 1] = buttonDict[i].name
+                    resultTable.labels[localOrder] = educationalActivitiesFields.title.name
+                    resultTable.labels[localOrder + 1] = educationalActivitiesFields.purpose.name
+                    resultTable.labels[localOrder + 2] = educationalActivitiesFields.theme.name
+                    resultTable.labels[localOrder + 3] = educationalActivitiesFields.literature.name
+                } else if (buttonDictRef.current[i].value) {
+                    resultTable.labels[Number(buttonDictRef.current[i].order) - 1] = buttonDictRef.current[i].name
                 }
             }
         }
@@ -105,14 +127,13 @@ const LessonHistory = ( ) => {
         const end = moment(start_date).format("YYYY-MM-") + moment().daysInMonth();
         let url = ''
         if (resultTable.labels.length === 0) {
-             url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
-        }
-        else {
+            url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
+        } else {
             let fields = ''
-            for (let i = 0; i < resultTable.labels.length; i+=1){
+            for (let i = 0; i < resultTable.labels.length; i += 1) {
                 fields += `&fields=${resultTable.labels[i]}`
             }
-             url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}${fields}`;
+            url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}${fields}`;
         }
 
         axios.get(url, {responseType: 'blob', headers: {Authorization: `Token ${getToken()}`}}).then((response) => {
@@ -126,149 +147,167 @@ const LessonHistory = ( ) => {
 
             document.body.removeChild(link);
             URL.revokeObjectURL(href);
-            })
+        })
     })
 
     const onDeleteElement = () => {
         setRenderingTable(false)
         resultTable.labels = []
-        const checkOrderName = document.getElementsByName(   `iam`);
-        for (let i = 0; i < checkOrderName.length; i+=1){
+        const checkOrderName = document.getElementsByName(`iam`);
+        for (let i = 0; i < checkOrderName.length; i += 1) {
             checkOrderName[i].innerText = "Столбец №0";
             const checkOrder = document.getElementById(i);
             checkOrder.disabled = false
             checkOrder.checked = false
         }
-        queue = 0;
+        buttonDictRef.current = [
+            {label: 'Образовательная деятельность', value: false, id: '0', order: 0, name: 'educational_area'},
+            {label: 'Дата', value: false, id: '1', order: 0, name: 'date'},
+            {label: 'Время', value: false, id: '2', order: 0, name: 'time'},
+            {label: 'Название', value: false, id: '3', order: 0, name: 'title'},
+            {label: 'Группа или ФИО', value: false, id: '4', order: 0, name: 'group_or_child'},
+        ]
+        queueRef.current = 0;
     };
 
     const onClick = event => {
-        if (event.target.checked){
-            queue += 1;
-            buttonDict[event.target.id].order = queue;
-            const checkOrder = document.getElementById(   `order${buttonDict[event.target.id].id}`);
-            checkOrder.innerText = `Столбец № ${queue}`;
+        if (event.target.checked) {
+            queueRef.current += 1;
+            buttonDictRef.current[event.target.id].order = queueRef.current;
+            const checkOrder = document.getElementById(`order${buttonDictRef.current[event.target.id].id}`);
+            checkOrder.innerText = `Столбец № ${queueRef.current}`;
         } else {
-            const checkOrder = document.getElementById(   `order${buttonDict[event.target.id].id}`);
-            const checkOrderName = document.getElementsByName(   `iam`);
-            for (let i = 0; i < checkOrderName.length; i+=1){
-                if (Number(checkOrderName[i].innerText) > Number(checkOrder.innerText)){
+            const checkOrder = document.getElementById(`order${buttonDictRef.current[event.target.id].id}`);
+            const checkOrderName = document.getElementsByName(`iam`);
+            for (let i = 0; i < checkOrderName.length; i += 1) {
+                if (Number(checkOrderName[i].innerText) > Number(checkOrder.innerText)) {
                     checkOrderName[i].innerText = Number(checkOrderName[i].innerText) - 1;
-                    buttonDict[i].order -= 1;
+                    buttonDictRef.current[i].order -= 1;
                 }
             }
-            queue -= 1;
-            buttonDict[event.target.id].order = 0;
+            queueRef.current -= 1;
+            buttonDictRef.current[event.target.id].order = 0;
             checkOrder.innerText = "Столбец №0";
         }
-        buttonDict[event.target.id].value = !buttonDict[event.target.id].value;
+        buttonDictRef.current[event.target.id].value = !buttonDictRef.current[event.target.id].value;
+
     };
 
-      const handleChangeMonth = (event) => {
+    const handleChangeMonth = (event) => {
         setSelectedMonth(event.target.value);
-      }
-  return (
-    <NotifierProvider>
-      <Header />
-        <MainWrapper>
-            {isLoading ? <Loader/> :
-        <PrintArea className="container-fluid">
-            <div className="btn-toolbar mb-3 mt-2">
-                <div className="input-group">
-                      <button
-                        style={{ marginRight: '0.25rem'}}
-                        id="print-button"
-                        type="button"
-                        className="btn btn-outline-secondary btn-print"
-                        onClick={handlePrint}
-                      >
-                        <PrinterFill className="me-2 noPrint" width={16} height={16} />
-                        Печать
-                      </button>
-                </div>
-                <div className="input-group noPrint">
-                      <button
-                        id="export-button"
-                        type="button"
-                        className="btn btn-outline-secondary"
-                        onClick={() => handleExport(selectedMonth)}
-                      >
-                        <div width={16} height={16} />
-                        Экспортировать
-                      </button>
-                </div>
-            </div>
-        <div className="input-group me-2 noPrint" style={{marginBottom: '1rem'}}>
-            <label className="input-group-text" htmlFor="month">
-                <Calendar width={16} height={16} className="me-2"/>
-                <select name="" id="month" className="form-control float-right" onChange={handleChangeMonth}>
-                {range.map((_date) => {
-                  const dateStr = new Date(_date).toLocaleDateString('ru', dateOptions);
-                    return (
-                      <option value={_date} selected={selectedMonth.substring(0, 7) === _date.substring(0, 7)}>{dateStr[0].toUpperCase()}{dateStr.slice(1)}</option>
-                    )
-                })}
-              </select>
-            </label>
-            </div>
-              <p id="error"> </p>
-              <Form className="noPrint" style={{marginTop: '2rem', marginBottom: '2rem'}}>
-                  {buttonDict.map((element) => (
-            <div key={element.label} className="mb-3">
-              <Form.Check
-                id={element.id}
-                onChange={onClick}
-                type="checkbox"
-                label={element.label}
-              />
-                <p id={`order${element.id}`} name='iam'>Столбец №{element.order}</p>
-            </div>
-                  ))}
-                  <Button className="btn btn-primary" style={{marginRight: '2rem'}} onClick={onChangeElement}>
-                      Применить
-                  </Button>
-                  <Button className="btn btn-primary" onClick={onDeleteElement}>
-                      Сбросить настройки
-                  </Button>
-              </Form>
-              { renderingTable && resultTable.labels ? (
-                  <div id='scroll' style={{overflowX: 'auto'}}>
-                        <table className="table table-light table-bordered">
-                    <thead>
-                    <tr>
-                        {Array.from({ length: resultTable.labels.length }, (_, index) =>  (
-                            <>
-                                <th>{tableLabels[resultTable.labels[index]]}</th>
-                            </>
-                            )
-                        )}
-
-                </tr>
-                    </thead>
-                  <tbody>
-                  {Array.from({ length: daysCount }, (_, index) => ( Array.from({length: lesson?.length}, (_array, element) => {
-                      const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
-                           const cellDate = moment(newDate).format('YYYY-MM-DD');
-
-                          if (moment(cellDate).isSame(moment(lesson[element]?.start_date))){
-                              return(
-                                  <tr>
-                                      {Array.from({ length: resultTable.labels.length }, (_title, title_index) => (<>
-                                                      <ElementTable element={lesson[element]} type={resultTable.labels[title_index]}/>
-                                                  </>
-                                              )
-                                      )}
-                                  </tr>
-                              )} return null
-                  }
-                  )))}
-                </tbody>
-            </table>
-                  </div>
-          ) : ( <div>Выберите поля</div>)}
-            </PrintArea>}
-      </MainWrapper>
-    </NotifierProvider>
-  )
     }
+    return (
+        <NotifierProvider>
+            <Header/>
+            <MainWrapper>
+                {isLoading ? <Loader/> :
+                    <PrintArea className="container-fluid">
+                        <div className="btn-toolbar mb-3 mt-2">
+                            <div className="input-group">
+                                <button
+                                    style={{marginRight: '0.25rem'}}
+                                    id="print-button"
+                                    type="button"
+                                    className="btn btn-outline-secondary btn-print"
+                                    onClick={handlePrint}
+                                >
+                                    <PrinterFill className="me-2 noPrint" width={16} height={16}/>
+                                    Печать
+                                </button>
+                            </div>
+                            <div className="input-group noPrint">
+                                <button
+                                    id="export-button"
+                                    type="button"
+                                    className="btn btn-outline-secondary"
+                                    onClick={() => handleExport(selectedMonth)}
+                                >
+                                    <div width={16} height={16}/>
+                                    Экспортировать
+                                </button>
+                            </div>
+                        </div>
+                        <div className="input-group me-2 noPrint" style={{marginBottom: '1rem'}}>
+                            <label className="input-group-text" htmlFor="month">
+                                <Calendar width={16} height={16} className="me-2"/>
+                                <select name="" id="month" className="form-control float-right"
+                                        onChange={(e) => handleChangeMonth(e)}>
+                                    {range.map((_date) => {
+                                        const dateStr = new Date(_date).toLocaleDateString('ru', dateOptions);
+                                        return (
+                                            <option value={_date}
+                                                    selected={selectedMonth.substring(0, 7) === _date.substring(0, 7)}>{dateStr[0].toUpperCase()}{dateStr.slice(1)}</option>
+                                        )
+                                    })}
+                                </select>
+                            </label>
+                        </div>
+                        <p id="error"/>
+                        <Form className="noPrint" style={{marginTop: '2rem', marginBottom: '2rem'}}>
+                            {buttonDictRef.current.map((element) => (
+                                <div key={element.label} className="mb-3">
+                                    <Form.Check
+                                        id={element.id}
+                                        onChange={onClick}
+                                        type="checkbox"
+                                        label={element.label}
+                                    />
+                                    <p id={`order${element.id}`} name='iam'>Столбец №{element.order}</p>
+                                </div>
+                            ))}
+                            <Button type="button" className="btn btn-primary" style={{marginRight: '2rem'}} onClick={onChangeElement}>
+                                Применить
+                            </Button>
+                            <Button className="btn btn-primary" onClick={onDeleteElement}>
+                                Сбросить настройки
+                            </Button>
+                        </Form>
+                        {hasLessonInCurrentMonth && renderingTable && resultTable.labels ? (
+                            <div id='scroll' style={{overflowX: 'auto'}}>
+                                <table className="table table-light table-bordered">
+                                    <thead>
+                                    <tr>
+                                        {Array.from({length: resultTable.labels.length}, (_, index) => (
+                                                <>
+                                                    <th>{tableLabels[resultTable.labels[index]]}</th>
+                                                </>
+                                            )
+                                        )}
+
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {Array.from({length: daysCount}, (_, index) => (Array.from({length: lesson?.length}, (_array, element) => {
+                                            const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
+                                            const cellDate = moment(newDate).format('YYYY-MM-DD');
+
+                                            if (moment(cellDate).isSame(moment(lesson[element]?.start_date))) {
+                                                return (
+                                                    <tr>
+                                                        {Array.from({length: resultTable.labels.length}, (_title, title_index) => (<>
+                                                                    <ElementTable element={lesson[element]}
+                                                                                  type={resultTable.labels[title_index]}/>
+                                                                </>
+                                                            )
+                                                        )}
+                                                    </tr>
+                                                )
+                                            }
+                                            return null
+                                        }
+                                    )))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        ) : !hasLessonInCurrentMonth ? (
+                                <Alert variant="secondary">
+                                    На протяжении данного месяца уроки не проводились
+                                </Alert>
+                            ) :
+                            (<div>Выберите поля</div>)}
+                    </PrintArea>}
+            </MainWrapper>
+        </NotifierProvider>
+    )
+}
 export default withRoutesRules(withAuthSecurity(LessonHistory));
