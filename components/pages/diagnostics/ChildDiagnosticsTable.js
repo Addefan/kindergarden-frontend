@@ -5,9 +5,10 @@ import Loader from "../../shared/atoms/Loader";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
 import {getPassTestLink} from "./utils";
+import {getFullName} from "../../../utils/getFullName";
 
-const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
-  const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({childId, mainDiagnostics});
+const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
+  const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({child, mainDiagnostics});
 
   return (!isLoading) ? (
     <Table striped bordered hover>
@@ -22,8 +23,8 @@ const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
       <tbody>
       <tr>
         <td>
-          <Link route={KID.name} passHref params={{id: childId}}>
-            <a style={{color: 'rgb(17, 85, 144)'}}>{sessions[0]?.full_name}</a>
+          <Link route={KID.name} passHref params={{id: child.id}}>
+            <a style={{color: 'rgb(17, 85, 144)'}}>{getFullName(child)}</a>
           </Link>
         </td>
         {diagnostics.map((diagnostic) => {
@@ -31,7 +32,7 @@ const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
             return getPassTestLink({
               isVbmapp: diagnostic.name === "VBMAPP",
               diagnosticHash: diagnostic.hash,
-              childId,
+              childId: child.id,
               tdKey: diagnostic.id});
           }
           const {score, level} = sessions[0].results[diagnostic.name];

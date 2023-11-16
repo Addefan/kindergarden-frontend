@@ -145,10 +145,10 @@ const DiagnosticsPage = ({query}) => {
                 <ChildrenVbmappTable group={searchingItems.group}/>
               )}
               {searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
-                <ChildDiagnosticsTable childId={searchingItems.child.id} diagnostics={diagnostics}/>
+                <ChildDiagnosticsTable child={searchingItems.child} diagnostics={diagnostics}/>
               )}
               {searchingItems.diagnostic === "all" && searchingItems.group && !searchingItems.child && searchActivated && (
-                <ChildrenDiagnosticsMatrixTable groupId={searchingItems.group.id} diagnostics={diagnostics}/>
+                <ChildrenDiagnosticsMatrixTable group={searchingItems.group} diagnostics={diagnostics}/>
               )}
             </>
           ) : (<Loader/>)}

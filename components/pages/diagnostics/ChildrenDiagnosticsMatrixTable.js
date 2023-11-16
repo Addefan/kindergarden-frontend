@@ -6,8 +6,8 @@ import {KID} from "../../../config/routes";
 import {Link} from "../../../routes";
 import {getPassTestLink} from "./utils";
 
-const ChildrenDiagnosticsMatrixTable = ({groupId, diagnostics: mainDiagnostics}) => {
-  const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({groupId, mainDiagnostics});
+const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) => {
+  const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({group, mainDiagnostics});
 
   return (!isLoading) ? (
     <div className="overflow-auto">
