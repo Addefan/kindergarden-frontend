@@ -10,8 +10,11 @@ export const EditButton = styled.button(
     border-radius: 4px;
     padding: 0.5rem 1rem;
     width: 11rem;
-    margin-bottom: 1.5rem;
     text-align: center;
+`);
+export const CheckBox = styled.div(
+    ({ theme: { colors } }) => css`
+    color: ${colors.darkBlue};
 `);
 
 export const CalendarStyle = styled.div`
