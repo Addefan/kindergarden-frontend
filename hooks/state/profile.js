@@ -9,7 +9,6 @@ export const useProfile = () => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken, invalidTokenHandler } = useContext(AuthContext);
   const { token, getToken } = useContext(AuthContext);
 
   useEffect(() => {
