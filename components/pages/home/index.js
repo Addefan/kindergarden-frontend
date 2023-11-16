@@ -6,28 +6,30 @@ import { Router } from "routes";
 import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
 
 const HomePage = () => {
-  // TODO: брать из API
-  const role = localStorage.getItem("role");
+  if (typeof window !== "undefined") {
+    // TODO: брать из API
+    const role = localStorage.getItem("role");
 
-  useEffect(() => {
-    switch(role) {
-      case PARENT: {
-        Router.push(PARENTS_KIDS.pattern) ;
-        break;
+    useEffect(() => {
+      switch(role) {
+        case PARENT: {
+          Router.push(PARENTS_KIDS.pattern) ;
+          break;
+        }
+        case SUPER_USER : {
+          Router.push(DASHBOARD.pattern);
+          break;
+        }
+        case EMPLOYEE : {
+          Router.push(GROUPS.pattern);
+          break;
+        }
+        default: {
+          Router.push(PROFILE.pattern);
+        }
       }
-      case SUPER_USER : {
-        Router.push(DASHBOARD.pattern);
-        break;
-      }
-      case EMPLOYEE : {
-        Router.push(GROUPS.pattern);
-        break;
-      }
-      default: {
-        Router.push(PROFILE.pattern);
-      }
-    }
-  })
+    })
+  }
 
   return null
 }
