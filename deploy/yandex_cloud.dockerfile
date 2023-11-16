@@ -1,7 +1,5 @@
 FROM ds_frontend:latest
 
-RUN echo $AWS_DEFAULT_REGION  # проверяем, что переменные видны при сборке
-
 # Установка зависимостей для awscli
 RUN apk update && apk add --no-cache curl python3 py3-pip && \
     pip install --upgrade pip && \
