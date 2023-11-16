@@ -3,6 +3,7 @@ import {Table} from "react-bootstrap";
 import {Link} from "../../../routes";
 import {KID} from "../../../config/routes";
 import {getPassTestLink} from "./utils";
+import {getFullName} from "../../../utils/getFullName";
 
 const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnosticHash = ""}) => {
   const missedChildren = [...childrenList];
@@ -14,7 +15,7 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
         <tr>
           <th>ФИО ребёнка</th>
           {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
-            const childIndex = missedChildren.findIndex((child) => `${child.last_name} ${child.first_name} ${child.patronymic || ""}`.trim() === result.child.trim());
+            const childIndex = missedChildren.findIndex((child) => getFullName(child) === result.child);
             if (childIndex !== -1) {
               const currentChild = missedChildren.splice(childIndex, 1)[0];
 
