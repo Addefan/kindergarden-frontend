@@ -10,11 +10,10 @@ import NotifierProvider from "contexts/NotifierContext";
 import Notifier from "components/shared/atoms/Notifier";
 import {Router} from "routes";
 import {EDIT_LESSON, SHOW_LESSON} from "config/routes";
-import {useLessons, useSpecialistLessons} from "hooks/state/lessons";
+import {useLessons} from "hooks/state/lessons";
 import {EditButton, CalendarStyle, CheckBox} from "./styled";
-import {useSpecialist} from "../../../hooks/state/employee";
-import {Button, Form} from "react-bootstrap";
 import Loader from "../../shared/atoms/Loader";
+import SpecialistsLessonsCheckButton from "./components/SpecialistsLessonsCheckButton";
 
 
 const SchedulePage = () => {
@@ -22,20 +21,18 @@ const SchedulePage = () => {
     const [showLessons, setShowLessons] = useState([])
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
-    const { lessons: data, isLoading: allLessonsLoading} = useLessons();
-    const {specialist, specialistLoading, hasData } = useSpecialist();
-    const { lessons: specLessons, isLoading: specLessonsLoading} = useSpecialistLessons({specialistId: specialist.id});
+    const {lessons: data, isLoading: allLessonsLoading} = useLessons();
 
     useEffect(() => {
         setShowLessons(data)
     }, [data]);
 
-    const changeLessons = () => {
+    const changeLessons = (specLessons) => {
         if (flagSpecialistLessons) {
             setShowLessons(data)
-        }
-        else {
+        } else {
             setShowLessons(specLessons)
+
         }
         setFlagSpecialistLessons(!flagSpecialistLessons)
     }
@@ -66,63 +63,57 @@ const SchedulePage = () => {
     const onNewLessonClick = () => {
         Router.pushRoute(EDIT_LESSON.name, {id: 0});
     }
-    console.log(allLessonsLoading, specLessonsLoading)
 
     return (
         <NotifierProvider>
             <Header/>
             <MainWrapper>
-                {(specialistLoading || allLessonsLoading || specLessonsLoading) ? <Loader/> :
-                <div className="container-fluid">
-                    {role !== 'parent' &&
-                        <div className="d-flex flex-row align-items-center mb-3">
-                            <Button></Button>
-                            <EditButton type="submit" onClick={() => onNewLessonClick()}> Добавить занятие </EditButton>
-                            {role === 'specialist' &&
-                                <Form>
-                                    <CheckBox className="ms-3">
-                                        <Form.Check type="checkbox" id={`default-checkbox`} label="Показать мои уроки"
-                                                    checked={flagSpecialistLessons}
-                                                    onChange={changeLessons}/>
-                                    </CheckBox>
-                                </Form>}
-                        </div>
-                    }
-                    <CalendarStyle>
-                        <FullCalendar
-                            initialDate={currentDate}
-                            plugins={[timeGridPlugin]}
-                            eventClick={onEventClick}
-                            events={events}
-                            initialView="timeGridWeek"
-                            locale="ru"
-                            firstDay={1}
-                            buttonText={{
-                                today: "Сегодня",
-                            }}
-                            datesSet={(dateInfo) => {
-                                setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
-                            }}
-                            slotMinTime="09:00:00"
-                            slotMaxTime="18:00:00"
-                            slotDuration="00:05:00"
-                            views={{
-                                timeGridWeek: {
-                                    dayHeaderFormat: {weekday: 'long', day: 'numeric', month: 'long',},
+                {(allLessonsLoading) ? <Loader/> :
+                    <div className="container-fluid">
+                        {role !== 'parent' &&
+                            <div className="d-flex flex-row align-items-center mb-3">
+                                <EditButton type="submit" onClick={() => onNewLessonClick()}> Добавить
+                                    занятие </EditButton>
+                                {role === 'specialist' &&
+                                    <SpecialistsLessonsCheckButton onChange={changeLessons} flagSpecialistLessons={flagSpecialistLessons}/>
                                 }
-                            }}
-                            allDaySlot={false}
-                            height={550}
-                            eventTimeFormat={{
-                                hour: '2-digit',
-                                minute: '2-digit',
-                            }}
-                            displayEventEnd
+                            </div>
+                        }
+                        <CalendarStyle>
+                            <FullCalendar
+                                initialDate={currentDate}
+                                plugins={[timeGridPlugin]}
+                                eventClick={onEventClick}
+                                events={events}
+                                initialView="timeGridWeek"
+                                locale="ru"
+                                firstDay={1}
+                                buttonText={{
+                                    today: "Сегодня",
+                                }}
+                                datesSet={(dateInfo) => {
+                                    setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
+                                }}
+                                slotMinTime="09:00:00"
+                                slotMaxTime="18:00:00"
+                                slotDuration="00:05:00"
+                                views={{
+                                    timeGridWeek: {
+                                        dayHeaderFormat: {weekday: 'long', day: 'numeric', month: 'long',},
+                                    }
+                                }}
+                                allDaySlot={false}
+                                height={550}
+                                eventTimeFormat={{
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                }}
+                                displayEventEnd
 
-                        />
-                    </CalendarStyle>
+                            />
+                        </CalendarStyle>
 
-                </div>}
+                    </div>}
             </MainWrapper>
             <Notifier/>
         </NotifierProvider>

@@ -14,6 +14,7 @@ export const useSpecialist = () => {
   const { getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
+    console.log('я тут 2')
     const fetchData = async () => {
       setIsError(false);
       setIsLoading(true);

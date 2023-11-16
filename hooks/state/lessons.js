@@ -53,6 +53,11 @@ export const useSpecialistLessons = ({specialistId=null}) => {
 
   useEffect(() => {
     const fetchData = async () => {
+      if (specialistId === null) {
+        setIsError(true)
+        return { lesson: {}, isLoading, isError };
+      }
+
       setIsError(false);
       setIsLoading(true);
 
