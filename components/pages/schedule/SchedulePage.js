@@ -17,7 +17,6 @@ import SpecialistsLessonsCheckButton from "./components/SpecialistsLessonsCheckB
 
 
 const SchedulePage = () => {
-    const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false)
     const [showLessons, setShowLessons] = useState([])
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
@@ -27,19 +26,9 @@ const SchedulePage = () => {
         setShowLessons(data)
     }, [data]);
 
-    const changeLessons = (specLessons) => {
-        if (flagSpecialistLessons) {
-            setShowLessons(data)
-        } else {
-            setShowLessons(specLessons)
-
-        }
-        setFlagSpecialistLessons(!flagSpecialistLessons)
-    }
 
     const getEvents = () => {
         if (typeof showLessons !== 'undefined') {
-
             return showLessons.map((lesson) =>
                 ({
                     id: lesson.id,
@@ -75,7 +64,7 @@ const SchedulePage = () => {
                                 <EditButton type="submit" onClick={() => onNewLessonClick()}> Добавить
                                     занятие </EditButton>
                                 {role === 'specialist' &&
-                                    <SpecialistsLessonsCheckButton onChange={changeLessons} flagSpecialistLessons={flagSpecialistLessons}/>
+                                    <SpecialistsLessonsCheckButton allLessons={data} setShowLessons={setShowLessons}/>
                                 }
                             </div>
                         }
