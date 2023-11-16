@@ -10,7 +10,7 @@ const withOAuthFinish = (Page) => (props) => {
     const [isProfileHandled, setIsProfileHandled] = useState(true);
     const router = useRouter();
     const auth = useContext(AuthContext);
-    const {profile, isLoading: isProfileLoading} = useProfile(auth.token);
+    const {profile, isLoading: isProfileLoading, isError: isProfileError} = useProfile();
 
     if (typeof window !== "undefined") {
         useEffect(() => {
@@ -26,17 +26,17 @@ const withOAuthFinish = (Page) => (props) => {
         }, [router.isReady]);
 
         useEffect(() => {
-            if (isTokenHandled && !isProfileLoading) {
+            if (isTokenHandled && !isProfileLoading && !isProfileError) {
                 if (Object.keys(profile).length !== 0) {
                     const {id, role} = profile;
                     window.localStorage.setItem("user_id", id);
                     window.localStorage.setItem("role", role);
+                    setIsProfileHandled(true);
                 }
-                setIsProfileHandled(true);
             }
         }, [isTokenHandled, isProfileLoading])
 
-        return (isQueryLoading || !isProfileHandled) ? <Loader><div>Загрузка...</div></Loader> : <Page {...props} />;
+        return (isQueryLoading || !isProfileHandled) ? <Loader /> : <Page {...props} />;
     }
 
     return null;
