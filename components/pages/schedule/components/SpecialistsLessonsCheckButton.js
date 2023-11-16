@@ -1,37 +1,35 @@
 import React, {useState} from "react";
-
-import {useSpecialistLessons} from "hooks/state/lessons";
+import {useSpecialistsLessons} from "hooks/state/lessons";
 import {Form} from "react-bootstrap";
-import {useSpecialist} from "../../../../hooks/state/employee";
 import {Loader} from "react-bootstrap-typeahead";
+import {useSpecialist} from "../../../../hooks/state/employee";
 import {CheckBox} from "../styled";
 
 const SpecialistsLessonsCheckButton = ({allLessons, setShowLessons}) => {
-    const {specialist, specialistLoading} = useSpecialist();
-    const {lessons: specLessons, isLoading: specLessonsLoading} = useSpecialistLessons({specialistId: specialist.id})
+    const {specialist, specialistIsLoading} = useSpecialist();
+    const {lessons: specialistsLessons, isLoading: specialistsLessonsIsLoading} = useSpecialistsLessons({specialistId: specialist.id})
     const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false);
     const changeLessons = () => {
         if (flagSpecialistLessons) {
             setShowLessons(allLessons)
         } else {
-            setShowLessons(specLessons)
+            setShowLessons(specialistsLessons)
 
         }
         setFlagSpecialistLessons(!flagSpecialistLessons)
     }
     return (
         <>
-            { (specLessonsLoading ||  specialistLoading) ?
+            { (specialistsLessonsIsLoading ||  specialistIsLoading) ?
                 <div className="ms-3"><Loader/> </div>:
                 <Form>
                     <CheckBox className="ms-3">
-                        <Form.Check type="checkbox" id={`default-checkbox`}
+                        <Form.Check type="checkbox"
                                     label="Показать мои уроки"
                                     checked={flagSpecialistLessons}
                                     onChange={changeLessons}/>
                     </CheckBox>
                 </Form>
-
             }
         </>
     )

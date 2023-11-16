@@ -43,7 +43,7 @@ export const useLessons = () => {
 
 };
 
-export const useSpecialistLessons = ({specialistId=null}) => {
+export const useSpecialistsLessons = ({specialistId=null}) => {
   const urlSpecialist = `${apiUrl}/specialist_lessons/${specialistId}`;
 
   const [data, setData] = useState([]);

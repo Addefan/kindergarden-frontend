@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from "react";
+import React, {useEffect, useState} from "react";
 import Header from 'components/shared/moleculs/Header';
 import moment from "moment";
 import FullCalendar from "@fullcalendar/react";
@@ -11,7 +11,7 @@ import Notifier from "components/shared/atoms/Notifier";
 import {Router} from "routes";
 import {EDIT_LESSON, SHOW_LESSON} from "config/routes";
 import {useLessons} from "hooks/state/lessons";
-import {EditButton, CalendarStyle, CheckBox} from "./styled";
+import {EditButton, CalendarStyle} from "./styled";
 import Loader from "../../shared/atoms/Loader";
 import SpecialistsLessonsCheckButton from "./components/SpecialistsLessonsCheckButton";
 
@@ -20,7 +20,7 @@ const SchedulePage = () => {
     const [showLessons, setShowLessons] = useState([])
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
-    const {lessons: data, isLoading: allLessonsLoading} = useLessons();
+    const {lessons: data, isLoading: allLessonsIsLoading} = useLessons();
 
     useEffect(() => {
         setShowLessons(data)
@@ -57,7 +57,7 @@ const SchedulePage = () => {
         <NotifierProvider>
             <Header/>
             <MainWrapper>
-                {(allLessonsLoading) ? <Loader/> :
+                {allLessonsIsLoading ? <Loader/> :
                     <div className="container-fluid">
                         {role !== 'parent' &&
                             <div className="d-flex flex-row align-items-center mb-3">
