@@ -19,8 +19,7 @@ const SpecialistsLessonsCheckButton = ({allLessons, setShowLessons}) => {
         setFlagSpecialistLessons(!flagSpecialistLessons)
     }
     return (
-        <>
-            { (specialistsLessonsIsLoading ||  specialistIsLoading) ?
+        (specialistsLessonsIsLoading ||  specialistIsLoading) ?
                 <div className="ms-3"><Loader/> </div>:
                 <Form>
                     <CheckBox className="ms-3">
@@ -30,8 +29,7 @@ const SpecialistsLessonsCheckButton = ({allLessons, setShowLessons}) => {
                                     onChange={changeLessons}/>
                     </CheckBox>
                 </Form>
-            }
-        </>
+
     )
 
 }
