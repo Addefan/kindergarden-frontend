@@ -1,26 +1,6 @@
 import React from "react";
 import {Link} from "../../../routes";
-import {KID, VBMAPP} from "../../../config/routes";
-import {apiHostTestingSystem} from "../../../hooks/utils";
-
-export const getPassTestLink = ({isVbmapp, diagnosticHash, childId, tdKey, tdAttrs = {}}) => {
-  if (isVbmapp) {
-    return (
-      <td key={tdKey} {...tdAttrs}>
-        <div>Тестирование ещё не пройдено</div>
-        <b><u><Link route={VBMAPP.name} passHref params={{id: childId}}>Пройти</Link></u></b>
-      </td>
-    )
-  }
-
-  return (
-    <td key={tdKey} {...tdAttrs}>
-      <div>Тестирование ещё не пройдено</div>
-      <b><u><a
-        href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${childId}`}>Пройти</a></u></b>
-    </td>
-  );
-}
+import {KID} from "../../../config/routes";
 
 export const getChildLink = ({childId, fullName, tdKey = ""}) => (
   <td key={tdKey}>

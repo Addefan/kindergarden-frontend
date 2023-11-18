@@ -2,8 +2,9 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {useVbmappAndMainDiagnosticsSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {getChildLink, getPassTestLink} from "./utils";
+import {getChildLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
+import PassTestLink from "./PassTestLink";
 
 const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) => {
   const missedChildren = [...group.child_set];
@@ -37,13 +38,10 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
               })}
               {diagnostics.map((diagnostic) => {
                 if (!session.results?.[diagnostic.name]) {
-                  return getPassTestLink({
-                    isVbmapp: diagnostic.name === "VBMAPP",
-                    diagnosticHash: diagnostic.hash,
-                    childId: session.id,
-                    tdKey: diagnostic.id
-                  });
+                  return <PassTestLink key={diagnostic.id} isVbmapp={diagnostic.name === "VBMAPP"}
+                                       diagnosticHash={diagnostic.hash} childId={session.id}/>
                 }
+
                 const {score, level} = session.results[diagnostic.name];
                 return (
                   <td key={diagnostic.id}>{`${score} (уровень ${level})`}</td>
@@ -60,12 +58,8 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
               fullName: getFullName(child)
             })}
             {diagnostics.map((diagnostic) => {
-              return getPassTestLink({
-                isVbmapp: diagnostic.name === "VBMAPP",
-                diagnosticHash: diagnostic.hash,
-                childId: child.id,
-                tdKey: diagnostic.id
-              });
+              return <PassTestLink key={diagnostic.id} isVbmapp={diagnostic.name === "VBMAPP"}
+                                   diagnosticHash={diagnostic.hash} childId={child.id}/>
             })}
           </tr>
         ))}

@@ -1,7 +1,9 @@
 import React from "react";
 import {Table} from "react-bootstrap";
-import {getChildLink, getPassTestLink} from "./utils";
+import {getChildLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
+import {isObjectsEqual} from "../../../utils/objects";
+import PassTestLink from "./PassTestLink";
 
 const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnosticHash = ""}) => {
   const missedChildren = [...childrenList];
@@ -46,31 +48,21 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
                   <td key={result_index}>{result.score}</td>
                 ))}
                 {index === 0 && missedChildren.map(child => (
-                  getPassTestLink({
-                    isVbmapp: !diagnosticHash,
-                    diagnosticHash,
-                    childId: child.id,
-                    tdKey: child.id,
-                    tdAttrs: {rowSpan: 999}
-                  })
-                ))}
+                  <PassTestLink key={child.id} isVbmapp={!diagnosticHash} diagnosticHash={diagnosticHash}
+                                childId={child.id} tdAttrs={{rowSpan: 999}}/>))}
               </tr>
             )
           }
         )}
         <tr>
           <th>Общий балл</th>
-          {conclusions?.map((conclusion) => (
-            <td>{`${conclusion.score} (уровень ${conclusion.level})`}</td>
+          {conclusions?.map((conclusion, index) => (
+            <td key={index}>{`${conclusion.score} (уровень ${conclusion.level})`}</td>
           ))}
-          {JSON.stringify(missedChildren) === JSON.stringify(childrenList) && missedChildren.map(child => (
-            getPassTestLink({
-              isVbmapp: !diagnosticHash,
-              diagnosticHash,
-              childId: child.id,
-              tdKey: child.id,
-            })
-          ))}
+          {isObjectsEqual(missedChildren, childrenList) && missedChildren.map(child => <PassTestLink key={child.id}
+                                                                                                     isVbmapp={!diagnosticHash}
+                                                                                                     diagnosticHash={diagnosticHash}
+                                                                                                     childId={child.id}/>)}
         </tr>
         </tbody>
       </Table>

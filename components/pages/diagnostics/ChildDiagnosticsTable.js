@@ -2,8 +2,9 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {useVbmappAndMainDiagnosticsSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {getChildLink, getPassTestLink} from "./utils";
+import {getChildLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
+import PassTestLink from "./PassTestLink";
 
 const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
   const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({child, mainDiagnostics});
@@ -27,11 +28,8 @@ const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
         })}
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
-            return getPassTestLink({
-              isVbmapp: diagnostic.name === "VBMAPP",
-              diagnosticHash: diagnostic.hash,
-              childId: child.id,
-              tdKey: diagnostic.id});
+            return <PassTestLink key={diagnostic.id} isVbmapp={diagnostic.name === "VBMAPP"}
+                                 diagnosticHash={diagnostic.hash} childId={child.id}/>
           }
           const {score, level} = sessions[0].results[diagnostic.name];
           return (
