@@ -16,27 +16,23 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
           <th>ФИО ребёнка</th>
           {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
             const childIndex = missedChildren.findIndex((child) => getFullName(child) === result.child);
-            if (childIndex !== -1) {
-              const currentChild = missedChildren.splice(childIndex, 1)[0];
-
-              return (
-                <td key={index}>
-                  <Link route={KID.name} passHref params={{id: currentChild.id}}>
-                    <a style={{color: 'rgb(17, 85, 144)'}}>
-                      {`${currentChild.last_name} ${currentChild.first_name} ${currentChild.patronymic || ""}`}
-                    </a>
-                  </Link>
-                </td>
-              )
+            if (childIndex === -1) {
+              return <></>;
             }
-            return (<></>);
+
+            const currentChild = missedChildren.splice(childIndex, 1)[0];
+            return (
+              <td key={index}>
+                <Link route={KID.name} passHref params={{id: currentChild.id}}>
+                  <a style={{color: 'rgb(17, 85, 144)'}}>{result.child}</a>
+                </Link>
+              </td>
+            )
           })}
           {missedChildren.map(child => (
             <td key={child.id}>
               <Link route={KID.name} passHref params={{id: child.id}}>
-                <a style={{color: 'rgb(17, 85, 144)'}}>
-                  {`${child.last_name} ${child.first_name} ${child.patronymic || ""}`}
-                </a>
+                <a style={{color: 'rgb(17, 85, 144)'}}>{getFullName(child)}</a>
               </Link>
             </td>
           ))}
@@ -47,6 +43,7 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
             if (!session.results.length) {
               return <></>;
             }
+
             return (
               <tr key={index}>
                 <th>{session.question}</th>
