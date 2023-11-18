@@ -2,9 +2,9 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {useVbmappAndMainDiagnosticsSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {getChildLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
 import PassTestLink from "./PassTestLink";
+import ChildLink from "./ChildLink";
 
 const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) => {
   const missedChildren = [...group.child_set];
@@ -32,13 +32,10 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
           missedChildren.splice(childIndex, 1)
           return (
             <tr key={session.id}>
-              {getChildLink({
-                childId: session.id,
-                fullName: session.full_name
-              })}
+              <ChildLink childId={session.id} fullName={session.full_name}/>
               {diagnostics.map((diagnostic) => {
                 if (!session.results?.[diagnostic.name]) {
-                  return <PassTestLink key={diagnostic.id} isVbmapp={diagnostic.name === "VBMAPP"}
+                  return <PassTestLink key={`${diagnostic.id}${session.id}`} isVbmapp={diagnostic.name === "VBMAPP"}
                                        diagnosticHash={diagnostic.hash} childId={session.id}/>
                 }
 
@@ -53,12 +50,9 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
 
         {missedChildren.map(child => (
           <tr key={child.id}>
-            {getChildLink({
-              childId: child.id,
-              fullName: getFullName(child)
-            })}
+            <ChildLink childId={child.id} fullName={getFullName(child)}/>
             {diagnostics.map((diagnostic) => {
-              return <PassTestLink key={diagnostic.id} isVbmapp={diagnostic.name === "VBMAPP"}
+              return <PassTestLink key={`${diagnostic.id}${child.id}`} isVbmapp={diagnostic.name === "VBMAPP"}
                                    diagnosticHash={diagnostic.hash} childId={child.id}/>
             })}
           </tr>

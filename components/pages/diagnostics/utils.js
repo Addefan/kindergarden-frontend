@@ -1,15 +1,3 @@
-import React from "react";
-import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
-
-export const getChildLink = ({childId, fullName, tdKey = ""}) => (
-  <td key={tdKey}>
-    <Link route={KID.name} passHref params={{id: childId}}>
-      <a style={{color: 'rgb(17, 85, 144)'}}>{fullName}</a>
-    </Link>
-  </td>
-)
-
 export const milestoneTranslatedMap = {
   mand: "Манд",
   tact: "Такт",

@@ -1,9 +1,9 @@
 import React from "react";
 import {Table} from "react-bootstrap";
-import {getChildLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
 import {isObjectsEqual} from "../../../utils/objects";
 import PassTestLink from "./PassTestLink";
+import ChildLink from "./ChildLink";
 
 const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnosticHash = ""}) => {
   const missedChildren = [...childrenList];
@@ -21,18 +21,10 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
             }
 
             const currentChild = missedChildren.splice(childIndex, 1)[0];
-            return getChildLink({
-              childId: currentChild.id,
-              fullName: result.child,
-              tdKey: index
-            })
+            return <ChildLink key={index} childId={currentChild.id} fullName={result.child}/>
           })}
 
-          {missedChildren.map(child => getChildLink({
-            childId: child.id,
-            fullName: getFullName(child),
-            key: child.id
-          }))}
+          {missedChildren.map(child => <ChildLink key={child.id} childId={child.id} fullName={getFullName(child)}/>)}
         </tr>
         </thead>
         <tbody>
@@ -47,9 +39,9 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
                 {session.results.map((result, result_index) => (
                   <td key={result_index}>{result.score}</td>
                 ))}
-                {index === 0 && missedChildren.map(child => (
+                {index === 0 && missedChildren.map(child =>
                   <PassTestLink key={child.id} isVbmapp={!diagnosticHash} diagnosticHash={diagnosticHash}
-                                childId={child.id} tdAttrs={{rowSpan: 999}}/>))}
+                                childId={child.id} tdAttrs={{rowSpan: 999}}/>)}
               </tr>
             )
           }
