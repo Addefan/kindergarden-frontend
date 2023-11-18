@@ -2,9 +2,7 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {useVbmappAndMainDiagnosticsSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {KID} from "../../../config/routes";
-import {Link} from "../../../routes";
-import {getPassTestLink} from "./utils";
+import {getChildLink, getPassTestLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
 
 const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) => {
@@ -33,11 +31,10 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
           missedChildren.splice(childIndex, 1)
           return (
             <tr key={session.id}>
-              <td>
-                <Link route={KID.name} passHref params={{id: session.id}}>
-                  <a style={{color: 'rgb(17, 85, 144)'}}>{session.full_name}</a>
-                </Link>
-              </td>
+              {getChildLink({
+                childId: session.id,
+                fullName: session.full_name
+              })}
               {diagnostics.map((diagnostic) => {
                 if (!session.results?.[diagnostic.name]) {
                   return getPassTestLink({
@@ -58,11 +55,10 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
 
         {missedChildren.map(child => (
           <tr key={child.id}>
-            <td>
-              <Link route={KID.name} passHref params={{id: child.id}}>
-                <a style={{color: 'rgb(17, 85, 144)'}}>{getFullName(child)}</a>
-              </Link>
-            </td>
+            {getChildLink({
+              childId: child.id,
+              fullName: getFullName(child)
+            })}
             {diagnostics.map((diagnostic) => {
               return getPassTestLink({
                 isVbmapp: diagnostic.name === "VBMAPP",

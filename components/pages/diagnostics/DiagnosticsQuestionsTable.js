@@ -1,8 +1,6 @@
 import React from "react";
 import {Table} from "react-bootstrap";
-import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
-import {getPassTestLink} from "./utils";
+import {getChildLink, getPassTestLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
 
 const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnosticHash = ""}) => {
@@ -21,21 +19,18 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
             }
 
             const currentChild = missedChildren.splice(childIndex, 1)[0];
-            return (
-              <td key={index}>
-                <Link route={KID.name} passHref params={{id: currentChild.id}}>
-                  <a style={{color: 'rgb(17, 85, 144)'}}>{result.child}</a>
-                </Link>
-              </td>
-            )
+            return getChildLink({
+              childId: currentChild.id,
+              fullName: result.child,
+              tdKey: index
+            })
           })}
-          {missedChildren.map(child => (
-            <td key={child.id}>
-              <Link route={KID.name} passHref params={{id: child.id}}>
-                <a style={{color: 'rgb(17, 85, 144)'}}>{getFullName(child)}</a>
-              </Link>
-            </td>
-          ))}
+
+          {missedChildren.map(child => getChildLink({
+            childId: child.id,
+            fullName: getFullName(child),
+            key: child.id
+          }))}
         </tr>
         </thead>
         <tbody>

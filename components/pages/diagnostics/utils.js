@@ -1,6 +1,6 @@
 import React from "react";
 import {Link} from "../../../routes";
-import {VBMAPP} from "../../../config/routes";
+import {KID, VBMAPP} from "../../../config/routes";
 import {apiHostTestingSystem} from "../../../hooks/utils";
 
 export const getPassTestLink = ({isVbmapp, diagnosticHash, childId, tdKey, tdAttrs = {}}) => {
@@ -21,6 +21,14 @@ export const getPassTestLink = ({isVbmapp, diagnosticHash, childId, tdKey, tdAtt
     </td>
   );
 }
+
+export const getChildLink = ({childId, fullName, tdKey = ""}) => (
+  <td key={tdKey}>
+    <Link route={KID.name} passHref params={{id: childId}}>
+      <a style={{color: 'rgb(17, 85, 144)'}}>{fullName}</a>
+    </Link>
+  </td>
+)
 
 export const milestoneTranslatedMap = {
   mand: "Манд",

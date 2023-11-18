@@ -2,9 +2,7 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {useVbmappAndMainDiagnosticsSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
-import {getPassTestLink} from "./utils";
+import {getChildLink, getPassTestLink} from "./utils";
 import {getFullName} from "../../../utils/getFullName";
 
 const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
@@ -23,11 +21,10 @@ const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
       </thead>
       <tbody>
       <tr>
-        <td>
-          <Link route={KID.name} passHref params={{id: child.id}}>
-            <a style={{color: 'rgb(17, 85, 144)'}}>{getFullName(child)}</a>
-          </Link>
-        </td>
+        {getChildLink({
+          childId: child.id,
+          fullName: getFullName(child)
+        })}
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
             return getPassTestLink({
