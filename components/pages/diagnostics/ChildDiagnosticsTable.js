@@ -10,7 +10,8 @@ import {getFullName} from "../../../utils/getFullName";
 const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
   const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({child, mainDiagnostics});
 
-  return (!isLoading) ? (
+  return isLoading ?
+    <Loader/> :
     <Table striped bordered hover>
       <thead>
       <tr>
@@ -43,7 +44,6 @@ const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
       </tr>
       </tbody>
     </Table>
-  ) : <Loader/>
 };
 
 export default ChildDiagnosticsTable;

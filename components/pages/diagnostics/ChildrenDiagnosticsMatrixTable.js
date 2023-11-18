@@ -9,7 +9,8 @@ import {getPassTestLink} from "./utils";
 const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) => {
   const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({group, mainDiagnostics});
 
-  return (!isLoading) ? (
+  return isLoading ?
+    <Loader/> :
     <div className="overflow-auto">
       <Table striped bordered hover>
         <thead>
@@ -46,7 +47,6 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
         </tbody>
       </Table>
     </div>
-  ) : (<Loader/>);
 };
 
 export default ChildrenDiagnosticsMatrixTable;
