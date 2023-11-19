@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import { Radar } from 'react-chartjs-2';
 import { VBMAPP } from 'config/routes';
 import { Link, Router } from 'routes';
@@ -89,7 +89,7 @@ const RightUserInfo = ({ child, userId }) => {
 
   radarChartVbmappData?.forEach((result) => {
     remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
-    month[result.month].push({r: result.session.level, id: "VB-MAPP" + result.month, isVbmapp: true})
+    month[result.month].push({r: result.session.level, id: `VB-MAPP${result.month}`, isVbmapp: true})
   })
 
   remainMonths.forEach((remainMonth) => {

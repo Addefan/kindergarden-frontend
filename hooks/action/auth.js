@@ -75,11 +75,11 @@ import { apiUrl } from '../utils';
 // }
 
 export const useSignIn = () => {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { setError } = useNotifier();
   const { login } = useContext(AuthContext);
   const signIn = async ({ email, password }) => {
-    setLoading(true);
+    setIsLoading(true);
     fetch(
       `${apiUrl}/auth/login/`,
       {
@@ -128,11 +128,11 @@ export const useSignIn = () => {
       else {
         setError('Что-то пошло не так, попробуйте снова')
       }
-      setLoading(false);
+      setIsLoading(false);
     })
   };
 
-  return { loading, signIn };
+  return { isLoading, signIn };
 }
 
 export const useLogOut = () => {

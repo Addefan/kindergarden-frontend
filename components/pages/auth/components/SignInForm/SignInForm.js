@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 
 import { useRouter } from 'next/router'
 import * as Yup from 'yup';
@@ -20,8 +20,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const SignInForm = () => {
-  const [loading, setLoading] = useState(false);
-  const { signIn } = useSignIn();
+  const { signIn, isLoading } = useSignIn();
 
   const router = useRouter();
   const { setSuccess } = useNotifier();
@@ -37,14 +36,10 @@ const SignInForm = () => {
   }, [router, setSuccess]);
 
   return (
-    <FormWrapper isSubmitting={loading} className="roles">
+    <FormWrapper isSubmitting={isLoading} className="roles">
       <Formik
         validationSchema={validationSchema}
         onSubmit={async (values) => {
-          setLoading(true);
-          setTimeout(async () => {
-              setLoading(false);
-          }, 700);
           await signIn(values);
         }}
         initialValues={{}}
@@ -58,7 +53,7 @@ const SignInForm = () => {
         <Form onSubmit={handleSubmit}>
           <h3>Войдите в систему</h3>
 
-          {loading && <Loader />}
+          {isLoading && <Loader />}
 
           <Form.Group className="mb-3" controlId="formBasicEmail">
             <Form.Label>Электронная почта</Form.Label>

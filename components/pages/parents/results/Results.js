@@ -127,7 +127,7 @@ const KidsPage = () => {
 
   radarChartVbmappData?.forEach((result) => {
     remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
-    month[result.month].push({r: result.session.level, id: "VB-MAPP" + result.month, isVbmapp: true})
+    month[result.month].push({r: result.session.level, id: `VB-MAPP${result.month}`, isVbmapp: true})
   })
 
   remainMonths.forEach((remainMonth) => {
