@@ -162,7 +162,7 @@ export const useVbmappSessions = ({groupId = "", childId = ""}) => {
 }
 
 export const useVbmappAndMainDiagnosticsSessions = ({childId = "", groupId = "", mainDiagnostics}) => {
-  const diagnostics = [{id: 0, name: "VBMAPP"}, ...mainDiagnostics];
+  const diagnostics = [{id: 0, name: "VB-MAPP"}, ...mainDiagnostics];
   const {sessions: diagnosticsSessions, isLoading: isSessionsLoading} = useSessions({childId, groupId});
   const {data: vbmappSessions, isLoading: isVbmappSessionsLoading} = useVbmappSessions({childId, groupId});
   const [sessions, setSessions] = useState([]);
@@ -177,7 +177,7 @@ export const useVbmappAndMainDiagnosticsSessions = ({childId = "", groupId = "",
       const vbmappSession = vbmappSessions.find((vbmappSession) => vbmappSession.full_name === session.full_name);
       return {
         ...session, results: {
-          "VBMAPP": {...vbmappSession.results}, ...session.results
+          "VB-MAPP": {...vbmappSession.results}, ...session.results
         }
       }
     });

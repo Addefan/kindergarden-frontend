@@ -9,7 +9,7 @@ export const useProfile = () => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { token, getToken } = useContext(AuthContext);
+  const { token, getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -33,6 +33,7 @@ export const useProfile = () => {
           ...result?.data,
         });
       } catch (error) {
+        invalidTokenHandler(error.response?.status);
         setIsError(true);
       }
       setIsLoading(false);

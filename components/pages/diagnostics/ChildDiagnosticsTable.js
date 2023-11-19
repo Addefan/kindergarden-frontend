@@ -29,7 +29,7 @@ const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
             return getPassTestLink({
-              isVbmapp: diagnostic.name === "VBMAPP",
+              isVbmapp: diagnostic.name === "VB-MAPP",
               diagnosticHash: diagnostic.hash,
               childId,
               tdKey: diagnostic.id});

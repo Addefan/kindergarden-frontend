@@ -31,7 +31,7 @@ const ChildrenDiagnosticsMatrixTable = ({groupId, diagnostics: mainDiagnostics})
             {diagnostics.map((diagnostic) => {
               if (!session.results?.[diagnostic.name]) {
                 return getPassTestLink({
-                  isVbmapp: diagnostic.name === "VBMAPP",
+                  isVbmapp: diagnostic.name === "VB-MAPP",
                   diagnosticHash: diagnostic.hash,
                   childId: session.id,
                   tdKey: diagnostic.id});
