@@ -1,7 +1,6 @@
 import React from "react";
 import {Table} from "react-bootstrap";
 import {getFullName} from "../../../utils/getFullName";
-import {isObjectsEqual} from "../../../utils/objects";
 import PassTestLink from "./PassTestLink";
 import ChildLink from "./ChildLink";
 import VbmappConclusion from "./VbmappConclusion";

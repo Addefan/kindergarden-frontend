@@ -1,9 +1,9 @@
-import React, {useEffect, useState} from "react";
+import React, {useState} from "react";
 import {isObjectsEqual} from "../../../utils/objects";
 import PassTestLink from "./PassTestLink";
 
 const VbmappConclusion = ({conclusions, missedChildren, childrenList, diagnosticHash}) => {
-  const [levelKeyMap, _] = useState({
+  const [levelKeyMap,] = useState({
     "первого": "first_level_points",
     "второго": "second_level_points",
     "третьего": "third_level_points"

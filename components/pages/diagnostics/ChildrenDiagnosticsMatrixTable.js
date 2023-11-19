@@ -51,10 +51,10 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
         {missedChildren.map(child => (
           <tr key={child.id}>
             <ChildLink childId={child.id} fullName={getFullName(child)}/>
-            {diagnostics.map((diagnostic) => {
-              return <PassTestLink key={`${diagnostic.id}${child.id}`} isVbmapp={diagnostic.name === "VB-MAPP"}
-                                   diagnosticHash={diagnostic.hash} childId={child.id}/>
-            })}
+            {diagnostics.map((diagnostic) => <PassTestLink key={`${diagnostic.id}${child.id}`}
+                                                           isVbmapp={diagnostic.name === "VB-MAPP"}
+                                                           diagnosticHash={diagnostic.hash} childId={child.id}/>
+            )}
           </tr>
         ))}
         </tbody>
