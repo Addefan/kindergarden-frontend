@@ -43,6 +43,8 @@ const RightUserInfo = ({ child, userId }) => {
     thirdLevel = something.thirdLevel;
   }
 
+  // TODO: take out radar chart to common component(s) (reuses on parent results page)
+
   const listPassedTestings = radarChartData.map((testing) => {
     const nowMonth = getCurrentPeriodMonth();
     const score = testing.sessions_grouped_by_month
