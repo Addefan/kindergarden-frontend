@@ -250,9 +250,13 @@ export const useVbmappDetails = ({childId = "", groupId = ""}) => {
             ))
           }
         ));
-        const modifiedConclusions = result?.data?.map((detail) => (
-          {child: detail.full_name, level: detail.results.summary.level, score: detail.results.summary.score}
-        ));
+        const modifiedConclusions = result?.data?.map((detail) => ({
+          child: detail.full_name,
+          level: detail.results.summary.level,
+          first_level_points: detail.results.summary.first_level_points,
+          second_level_points: detail.results.summary.second_level_points,
+          third_level_points: detail.results.summary.third_level_points,
+        }));
 
         setData({sessions: modifiedSessions, conclusions: modifiedConclusions});
       } catch (error) {

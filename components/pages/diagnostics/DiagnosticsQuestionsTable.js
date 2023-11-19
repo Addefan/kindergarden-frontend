@@ -4,6 +4,8 @@ import {getFullName} from "../../../utils/getFullName";
 import {isObjectsEqual} from "../../../utils/objects";
 import PassTestLink from "./PassTestLink";
 import ChildLink from "./ChildLink";
+import VbmappConclusion from "./VbmappConclusion";
+import MainDiagnosticsConclusion from "./MainDiagnosticsConclusion";
 
 const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnosticHash = ""}) => {
   const missedChildren = [...childrenList];
@@ -46,16 +48,12 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
             )
           }
         )}
-        <tr>
-          <th>Общий балл</th>
-          {conclusions?.map((conclusion, index) => (
-            <td key={index}>{`${conclusion.score} (уровень ${conclusion.level})`}</td>
-          ))}
-          {isObjectsEqual(missedChildren, childrenList) && missedChildren.map(child => <PassTestLink key={child.id}
-                                                                                                     isVbmapp={!diagnosticHash}
-                                                                                                     diagnosticHash={diagnosticHash}
-                                                                                                     childId={child.id}/>)}
-        </tr>
+        {!diagnosticHash ?
+          <VbmappConclusion conclusions={conclusions} missedChildren={missedChildren} childrenList={childrenList}
+                            diagnosticHash={diagnosticHash}/> :
+          <MainDiagnosticsConclusion conclusions={conclusions} missedChildren={missedChildren}
+                                     childrenList={childrenList} diagnosticHash={diagnosticHash}/>
+        }
         </tbody>
       </Table>
     </div>
