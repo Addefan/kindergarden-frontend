@@ -164,7 +164,7 @@ export const useVbmappSessions = ({groupId = "", childId = ""}) => {
 }
 
 export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mainDiagnostics}) => {
-  const diagnostics = [{id: 0, name: "VBMAPP"}, ...mainDiagnostics];
+  const diagnostics = [{id: 0, name: "VB-MAPP"}, ...mainDiagnostics];
   const {sessions: diagnosticsSessions, isLoading: isSessionsLoading} = useSessions({childId: child.id, groupId: group.id});
   const {data: vbmappSessions, isLoading: isVbmappSessionsLoading} = useVbmappSessions({childId: child.id, groupId: group.id});
   const [sessions, setSessions] = useState([]);
@@ -180,7 +180,7 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
       return {
         ...session,
         results: {
-          "VBMAPP": {...vbmappSession.results}, ...session.results
+          "VB-MAPP": {...vbmappSession.results}, ...session.results
         }
       }
     });
@@ -192,7 +192,7 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
             id: 0,
             full_name: getFullName(child),
             results: vbmappSessions[0]?.results ? {
-              "VBMAPP": {...vbmappSessions[0]?.results}
+              "VB-MAPP": {...vbmappSessions[0]?.results}
             } : {}
           }
         ];
@@ -203,7 +203,7 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
             id: session.id,
             full_name: getFullName(child),
             results: {
-              "VBMAPP": {...session.results}
+              "VB-MAPP": {...session.results}
           }
         }})
       }

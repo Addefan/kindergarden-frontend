@@ -35,7 +35,7 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
               <ChildLink childId={session.id} fullName={session.full_name}/>
               {diagnostics.map((diagnostic) => {
                 if (!session.results?.[diagnostic.name]) {
-                  return <PassTestLink key={`${diagnostic.id}${session.id}`} isVbmapp={diagnostic.name === "VBMAPP"}
+                  return <PassTestLink key={`${diagnostic.id}${session.id}`} isVbmapp={diagnostic.name === "VB-MAPP"}
                                        diagnosticHash={diagnostic.hash} childId={session.id}/>
                 }
 
@@ -52,7 +52,7 @@ const ChildrenDiagnosticsMatrixTable = ({group, diagnostics: mainDiagnostics}) =
           <tr key={child.id}>
             <ChildLink childId={child.id} fullName={getFullName(child)}/>
             {diagnostics.map((diagnostic) => {
-              return <PassTestLink key={`${diagnostic.id}${child.id}`} isVbmapp={diagnostic.name === "VBMAPP"}
+              return <PassTestLink key={`${diagnostic.id}${child.id}`} isVbmapp={diagnostic.name === "VB-MAPP"}
                                    diagnosticHash={diagnostic.hash} childId={child.id}/>
             })}
           </tr>
