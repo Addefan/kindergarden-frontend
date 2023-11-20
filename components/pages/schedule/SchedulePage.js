@@ -10,17 +10,17 @@ import NotifierProvider from "contexts/NotifierContext";
 import Notifier from "components/shared/atoms/Notifier";
 import {Router} from "routes";
 import {EDIT_LESSON, SHOW_LESSON} from "config/routes";
-import {useLessons} from "hooks/state/lessons";
 import {EditButton, CalendarStyle} from "./styled";
 import Loader from "../../shared/atoms/Loader";
 import SpecialistsLessonsCheckButton from "./components/SpecialistsLessonsCheckButton";
+import {useAllLessons} from "../../../hooks/state/lessons";
 
 
 const SchedulePage = () => {
     const [showLessons, setShowLessons] = useState([])
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
-    const {lessons: data, isLoading: allLessonsIsLoading} = useLessons();
+    const {lessons: data, isLoading: allLessonsIsLoading} = useAllLessons();
 
     useEffect(() => {
         setShowLessons(data)

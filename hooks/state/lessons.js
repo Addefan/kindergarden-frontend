@@ -43,8 +43,8 @@ export const useLessons = () => {
 
 };
 
-export const useSpecialistsLessons = ({specialistId = null}) => {
-  const urlSpecialist = `${apiUrl}/specialist_lessons/${specialistId}`;
+export const useAllLessons = () => {
+  const urlSpecialist = `${apiUrl}/lessons`;
 
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -53,11 +53,6 @@ export const useSpecialistsLessons = ({specialistId = null}) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      if (specialistId === null) {
-        setIsError(true)
-        return
-      }
-
       setIsError(false);
       setIsLoading(true);
 

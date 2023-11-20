@@ -1,13 +1,11 @@
 import React, {useState} from "react";
-import {useSpecialistsLessons} from "hooks/state/lessons";
+import {useLessons} from "hooks/state/lessons";
 import {Form} from "react-bootstrap";
 import {Loader} from "react-bootstrap-typeahead";
-import {useSpecialist} from "../../../../hooks/state/employee";
 import {CheckBox} from "../styled";
 
 const SpecialistsLessonsCheckButton = ({allLessons, setShowLessons}) => {
-    const {specialist, specialistIsLoading} = useSpecialist();
-    const {lessons: specialistsLessons, isLoading: specialistsLessonsIsLoading} = useSpecialistsLessons({specialistId: specialist.id})
+    const {lessons: specialistsLessons, isLoading: specialistsLessonsIsLoading} = useLessons()
     const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false);
     const changeLessons = () => {
         if (flagSpecialistLessons) {
@@ -19,7 +17,7 @@ const SpecialistsLessonsCheckButton = ({allLessons, setShowLessons}) => {
         setFlagSpecialistLessons(!flagSpecialistLessons)
     }
     return (
-        (specialistsLessonsIsLoading ||  specialistIsLoading) ?
+        specialistsLessonsIsLoading ?
                 <div className="ms-3"><Loader/> </div>:
                 <Form>
                     <CheckBox className="ms-3">
