@@ -23,7 +23,7 @@ export const AuthContextProvider = (props) => {
   };
 
   const invalidTokenHandler = (status) => {
-    if(status === 401) {
+    if (status === 401) {
       window.localStorage.removeItem('accessToken');
       Router.push(LOGIN.pattern);
       logoutHandler();

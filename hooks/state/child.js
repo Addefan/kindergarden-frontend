@@ -262,3 +262,41 @@ export const useRadarChartData = ({ id }) => {
 
   return {data, isLoading, isError};
 }
+
+export const useRadarChartVbmappData = ({ id }) => {
+  const url = `${apiUrl}/vbmapps/radar_chart`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+          params: {child_id: id},
+        })
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error?.response?.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    if (id) {
+      fetchData();
+    }
+  }, [url, id]);
+
+  return {data, isLoading, isError};
+}

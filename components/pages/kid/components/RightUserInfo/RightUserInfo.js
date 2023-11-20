@@ -15,7 +15,7 @@ import { ModalContent} from '../Modal/styled';
 import {useVbMappData} from "../../../../../hooks/state/vbmapp";
 import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
 import {apiHostTestingSystem} from "../../../../../hooks/utils";
-import {useRadarChartData} from "../../../../../hooks/state/child";
+import {useRadarChartData, useRadarChartVbmappData} from "../../../../../hooks/state/child";
 import {getCurrentPeriodMonth} from "../../../../../utils/date";
 import {useDiagnostics} from "../../../../../hooks/state/diagnostics";
 
@@ -27,6 +27,7 @@ const RightUserInfo = ({ child, userId }) => {
   const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : '';
   const { id } = child;
   const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id });
+  const { data: radarChartVbmappData, isLoading: isRadarChartVbmappDataLoading } = useRadarChartVbmappData({ id });
   const { diagnostics } = useDiagnostics();
   const { data, isLoading } = useTestings(id);
   const { vbmapps } = useVbMappData({ child_id: id, id: null });
@@ -41,6 +42,8 @@ const RightUserInfo = ({ child, userId }) => {
     secondLevel = something.secondLevel;
     thirdLevel = something.thirdLevel;
   }
+
+  // TODO: take out radar chart to common component(s) (reuses on parent results page)
 
   const listPassedTestings = radarChartData.map((testing) => {
     const nowMonth = getCurrentPeriodMonth();
@@ -78,6 +81,21 @@ const RightUserInfo = ({ child, userId }) => {
       month[remainMonth].push({r: 0, id: null});
     });
   });
+
+
+  // VB-MAPP starts
+  labelsName.push("VB-MAPP");
+  let remainMonths = ["9", "12", "5"];
+
+  radarChartVbmappData?.forEach((result) => {
+    remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
+    month[result.month].push({r: result.session.level, id: `VB-MAPP${result.month}`, isVbmapp: true})
+  })
+
+  remainMonths.forEach((remainMonth) => {
+    month[remainMonth].push({r: 0, id: null});
+  })
+  // VB-MAPP ends
 
   const emptyDiagnostics = diagnostics.filter((diagnostic) => !radarChartData
     .some(testing => diagnostic.name === testing.test_name));
@@ -149,6 +167,11 @@ const RightUserInfo = ({ child, userId }) => {
           element = month[idx2Month[element.datasetIndex]][element.index];
 
           if (element.r === 0) {
+            return;
+          }
+
+          if (element.isVbmapp) {
+            Router.pushRoute(VBMAPP.name, { id });
             return;
           }
 
@@ -228,7 +251,7 @@ const RightUserInfo = ({ child, userId }) => {
           )}
           {(listTestings && data) ? listTestings: <Loader/>}
           {(listPortraitTestings && portrait) ? listPortraitTestings : <Loader />}
-          { isRadarChartDataLoading ? <Loader /> : (
+          { (isRadarChartDataLoading || isRadarChartVbmappDataLoading) ? <Loader /> : (
             <div style={{ overflowX: "auto"}}>
               <Title> Заключение </Title>
               <Polar><Radar

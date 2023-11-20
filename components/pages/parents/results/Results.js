@@ -24,7 +24,7 @@ import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
 import {ModalContent} from "../../kid/components/Modal/styled";
-import {useRadarChartData} from "../../../../hooks/state/child";
+import {useRadarChartData, useRadarChartVbmappData} from "../../../../hooks/state/child";
 import {getCurrentPeriodMonth} from "../../../../utils/date";
 import {useDiagnostics} from "../../../../hooks/state/diagnostics";
 // import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
@@ -60,6 +60,7 @@ const KidsPage = () => {
   }
 
   const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id: selectedChild.id });
+  const { data: radarChartVbmappData, isLoading: isRadarChartVbmappDataLoading } = useRadarChartVbmappData({ id: selectedChild.id });
   const { diagnostics } = useDiagnostics();
   // const [modalActive, setModalActive] = useState(false)
   // const [modalContent, setModalContent] = useState('');
@@ -100,6 +101,8 @@ const KidsPage = () => {
     }
   }
 
+  // TODO: take out radar chart to common component(s) (reuses on kid page)
+
   const month = {"9": [], "12": [], "5": []} // September, December, May
   const labelsName = [];
 
@@ -117,6 +120,20 @@ const KidsPage = () => {
       month[remainMonth].push({r: 0, id: null});
     });
   });
+
+  // VB-MAPP starts
+  labelsName.push("VB-MAPP");
+  let remainMonths = ["9", "12", "5"];
+
+  radarChartVbmappData?.forEach((result) => {
+    remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
+    month[result.month].push({r: result.session.level, id: `VB-MAPP${result.month}`, isVbmapp: true})
+  })
+
+  remainMonths.forEach((remainMonth) => {
+    month[remainMonth].push({r: 0, id: null});
+  })
+  // VB-MAPP ends
 
   const emptyDiagnostics = diagnostics.filter((diagnostic) => !radarChartData
     .some(testing => diagnostic.name === testing.test_name));
@@ -233,7 +250,7 @@ const KidsPage = () => {
             <div>
             {Object.keys(selectedChild).length ? (
               <>
-                {isRadarChartDataLoading ? <Loader /> :
+                {(isRadarChartDataLoading || isRadarChartVbmappDataLoading) ? <Loader /> :
                 <>
                   <h1> Результаты </h1>
                   <Polar>
