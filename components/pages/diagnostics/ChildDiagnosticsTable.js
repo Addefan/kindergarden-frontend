@@ -2,14 +2,15 @@ import React from "react";
 import {Table} from "react-bootstrap";
 import {useVbmappAndMainDiagnosticsSessions} from "../../../hooks/state/sessions";
 import Loader from "../../shared/atoms/Loader";
-import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
-import {getPassTestLink} from "./utils";
+import {getFullName} from "../../../utils/getFullName";
+import PassTestLink from "./PassTestLink";
+import ChildLink from "./ChildLink";
 
-const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
-  const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({childId, mainDiagnostics});
+const ChildDiagnosticsTable = ({child, diagnostics: mainDiagnostics}) => {
+  const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({child, mainDiagnostics});
 
-  return (!isLoading) ? (
+  return isLoading ?
+    <Loader/> :
     <Table striped bordered hover>
       <thead>
       <tr>
@@ -21,18 +22,11 @@ const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
       </thead>
       <tbody>
       <tr>
-        <td>
-          <Link route={KID.name} passHref params={{id: childId}}>
-            <a style={{color: 'rgb(17, 85, 144)'}}>{sessions[0]?.full_name}</a>
-          </Link>
-        </td>
+        <ChildLink childId={child.id} fullName={getFullName(child)}/>
         {diagnostics.map((diagnostic) => {
           if (!sessions[0]?.results?.[diagnostic.name]) {
-            return getPassTestLink({
-              isVbmapp: diagnostic.name === "VBMAPP",
-              diagnosticHash: diagnostic.hash,
-              childId,
-              tdKey: diagnostic.id});
+            return <PassTestLink key={diagnostic.id} isVbmapp={diagnostic.name === "VB-MAPP"}
+                                 diagnosticHash={diagnostic.hash} childId={child.id}/>
           }
           const {score, level} = sessions[0].results[diagnostic.name];
           return (
@@ -42,7 +36,6 @@ const ChildDiagnosticsTable = ({childId, diagnostics: mainDiagnostics}) => {
       </tr>
       </tbody>
     </Table>
-  ) : <Loader/>
 };
 
 export default ChildDiagnosticsTable;

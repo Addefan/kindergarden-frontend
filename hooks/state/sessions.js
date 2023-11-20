@@ -3,6 +3,8 @@ import {useContext, useEffect, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
 import {milestoneTranslatedMap} from "../../components/pages/diagnostics/utils";
+import {getFullName} from "../../utils/getFullName";
+import {isObjectEmpty} from "../../utils/objects";
 
 export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => {
   const url = `${apiUrlTestingSystem}/sessions/`;
@@ -161,10 +163,10 @@ export const useVbmappSessions = ({groupId = "", childId = ""}) => {
   return {data, isLoading, isError};
 }
 
-export const useVbmappAndMainDiagnosticsSessions = ({childId = "", groupId = "", mainDiagnostics}) => {
-  const diagnostics = [{id: 0, name: "VBMAPP"}, ...mainDiagnostics];
-  const {sessions: diagnosticsSessions, isLoading: isSessionsLoading} = useSessions({childId, groupId});
-  const {data: vbmappSessions, isLoading: isVbmappSessionsLoading} = useVbmappSessions({childId, groupId});
+export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mainDiagnostics}) => {
+  const diagnostics = [{id: 0, name: "VB-MAPP"}, ...mainDiagnostics];
+  const {sessions: diagnosticsSessions, isLoading: isSessionsLoading} = useSessions({childId: child.id, groupId: group.id});
+  const {data: vbmappSessions, isLoading: isVbmappSessionsLoading} = useVbmappSessions({childId: child.id, groupId: group.id});
   const [sessions, setSessions] = useState([]);
   const isLoading = isSessionsLoading || isVbmappSessionsLoading;
 
@@ -173,14 +175,40 @@ export const useVbmappAndMainDiagnosticsSessions = ({childId = "", groupId = "",
       return;
     }
 
-    const sessions = diagnosticsSessions.map((session) => {
+    let sessions = diagnosticsSessions.map((session) => {
       const vbmappSession = vbmappSessions.find((vbmappSession) => vbmappSession.full_name === session.full_name);
       return {
-        ...session, results: {
-          "VBMAPP": {...vbmappSession.results}, ...session.results
+        ...session,
+        results: {
+          "VB-MAPP": {...vbmappSession.results}, ...session.results
         }
       }
     });
+
+    if (!sessions.length) {
+      if (!isObjectEmpty(child)) {
+        sessions = [
+          {
+            id: 0,
+            full_name: getFullName(child),
+            results: vbmappSessions[0]?.results ? {
+              "VB-MAPP": {...vbmappSessions[0]?.results}
+            } : {}
+          }
+        ];
+      } else {
+        sessions = vbmappSessions.map((session) => {
+          const child = group.child_set.find((child) => getFullName(child) === session.full_name);
+          return {
+            id: session.id,
+            full_name: getFullName(child),
+            results: {
+              "VB-MAPP": {...session.results}
+          }
+        }})
+      }
+    }
+
     setSessions(sessions);
   }, [isLoading])
 
@@ -222,9 +250,13 @@ export const useVbmappDetails = ({childId = "", groupId = ""}) => {
             ))
           }
         ));
-        const modifiedConclusions = result?.data?.map((detail) => (
-          {child: detail.full_name, level: detail.results.summary.level, score: detail.results.summary.score}
-        ));
+        const modifiedConclusions = result?.data?.map((detail) => ({
+          child: detail.full_name,
+          level: detail.results.summary.level,
+          first_level_points: detail.results.summary.first_level_points,
+          second_level_points: detail.results.summary.second_level_points,
+          third_level_points: detail.results.summary.third_level_points,
+        }));
 
         setData({sessions: modifiedSessions, conclusions: modifiedConclusions});
       } catch (error) {

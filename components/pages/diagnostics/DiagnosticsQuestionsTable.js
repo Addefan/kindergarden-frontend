@@ -1,8 +1,10 @@
 import React from "react";
 import {Table} from "react-bootstrap";
-import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
-import {getPassTestLink} from "./utils";
+import {getFullName} from "../../../utils/getFullName";
+import PassTestLink from "./PassTestLink";
+import ChildLink from "./ChildLink";
+import VbmappConclusion from "./VbmappConclusion";
+import MainDiagnosticsConclusion from "./MainDiagnosticsConclusion";
 
 const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnosticHash = ""}) => {
   const missedChildren = [...childrenList];
@@ -14,31 +16,16 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
         <tr>
           <th>ФИО ребёнка</th>
           {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
-            const childIndex = missedChildren.findIndex((child) => `${child.last_name} ${child.first_name} ${child.patronymic || ""}`.trim() === result.child.trim());
-            if (childIndex !== -1) {
-              const currentChild = missedChildren.splice(childIndex, 1)[0];
-
-              return (
-                <td key={index}>
-                  <Link route={KID.name} passHref params={{id: currentChild.id}}>
-                    <a style={{color: 'rgb(17, 85, 144)'}}>
-                      {`${currentChild.last_name} ${currentChild.first_name} ${currentChild.patronymic || ""}`}
-                    </a>
-                  </Link>
-                </td>
-              )
+            const childIndex = missedChildren.findIndex((child) => getFullName(child) === result.child);
+            if (childIndex === -1) {
+              return <></>;
             }
-            return (<></>);
+
+            const currentChild = missedChildren.splice(childIndex, 1)[0];
+            return <ChildLink key={index} childId={currentChild.id} fullName={result.child}/>
           })}
-          {missedChildren.map(child => (
-            <td key={child.id}>
-              <Link route={KID.name} passHref params={{id: child.id}}>
-                <a style={{color: 'rgb(17, 85, 144)'}}>
-                  {`${child.last_name} ${child.first_name} ${child.patronymic || ""}`}
-                </a>
-              </Link>
-            </td>
-          ))}
+
+          {missedChildren.map(child => <ChildLink key={child.id} childId={child.id} fullName={getFullName(child)}/>)}
         </tr>
         </thead>
         <tbody>
@@ -46,39 +33,26 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
             if (!session.results.length) {
               return <></>;
             }
+
             return (
               <tr key={index}>
                 <th>{session.question}</th>
                 {session.results.map((result, result_index) => (
                   <td key={result_index}>{result.score}</td>
                 ))}
-                {index === 0 && missedChildren.map(child => (
-                  getPassTestLink({
-                    isVbmapp: !diagnosticHash,
-                    diagnosticHash,
-                    childId: child.id,
-                    tdKey: child.id,
-                    tdAttrs: {rowSpan: 999}
-                  })
-                ))}
+                {index === 0 && missedChildren.map(child =>
+                  <PassTestLink key={child.id} isVbmapp={!diagnosticHash} diagnosticHash={diagnosticHash}
+                                childId={child.id} tdAttrs={{rowSpan: 999}}/>)}
               </tr>
             )
           }
         )}
-        <tr>
-          <th>Общий балл</th>
-          {conclusions?.map((conclusion) => (
-            <td>{`${conclusion.score} (уровень ${conclusion.level})`}</td>
-          ))}
-          {JSON.stringify(missedChildren) === JSON.stringify(childrenList) && missedChildren.map(child => (
-            getPassTestLink({
-              isVbmapp: !diagnosticHash,
-              diagnosticHash,
-              childId: child.id,
-              tdKey: child.id,
-            })
-          ))}
-        </tr>
+        {!diagnosticHash ?
+          <VbmappConclusion conclusions={conclusions} missedChildren={missedChildren} childrenList={childrenList}
+                            diagnosticHash={diagnosticHash}/> :
+          <MainDiagnosticsConclusion conclusions={conclusions} missedChildren={missedChildren}
+                                     childrenList={childrenList} diagnosticHash={diagnosticHash}/>
+        }
         </tbody>
       </Table>
     </div>

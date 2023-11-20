@@ -6,10 +6,9 @@ import DiagnosticsQuestionsTable from "./DiagnosticsQuestionsTable";
 const ChildrenDiagnosticTable = ({group}) => {
   const {data, isLoading: isSessionsLoading} = useVbmappDetails({groupId: group.id});
 
-  return (isSessionsLoading) ? <Loader/> :
-    (
-      <DiagnosticsQuestionsTable sessions={data.sessions} childrenList={group.child_set} conclusions={data.conclusions} />
-    )
+  return isSessionsLoading ?
+    <Loader/> :
+    <DiagnosticsQuestionsTable sessions={data.sessions} childrenList={group.child_set} conclusions={data.conclusions} />
 };
 
 export default ChildrenDiagnosticTable;
