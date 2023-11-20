@@ -7,10 +7,9 @@ const ChildrenDiagnosticTable = ({group, diagnostic}) => {
   const {data: sessions, isLoading: isSessionsLoading} = useSessionsWithQuestions({groupId: group.id, diagnosticId: diagnostic.id});
   const {data: conclusions, isLoading: isConclusionsLoading} = useConclusions({groupId: group.id, diagnosticId: diagnostic.id});
 
-  return (isSessionsLoading || isConclusionsLoading) ? <Loader/> :
-    (
-      <DiagnosticsQuestionsTable sessions={sessions} childrenList={group.child_set} diagnosticHash={diagnostic.hash} conclusions={conclusions} />
-    )
+  return (isSessionsLoading || isConclusionsLoading) ?
+    <Loader/> :
+    <DiagnosticsQuestionsTable sessions={sessions} childrenList={group.child_set} diagnosticHash={diagnostic.hash} conclusions={conclusions} />
 };
 
 export default ChildrenDiagnosticTable;
