@@ -17,4 +17,10 @@ export const milestoneTranslatedMap = {
   math: "Математика",
 }
 
+export const levelKeyMap = {
+  "первого": "first_level_points",
+  "второго": "second_level_points",
+  "третьего": "third_level_points"
+}
+
 export const specialDiagnosticsChoices = ["all", "vbmapp"];
