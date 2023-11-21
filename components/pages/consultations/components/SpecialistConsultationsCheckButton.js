@@ -19,9 +19,9 @@ const SpecialistConsultationsCheckButton = ({allConsultationsDiagnostics, setSho
     }
     return (
         (setSpecialistsConsultationsDiagnostics || specialistIsLoading) ?
-            <div className="ms-3"><Loader/> </div>:
+            <div><Loader/> </div>:
             <Form>
-                <CheckBox className="ms-3">
+                <CheckBox>
                     <Form.Check type="checkbox"
                                 label="Показать мои мероприятия"
                                 checked={flagSpecialistLessons}

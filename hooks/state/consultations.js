@@ -1,5 +1,5 @@
 import {apiUrl} from "../utils";
-import {useContext, useEffect, useState} from "react";
+import {useContext, useEffect, useMemo, useState} from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
 
@@ -86,3 +86,14 @@ export const useSpecialistsConsultationsDiagnostics = ({specialistId}) => {
     return {data, isLoading, isError};
 
 };
+
+export const useFilterConsultationsDiagnostics = (events, filterType) => {
+    console.log(events)
+    return useMemo(() => {
+        if (filterType) {
+            return [...events].filter((element) => element.type === filterType)
+        } else {
+            return events
+        }
+    }, [filterType, events])
+}

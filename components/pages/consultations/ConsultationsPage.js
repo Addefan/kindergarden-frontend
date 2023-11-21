@@ -9,15 +9,20 @@ import Loader from "../../shared/atoms/Loader";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import Notifier from "../../shared/atoms/Notifier";
-import {useAllConsultationsDiagnostics} from "../../../hooks/state/consultations";
+import {useAllConsultationsDiagnostics, useFilterConsultationsDiagnostics} from "../../../hooks/state/consultations";
 import SpecialistConsultationsCheckButton from "./components/SpecialistConsultationsCheckButton";
 import {CalendarStyle, EditButton} from "./styled";
+import EventsFilter from "./components/EventsFilter";
 
 const ConsultationsPage = () => {
-    const [showConsultationsDiagnostics, setShowConsultationsDiagnostics] = useState([])
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
     const {data, isLoading: allConsultationsDiagnosticsIsLoading} = useAllConsultationsDiagnostics();
+    const [showConsultationsDiagnostics, setShowConsultationsDiagnostics] = useState([])
+    const [filter, setFilter] = useState('all')
+
+    const sortedEvents = useFilterConsultationsDiagnostics(showConsultationsDiagnostics, filter)
+
 
     useEffect(() => {
         setShowConsultationsDiagnostics(data)
@@ -25,8 +30,9 @@ const ConsultationsPage = () => {
 
 
     const getEvents = () => {
-        if (typeof showConsultationsDiagnostics !== 'undefined') {
-            return showConsultationsDiagnostics .map((element) =>
+        if (typeof sortedEvents !== 'undefined') {
+            console.log(sortedEvents)
+            return sortedEvents.map((element) =>
                 ({
                     id: element.id,
                     title: `${element.full_name}`,
@@ -55,9 +61,12 @@ const ConsultationsPage = () => {
                 {allConsultationsDiagnosticsIsLoading ? <Loader/> :
                     <div className="container-fluid">
                         {role !== 'parent' &&
-                            <div className="d-flex flex-row align-items-center mb-3">
-                                <EditButton type="submit" onClick={() => onOpenDiagnosticsPage()}> Заявки на
-                                    диганостику </EditButton>
+                            <div className="d-flex flex-column">
+                                <div className="d-flex flex-row align-items-center mb-3">
+                                    <EditButton type="submit" onClick={() => onOpenDiagnosticsPage()}> Заявки на
+                                        диганостику </EditButton>
+                                    <EventsFilter filter={filter} setFilter={setFilter}/>
+                                </div>
                                 {role === 'specialist' &&
                                     <SpecialistConsultationsCheckButton allConsultationsDiagnostics={data} setShowConsultationsDiagnostics={setShowConsultationsDiagnostics}/>
                                 }
