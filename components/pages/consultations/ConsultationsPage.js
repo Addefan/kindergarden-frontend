@@ -1,17 +1,108 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import Header from 'components/shared/moleculs/Header';
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
+import moment from "moment/moment";
+import NotifierProvider from "../../../contexts/NotifierContext";
+import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
+import Loader from "../../shared/atoms/Loader";
+import FullCalendar from "@fullcalendar/react";
+import timeGridPlugin from "@fullcalendar/timegrid";
+import Notifier from "../../shared/atoms/Notifier";
+import {useAllConsultationsDiagnostics} from "../../../hooks/state/consultations";
+import SpecialistConsultationsCheckButton from "./components/SpecialistConsultationsCheckButton";
+import {CalendarStyle, EditButton} from "./styled";
 
 const ConsultationsPage = () => {
+    const [showConsultationsDiagnostics, setShowConsultationsDiagnostics] = useState([])
+    const role = localStorage.getItem("role");
+    const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
+    const {data, isLoading: allConsultationsDiagnosticsIsLoading} = useAllConsultationsDiagnostics();
+
+    useEffect(() => {
+        setShowConsultationsDiagnostics(data)
+    }, [data]);
+
+
+    const getEvents = () => {
+        if (typeof showConsultationsDiagnostics !== 'undefined') {
+            return showConsultationsDiagnostics .map((element) =>
+                ({
+                    id: element.id,
+                    title: `${element.full_name}`,
+                    start: `${element.start_time}`,
+                    end: `${element.end_time}`,
+                    backgroundColor: element.type === 'consultation' ? '#115590' : '#965EBC',
+                }))
+        }
+        return [];
+    }
+
+    const events = [...getEvents()];
+
+    const onEventClick = (event) => {
+    //     TODO modal window to show event (event in arg is not JS event)
+    }
+
+    const onOpenDiagnosticsPage = () => {
+        // TODO open diagnostic page to set time
+    }
+    console.log(events)
     return (
-        <>
+        <NotifierProvider>
             <Header/>
-            <div>
-                <p>Hello</p>
-            </div>
-        </>
-    );
+            <MainWrapper>
+                {allConsultationsDiagnosticsIsLoading ? <Loader/> :
+                    <div className="container-fluid">
+                        {role !== 'parent' &&
+                            <div className="d-flex flex-row align-items-center mb-3">
+                                <EditButton type="submit" onClick={() => onOpenDiagnosticsPage()}> Заявки на
+                                    диганостику </EditButton>
+                                {role === 'specialist' &&
+                                    <SpecialistConsultationsCheckButton allConsultationsDiagnostics={data} setShowConsultationsDiagnostics={setShowConsultationsDiagnostics}/>
+                                }
+                            </div>
+                        }
+                        <CalendarStyle>
+                            <FullCalendar
+                                initialDate={currentDate}
+                                plugins={[timeGridPlugin]}
+                                eventClick={onEventClick}
+                                events={events}
+                                initialView="timeGridWeek"
+                                locale="ru"
+                                firstDay={1}
+                                buttonText={{
+                                    today: "Сегодня",
+                                }}
+                                datesSet={(dateInfo) => {
+                                    setCurrentDate(moment(dateInfo.view.getCurrentData().currentDate).format('YYYY-MM-DD'))
+                                }}
+                                slotMinTime="07:00:00"
+                                slotMaxTime="18:00:00"
+                                slotDuration="00:05:00"
+                                views={{
+                                    timeGridWeek: {
+                                        dayHeaderFormat: {weekday: 'long', day: 'numeric', month: 'long',},
+                                    }
+                                }}
+                                allDaySlot={false}
+                                height={550}
+                                eventTimeFormat={{
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                }}
+                                displayEventEnd
+
+                            />
+                        </CalendarStyle>
+
+                    </div>}
+            </MainWrapper>
+            <Notifier/>
+        </NotifierProvider>
+    )
+
 };
 
 export default withRoutesRules(withAuthSecurity(ConsultationsPage));
