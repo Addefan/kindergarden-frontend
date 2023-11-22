@@ -88,9 +88,8 @@ export const useSpecialistsConsultationsDiagnostics = ({specialistId}) => {
 };
 
 export const useFilterConsultationsDiagnostics = (events, filterType) => {
-    console.log(events)
     return useMemo(() => {
-        if (filterType) {
+        if (filterType !== 'all') {
             return [...events].filter((element) => element.type === filterType)
         } else {
             return events

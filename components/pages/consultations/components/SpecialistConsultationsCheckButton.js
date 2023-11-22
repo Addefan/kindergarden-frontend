@@ -7,9 +7,9 @@ import {useSpecialistsConsultationsDiagnostics} from "../../../../hooks/state/co
 
 const SpecialistConsultationsCheckButton = ({allConsultationsDiagnostics, setShowConsultationsDiagnostics}) => {
     const {specialist, specialistIsLoading} = useSpecialist()
-    const {specialistsConsultationsDiagnostics, setSpecialistsConsultationsDiagnostics} = useSpecialistsConsultationsDiagnostics({specialistId: specialist?.id})
+    const {data: specialistsConsultationsDiagnostics, isLoading: setSpecialistsConsultationsDiagnostics} = useSpecialistsConsultationsDiagnostics({specialistId: specialist?.id})
     const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false);
-    const changeLessons = () => {
+    const changeShowSpecialistDiagnostic = () => {
         if (flagSpecialistLessons) {
             setShowConsultationsDiagnostics(allConsultationsDiagnostics)
         } else {
@@ -25,7 +25,7 @@ const SpecialistConsultationsCheckButton = ({allConsultationsDiagnostics, setSho
                     <Form.Check type="checkbox"
                                 label="Показать мои мероприятия"
                                 checked={flagSpecialistLessons}
-                                onChange={changeLessons}/>
+                                onChange={changeShowSpecialistDiagnostic}/>
                 </CheckBox>
             </Form>
 

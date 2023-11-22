@@ -31,7 +31,6 @@ const ConsultationsPage = () => {
 
     const getEvents = () => {
         if (typeof sortedEvents !== 'undefined') {
-            console.log(sortedEvents)
             return sortedEvents.map((element) =>
                 ({
                     id: element.id,
@@ -53,7 +52,6 @@ const ConsultationsPage = () => {
     const onOpenDiagnosticsPage = () => {
         // TODO open diagnostic page to set time
     }
-    console.log(events)
     return (
         <NotifierProvider>
             <Header/>
