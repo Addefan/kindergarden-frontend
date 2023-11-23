@@ -8,37 +8,38 @@ import {GridContainer} from "./components/GridContainer";
 import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
 import NotifierProvider from "../../../contexts/NotifierContext";
 import Header from "../../shared/moleculs/Header";
+import {Pages} from "./enum";
 
 const HomePage = () => {
     const data = [
         [
-            {title: "Обо мне",
+            {title: Pages.PROFILE,
              url: PROFILE.pattern},
-            {title: "Расписание",
+            {title: Pages.SCHEDULE,
              url: SCHEDULE.pattern},
-            {title: "Портфолио",
+            {title: Pages.PORTFOLIO,
              url: GROUPS.pattern},
         ],
         [
-            {title: "Группы",
+            {title: Pages.GROUPS,
              url: GROUPS.pattern},
-            {title: "Диагностики",
+            {title: Pages.DIAGNOSTICS,
              url: DIAGNOSTICS.pattern},
-            {title: "Посещаемость",
+            {title: Pages.ATTENDANCE,
              url: GROUPS.pattern},
         ],
         [
-            {title: "Консультации",
+            {title: Pages.CONSULTATIONS,
              url: GROUPS.pattern},
-            {title: "Система тестирования",
+            {title: Pages.TESTING_SYSTEM,
              url: GROUPS.pattern},
-            {title: "Мероприятия",
+            {title: Pages.EVENTS,
              url: EVENTS.pattern},
         ],
         [
-            {title: "Меню",
+            {title: Pages.MENU,
              url: GROUPS.pattern},
-            {title: "Отчет по дням",
+            {title: Pages.REPORTS,
              url: GROUPS.pattern}
         ]
     ]
