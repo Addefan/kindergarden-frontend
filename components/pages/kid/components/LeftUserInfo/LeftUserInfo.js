@@ -13,7 +13,7 @@ const LeftUserInfo = ({child}) => {
         {parent && <Title> Информация о родителях </Title>}
         {parent && parent?.map(user => <Parent parent={user}/>)}
 
-        {application.length !== 0 && <Application application={application[0]}/>}
+        {/* {application.length !== 0 && <Application application={application[0]}/>} */}
 
         <Title> Анализ посещаемости </Title>
 
