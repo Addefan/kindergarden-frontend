@@ -20,7 +20,7 @@ const ConsultationsPage = () => {
     const {data, isLoading: allConsultationsDiagnosticsIsLoading} = useAllConsultationsDiagnostics();
     const [showConsultationsDiagnostics, setShowConsultationsDiagnostics] = useState([])
     const [filter, setFilter] = useState('all')
-
+    const [showModalForm, setShowModalForm] = useState(false)
     const sortedEvents = useFilterConsultationsDiagnostics(showConsultationsDiagnostics, filter)
 
 
@@ -70,6 +70,12 @@ const ConsultationsPage = () => {
                                 }
                             </div>
                         }
+                        <MyModal title={"Информация о событии"}
+                                 handleClose={() => closeModalForm(setShowModalForm)}
+                                 size="lg"
+                                 show={showModalForm}>
+                            <FormCreateConsultation aheadModalForm={aheadModalForm}/>
+                        </MyModal>
                         <CalendarStyle>
                             <FullCalendar
                                 initialDate={currentDate}
