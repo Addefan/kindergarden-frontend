@@ -11,7 +11,6 @@ module.exports = {
     PARENTS_RESULTS: { name: 'parents_results', pattern: '/parents/results', page: 'parents/results'},
     PARENTS_PAGE: { name: 'parents', pattern: '/parents', page: '/parents' },
     VBMAPP: { name: 'vbmapp', pattern: '/kid/:id/vbmapp', page: 'kid/[id]/vbmapp'},
-    CONFIRM: { name: 'confirm_page', pattern: '/confirm/:code', page: 'confirm/[code]'},
     GROUPS: { name: 'groups', pattern: '/groups', page: 'groups'},
     PROFILE: { name: 'profile', pattern: '/profile', page: 'profile/index'},
     PROFILE_EDIT: { name: 'editProfile', pattern: '/profile/edit', page: 'profile/edit'},
