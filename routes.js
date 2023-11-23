@@ -31,4 +31,3 @@ module.exports = nextRoutes()
   .add(routes.EDIT_LESSONS_HOMEWORK)
   .add(routes.ANALYTICS)
 ;
-console.log(module.exports);
