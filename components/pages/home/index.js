@@ -9,6 +9,7 @@ import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
 import NotifierProvider from "../../../contexts/NotifierContext";
 import Header from "../../shared/moleculs/Header";
 import {Pages} from "./enum";
+import {apiHostTestingSystem} from "../../../hooks/utils";
 
 const HomePage = () => {
     const data = [
@@ -32,7 +33,7 @@ const HomePage = () => {
             {title: Pages.CONSULTATIONS,
              url: GROUPS.pattern},
             {title: Pages.TESTING_SYSTEM,
-             url: GROUPS.pattern},
+             url: `${apiHostTestingSystem}/login/`},
             {title: Pages.EVENTS,
              url: EVENTS.pattern},
         ],
