@@ -4,13 +4,10 @@ import withOAuthFinish from 'hocs/withOAuthFinish';
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 import { Router } from "routes";
 import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
-import {TableCell} from "./components/TableCell";
-import {TableContainer} from "./components/TableContainer";
-import {TableRow} from "./components/TableRow";
+import {GridContainer} from "./components/GridContainer";
 import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
 import NotifierProvider from "../../../contexts/NotifierContext";
 import Header from "../../shared/moleculs/Header";
-import "./styles/styles.module.css";
 
 const HomePage = () => {
     const data = [
@@ -39,7 +36,7 @@ const HomePage = () => {
         <NotifierProvider>
             <Header />
             <MainWrapper>
-                <TableContainer rows={data} />
+                <GridContainer rows={data} />
             </MainWrapper>
         </NotifierProvider>
     )
