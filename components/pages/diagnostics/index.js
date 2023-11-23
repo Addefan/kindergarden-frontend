@@ -132,6 +132,7 @@ const DiagnosticsPage = ({query}) => {
                   </>
                 )}
               </SelectContainer>
+              {/* TODO какие-то громостские условия... */}
               {searchingItems.diagnostic && !specialDiagnosticsChoices.includes(searchingItems.diagnostic) && searchingItems.group && searchingItems.child && searchActivated && (
                 <ChildDiagnosticTable child={searchingItems.child} diagnostic={searchingItems.diagnostic}/>
               )}

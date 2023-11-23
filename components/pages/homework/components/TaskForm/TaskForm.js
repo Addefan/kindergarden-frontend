@@ -79,9 +79,12 @@ const TaskForm = ({ submit, task }) => {
               </UploadTitle>
               <ul>
                 {values?.taskfile_set.map((file) => (
-                  <>
-                    <li>{getFileName(file.file)} <button onClick={e => onRemoveClick(e, setFieldValue, values, file)} type="submit" className="btn btn-outline-danger btn-sm">удалить</button></li>
-                  </>
+                  <li>
+                    {getFileName(file.file)} 
+                    <button onClick={e => onRemoveClick(e, setFieldValue, values, file)} type="submit" className="btn btn-outline-danger btn-sm">
+                      удалить
+                    </button>
+                  </li>
                 )) }
               </ul>
             </>

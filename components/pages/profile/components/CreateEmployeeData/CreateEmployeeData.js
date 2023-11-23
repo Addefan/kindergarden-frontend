@@ -24,6 +24,7 @@ const validationSchema = Yup.object().shape({
     .required("Это обязательное поле"),
 });
 
+// TODO разбить компонент
 const CreateEmployeeData = ({ specialist, hasData }) => {
   const [loading, setLoading] = useState(false)
   const [createEmployeeData] = useCreateEmployeeData({onSubmit: () => Router.push(PROFILE.pattern), isEdit: hasData})

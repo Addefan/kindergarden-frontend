@@ -63,6 +63,7 @@ const RightUserInfo = ({ child, userId }) => {
     )
   });
 
+  // TODO видел то же самое на бекенде, надо брать инфу оттуда
   const month = {"9": [], "12": [], "5": []} // September, December, May
   const idx2Month = {0: "9", 1: "12", 2: "5"};
   const labelsName = [];

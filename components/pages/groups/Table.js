@@ -9,6 +9,7 @@ import { LinkTh } from "./styled";
 import {ReasonsForSkipping} from "./ReasonsForSkipping";
 import {checkDateYearAndMonthEqual} from "../../../utils/date";
 
+// TODO убрать дублирование кода с курсами
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
   const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);

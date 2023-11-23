@@ -102,7 +102,7 @@ const KidsPage = () => {
   }
 
   // TODO: take out radar chart to common component(s) (reuses on kid page)
-
+  // TODO убрать дублирование кода
   const month = {"9": [], "12": [], "5": []} // September, December, May
   const labelsName = [];
 

@@ -16,6 +16,7 @@ const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnos
         <tr>
           <th>ФИО ребёнка</th>
           {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
+            // TODO детей надо сравнивать по ID, а не по имени
             const childIndex = missedChildren.findIndex((child) => getFullName(child) === result.child);
             if (childIndex === -1) {
               return <></>;

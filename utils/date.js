@@ -4,6 +4,7 @@ import {capitalize} from "./strings";
 export const iso8601ToDatetimeLocal = (iso8601) =>  moment(iso8601).format("YYYY-MM-DDTHH:mm");
 
 export const getCurrentPeriodMonth = () => {
+  // TODO убрать отсюда и всегда испоьзовать с бекенда
   const monthsByPeriod = {
     9: ["9", "10", "11"],
     12: ["12", "1", "2", "3", "4"],

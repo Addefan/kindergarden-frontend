@@ -17,6 +17,9 @@ export const useTask = ({ date, group }) => {
       setIsLoading(true);
 
       try {
+        // TODO сделать API слой с axios инстансом (axios.create())
+        // TODO этот инстанс будет записывать в себя токен, и вся эта логика с токеном не будет растекаться по всему приложению
+        // и вот эта тема с индикатором загрузки и ошибками тоже должна быть вынесена в отдельную функцию
         const result = await axios({
           method: 'get',
           url,

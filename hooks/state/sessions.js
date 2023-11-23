@@ -198,6 +198,7 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
         ];
       } else {
         sessions = vbmappSessions.map((session) => {
+          // TODO находить детей по ID, а не по имени
           const child = group.child_set.find((child) => getFullName(child) === session.full_name);
           return {
             id: session.id,

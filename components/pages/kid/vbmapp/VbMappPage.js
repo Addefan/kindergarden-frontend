@@ -54,6 +54,7 @@ const VbMapp = ({ query }) => {
   }, [activeLevel]);
 
   useEffect(() => {
+    // TODO поправить условие
     if(vbmappData !== {} && vbmappData !== {}){
 
       let newData = {};

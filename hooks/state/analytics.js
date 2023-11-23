@@ -63,6 +63,7 @@ export const useTableData = () => {
 
     useEffect(() => {
         setIsLoading(true)
+        // TODO методы должны назваться глаголами, а не существительными
         const dataForTable = (data) => {
                 data = data.map((specialist) => {
                     const modifiedSpecialist = {}; // Создаем объект для модифицированных свойств

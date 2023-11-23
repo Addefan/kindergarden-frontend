@@ -11,6 +11,7 @@ import ParentProfileWrapper from './components/ParentProfileWrapper';
 import SuperadminProfileWrapper from "./components/SuperadminProfileWrapper";
 
 const ProfilePage = () => {
+  // TODO роль из локал стораджа должна доставаться только в одном месте в проект. Дальше во всех местах роль надо брать из этого места
   const role = localStorage.getItem("role");
 
   const renderProfile = () => {
