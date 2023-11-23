@@ -1,0 +1,10 @@
+.nav-anchor:hover > * {
+    background-color: #018fff;
+}
+
+.card {
+    width: 10rem;
+    height: 8rem;
+    box-sizing: content-box;
+    background-color: #032c73
+}
