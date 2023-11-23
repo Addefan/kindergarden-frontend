@@ -1,16 +1,14 @@
 import React from "react";
 import Link from "next/link";
-import {Col} from "react-bootstrap";
 import {NavigationCol} from "../styled";
+import {CardTitle} from "./CardTitle";
 
-export function Card({title}) {
+export function Card({title, url}) {
     return (
-        <Link href="/profile">
+        <Link href={url}>
             <a className="w-auto px-0">
                 <NavigationCol className="primary d-flex flex-column align-items-center">
-                    <h5 className="my-auto text-center">
-                        {title}
-                    </h5>
+                    <CardTitle title={title}/>
                 </NavigationCol>
             </a>
         </Link>

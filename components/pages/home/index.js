@@ -3,7 +3,7 @@ import withAuthSecurity from 'hocs/withAuthSecurity';
 import withOAuthFinish from 'hocs/withOAuthFinish';
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 import { Router } from "routes";
-import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
+import {DASHBOARD, DIAGNOSTICS, GROUPS, PARENTS_KIDS, PROFILE, PROFILE_EVENTS as EVENTS, SHOW_SCHEDULE as SCHEDULE} from "config/routes";
 import {GridContainer} from "./components/GridContainer";
 import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
 import NotifierProvider from "../../../contexts/NotifierContext";
@@ -12,23 +12,34 @@ import Header from "../../shared/moleculs/Header";
 const HomePage = () => {
     const data = [
         [
-            {title: "Обо мне"},
-            {title: "Расписание"},
-            {title: "Портфолио"},
+            {title: "Обо мне",
+             url: PROFILE.pattern},
+            {title: "Расписание",
+             url: SCHEDULE.pattern},
+            {title: "Портфолио",
+             url: GROUPS.pattern},
         ],
         [
-            {title: "Группы"},
-            {title: "Диагностики"},
-            {title: "Посещаемость"},
+            {title: "Группы",
+             url: GROUPS.pattern},
+            {title: "Диагностики",
+             url: DIAGNOSTICS.pattern},
+            {title: "Посещаемость",
+             url: GROUPS.pattern},
         ],
         [
-            {title: "Консультации"},
-            {title: "Система тестирования"},
-            {title: "Мероприятия"},
+            {title: "Консультации",
+             url: GROUPS.pattern},
+            {title: "Система тестирования",
+             url: GROUPS.pattern},
+            {title: "Мероприятия",
+             url: EVENTS.pattern},
         ],
         [
-            {title: "Меню"},
-            {title: "Отчет по дням"}
+            {title: "Меню",
+             url: GROUPS.pattern},
+            {title: "Отчет по дням",
+             url: GROUPS.pattern}
         ]
     ]
 
