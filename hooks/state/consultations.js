@@ -87,6 +87,47 @@ export const useSpecialistsConsultationsDiagnostics = ({specialistId}) => {
 
 };
 
+export const useConsultationInfo = ({consultationId, setIsLoading}) => {
+    const url = `${apiUrl}/consultations/${consultationId}`;
+    const [data, setData] = useState([]);
+    const [isError, setIsError] = useState(false);
+    const {getToken, invalidTokenHandler} = useContext(AuthContext);
+    useEffect(() => {
+        const fetchData = async () => {
+            setIsError(false);
+            setIsLoading(true);
+            if (!consultationId){
+                setIsError(true)
+                return
+            }
+
+            try {
+                const result = await axios({
+                    method: 'get',
+                    url,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'accept': 'application/json',
+                        'Authorization': `Token ${getToken()}`,
+                    }
+                });
+                setData(result?.data);
+            } catch (error) {
+                invalidTokenHandler(error.response.status)
+                setIsError(true);
+            }
+
+            setIsLoading(false);
+        };
+
+        fetchData();
+    }, [consultationId, url]);
+
+    return {data, isError};
+
+};
+
+
 export const useFilterConsultationsDiagnostics = (events, filterType) => {
     return useMemo(() => {
         if (filterType !== 'all') {

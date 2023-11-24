@@ -1,9 +1,9 @@
 import React, {useState} from "react";
 import {Form} from "react-bootstrap";
 import {Loader} from "react-bootstrap-typeahead";
-import {CheckBox} from "../styled";
-import {useSpecialist} from "../../../../hooks/state/employee";
-import {useSpecialistsConsultationsDiagnostics} from "../../../../hooks/state/consultations";
+import {CheckBox} from "../../styled";
+import {useSpecialist} from "../../../../../hooks/state/employee";
+import {useSpecialistsConsultationsDiagnostics} from "../../../../../hooks/state/consultations";
 
 const SpecialistConsultationsCheckButton = ({allConsultationsDiagnostics, setShowConsultationsDiagnostics}) => {
     const {specialist, specialistIsLoading} = useSpecialist()

@@ -1,7 +1,6 @@
 import React from "react";
 import Modal from 'react-bootstrap/Modal';
-import './styles.css'
-const MyModal = ({children, ...props}) => {
+const ModalConsultationInfo = ({children, ...props}) => {
     return (
         <Modal show={props.show} onHide={() => props.handleClose(false)}
                aria-labelledby="contained-modal-title-vcenter"
@@ -10,7 +9,7 @@ const MyModal = ({children, ...props}) => {
             <Modal.Header closeButton>
                 <Modal.Title>{props.title}</Modal.Title>
             </Modal.Header>
-            <Modal.Body className="my-modal">
+            <Modal.Body className="my-modal" style={{overflow: "auto", maxHeight: "470px"}}>
                 {children.child1 ?? children}
             </Modal.Body>
             {children?.child2 &&
@@ -22,4 +21,4 @@ const MyModal = ({children, ...props}) => {
         </Modal>
     )
 }
-export default MyModal
+export default ModalConsultationInfo

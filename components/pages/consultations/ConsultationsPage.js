@@ -10,9 +10,11 @@ import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import Notifier from "../../shared/atoms/Notifier";
 import {useAllConsultationsDiagnostics, useFilterConsultationsDiagnostics} from "../../../hooks/state/consultations";
-import SpecialistConsultationsCheckButton from "./components/SpecialistConsultationsCheckButton";
+import SpecialistConsultationsCheckButton from "./components/pageComponents/SpecialistConsultationsCheckButton";
 import {CalendarStyle, EditButton} from "./styled";
-import EventsFilter from "./components/EventsFilter";
+import EventsFilter from "./components/pageComponents/EventsFilter";
+import ModalConsultationInfo from "./components/pageComponents/ModalConsultationInfo";
+import EditConsultations from "./components/EditConsultations";
 
 const ConsultationsPage = () => {
     const role = localStorage.getItem("role");
@@ -21,6 +23,7 @@ const ConsultationsPage = () => {
     const [showConsultationsDiagnostics, setShowConsultationsDiagnostics] = useState([])
     const [filter, setFilter] = useState('all')
     const [showModalForm, setShowModalForm] = useState(false)
+    const [calendarEventToShow, setCalendarEventToShow] = useState({})
     const sortedEvents = useFilterConsultationsDiagnostics(showConsultationsDiagnostics, filter)
 
 
@@ -37,6 +40,7 @@ const ConsultationsPage = () => {
                     title: `${element.full_name}`,
                     start: `${element.start_time}`,
                     end: `${element.end_time}`,
+                    type: `${element.type}`,
                     backgroundColor: element.type === 'consultation' ? '#115590' : '#965EBC',
                 }))
         }
@@ -45,10 +49,15 @@ const ConsultationsPage = () => {
 
     const events = [...getEvents()];
 
-    const onEventClick = (event) => {
-    //     TODO modal window to show event (event in arg is not JS event)
-    }
+    const onEventClick = (calendarEvent) => {
+        setShowModalForm(true)
+        setCalendarEventToShow(calendarEvent.event)
+        // console.log(calendarEvent.event.extendedProps.type)
 
+    }
+    const closeModalForm = (setCloseFunction) => {
+        setCloseFunction(false)
+    }
     const onOpenDiagnosticsPage = () => {
         // TODO open diagnostic page to set time
     }
@@ -70,12 +79,12 @@ const ConsultationsPage = () => {
                                 }
                             </div>
                         }
-                        <MyModal title={"Информация о событии"}
+                        <ModalConsultationInfo title={"Информация о событии"}
                                  handleClose={() => closeModalForm(setShowModalForm)}
                                  size="lg"
                                  show={showModalForm}>
-                            <FormCreateConsultation aheadModalForm={aheadModalForm}/>
-                        </MyModal>
+                            <EditConsultations calendarEvent={calendarEventToShow}/>
+                        </ModalConsultationInfo>
                         <CalendarStyle>
                             <FullCalendar
                                 initialDate={currentDate}
