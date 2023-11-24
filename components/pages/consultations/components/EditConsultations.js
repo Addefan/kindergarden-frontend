@@ -4,6 +4,7 @@ import {Formik} from "formik";
 
 import {useConsultationInfo} from "../../../../hooks/state/consultations";
 import Loader from "./pageComponents/Loader";
+import {CheckBox} from "../styled";
 
 
 const EditConsultations = ({calendarEvent: calendarEvent}) => {
@@ -20,9 +21,11 @@ const EditConsultations = ({calendarEvent: calendarEvent}) => {
         email: consultation?.email,
         child_age: consultation?.child_age,
         reason: consultation?.reason,
-        // start_time: calendarEventId?.start_time,
-        // end_time: calendarEventId?.end_time,
-        // comments: calendarEventId?.comments,
+        start_time: consultation?.start_time,
+        end_time: consultation?.end_time,
+        diagnosis_aut_spec_dis: consultation?.diagnosis === 'aut_spec_dis',
+        diagnosis_other: consultation?.diagnosis === 'other',
+        comment: consultation?.comment,
     }
     return (
         <div>
@@ -43,6 +46,7 @@ const EditConsultations = ({calendarEvent: calendarEvent}) => {
                                     <Row>
                                         <Col>
                                             <Form.Group className="mb-3">
+
                                                 <Form.Label>Фамилия, Имя, Отчество</Form.Label>
                                                 <Form.Control
                                                     type='text'
@@ -127,7 +131,7 @@ const EditConsultations = ({calendarEvent: calendarEvent}) => {
                                                 <Form.Label>Причина обращения</Form.Label>
                                                 <Form.Control as="textarea"
                                                               placeholder="Введите причину обращения"
-                                                              rows={5}
+                                                              rows={2}
                                                               name='reason'
                                                               disabled
                                                               defaultValue={initialValue.reason}
@@ -141,27 +145,69 @@ const EditConsultations = ({calendarEvent: calendarEvent}) => {
                                             </Form.Group>
                                         </Col>
                                     </Row>
+                                    <Row className="mt-1">
+                                        <Col>
+                                            <Form.Group
+                                            >
+                                                <CheckBox>
+                                                    <Form.Check type="checkbox"
+                                                                name='diagnosis_aut_spec_dis'
+                                                                label="Поставлен диагноз РАС"
+                                                                disabled={values.diagnosis_other}
+                                                                onChange={handleChange}
+                                                                onBlur={handleBlur}
+                                                                className={touched.diagnosis_aut_spec_dis && errors.diagnosis_aut_spec_dis ? "error" : null}
+                                                                isInvalid={touched.diagnosis_aut_spec_dis && !!errors.diagnosis_aut_spec_dis}
+                                                    />
+                                                </CheckBox>
+                                            </Form.Group>
+                                        </Col>
+                                        <Col>
+                                            <Form.Group
+                                            >
+                                                <CheckBox>
+                                                    <Form.Check type="checkbox"
+                                                                name='diagnosis_other'
+                                                                label="Поставлен другой диагноз"
+                                                                disabled={values.diagnosis_aut_spec_dis}
+                                                                onChange={handleChange}
+                                                                onBlur={handleBlur}
+                                                                className={touched.diagnosis_other && errors.diagnosis_other ? "error" : null}
+                                                                isInvalid={touched.diagnosis_other && !!errors.diagnosis_other}
+                                                    />
+                                                </CheckBox>
+                                            </Form.Group>
+                                        </Col>
+                                    </Row>
                                     <Row className="mt-3">
                                         <Col>
-                                            <p className="small">Нажимая кнопку отправить, вы соглашаетесь с
-                                                <a href={""}> условиями на обработку персональных данных</a></p>
+                                            <Form.Group
+                                                className="mb-2"
+                                            >
+                                                <Form.Label>Комментарии</Form.Label>
+                                                <Form.Control as="textarea"
+                                                              placeholder="Введите комментарии по мероприятию"
+                                                              rows={2}
+                                                              name='comment'
+                                                              defaultValue={initialValue.comment}
+                                                              onChange={handleChange}
+                                                              onBlur={handleBlur}
+                                                              className={touched.comment && errors.comment ? "error" : null}
+                                                              isInvalid={touched.comment && !!errors.comment}
+                                                              required
+                                                              value={values.comment}
+                                                />
+                                            </Form.Group>
                                         </Col>
-                                        <Col className="d-flex align-items-center justify-content-end">
-                                            {isLoading ?
-                                                <Button type="button" className={`${isLoading ? "mybtn" : "mybtn-active"} w-75 float-end`} disabled>
-                                                    <Spinner
-                                                        as="span"
-                                                        animation="grow"
-                                                        size="sm"
-                                                        role="status"
-                                                        aria-hidden="true"
-                                                    />
-                                                    Загрузка...
-                                                </Button> :
-                                                <Button disabled={isLoading} className={`${isLoading ? "mybtn" : "mybtn-active"} w-75 float-end`}>
-                                                    Отправить
-                                                </Button>
-                                            }
+                                    </Row>
+                                    <Row className="mt-3">
+                                        <Col className="d-flex align-items-center justify-content-between">
+                                            <Button variant="secondary" disabled={isLoading}>
+                                                Отменить
+                                            </Button>
+                                            <Button disabled={isLoading}>
+                                                Сохранить
+                                            </Button>
                                         </Col>
                                     </Row>
                                 </Form>

@@ -79,7 +79,7 @@ const ConsultationsPage = () => {
                                 }
                             </div>
                         }
-                        <ModalConsultationInfo title={"Информация о событии"}
+                        <ModalConsultationInfo title={"Информация о мероприятии"}
                                  handleClose={() => closeModalForm(setShowModalForm)}
                                  size="lg"
                                  show={showModalForm}>
