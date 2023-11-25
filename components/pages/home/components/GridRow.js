@@ -5,7 +5,8 @@ import {Pages} from "../data/enum";
 import {RedirectForm} from "../../../shared/moleculs/RedirectForm/RedirectForm";
 import {Card} from "./Card";
 import {CardTitle} from "./CardTitle";
-import {RedirectButton} from "../../../shared/moleculs/RedirectForm/styled";
+import {RedirectButton} from "../styled";
+
 
 export function GridRow({row}) {
     return (
@@ -15,8 +16,9 @@ export function GridRow({row}) {
                     <>
                     {title === Pages.TESTING_SYSTEM ?
                             (<Card key={index}>
-                                <RedirectForm redirectURL={url} title={title}>
+                                <RedirectForm redirectURL={url} title={title} Button={
                                     <RedirectButton className="text-white">{title}</RedirectButton>
+                                }>
                                 </RedirectForm>
                             </Card>) :
                             (<CardLink key={index} url={url}>

@@ -1,3 +1,8 @@
+import {Pages} from "./enum";
+import {DIAGNOSTICS, GROUPS, PROFILE, PROFILE_EVENTS as EVENTS} from "config/routes";
+import {SHOW_SCHEDULE as SCHEDULE} from "../../../../config/routes";
+import {apiHostTestingSystem} from "../../../../hooks/utils";
+
 export const cards = [
         [
             {title: Pages.PROFILE,
@@ -5,7 +10,7 @@ export const cards = [
             {title: Pages.SCHEDULE,
              url: SCHEDULE.pattern},
             {title: Pages.PORTFOLIO,
-             url: GROUPS.pattern},
+             url: ''}, // TODO add link
         ],
         [
             {title: Pages.GROUPS,
@@ -17,7 +22,7 @@ export const cards = [
         ],
         [
             {title: Pages.CONSULTATIONS,
-             url: GROUPS.pattern},
+             url: ''}, // TODO add link
             {title: Pages.TESTING_SYSTEM,
              url: `${apiHostTestingSystem}/login/`},
             {title: Pages.EVENTS,
@@ -25,8 +30,8 @@ export const cards = [
         ],
         [
             {title: Pages.MENU,
-             url: GROUPS.pattern},
+             url: ''}, // TODO add link
             {title: Pages.REPORTS,
-             url: GROUPS.pattern}
+             url: ''} // TODO add link
         ]
     ]
