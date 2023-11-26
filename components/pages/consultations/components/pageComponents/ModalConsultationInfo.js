@@ -9,7 +9,7 @@ const ModalConsultationInfo = ({children, ...props}) => {
             <Modal.Header closeButton>
                 <Modal.Title>{props.title}</Modal.Title>
             </Modal.Header>
-            <Modal.Body className="my-modal" style={{overflow: "auto", maxHeight: "550px"}}>
+            <Modal.Body className="my-modal" style={{overflow: "auto", maxHeight: "580px"}}>
                 {children.child1 ?? children}
             </Modal.Body>
             {children?.child2 &&

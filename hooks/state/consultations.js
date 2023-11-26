@@ -87,8 +87,8 @@ export const useSpecialistsConsultationsDiagnostics = ({specialistId}) => {
 
 };
 
-export const useConsultationInfo = ({consultationId, setIsLoading}) => {
-    const url = `${apiUrl}/consultations/${consultationId}`;
+export const useConsultationDiagnosticInfo = ({calendarEventId, calendarEventType, setIsLoading}) => {
+    const url = calendarEventType === 'consultation' ? `${apiUrl}/consultations/${calendarEventId}` : `${apiUrl}/primaryDiagnostics/${calendarEventId}`;
     const [data, setData] = useState([]);
     const [isError, setIsError] = useState(false);
     const {getToken, invalidTokenHandler} = useContext(AuthContext);
@@ -96,7 +96,7 @@ export const useConsultationInfo = ({consultationId, setIsLoading}) => {
         const fetchData = async () => {
             setIsError(false);
             setIsLoading(true);
-            if (!consultationId){
+            if (!calendarEventId){
                 setIsError(true)
                 return
             }
@@ -121,11 +121,13 @@ export const useConsultationInfo = ({consultationId, setIsLoading}) => {
         };
 
         fetchData();
-    }, [consultationId, url]);
+    }, [calendarEventId, url]);
 
     return {data, isError};
 
 };
+
+
 
 
 export const useFilterConsultationsDiagnostics = (events, filterType) => {

@@ -14,9 +14,9 @@ import SpecialistConsultationsCheckButton from "./components/pageComponents/Spec
 import {CalendarStyle, EditButton} from "./styled";
 import EventsFilter from "./components/pageComponents/EventsFilter";
 import ModalConsultationInfo from "./components/pageComponents/ModalConsultationInfo";
-import EditConsultations from "./components/EditConsultations";
+import EditEventModal from "./components/EditEventModal";
 
-const ConsultationsPage = () => {
+const ConsultationsDiagnosticsPage = () => {
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
     const {data, isLoading: allConsultationsDiagnosticsIsLoading} = useAllConsultationsDiagnostics();
@@ -52,11 +52,11 @@ const ConsultationsPage = () => {
     const onEventClick = (calendarEvent) => {
         setShowModalForm(true)
         setCalendarEventToShow(calendarEvent.event)
-        // console.log(calendarEvent.event.extendedProps.type)
 
     }
     const closeModalForm = (setCloseFunction) => {
         setCloseFunction(false)
+        setCalendarEventToShow({})
     }
     const onOpenDiagnosticsPage = () => {
         // TODO open diagnostic page to set time
@@ -83,7 +83,7 @@ const ConsultationsPage = () => {
                                  handleClose={() => closeModalForm(setShowModalForm)}
                                  size="lg"
                                  show={showModalForm}>
-                            <EditConsultations calendarEvent={calendarEventToShow}/>
+                            <EditEventModal calendarEvent={calendarEventToShow}/>
                         </ModalConsultationInfo>
                         <CalendarStyle>
                             <FullCalendar
@@ -127,4 +127,4 @@ const ConsultationsPage = () => {
 
 };
 
-export default withRoutesRules(withAuthSecurity(ConsultationsPage));
+export default withRoutesRules(withAuthSecurity(ConsultationsDiagnosticsPage));
