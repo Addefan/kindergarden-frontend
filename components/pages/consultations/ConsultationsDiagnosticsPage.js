@@ -79,12 +79,14 @@ const ConsultationsDiagnosticsPage = () => {
                                 }
                             </div>
                         }
-                        <ModalConsultationInfo title={"Информация о мероприятии"}
-                                 handleClose={() => closeModalForm(setShowModalForm)}
-                                 size="lg"
-                                 show={showModalForm}>
+                        <ModalConsultationInfo
+                                title={`Информация о мероприятии`}
+                                handleClose={() => closeModalForm(setShowModalForm)}
+                                size="lg"
+                                show={showModalForm}>
                             <EditEventModal calendarEvent={calendarEventToShow}/>
                         </ModalConsultationInfo>
+
                         <CalendarStyle>
                             <FullCalendar
                                 initialDate={currentDate}
@@ -115,7 +117,6 @@ const ConsultationsDiagnosticsPage = () => {
                                     minute: '2-digit',
                                 }}
                                 displayEventEnd
-
                             />
                         </CalendarStyle>
 

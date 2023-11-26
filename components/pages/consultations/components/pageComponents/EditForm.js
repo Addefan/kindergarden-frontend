@@ -4,12 +4,6 @@ import {CheckBox} from "../../styled";
 import React from "react";
 
 const EditForm = ({initialValue, submitFunc, isLoading}) => {
-    const formatTime = (dateTimeString) => {
-        const date = new Date(dateTimeString);
-        const hours = date.getHours().toString().padStart(2, '0');
-        const minutes = date.getMinutes().toString().padStart(2, '0');
-        return `${hours}:${minutes}`;
-    };
 
     return(
         <Container>
@@ -49,12 +43,12 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                 <Form.Group className="mb-3" controlId="formBasicPassword">
                                     <Form.Label>Начало</Form.Label>
                                     <Form.Control
-                                        type='text'
+                                        type='time'
                                         name='start_time'
-                                        defaultValue={initialValue.start_time}
+                                        defaultValue={(initialValue.start_time)}
                                         onChange={handleChange}
                                         onBlur={handleBlur}
-                                        value={formatTime(values.start_time)}
+                                        value={(values.start_time)}
                                         className={touched.start_time && errors.start_time ? 'error' : null}
                                         placeholder="Введите время начала мероприятия"
                                     />
@@ -64,7 +58,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                 <Form.Group className="mb-3" controlId="formBasicPassword">
                                     <Form.Label>Конец</Form.Label>
                                     <Form.Control
-                                        type="text"
+                                        type="time"
                                         name='finish_time'
                                         defaultValue={initialValue.end_time}
                                         onChange={handleChange}
