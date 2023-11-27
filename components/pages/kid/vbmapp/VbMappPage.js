@@ -17,6 +17,7 @@ import LevelSwitcher from '../components/LevelSwitcher';
 import VbMappTable from '../components/VbMappTable/VbMappTable';
 import ResultTables from '../components/ResultTables/ResultTables';
 import { MainContent, StartEndButton } from '../components/LeftUserInfo/styled';
+import {isObjectEmpty} from "../../../../utils/objects";
 
 const VbMapp = ({ query }) => {
   const { id } = query;
@@ -54,8 +55,7 @@ const VbMapp = ({ query }) => {
   }, [activeLevel]);
 
   useEffect(() => {
-    // TODO поправить условие
-    if(vbmappData !== {} && vbmappData !== {}){
+    if (!isObjectEmpty(vbmappData) && !isObjectEmpty(vbmapps)){
 
       let newData = {};
       Object.keys(vbmappData).forEach(levelItem => {
