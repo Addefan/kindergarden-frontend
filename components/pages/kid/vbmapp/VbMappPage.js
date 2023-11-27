@@ -61,8 +61,8 @@ const VbMapp = ({ query }) => {
       Object.keys(vbmappData).forEach(levelItem => {
         newData = {
           ...newData,
-          [levelItem]: vbmappData[levelItem].map(item => ({
-            ...item,
+          [levelItem]: vbmappData[levelItem].reverse().map(item => ({
+          ...item,
             color: vbmapps[Object.keys(vbmapps).find(i => vbmapps[i].id === item.vbmapp)]?.color
           })),
         };

@@ -10,7 +10,9 @@ const AuthContext = createContext({
 });
 
 export const AuthContextProvider = (props) => {
-  const [token, setToken] = useState(null);
+  const getToken = () => typeof window !== "undefined" ? window.localStorage.getItem('accessToken') : "";
+
+  const [token, setToken] = useState(getToken);
 
   const userIsLogIn = !!token;
 
@@ -29,8 +31,6 @@ export const AuthContextProvider = (props) => {
       logoutHandler();
     }
   }
-
-  const getToken = () => window.localStorage.getItem('accessToken');
 
   const contextValue = useMemo(() => ({
     token,
