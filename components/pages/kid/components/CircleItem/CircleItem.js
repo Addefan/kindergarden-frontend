@@ -3,7 +3,7 @@ import { Dropdown, ButtonGroup } from 'react-bootstrap';
 import theme from 'public/styles/theme';
 import { Circle, CircleWrapper, menuItemStyle, menuStyle, menuDeleteColorStyle } from '../TableItem/styled';
 
-const CircleItem = ()  => {
+const CircleItem = ({isStarted})  => {
   const [color, setColor] = useState('');
 
   return(
@@ -13,11 +13,11 @@ const CircleItem = ()  => {
           <Dropdown.Toggle id="dropdown-split-basic" />
 
           <Dropdown.Menu style={menuStyle}>
-            <Dropdown.Item onClick={() => setColor('')} style={menuDeleteColorStyle}>x</Dropdown.Item>
-            <Dropdown.Item onClick={() => setColor(theme.colors.color1)} style={menuItemStyle(theme.colors.color1)} />
-            <Dropdown.Item onClick={() => setColor(theme.colors.color2)} style={menuItemStyle(theme.colors.color2)} />
-            <Dropdown.Item onClick={() => setColor(theme.colors.color3)} style={menuItemStyle(theme.colors.color3)} />
-            <Dropdown.Item onClick={() => setColor(theme.colors.color4)} style={menuItemStyle(theme.colors.color4)} />
+            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor('')}} style={menuDeleteColorStyle}>x</Dropdown.Item>
+            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color1)}} style={menuItemStyle(theme.colors.color1)} />
+            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color2)}} style={menuItemStyle(theme.colors.color2)} />
+            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color3)}} style={menuItemStyle(theme.colors.color3)} />
+            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color4)}} style={menuItemStyle(theme.colors.color4)} />
           </Dropdown.Menu>
         </Dropdown>
       </Circle>

@@ -6,7 +6,7 @@ import CircleItem from '../CircleItem';
 
 const count = [ 5, ' ', 4, ' ', 3, ' ', 2, ' ', 1, ' ']
 
-const VbMappTable = ({ level, data, setData, levelNumber, color, setColor, vbmappData }) => (
+const VbMappTable = ({ level, data, setData, levelNumber, color, setColor, vbmappData, isStarted }) => (
     <Wrapper>
       <Column className='first'>
         <ColumnItem> </ColumnItem>
@@ -30,13 +30,13 @@ const VbMappTable = ({ level, data, setData, levelNumber, color, setColor, vbmap
                   }
                 })
               }
-              return <TableItem currentColor={currentColor} isColored={isColored} color={color} setData={setData} setColor={setColor} data={data} levelNumber={levelNumber} value={val} item={item} key={i} i={i} />
+              return <TableItem currentColor={currentColor} isColored={isColored} color={color} setData={setData} setColor={setColor} data={data} levelNumber={levelNumber} value={val} item={item} key={i} i={i} isStarted={isStarted} />
             })}
             <CircleItems>
-              <CircleItem />
-              <CircleItem />
-              <CircleItem />
-              <CircleItem />
+              <CircleItem isStarted={isStarted}/>
+              <CircleItem isStarted={isStarted}/>
+              <CircleItem isStarted={isStarted}/>
+              <CircleItem isStarted={isStarted}/>
             </CircleItems>
           </Column>))
       }

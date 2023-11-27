@@ -28,7 +28,7 @@ const VbMapp = ({ query }) => {
 
   const [activeLevel, setActiveLevel] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [isStarting, setIsStarting] = useState(false);
+  const [isStarted, setIsStarted] = useState(false);
   const [currentVbMapp, setCurrentVbMapp] = useState(null);
 
   const { child } = useVbMappChild({ id });
@@ -41,7 +41,7 @@ const VbMapp = ({ query }) => {
   }, [vbmapps]);
 
   const onSubmit = (i) => {
-    setIsStarting(!isStarting);
+    setIsStarted(!isStarted);
     setCurrentVbMapp(i);
   }
 
@@ -82,8 +82,14 @@ const VbMapp = ({ query }) => {
       <Header />
       <MainWrapper>
         <MainContent>
-          {activeLevel === 'res' ? <ResultTables child={child} vbmapps={optionState} /> : (loading || isLoading) ? <Loader /> : <VbMappTable vbmappData={dataWithColors[`level${activeLevel + 1}`]} data={data} setData={setData} color={color} setColor={setColor} levelNumber={activeLevel} level={data[activeLevel]} />}
-          {!isStarting && activeLevel !== 'res'  ?
+          {activeLevel === 'res' ?
+            <ResultTables child={child} vbmapps={optionState}/> :
+            (loading || isLoading) ?
+              <Loader/> :
+              <VbMappTable vbmappData={dataWithColors[`level${activeLevel + 1}`]} data={data} setData={setData}
+                           color={color} setColor={setColor} levelNumber={activeLevel} level={data[activeLevel]}
+                           isStarted={isStarted}/>}
+          {!isStarted && activeLevel !== 'res'  ?
             <StartEndButton onClick={() => createVbMappInfo({ child_id: id, color: '#965EBC', age: moment().diff(child?.birthdate, 'years') })} type="submit">
               Начать тестирование
             </StartEndButton>
@@ -94,7 +100,7 @@ const VbMapp = ({ query }) => {
           )}
         </MainContent>
       </MainWrapper>
-      <LevelSwitcher isStarting={isStarting} setCurrentDate={setCurrentDate} vbmapps={optionState} activeLevel={activeLevel} setActiveLevel={setActiveLevel} />
+      <LevelSwitcher isStarted={isStarted} setCurrentDate={setCurrentDate} vbmapps={optionState} activeLevel={activeLevel} setActiveLevel={setActiveLevel} />
     </>
   );
 }
