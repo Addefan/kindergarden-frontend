@@ -2,14 +2,13 @@ import React, {useState} from "react";
 import {useConsultationDiagnosticInfo} from "../../../../hooks/state/consultations";
 import Loader from "./pageComponents/Loader";
 import EditForm from "./pageComponents/EditForm";
+import {useConsultationDiagnosticEdit} from "../../../../hooks/action/consultations";
 
 
-const EditEventModal = ({calendarEvent: calendarEvent}) => {
+const EditEventModal = ({calendarEvent: calendarEvent, closeModalForm: closeModalForm}) => {
     const [isLoading, setIsLoading] = useState(true)
     const {data: eventInfo} = useConsultationDiagnosticInfo({calendarEventId: calendarEvent?.id, calendarEventType: calendarEvent?.extendedProps?.type, setIsLoading})
-    function sendData(values) {
-        console.log(values)
-    }
+    const [action] = useConsultationDiagnosticEdit({calendarEventId: calendarEvent?.id, calendarEventType: calendarEvent?.extendedProps?.type, onSubmit: closeModalForm, setIsLoading})
 
 
     const initialValue = {
@@ -32,7 +31,7 @@ const EditEventModal = ({calendarEvent: calendarEvent}) => {
         <div>
             {
                 (isLoading) ? <Loader/> :
-                    <EditForm initialValue={initialValue} submitFunc={sendData} isLoading={isLoading}/>
+                    <EditForm initialValue={initialValue} submitFunc={action} isLoading={isLoading}/>
             }
         </div>
     )

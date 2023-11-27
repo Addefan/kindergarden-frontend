@@ -25,10 +25,11 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                         <Row>
                             <Col>
                                 <Form.Group className="mb-3">
-                                    <Form.Label>Дата занятия</Form.Label>
+                                    <Form.Label>Дата мероприятия</Form.Label>
                                     <Form.Control
                                         type='date'
                                         name='event_date'
+                                        disabled
                                         defaultValue={initialValue.event_date}
                                         onChange={handleChange}
                                         onBlur={handleBlur}
@@ -45,6 +46,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                     <Form.Control
                                         type='time'
                                         name='start_time'
+                                        disabled
                                         defaultValue={(initialValue.start_time)}
                                         onChange={handleChange}
                                         onBlur={handleBlur}
@@ -59,7 +61,8 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                     <Form.Label>Конец</Form.Label>
                                     <Form.Control
                                         type="time"
-                                        name='finish_time'
+                                        name='end_time'
+                                        disabled
                                         defaultValue={initialValue.end_time}
                                         onChange={handleChange}
                                         onBlur={handleBlur}
@@ -181,6 +184,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                                     name='diagnosis_aut_spec_dis'
                                                     label="Поставлен диагноз РАС"
                                                     disabled={values.diagnosis_other}
+                                                    checked={values.diagnosis_aut_spec_dis}
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     className={touched.diagnosis_aut_spec_dis && errors.diagnosis_aut_spec_dis ? "error" : null}
@@ -197,6 +201,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                                     name='diagnosis_other'
                                                     label="Поставлен другой диагноз"
                                                     disabled={values.diagnosis_aut_spec_dis}
+                                                    checked={values.diagnosis_other}
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     className={touched.diagnosis_other && errors.diagnosis_other ? "error" : null}

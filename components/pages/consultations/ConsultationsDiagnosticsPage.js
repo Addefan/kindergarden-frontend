@@ -84,7 +84,7 @@ const ConsultationsDiagnosticsPage = () => {
                                 handleClose={() => closeModalForm(setShowModalForm)}
                                 size="lg"
                                 show={showModalForm}>
-                            <EditEventModal calendarEvent={calendarEventToShow}/>
+                            <EditEventModal calendarEvent={calendarEventToShow} closeModalForm={() => closeModalForm(setShowModalForm)}/>
                         </ModalConsultationInfo>
 
                         <CalendarStyle>
