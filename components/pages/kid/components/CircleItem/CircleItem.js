@@ -5,19 +5,23 @@ import { Circle, CircleWrapper, menuItemStyle, menuStyle, menuDeleteColorStyle }
 
 const CircleItem = ({isStarted})  => {
   const [color, setColor] = useState('');
+  const handleCircleItemClick = (color) => {
+    if (!isStarted) {
+      return;
+    }
+    setColor(color);
+  }
 
   return(
     <CircleWrapper>
       <Circle color={color}>
         <Dropdown as={ButtonGroup}>
           <Dropdown.Toggle id="dropdown-split-basic" />
-
           <Dropdown.Menu style={menuStyle}>
-            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor('')}} style={menuDeleteColorStyle}>x</Dropdown.Item>
-            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color1)}} style={menuItemStyle(theme.colors.color1)} />
-            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color2)}} style={menuItemStyle(theme.colors.color2)} />
-            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color3)}} style={menuItemStyle(theme.colors.color3)} />
-            <Dropdown.Item onClick={() => {if (!isStarted) return; setColor(theme.colors.color4)}} style={menuItemStyle(theme.colors.color4)} />
+            <Dropdown.Item onClick={() => handleCircleItemClick("")} style={menuDeleteColorStyle}>X</Dropdown.Item>
+            {[theme.colors.color1, theme.colors.color2, theme.colors.color3, theme.colors.color4].map((color) =>
+              <Dropdown.Item onClick={() => handleCircleItemClick(color)} style={menuItemStyle(color)}/>
+            )}
           </Dropdown.Menu>
         </Dropdown>
       </Circle>
