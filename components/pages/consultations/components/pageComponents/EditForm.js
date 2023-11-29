@@ -41,7 +41,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                 </Form.Group>
                             </Col>
                             <Col>
-                                <Form.Group className="mb-3" controlId="formBasicPassword">
+                                <Form.Group className="mb-3">
                                     <Form.Label>Начало</Form.Label>
                                     <Form.Control
                                         type='time'
@@ -57,7 +57,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                 </Form.Group>
                             </Col>
                             <Col>
-                                <Form.Group className="mb-3" controlId="formBasicPassword">
+                                <Form.Group className="mb-3">
                                     <Form.Label>Конец</Form.Label>
                                     <Form.Control
                                         type="time"
@@ -101,7 +101,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                     <Form.Label>Контактный телефон</Form.Label>
                                     <Form.Control
                                         type="text"
-                                        placeholder="Введине номер"
+                                        placeholder="Введите номер"
                                         name='phone_number'
                                         disabled
                                         defaultValue={initialValue.phone_number}
@@ -121,7 +121,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                     <Form.Label>Электронная почта</Form.Label>
                                     <Form.Control
                                         type="email"
-                                        placeholder="Введине почту"
+                                        placeholder="Введите почту"
                                         name='email'
                                         disabled
                                         defaultValue={initialValue.email}
@@ -139,7 +139,7 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
                                     <Form.Label>Возраст ребенка</Form.Label>
                                     <Form.Control
                                         type="number"
-                                        placeholder="Введине возраст ребенка"
+                                        placeholder="Введите возраст ребенка"
                                         name='child_age'
                                         disabled
                                         defaultValue={initialValue.child_age}

@@ -17,9 +17,8 @@ const SpecialistConsultationsCheckButton = ({allConsultationsDiagnostics, setSho
         }
         setFlagSpecialistLessons(!flagSpecialistLessons)
     }
-    return (
-        (setSpecialistsConsultationsDiagnostics || specialistIsLoading) ?
-            <div><Loader/> </div>:
+    return (setSpecialistsConsultationsDiagnostics || specialistIsLoading) ?
+            <Loader/> :
             <Form>
                 <CheckBox>
                     <Form.Check type="checkbox"
@@ -29,7 +28,7 @@ const SpecialistConsultationsCheckButton = ({allConsultationsDiagnostics, setSho
                 </CheckBox>
             </Form>
 
-    )
+
 
 }
 

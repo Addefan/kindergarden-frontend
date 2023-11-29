@@ -11,13 +11,12 @@ export const useConsultationDiagnosticEdit = ({calendarEventId, calendarEventTyp
         // refactoring time to correct form
         const [year, month, day] = dataToSend.event_date.split('-');
         const valuesForSend = Object.fromEntries(Object.entries(dataToSend).filter(([key, val]) => key !== 'event_date').map(([key, val]) => {
-            if (key === 'start_time' || key === 'end_time') {
-                const [hours, minutes] = val.split(':');
-                const combinedDateTime = new Date(year, month - 1, day, hours, minutes);
-                return [key, combinedDateTime]
-            } else {
+            if (!(key === 'start_time' || key === 'end_time')) {
                 return [key, val]
             }
+            const [hours, minutes] = val.split(':');
+            const combinedDateTime = new Date(year, month - 1, day, hours, minutes);
+            return [key, combinedDateTime]
         }))
         const ans = {...valuesForSend, diagnosis: valuesForSend.diagnosis_aut_spec_dis ? "aut_spec_dis" : valuesForSend.diagnosis_other ? "other" : null}
         return JSON.stringify(ans);

@@ -15,37 +15,32 @@ import {CalendarStyle, EditButton} from "./styled";
 import EventsFilter from "./components/pageComponents/EventsFilter";
 import ModalConsultationInfo from "./components/pageComponents/ModalConsultationInfo";
 import EditEventModal from "./components/EditEventModal";
-
+import theme from "../../../public/styles/theme";
+import {PARENT, EMPLOYEE} from "../../../roles/rolesMap"
 const ConsultationsDiagnosticsPage = () => {
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
     const {data, isLoading: allConsultationsDiagnosticsIsLoading} = useAllConsultationsDiagnostics();
-    const [showConsultationsDiagnostics, setShowConsultationsDiagnostics] = useState([])
+    const [consultationsDiagnosticsToShow, setConsultationsDiagnosticsToShow] = useState([])
     const [filter, setFilter] = useState('all')
     const [showModalForm, setShowModalForm] = useState(false)
     const [calendarEventToShow, setCalendarEventToShow] = useState({})
-    const sortedEvents = useFilterConsultationsDiagnostics(showConsultationsDiagnostics, filter)
+    const sortedEvents = useFilterConsultationsDiagnostics(consultationsDiagnosticsToShow, filter)
 
 
     useEffect(() => {
-        setShowConsultationsDiagnostics(data)
+        setConsultationsDiagnosticsToShow(data)
     }, [data]);
 
-
-    const getEvents = () => {
-        if (typeof sortedEvents !== 'undefined') {
-            return sortedEvents.map((element) =>
-                ({
-                    id: element.id,
-                    title: `${element.full_name}`,
-                    start: `${element.start_time}`,
-                    end: `${element.end_time}`,
-                    type: `${element.type}`,
-                    backgroundColor: element.type === 'consultation' ? '#115590' : '#965EBC',
-                }))
-        }
-        return [];
-    }
+    const getEvents = () => sortedEvents.map((element) =>
+        ({
+            id: element.id,
+            title: `${element.full_name}`,
+            start: `${element.start_time}`,
+            end: `${element.end_time}`,
+            type: `${element.type}`,
+            backgroundColor: element.type === 'consultation' ? theme.colors.darkBlue : theme.colors.color1,
+        })) ?? []
 
     const events = [...getEvents()];
 
@@ -67,15 +62,15 @@ const ConsultationsDiagnosticsPage = () => {
             <MainWrapper>
                 {allConsultationsDiagnosticsIsLoading ? <Loader/> :
                     <div className="container-fluid">
-                        {role !== 'parent' &&
+                        {role !== PARENT &&
                             <div className="d-flex flex-column">
                                 <div className="d-flex flex-row align-items-center mb-3">
                                     <EditButton type="submit" onClick={() => onOpenDiagnosticsPage()}> Заявки на
                                         диганостику </EditButton>
                                     <EventsFilter filter={filter} setFilter={setFilter}/>
                                 </div>
-                                {role === 'specialist' &&
-                                    <SpecialistConsultationsCheckButton allConsultationsDiagnostics={data} setShowConsultationsDiagnostics={setShowConsultationsDiagnostics}/>
+                                {role === EMPLOYEE &&
+                                    <SpecialistConsultationsCheckButton allConsultationsDiagnostics={data} setShowConsultationsDiagnostics={setConsultationsDiagnosticsToShow}/>
                                 }
                             </div>
                         }

@@ -1,6 +1,7 @@
 import React from "react";
 import Form from 'react-bootstrap/Form';
 import Legend from "./Legend";
+import theme from "../../../../../public/styles/theme";
 
 
 const EventsFilter = ({filter, setFilter}) => {
@@ -11,7 +12,7 @@ const EventsFilter = ({filter, setFilter}) => {
                 <option value="consultation">Консультации</option>
                 <option value="diagnostic">Диагностики</option>
             </Form.Select>
-            <Legend consultationsColor={'#115590'} diagnosticsColor={'#965EBC'}></Legend>
+            <Legend consultationsColor={theme.colors.darkBlue} diagnosticsColor={theme.colors.color1}></Legend>
         </div>
 
     )
