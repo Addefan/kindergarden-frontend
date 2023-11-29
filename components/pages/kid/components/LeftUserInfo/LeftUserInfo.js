@@ -1,11 +1,10 @@
 import React from 'react';
 import {LeftColumn, Title} from './styled';
 import VisitGardenChart from '../dashboard/VisitGardenChart';
-import Application from './application';
 import Parent from './parent';
 
 const LeftUserInfo = ({child}) => {
-  const {application, attended, notAttended, individualAttended, individualNotAttended, parent} = child;
+  const {attended, notAttended, individualAttended, individualNotAttended, parent} = child;
 
   return (
     <>

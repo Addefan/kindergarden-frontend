@@ -11,10 +11,10 @@ const levelButtons = [
   {name: 'res', label: 'Результат'},
 ]
 
-const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, isStarting }) => {
+const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, isStarting: isStarted }) => {
   useEffect(() => {
-    if (isStarting) setCurrentDate(null)
-  }, [isStarting, setCurrentDate]);
+    if (isStarted) setCurrentDate(null)
+  }, [isStarted, setCurrentDate]);
 
   const renderTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props}>
@@ -32,7 +32,7 @@ const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, i
         )}
       </ButtonGroup>
         <div style={{position: "relative", zIndex: 10000}}>
-          {isStarting && <OverlayTrigger
+          {isStarted && <OverlayTrigger
             placement="right"
             delay={{show: 250, hide: 400}}
             overlay={renderTooltip}
@@ -48,7 +48,7 @@ const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, i
             }}/>
           </OverlayTrigger>
           }
-          <select disabled={isStarting} className="form-select" id="group" onChange={item => item.target.value === "Выберите дату" ? setCurrentDate(null) : setCurrentDate(item.target.value)}>
+          <select disabled={isStarted} className="form-select" id="group" onChange={item => item.target.value === "Выберите дату" ? setCurrentDate(null) : setCurrentDate(item.target.value)}>
             <option value={undefined}>Выберите дату</option>
             {Object.values(vbmapps).map(({test_date, id}) => {
               const date = moment(new Date(test_date)).format("DD.MM.YYYY");
