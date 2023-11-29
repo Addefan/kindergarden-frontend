@@ -5,7 +5,7 @@ import EditForm from "./pageComponents/EditForm";
 import {useConsultationDiagnosticEdit} from "../../../../hooks/action/consultations";
 
 
-const EditEventModal = ({calendarEvent: calendarEvent, closeModalForm: closeModalForm}) => {
+const EditEventModal = ({calendarEvent, closeModalForm}) => {
     const [isLoading, setIsLoading] = useState(true)
     const {data: eventInfo} = useConsultationDiagnosticInfo({
         calendarEventId: calendarEvent?.id,
@@ -38,4 +38,5 @@ const EditEventModal = ({calendarEvent: calendarEvent, closeModalForm: closeModa
     }
     return isLoading ? <Loader/> : <EditForm initialValue={initialValue} submitFunc={action} isLoading={isLoading}/>
 }
+
 export default EditEventModal

@@ -1,11 +1,10 @@
+import React from "react";
 import {Formik} from "formik";
 import {Button, Col, Container, Form, Row} from "react-bootstrap";
 import {CheckBox} from "../../styled";
-import React from "react";
 
-const EditForm = ({initialValue, submitFunc, isLoading}) => {
-
-    return(
+const EditForm = ({initialValue, submitFunc, isLoading}) =>
+    (
         <Container>
             <Formik
                 onSubmit={(values) => {
@@ -246,5 +245,5 @@ const EditForm = ({initialValue, submitFunc, isLoading}) => {
             </Formik>
         </Container>
     )
-}
+
 export default EditForm

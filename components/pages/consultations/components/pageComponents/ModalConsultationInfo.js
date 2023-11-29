@@ -1,7 +1,8 @@
 import React from "react";
 import Modal from 'react-bootstrap/Modal';
-const ModalConsultationInfo = ({children, ...props}) => {
-    return (
+
+const ModalConsultationInfo = ({children, ...props}) =>
+    (
         <Modal show={props.show} onHide={() => props.handleClose(false)}
                aria-labelledby="contained-modal-title-vcenter"
                size={props.size ? props.size : undefined}
@@ -20,5 +21,5 @@ const ModalConsultationInfo = ({children, ...props}) => {
             }
         </Modal>
     )
-}
+
 export default ModalConsultationInfo

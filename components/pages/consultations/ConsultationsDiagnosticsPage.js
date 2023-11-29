@@ -1,13 +1,13 @@
 import React, {useEffect, useState} from 'react';
 import Header from 'components/shared/moleculs/Header';
+import moment from "moment/moment";
+import FullCalendar from "@fullcalendar/react";
+import timeGridPlugin from "@fullcalendar/timegrid";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
-import moment from "moment/moment";
 import NotifierProvider from "../../../contexts/NotifierContext";
 import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
 import Loader from "../../shared/atoms/Loader";
-import FullCalendar from "@fullcalendar/react";
-import timeGridPlugin from "@fullcalendar/timegrid";
 import Notifier from "../../shared/atoms/Notifier";
 import {useAllConsultationsDiagnostics, useFilterConsultationsDiagnostics} from "../../../hooks/state/consultations";
 import SpecialistConsultationsCheckButton from "./components/pageComponents/SpecialistConsultationsCheckButton";
@@ -17,6 +17,7 @@ import ModalConsultationInfo from "./components/pageComponents/ModalConsultation
 import EditEventModal from "./components/EditEventModal";
 import theme from "../../../public/styles/theme";
 import {PARENT, EMPLOYEE} from "../../../roles/rolesMap"
+
 const ConsultationsDiagnosticsPage = () => {
     const role = localStorage.getItem("role");
     const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
@@ -75,7 +76,7 @@ const ConsultationsDiagnosticsPage = () => {
                             </div>
                         }
                         <ModalConsultationInfo
-                                title={`Информация о мероприятии`}
+                                title="Информация о мероприятии"
                                 handleClose={() => closeModalForm(setShowModalForm)}
                                 size="lg"
                                 show={showModalForm}>
