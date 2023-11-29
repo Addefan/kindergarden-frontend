@@ -18,12 +18,12 @@ const TableItem = ({ i, data, setData, value, levelNumber, item, color, setColor
     }
   }
 
-  const handleTableItemClick = (color) => {
+  const handleTableItemClick = (themeColor) => {
     if (!isStarted) {
       return;
     }
     set();
-    setColor(color);
+    setColor(themeColor);
   }
 
   useEffect(() => {
@@ -39,8 +39,8 @@ const TableItem = ({ i, data, setData, value, levelNumber, item, color, setColor
 
       <Dropdown.Menu style={menuStyle}>
         <Dropdown.Item onClick={() => handleTableItemClick("")} style={menuDeleteColorStyle}>X</Dropdown.Item>
-        {[theme.colors.color1, theme.colors.color2, theme.colors.color3, theme.colors.color4].map((color) =>
-          <Dropdown.Item onClick={() => handleTableItemClick(color)} style={menuItemStyle(color)}/>
+        {[theme.colors.color1, theme.colors.color2, theme.colors.color3, theme.colors.color4].map((themeColor) =>
+          <Dropdown.Item onClick={() => handleTableItemClick(themeColor)} style={menuItemStyle(themeColor)}/>
         )}
       </Dropdown.Menu>
     </Dropdown>
