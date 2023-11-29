@@ -59,6 +59,7 @@
     "eject": "react-scripts eject",
     "prepare": "husky install",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx",
+    "format": "prettier --write .",
     "test": "react-scripts test",
     "test:jest": "jest --watch",
     "test:ci": "jest",
