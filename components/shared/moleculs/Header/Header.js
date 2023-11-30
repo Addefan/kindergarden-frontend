@@ -26,13 +26,12 @@ import {
   showDiagnosticsButton,
   showLessonHistoryButton,
   showScheduleButton,
-  showTestingSystemButton,
   showExploreDataButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
 import {HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle} from './styled';
-import {apiHost, apiHostTestingSystem} from "../../../../hooks/utils";
+import {apiHost} from "../../../../hooks/utils";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
@@ -46,7 +45,6 @@ export const Header = () => {
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
   const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
-  const isShowTestingSystemButton = userHasAccess({role}, showTestingSystemButton);
   const isShowExploreDataButton = userHasAccess({role}, showExploreDataButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 

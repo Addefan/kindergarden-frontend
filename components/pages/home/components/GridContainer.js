@@ -1,6 +1,6 @@
 import React from "react";
-import {GridRow} from "./GridRow";
 import {Container} from "react-bootstrap";
+import {GridRow} from "./GridRow";
 
 export function GridContainer({rows}) {
     return (
