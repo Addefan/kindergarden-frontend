@@ -1,1 +1,1 @@
-export { default } from 'components/pages/kids/groups'
+export { default } from "components/pages/kids/groups";

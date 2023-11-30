@@ -1,1 +1,1 @@
-export { default } from 'components/pages/groups'
+export { default } from "components/pages/groups";

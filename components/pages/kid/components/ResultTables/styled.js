@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const Wrapper = styled.div``;
 
@@ -14,7 +14,8 @@ export const HeaderItem = styled.div(
     text-transform: uppercase;
     padding: 0.5rem 0;
     border: 1px solid ${colors.black};
-`);
+  `
+);
 
 export const HeaderItemTest = styled.div(
   ({ theme: { colors } }) => css`
@@ -25,7 +26,8 @@ export const HeaderItemTest = styled.div(
     text-transform: uppercase;
     padding: 0.5rem 0;
     border: 1px solid ${colors.black};
-`);
+  `
+);
 
 export const SmallHeaderItem = styled.div(
   ({ theme: { colors } }) => css`
@@ -35,7 +37,8 @@ export const SmallHeaderItem = styled.div(
     text-align: center;
     color: white;
     background: ${colors.darkBlue};
-`);
+  `
+);
 
 export const TableData = styled.div(
   ({ theme: { colors } }) => css`
@@ -44,7 +47,8 @@ export const TableData = styled.div(
     color: black;
     padding: 0.5rem 0;
     border: 1px solid ${colors.black};
-`);
+  `
+);
 
 export const TableRow = styled.div`
   display: flex;

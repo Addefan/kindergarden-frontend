@@ -1,1 +1,1 @@
-export { default } from './Kids';
+export { default } from "./Kids";

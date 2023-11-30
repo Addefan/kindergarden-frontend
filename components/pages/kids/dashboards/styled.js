@@ -1,14 +1,14 @@
-import theme from 'public/styles/theme';
-import styled from 'styled-components';
+import theme from "public/styles/theme";
+import styled from "styled-components";
 
 export const spec = () => ({
-  $schema: 'https://vega.github.io/schema/vega-lite/v5.1.1.json',
+  $schema: "https://vega.github.io/schema/vega-lite/v5.1.1.json",
   width: 450,
   height: 320,
   layer: [
     {
       mark: {
-        type: 'line',
+        type: "line",
         point: {
           color: theme.colors.blue,
           size: 85,
@@ -19,7 +19,7 @@ export const spec = () => ({
       },
       encoding: {
         x: {
-          field: 'date',
+          field: "date",
           sort: null,
           axis: {
             gridDash: [5, 5],
@@ -29,14 +29,14 @@ export const spec = () => ({
             labelAngle: 0,
             labelColor: theme.colors.blue,
             labelFontSize: 14,
-            labelFont: 'Proxima Nova',
+            labelFont: "Proxima Nova",
             labelPadding: 15,
             domainColor: theme.colors.blue,
           },
         },
         y: {
-          field: 'value',
-          type: 'quantitative',
+          field: "value",
+          type: "quantitative",
           axis: {
             gridDash: [5, 5],
             tickCount: 5,
@@ -44,7 +44,7 @@ export const spec = () => ({
             title: false,
             labelColor: theme.colors.blue,
             labelFontSize: 14,
-            labelFont: 'Proxima Nova',
+            labelFont: "Proxima Nova",
             labelPadding: 10,
             domainColor: theme.colors.blue,
           },
@@ -60,7 +60,7 @@ export const spec = () => ({
           scale: {
             range: [theme.colors.lightBlue, theme.colors.gray, theme.colors.yellowF5],
           },
-        }
+        },
       },
     },
   ],
@@ -75,22 +75,22 @@ export const spec = () => ({
 export const ChartWrapper = styled.div`
   display: inline-block;
   margin: 1rem;
-`
+`;
 
 export const BarChartWrapper = styled.div`
   width: 38rem;
   min-width: 40%;
-`
+`;
 
 export const Title = styled.h3`
   font-weight: bold;
-  margin: 1rem 0;  
-`
+  margin: 1rem 0;
+`;
 
 export const FlexDiv = styled.div`
   display: flex;
   column-gap: 10rem;
   row-gap: 4rem;
   flex-wrap: wrap;
-  justify-content: ${({ justifyContent }) => (justifyContent || 'flex-start')};
+  justify-content: ${({ justifyContent }) => justifyContent || "flex-start"};
 `;

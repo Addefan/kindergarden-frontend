@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const ColumnWrapper = styled.div`
   margin: -2rem 2rem -6rem -2rem;
@@ -7,5 +7,4 @@ export const ColumnWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  
-`
+`;

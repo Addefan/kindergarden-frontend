@@ -1,39 +1,39 @@
-import React, { createContext , useState } from 'react';
+import React, { createContext, useState } from "react";
 
 export const NotifierContext = createContext({});
 
 const NotifierProvider = ({ children }) => {
-  const [message, setMessage] = useState('');
-  const [type, setType] = useState('');
+  const [message, setMessage] = useState("");
+  const [type, setType] = useState("");
 
-  const setSuccess = successMessage => {
+  const setSuccess = (successMessage) => {
     setMessage(successMessage);
-    setType('success');
-  }
+    setType("success");
+  };
 
-  const setSuccessUpdated = successMessage => {
+  const setSuccessUpdated = (successMessage) => {
     setMessage(successMessage);
-    setType('update');
-  }
+    setType("update");
+  };
 
-  const setError = errorMessage => {
+  const setError = (errorMessage) => {
     setMessage(errorMessage);
-    setType('error');
+    setType("error");
   };
 
   const clearMessage = () => {
-    setMessage('');
-    setType('');
+    setMessage("");
+    setType("");
   };
 
-  const context ={
+  const context = {
     message,
     type,
     setError,
     setSuccess,
     clearMessage,
     setSuccessUpdated,
-    }
+  };
 
   return <NotifierContext.Provider value={context}>{children}</NotifierContext.Provider>;
 };

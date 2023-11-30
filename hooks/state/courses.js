@@ -1,8 +1,8 @@
-import { useContext, useEffect, useState } from 'react';
-import AuthContext from 'contexts/auth-context';
-import axios from 'axios';
-import useNotifier from '../notifier';
-import { apiUrl } from '../utils';
+import { useContext, useEffect, useState } from "react";
+import AuthContext from "contexts/auth-context";
+import axios from "axios";
+import useNotifier from "../notifier";
+import { apiUrl } from "../utils";
 
 export const useCourses = () => {
   const url = `${apiUrl}/courses/`;
@@ -18,18 +18,18 @@ export const useCourses = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -56,18 +56,18 @@ export const useCourseEvents = (courseId, start, finish) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -94,19 +94,19 @@ export const useCourseEventsByCourseId = (courseId) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           params: { course: courseId },
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -118,7 +118,6 @@ export const useCourseEventsByCourseId = (courseId) => {
 
   return { data, isLoading, isError };
 };
-
 
 export const useEvents = (childId, start, finish) => {
   const url = `${apiUrl}/courseEvents/?course__attenders=${childId}&start__date__gte=${start}&end__date__lte=${finish}`;
@@ -134,18 +133,18 @@ export const useEvents = (childId, start, finish) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -157,7 +156,6 @@ export const useEvents = (childId, start, finish) => {
 
   return { data, isLoading, isError };
 };
-
 
 export const useIndividualVisits = () => {
   const urlVisits = `${apiUrl}/individualVisits/`;
@@ -173,20 +171,20 @@ export const useIndividualVisits = () => {
 
       try {
         const resultVisits = await axios({
-            method: 'get',
-            url: urlVisits,
-            headers: {
-                'Content-Type': 'application/json',
-                'accept': 'application/json',
-                'Authorization': `Token ${getToken()}`,
-            }
+          method: "get",
+          url: urlVisits,
+          headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
-        console.log('useIndVisits', resultVisits);
+        console.log("useIndVisits", resultVisits);
 
         setData(resultVisits?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -206,28 +204,24 @@ export const useCourseCreateVisit = ({ onSubmit }) => {
 
   const createVisit = async (date, status, child, event) => {
     setLoading(true);
-    fetch(
-      `${apiUrl}/individualVisits/`,
-      {
-        method: 'post',
-        body: JSON.stringify({ date, status, child, course_event: parseInt(event, 10)}),
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-          'Authorization': `Token ${getToken()}`,
-        },
-      }
-    ).then( async response => {
-      if(response.ok) {
+    fetch(`${apiUrl}/individualVisits/`, {
+      method: "post",
+      body: JSON.stringify({ date, status, child, course_event: parseInt(event, 10) }),
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    }).then(async (response) => {
+      if (response.ok) {
         onSubmit();
       } else {
         const data = await response.json();
         setError(data[Object.keys(data)[0]][0]);
       }
       setLoading(false);
-    })
+    });
   };
 
   return { loading, createVisit };
-}
-
+};

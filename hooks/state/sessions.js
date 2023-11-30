@@ -1,12 +1,12 @@
-import {apiUrl, apiUrlTestingSystem} from "../utils";
-import {useContext, useEffect, useState} from "react";
+import { apiUrl, apiUrlTestingSystem } from "../utils";
+import { useContext, useEffect, useState } from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
-import {milestoneTranslatedMap} from "../../components/pages/diagnostics/utils";
-import {getFullName} from "../../utils/getFullName";
-import {isObjectEmpty} from "../../utils/objects";
+import { milestoneTranslatedMap } from "../../components/pages/diagnostics/utils";
+import { getFullName } from "../../utils/getFullName";
+import { isObjectEmpty } from "../../utils/objects";
 
-export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => {
+export const useSessions = ({ groupId = "", childId = "", diagnosticId = "" }) => {
   const url = `${apiUrlTestingSystem}/sessions/`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -23,16 +23,16 @@ export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => 
           method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
           },
           params: {
             group: groupId,
             child: childId,
             diagnostics: diagnosticId,
-          }
-        })
+          },
+        });
         setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response?.status);
@@ -43,10 +43,10 @@ export const useSessions = ({groupId = "", childId = "", diagnosticId = ""}) => 
     fetchData();
   }, [groupId, childId, diagnosticId]);
 
-  return {sessions: data, isLoading, isError};
-}
+  return { sessions: data, isLoading, isError };
+};
 
-export const useSessionsWithQuestions = ({diagnosticId, groupId = "", childId = ""}) => {
+export const useSessionsWithQuestions = ({ diagnosticId, groupId = "", childId = "" }) => {
   const url = `${apiUrlTestingSystem}/sessions/${diagnosticId}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -63,15 +63,15 @@ export const useSessionsWithQuestions = ({diagnosticId, groupId = "", childId = 
           method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
           },
           params: {
             group: groupId,
             child: childId,
-          }
-        })
+          },
+        });
         setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response?.status);
@@ -82,10 +82,10 @@ export const useSessionsWithQuestions = ({diagnosticId, groupId = "", childId = 
     fetchData();
   }, [groupId, childId, diagnosticId]);
 
-  return {data, isLoading, isError};
-}
+  return { data, isLoading, isError };
+};
 
-export const useConclusions = ({diagnosticId, groupId = "", childId = ""}) => {
+export const useConclusions = ({ diagnosticId, groupId = "", childId = "" }) => {
   const url = `${apiUrlTestingSystem}/conclusions/${diagnosticId}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -102,15 +102,15 @@ export const useConclusions = ({diagnosticId, groupId = "", childId = ""}) => {
           method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
           },
           params: {
             group: groupId,
             child: childId,
-          }
-        })
+          },
+        });
         setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response?.status);
@@ -121,10 +121,10 @@ export const useConclusions = ({diagnosticId, groupId = "", childId = ""}) => {
     fetchData();
   }, [groupId, childId, diagnosticId]);
 
-  return {data, isLoading, isError};
-}
+  return { data, isLoading, isError };
+};
 
-export const useVbmappSessions = ({groupId = "", childId = ""}) => {
+export const useVbmappSessions = ({ groupId = "", childId = "" }) => {
   const url = `${apiUrl}/vbmapps/sessions`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -141,15 +141,15 @@ export const useVbmappSessions = ({groupId = "", childId = ""}) => {
           method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
           },
           params: {
             group: groupId,
             child: childId,
-          }
-        })
+          },
+        });
         setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response?.status);
@@ -160,13 +160,19 @@ export const useVbmappSessions = ({groupId = "", childId = ""}) => {
     fetchData();
   }, [groupId, childId]);
 
-  return {data, isLoading, isError};
-}
+  return { data, isLoading, isError };
+};
 
-export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mainDiagnostics}) => {
-  const diagnostics = [{id: 0, name: "VB-MAPP"}, ...mainDiagnostics];
-  const {sessions: diagnosticsSessions, isLoading: isSessionsLoading} = useSessions({childId: child.id, groupId: group.id});
-  const {data: vbmappSessions, isLoading: isVbmappSessionsLoading} = useVbmappSessions({childId: child.id, groupId: group.id});
+export const useVbmappAndMainDiagnosticsSessions = ({ child = {}, group = {}, mainDiagnostics }) => {
+  const diagnostics = [{ id: 0, name: "VB-MAPP" }, ...mainDiagnostics];
+  const { sessions: diagnosticsSessions, isLoading: isSessionsLoading } = useSessions({
+    childId: child.id,
+    groupId: group.id,
+  });
+  const { data: vbmappSessions, isLoading: isVbmappSessionsLoading } = useVbmappSessions({
+    childId: child.id,
+    groupId: group.id,
+  });
   const [sessions, setSessions] = useState([]);
   const isLoading = isSessionsLoading || isVbmappSessionsLoading;
 
@@ -180,9 +186,10 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
       return {
         ...session,
         results: {
-          "VB-MAPP": {...vbmappSession.results}, ...session.results
-        }
-      }
+          "VB-MAPP": { ...vbmappSession.results },
+          ...session.results,
+        },
+      };
     });
 
     if (!sessions.length) {
@@ -191,10 +198,12 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
           {
             id: 0,
             full_name: getFullName(child),
-            results: vbmappSessions[0]?.results ? {
-              "VB-MAPP": {...vbmappSessions[0]?.results}
-            } : {}
-          }
+            results: vbmappSessions[0]?.results
+              ? {
+                  "VB-MAPP": { ...vbmappSessions[0]?.results },
+                }
+              : {},
+          },
         ];
       } else {
         sessions = vbmappSessions.map((session) => {
@@ -204,19 +213,20 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
             id: session.id,
             full_name: getFullName(child),
             results: {
-              "VB-MAPP": {...session.results}
-          }
-        }})
+              "VB-MAPP": { ...session.results },
+            },
+          };
+        });
       }
     }
 
     setSessions(sessions);
-  }, [isLoading])
+  }, [isLoading]);
 
   return [diagnostics, sessions, isLoading];
-}
+};
 
-export const useVbmappDetails = ({childId = "", groupId = ""}) => {
+export const useVbmappDetails = ({ childId = "", groupId = "" }) => {
   const url = `${apiUrl}/vbmapps/details`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -233,24 +243,20 @@ export const useVbmappDetails = ({childId = "", groupId = ""}) => {
           method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
           },
           params: {
             group: groupId,
             child: childId,
-          }
-        })
+          },
+        });
 
-        const modifiedSessions = Object.keys(milestoneTranslatedMap).map((milestone) => (
-          {
-            question: milestoneTranslatedMap[milestone],
-            results: result?.data?.map((detail) => (
-              {child: detail.full_name, score: detail.results[milestone]}
-            ))
-          }
-        ));
+        const modifiedSessions = Object.keys(milestoneTranslatedMap).map((milestone) => ({
+          question: milestoneTranslatedMap[milestone],
+          results: result?.data?.map((detail) => ({ child: detail.full_name, score: detail.results[milestone] })),
+        }));
         const modifiedConclusions = result?.data?.map((detail) => ({
           child: detail.full_name,
           level: detail.results.summary.level,
@@ -259,7 +265,7 @@ export const useVbmappDetails = ({childId = "", groupId = ""}) => {
           third_level_points: detail.results.summary.third_level_points,
         }));
 
-        setData({sessions: modifiedSessions, conclusions: modifiedConclusions});
+        setData({ sessions: modifiedSessions, conclusions: modifiedConclusions });
       } catch (error) {
         invalidTokenHandler(error.response?.status);
         setIsError(true);
@@ -269,5 +275,5 @@ export const useVbmappDetails = ({childId = "", groupId = ""}) => {
     fetchData();
   }, [groupId, childId]);
 
-  return {data, isLoading, isError};
-}
+  return { data, isLoading, isError };
+};

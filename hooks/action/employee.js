@@ -1,4 +1,4 @@
-import {useContext, useState} from "react";
+import { useContext, useState } from "react";
 import AuthContext from "contexts/auth-context";
 
 import useNotifier from "../notifier";
@@ -13,22 +13,18 @@ export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
   const createEmployeeData = async (employeeData) => {
     setLoading(true);
 
-    fetch(
-      urlEmployee,
-      {
-        method: isEdit ? 'PATCH' : 'POST',
-        body: JSON.stringify({...employeeData, governmentachievements_set: [], results_set: []}),
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-          'Authorization': `Token ${getToken()}`,
-        },
-      }
-    ).then( async response => {
-      if(response.ok) {
-        onSubmit()
-      }
-      else {
+    fetch(urlEmployee, {
+      method: isEdit ? "PATCH" : "POST",
+      body: JSON.stringify({ ...employeeData, governmentachievements_set: [], results_set: [] }),
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    }).then(async (response) => {
+      if (response.ok) {
+        onSubmit();
+      } else {
         const data = await response.json();
         // console.log(setError)
         // console.log(data)
@@ -36,67 +32,63 @@ export const useCreateEmployeeData = ({ onSubmit, isEdit }) => {
         // console.log(data)
       }
       setLoading(false);
-    })
+    });
   };
 
   return [createEmployeeData, loading];
-}
+};
 
 export const useManipulationCertification = (specialistId, setLoading) => {
   const urlCertification = `${apiUrl}/pedagogical_certifications/`;
   const { getToken } = useContext(AuthContext);
   const { setError } = useNotifier();
-  const addEditCertificationAPI = async (certificationData, values, setValues, edit=false) => {
+  const addEditCertificationAPI = async (certificationData, values, setValues, edit = false) => {
     setLoading(true);
-    fetch(
-        !edit ? urlCertification : urlCertification + `${certificationData.id}/` ,
-        {
-          method: !edit ? 'POST' : 'PUT',
-          body: JSON.stringify({...certificationData, specialist: specialistId}),
-          headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          },
-        }
-    ).then( async response => {
-      if(response.ok) {
+    fetch(!edit ? urlCertification : urlCertification + `${certificationData.id}/`, {
+      method: !edit ? "POST" : "PUT",
+      body: JSON.stringify({ ...certificationData, specialist: specialistId }),
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    }).then(async (response) => {
+      if (response.ok) {
         const data = await response.json();
-        const certificationValues = values.pedagogical_certifications.filter(value => value.id !== certificationData.id)
-        setValues({...values, pedagogical_certifications: [...certificationValues, {...data, isEditing: false}]})
-      }
-      else {
+        const certificationValues = values.pedagogical_certifications.filter(
+          (value) => value.id !== certificationData.id
+        );
+        setValues({ ...values, pedagogical_certifications: [...certificationValues, { ...data, isEditing: false }] });
+      } else {
         const data = await response.json();
         setError(data);
       }
       setLoading(false);
-    })
+    });
   };
   const deleteCertificationAPI = async (certificationData, values, setValues) => {
     setLoading(true);
-    fetch(
-        urlCertification + `${certificationData.id}/` ,
-        {
-          method: 'DELETE',
-          body: JSON.stringify({...certificationData}),
-          headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          },
-        }
-    ).then( async response => {
-      if(response.ok) {
+    fetch(urlCertification + `${certificationData.id}/`, {
+      method: "DELETE",
+      body: JSON.stringify({ ...certificationData }),
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    }).then(async (response) => {
+      if (response.ok) {
         // const data = await response.json();
-        const certificationValues = values.pedagogical_certifications.filter(value => value.id !== certificationData.id)
-        setValues({...values, pedagogical_certifications: [...certificationValues]})
-      }
-      else {
+        const certificationValues = values.pedagogical_certifications.filter(
+          (value) => value.id !== certificationData.id
+        );
+        setValues({ ...values, pedagogical_certifications: [...certificationValues] });
+      } else {
         const data = await response.json();
         setError(data);
       }
       setLoading(false);
-    })
-  }
+    });
+  };
   return [addEditCertificationAPI, deleteCertificationAPI];
-}
+};

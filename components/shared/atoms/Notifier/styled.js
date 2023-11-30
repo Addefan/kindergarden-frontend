@@ -1,22 +1,26 @@
-import styled from 'styled-components';
-import { Toast } from 'react-bootstrap';
+import styled from "styled-components";
+import { Toast } from "react-bootstrap";
 
 export const StyledToast = styled(Toast)`
   font-size: 1.1rem;
   padding: 0.9rem;
   display: block;
   width: 25rem;
-  opacity: 0; 
+  opacity: 0;
   transition: 1s;
-  animation: show 2s; 
+  animation: show 2s;
   animation-fill-mode: forwards;
   animation-delay: 0s;
-  
-  @keyframes show{
-    0%{ opacity:0; }
-    100% { opacity:1; }
+
+  @keyframes show {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
   }
-`
+`;
 
 export const Wrapper = styled.div`
   .alert {
@@ -25,7 +29,7 @@ export const Wrapper = styled.div`
     top: 5rem;
     right: 30%;
   }
-  
+
   .close {
     background: transparent;
     border: none;
@@ -33,6 +37,5 @@ export const Wrapper = styled.div`
     right: 0;
     position: absolute;
     font-size: 1.3rem;
-
   }
-`
+`;

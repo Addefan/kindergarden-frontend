@@ -1,5 +1,5 @@
-import {apiUrlTestingSystem} from "../utils";
-import {useContext, useEffect, useState} from "react";
+import { apiUrlTestingSystem } from "../utils";
+import { useContext, useEffect, useState } from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
 
@@ -20,11 +20,11 @@ export const useDiagnostics = () => {
           method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
           },
-        })
+        });
         setData(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response.status);
@@ -35,5 +35,5 @@ export const useDiagnostics = () => {
     fetchData();
   }, [url]);
 
-    return {diagnostics: data, isLoading, isError};
-}
+  return { diagnostics: data, isLoading, isError };
+};

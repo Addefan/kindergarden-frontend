@@ -1,6 +1,6 @@
-import React from 'react';
-import { Vega } from 'react-vega';
-import { spec, Title } from './styled';
+import React from "react";
+import { Vega } from "react-vega";
+import { spec, Title } from "./styled";
 
 const VisitGardenChart = ({ data, title }) => (
   <>
@@ -18,6 +18,6 @@ const VisitGardenChart = ({ data, title }) => (
       actions={false}
     />
   </>
-  );
+);
 
 export default VisitGardenChart;

@@ -1,14 +1,12 @@
-import React from 'react';
-import * as Yup from 'yup';
-import { Formik } from 'formik';
-import { Form } from 'react-bootstrap';
+import React from "react";
+import * as Yup from "yup";
+import { Formik } from "formik";
+import { Form } from "react-bootstrap";
 
-import { useCreateFeedback } from 'hooks/action/feedback';
-
+import { useCreateFeedback } from "hooks/action/feedback";
 
 const validationSchema = Yup.object().shape({
-  text: Yup.string()
-    .required("Это обязательное поле")
+  text: Yup.string().required("Это обязательное поле"),
 });
 
 const initialValue = (id) => ({
@@ -20,47 +18,39 @@ const initialValue = (id) => ({
 const FeedbackForm = ({ childId }) => {
   const [createFeedback] = useCreateFeedback();
 
-  return(
+  return (
     <>
-      <b style={{ marginTop: "1rem", display: "block" }} className="mt-8">Оставить комментарий</b>
-      <Formik
-        validationSchema={validationSchema}
-        onSubmit={createFeedback}
-        initialValues={initialValue(childId)}
-      >
-        {({values,
-            errors ,
-            touched,
-            handleChange,
-            handleBlur,
-            handleSubmit }) => (
+      <b style={{ marginTop: "1rem", display: "block" }} className="mt-8">
+        Оставить комментарий
+      </b>
+      <Formik validationSchema={validationSchema} onSubmit={createFeedback} initialValues={initialValue(childId)}>
+        {({ values, errors, touched, handleChange, handleBlur, handleSubmit }) => (
           <Form onSubmit={handleSubmit}>
             <Form.Group className="mb-3">
               <Form.Label>Описание</Form.Label>
               <Form.Control
                 as="textarea"
-                name='text'
-                placeholder='Напишите комментарий'
+                name="text"
+                placeholder="Напишите комментарий"
                 onChange={handleChange}
                 onBlur={handleBlur}
                 value={values.text}
-                className={touched.description && errors.text ? 'error' : null}
+                className={touched.description && errors.text ? "error" : null}
               />
-              {touched.text && errors.text ? (
-                <div className='error-message'>{errors.text}</div>
-              ): null}
+              {touched.text && errors.text ? <div className="error-message">{errors.text}</div> : null}
             </Form.Group>
             <div className="form-check mb-2 mt-2">
               <Form.Group style={{ display: "flex" }} className="mb-3">
                 <Form.Check
                   type="checkbox"
-                  name='is_internal'
+                  name="is_internal"
                   onChange={handleChange}
                   onBlur={handleBlur}
                   value={values.is_internal}
                 />
-                <Form.Label>Внутренний комментарий (отметьте, если хотите, чтобы комментарий был доступен только сотрудникам детского
-                  сада)
+                <Form.Label>
+                  Внутренний комментарий (отметьте, если хотите, чтобы комментарий был доступен только сотрудникам
+                  детского сада)
                 </Form.Label>
               </Form.Group>
             </div>
@@ -71,7 +61,7 @@ const FeedbackForm = ({ childId }) => {
         )}
       </Formik>
     </>
-  )
-}
+  );
+};
 
 export default FeedbackForm;

@@ -1,1 +1,1 @@
-export { default } from './KidPage'
+export { default } from "./KidPage";

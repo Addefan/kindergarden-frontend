@@ -1,1 +1,1 @@
-export { default } from './LeftUserInfo'
+export { default } from "./LeftUserInfo";

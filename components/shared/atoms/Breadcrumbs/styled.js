@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const BreadcrumbsNav = styled.nav`
   margin: 0 0 1.5rem;
@@ -14,22 +14,21 @@ export const BreadcrumbLink = styled.a(
     margin: 0 0rem 0 0;
     border-radius: 5px;
     border: 1px solid ${colors.gray};
-    
-    @media screen and (max-width: 380px) {
-        padding-right: 0.275rem;
-        padding-left: 0.275rem;
-        padding-top: 0.35rem;
-        padding-bottom: 0.35rem;
 
+    @media screen and (max-width: 380px) {
+      padding-right: 0.275rem;
+      padding-left: 0.275rem;
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
     }
     @media screen and (min-width: 380px) {
-        padding: 0.6rem;
+      padding: 0.6rem;
     }
-    
+
     &:not(:last-child)::after {
       display: inline-block;
       margin: 0 0.4rem;
-      content: '/';
+      content: "/";
       color: ${colors.grey};
     }
 
@@ -42,12 +41,12 @@ export const BreadcrumbLink = styled.a(
       border-left: 2px solid ${colors.gray};
       border-bottom: 2px solid ${colors.gray};
       transform: rotate(45deg);
-      content: '';
+      content: "";
     }
 
     &:hover {
       text-decoration: underline;
       color: ${colors.gray};
     }
-  `,
+  `
 );

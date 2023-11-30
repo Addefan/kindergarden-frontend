@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import withAuthSecurity from 'hocs/withAuthSecurity';
-import withOAuthFinish from 'hocs/withOAuthFinish';
+import withAuthSecurity from "hocs/withAuthSecurity";
+import withOAuthFinish from "hocs/withOAuthFinish";
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 import { Router } from "routes";
 import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
@@ -11,16 +11,16 @@ const HomePage = () => {
     const role = localStorage.getItem("role");
 
     useEffect(() => {
-      switch(role) {
+      switch (role) {
         case PARENT: {
-          Router.push(PARENTS_KIDS.pattern) ;
+          Router.push(PARENTS_KIDS.pattern);
           break;
         }
-        case SUPER_USER : {
+        case SUPER_USER: {
           Router.push(DASHBOARD.pattern);
           break;
         }
-        case EMPLOYEE : {
+        case EMPLOYEE: {
           Router.push(GROUPS.pattern);
           break;
         }
@@ -28,10 +28,10 @@ const HomePage = () => {
           Router.push(PROFILE.pattern);
         }
       }
-    })
+    });
   }
 
-  return null
-}
+  return null;
+};
 
 export default withOAuthFinish(withAuthSecurity(HomePage));

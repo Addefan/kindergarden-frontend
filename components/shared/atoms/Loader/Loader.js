@@ -1,7 +1,7 @@
-import React from 'react';
+import React from "react";
 
-import { Wrapper, Title, customSpinnerStyles } from './styled';
-import Spinner from '../Spinner';
+import { Wrapper, Title, customSpinnerStyles } from "./styled";
+import Spinner from "../Spinner";
 
 const Loader = ({ children }) => (
   <Wrapper>

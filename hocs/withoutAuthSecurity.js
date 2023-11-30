@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 import { useRouter } from "next/router";
-import { DASHBOARD } from 'config/routes';
+import { DASHBOARD } from "config/routes";
 
 const withoutAuthSecurity = (Page) => (props) => {
   if (typeof window !== "undefined") {
@@ -10,7 +10,7 @@ const withoutAuthSecurity = (Page) => (props) => {
     const queryParams = new URLSearchParams(window.location.search);
 
     if (accessToken) {
-      const redirectPage = queryParams.get('next');
+      const redirectPage = queryParams.get("next");
       if (redirectPage) {
         Router.push(redirectPage);
         return null;

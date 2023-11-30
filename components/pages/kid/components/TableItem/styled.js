@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 import theme from "../../../../../public/styles/theme";
 
 export const ColumnItem = styled.div(
@@ -11,39 +11,40 @@ export const ColumnItem = styled.div(
     text-align: center;
     padding: 0.5rem;
     cursor: pointer;
-    
+
     &:nth-child(even) {
-      border-bottom-style:  dashed;
-      border-top:  1.5px solid ${color || colors.vbBlue};
+      border-bottom-style: dashed;
+      border-top: 1.5px solid ${color || colors.vbBlue};
     }
-    
+
     &:nth-child(odd) {
-      border-top-style:  dashed;
+      border-top-style: dashed;
     }
-    
+
     &:first-child {
-      border-top:  2.5px solid ${color || colors.vbBlue};;
+      border-top: 2.5px solid ${color || colors.vbBlue};
     }
 
     &:last-child {
-      border-bottom:  2.5px solid ${color || colors.vbBlue};;
+      border-bottom: 2.5px solid ${color || colors.vbBlue};
     }
-    
+
     .dropdown {
       width: 100%;
-      height: 100%; 
+      height: 100%;
     }
-    
+
     #dropdown-split-basic {
-      background: ${color || 'white'};
+      background: ${color || "white"};
       border: none;
       box-shadow: none;
-      
+
       &:after {
         display: none;
       }
     }
-`);
+  `
+);
 
 export const CircleItems = styled.div`
   height: 3.5rem;
@@ -61,14 +62,14 @@ export const CircleWrapper = styled.div`
   //vertical-align: top;
   //width: 50%;
   //height: 100%;
-`
+`;
 
 export const Circle = styled.div(
   ({ theme: { colors }, color }) => css`
-     border-radius: 50%;
-     border: 1px solid ${colors.blue};
-     background: ${color || 'none'} ;
-    
+    border-radius: 50%;
+    border: 1px solid ${colors.blue};
+    background: ${color || "none"};
+
     .dropdown {
       width: 1.2rem;
       //height: 100%;
@@ -83,25 +84,25 @@ export const Circle = styled.div(
         display: none;
       }
     }
-`);
-
+  `
+);
 
 export const menuStyle = {
-  minWidth: '4rem',
-  padding: 0
-}
+  minWidth: "4rem",
+  padding: 0,
+};
 
 export const menuItemStyle = (color) => ({
   background: color,
-  height: '2rem',
-  width: '4rem'
-})
+  height: "2rem",
+  width: "4rem",
+});
 
 export const menuDeleteColorStyle = {
   background: theme.colors.color0,
-  height: '2rem',
-  width: '4rem',
-  fontSize: '16px',
+  height: "2rem",
+  width: "4rem",
+  fontSize: "16px",
   color: theme.colors.white,
-  textAlign: 'center',
-}
+  textAlign: "center",
+};

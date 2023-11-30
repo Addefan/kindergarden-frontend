@@ -1,43 +1,45 @@
-import React, { useState } from 'react';
-import styled from 'styled-components';
-import { Tooltip, OverlayTrigger } from 'react-bootstrap';
-import { useCourseCreateVisit } from 'hooks/state/courses';
+import React, { useState } from "react";
+import styled from "styled-components";
+import { Tooltip, OverlayTrigger } from "react-bootstrap";
+import { useCourseCreateVisit } from "hooks/state/courses";
 
 const StyledCell = styled.td`
   cursor: pointer;
 
-  ${({ disabled }) => disabled && `
+  ${({ disabled }) =>
+    disabled &&
+    `
     background-color: gray !important;
     cursor: default;
   `}
 
-  :hover { 
+  :hover {
     background-color: #94e8ff;
   }
 `;
 
 export const Cell = ({ childId, status, date, courseEvent, isHoliday = false, isExist = true }) => {
   const [prop, setProp] = useState(status);
-  const { createVisit } = useCourseCreateVisit({ onSubmit: () => {}});
+  const { createVisit } = useCourseCreateVisit({ onSubmit: () => {} });
 
   const setStatus = () => {
     if (isHoliday || !isExist) {
       // TODO add alert
       return;
     }
-    let newStatus = '';
-    switch(prop) {
-      case '': {
-        newStatus = 'Н';
+    let newStatus = "";
+    switch (prop) {
+      case "": {
+        newStatus = "Н";
         break;
       }
       default: {
-        newStatus = '';
+        newStatus = "";
       }
     }
     setProp(newStatus);
     createVisit(date, newStatus, childId, courseEvent);
-  }
+  };
 
   return (
     <>
@@ -46,11 +48,7 @@ export const Cell = ({ childId, status, date, courseEvent, isHoliday = false, is
           key="top"
           placement="top"
           delay={{ show: 250, hide: 400 }}
-          overlay = {
-            <Tooltip id="tooltip-top">
-              {isHoliday ? 'Выходной' : 'Нет обучения'}
-            </Tooltip>
-          }
+          overlay={<Tooltip id="tooltip-top">{isHoliday ? "Выходной" : "Нет обучения"}</Tooltip>}
         >
           <StyledCell disabled onClick={setStatus} />
         </OverlayTrigger>
@@ -58,5 +56,5 @@ export const Cell = ({ childId, status, date, courseEvent, isHoliday = false, is
         <StyledCell onClick={setStatus}>{prop}</StyledCell>
       )}
     </>
-  )
-}
+  );
+};

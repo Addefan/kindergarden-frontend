@@ -1,1 +1,1 @@
-export { default } from 'components/pages/kid/index'
+export { default } from "components/pages/kid/index";

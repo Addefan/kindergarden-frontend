@@ -1,1 +1,1 @@
-export { default } from './BlockInfoCard'
+export { default } from "./BlockInfoCard";

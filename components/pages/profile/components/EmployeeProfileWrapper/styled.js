@@ -1,27 +1,27 @@
-import styled, {css} from "styled-components";
+import styled, { css } from "styled-components";
 
 export const EditButton = styled.button(
   ({ theme: { colors } }) => css`
     @media screen and (max-width: 956px) {
-        position: static;
-        margin-bottom: 2rem;
-        margin-top: 0.4rem;
-        right: -50%;
+      position: static;
+      margin-bottom: 2rem;
+      margin-top: 0.4rem;
+      right: -50%;
     }
 
     @media screen and (min-width: 565px) {
-        position: static;
-        margin-left: 1rem;
+      position: static;
+      margin-left: 1rem;
     }
-    
+
     @media screen and (max-width: 1420px) {
-        right: -56%;
+      right: -56%;
     }
     @media screen and (min-width: 1420px) {
-        right: -75%;
+      right: -75%;
     }
     @media screen and (min-width: 956px) {
-        position: relative;
+      position: relative;
     }
     // left: 10%
     // top: 7.5rem;
@@ -32,4 +32,5 @@ export const EditButton = styled.button(
     padding: 0.5rem 1rem;
     width: 11rem;
     text-align: center;
-`)
+  `
+);

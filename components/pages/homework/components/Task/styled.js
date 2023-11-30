@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const TaskTitle = styled.th`
   font-size: 2rem;
@@ -19,7 +19,7 @@ export const FileWrapper = styled.div`
 
 export const TaskBody = styled.div`
   margin: 1.5rem 0 1rem;
-`
+`;
 
 export const Button = styled.div(
   ({ theme: { colors } }) => css`
@@ -28,10 +28,11 @@ export const Button = styled.div(
     right: 15rem;
     color: ${colors.gray};
     border-color: ${colors.gray};
-    
+
     &:hover {
       background: transparent;
       color: ${colors.gray};
       border-color: ${colors.gray};
     }
-`)
+  `
+);

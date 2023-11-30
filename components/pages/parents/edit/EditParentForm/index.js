@@ -1,1 +1,1 @@
-export { default } from './EditParentForm';
+export { default } from "./EditParentForm";

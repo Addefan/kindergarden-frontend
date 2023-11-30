@@ -1,1 +1,1 @@
-export { default } from './EditLink'
+export { default } from "./EditLink";

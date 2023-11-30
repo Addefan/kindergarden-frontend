@@ -1,1 +1,1 @@
-export { default } from './EmptyTaskPage';
+export { default } from "./EmptyTaskPage";

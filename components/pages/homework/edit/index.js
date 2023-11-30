@@ -1,1 +1,1 @@
-export { default } from './EditHomework';
+export { default } from "./EditHomework";

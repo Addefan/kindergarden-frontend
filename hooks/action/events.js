@@ -1,5 +1,5 @@
-import {apiUrl} from "../utils";
-import {useContext, useState} from "react";
+import { apiUrl } from "../utils";
+import { useContext, useState } from "react";
 import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
 
@@ -11,15 +11,15 @@ export const useCreateEvent = () => {
 
   const createEvent = async ({ title, description, started_at, ended_at }) => {
     const headers = {
-      'Content-Type': 'application/json',
-      'accept': 'application/json',
-      'Authorization': `Token ${getToken()}`,
-    }
+      "Content-Type": "application/json",
+      accept: "application/json",
+      Authorization: `Token ${getToken()}`,
+    };
 
     setIsError(false);
     setIsLoading(true);
     try {
-      const result = await axios.post(url, {title, description, started_at, ended_at}, { headers });
+      const result = await axios.post(url, { title, description, started_at, ended_at }, { headers });
       setIsLoading(false);
       return {
         ...result?.data,
@@ -34,7 +34,7 @@ export const useCreateEvent = () => {
   };
 
   return { createEvent, isEventCreatingLoading: isLoading, isEventCreatingError: isError };
-}
+};
 
 export const useUpdateEvent = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -44,15 +44,15 @@ export const useUpdateEvent = () => {
   const updateEvent = async ({ id, title, description, started_at, ended_at }) => {
     const url = `${apiUrl}/event/${id}/`;
     const headers = {
-      'Content-Type': 'application/json',
-      'accept': 'application/json',
-      'Authorization': `Token ${getToken()}`,
-    }
+      "Content-Type": "application/json",
+      accept: "application/json",
+      Authorization: `Token ${getToken()}`,
+    };
 
     setIsError(false);
     setIsLoading(true);
     try {
-      const result = await axios.put(url, {title, description, started_at, ended_at}, { headers });
+      const result = await axios.put(url, { title, description, started_at, ended_at }, { headers });
       setIsLoading(false);
       return {
         ...result?.data,
@@ -67,7 +67,7 @@ export const useUpdateEvent = () => {
   };
 
   return { updateEvent, isEventUpdatingLoading: isLoading, isEventUpdatingError: isError };
-}
+};
 
 export const useDeleteEvent = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -77,10 +77,10 @@ export const useDeleteEvent = () => {
   const deleteEvent = async ({ id }) => {
     const url = `${apiUrl}/event/${id}/`;
     const headers = {
-      'Content-Type': 'application/json',
-      'accept': 'application/json',
-      'Authorization': `Token ${getToken()}`,
-    }
+      "Content-Type": "application/json",
+      accept: "application/json",
+      Authorization: `Token ${getToken()}`,
+    };
 
     setIsError(false);
     setIsLoading(true);
@@ -94,4 +94,4 @@ export const useDeleteEvent = () => {
   };
 
   return { deleteEvent, isEventDeletingLoading: isLoading, isEventDeletingError: isError };
-}
+};

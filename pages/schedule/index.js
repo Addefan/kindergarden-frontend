@@ -1,1 +1,1 @@
-export { default } from 'components/pages/schedule/index'
+export { default } from "components/pages/schedule/index";

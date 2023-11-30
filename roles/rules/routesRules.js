@@ -17,17 +17,17 @@ import {
   EDIT_LESSON,
   SHOW_LESSON,
   EDIT_LESSONS_HOMEWORK,
-  PARENTS_RESULTS, 
+  PARENTS_RESULTS,
   ANALYTICS,
   PROFILE_EVENTS,
- } from 'config/routes';
-import * as pages from 'config/routes';
+} from "config/routes";
+import * as pages from "config/routes";
 
 const defaultPage = DASHBOARD.pattern;
 
-const getVisitRuleFromPattern = pagePattern => {
+const getVisitRuleFromPattern = (pagePattern) => {
   const pageName = Object.values(pages).find(({ pattern, page }) => [pattern, `/${page}`].includes(pagePattern))?.name;
-  return pageName ? `${pageName}-page:visit` : '';
+  return pageName ? `${pageName}-page:visit` : "";
 };
 
 const [
@@ -76,7 +76,6 @@ const [
   PROFILE_EVENTS,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
 
-
 const employeeVisitRules = [
   VISIT_VBMAPP,
   VISIT_GROUPS,
@@ -102,7 +101,7 @@ const parentVisitRules = [
   VISIT_PARENTS_RESULTS,
   VISIT_SHOW_SCHEDULE,
   VISIT_SHOW_LESSONS,
-]
+];
 
 const superUserVisitRules = [
   VISIT_GROUPS,
@@ -117,10 +116,4 @@ const superUserVisitRules = [
   VISIT_PROFILE_EVENTS,
 ];
 
-export {
-  employeeVisitRules,
-  defaultPage,
-  getVisitRuleFromPattern,
-  parentVisitRules,
-  superUserVisitRules,
-};
+export { employeeVisitRules, defaultPage, getVisitRuleFromPattern, parentVisitRules, superUserVisitRules };

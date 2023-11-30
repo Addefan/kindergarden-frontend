@@ -1,15 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'routes';
-import { KID } from 'config/routes';
-import { SmallColumn, TableWrapper} from "./styled";
+import React, { useEffect, useState } from "react";
+import { Link } from "routes";
+import { KID } from "config/routes";
+import { SmallColumn, TableWrapper } from "./styled";
 
 const Table = ({ attenders, searchChild, marks }) => {
   const [filterChildren, setFilterChildren] = useState(attenders);
 
   useEffect(() => {
-    if (searchChild !== '') {
+    if (searchChild !== "") {
       // TODO переписать на filter
-      const findChild = attenders.find((child) => `${child.first_name} ${child.last_name}`.toLowerCase().indexOf(searchChild.toLowerCase()) !== -1);
+      const findChild = attenders.find(
+        (child) => `${child.first_name} ${child.last_name}`.toLowerCase().indexOf(searchChild.toLowerCase()) !== -1
+      );
       if (findChild) setFilterChildren([findChild]);
     } else {
       setFilterChildren(attenders);
@@ -25,7 +27,7 @@ const Table = ({ attenders, searchChild, marks }) => {
             <SmallColumn>Фамилия, имя ребенка</SmallColumn>
             <SmallColumn>Дата прохождения</SmallColumn>
             <SmallColumn>Оценка родителя</SmallColumn>
-            <th >Комментарий родителя</th>
+            <th>Комментарий родителя</th>
           </tr>
         </thead>
 
@@ -37,22 +39,22 @@ const Table = ({ attenders, searchChild, marks }) => {
               <tr>
                 <td>{index + 1}</td>
                 <td className="table-name">
-                  <Link route={KID.name} passHref params={{ id }} target='_blank'>
-                    <a style={{ color: 'rgb(17, 85, 144)' }}>{first_name} {last_name}</a>
+                  <Link route={KID.name} passHref params={{ id }} target="_blank">
+                    <a style={{ color: "rgb(17, 85, 144)" }}>
+                      {first_name} {last_name}
+                    </a>
                   </Link>
                 </td>
-                <td className="table-name">
-                  не сдано
-                </td>
+                <td className="table-name">не сдано</td>
                 <td className="table-name"> {mark?.mark || ""} </td>
                 <td className="table-name"> {mark?.commentary || ""} </td>
               </tr>
-            )
+            );
           })}
-          </tbody>
+        </tbody>
       </table>
     </TableWrapper>
-  )
+  );
 };
 
 export default Table;

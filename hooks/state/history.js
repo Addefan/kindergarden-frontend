@@ -1,7 +1,7 @@
-import { useContext, useEffect, useState } from 'react';
-import axios from 'axios';
-import AuthContext from 'contexts/auth-context';
-import { apiUrl } from '../utils';
+import { useContext, useEffect, useState } from "react";
+import axios from "axios";
+import AuthContext from "contexts/auth-context";
+import { apiUrl } from "../utils";
 
 // TODO название хука должно начинаться с use...
 export const lessonHistory = () => {
@@ -19,16 +19,16 @@ export const lessonHistory = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
-        console.log(result.data)
+        console.log(result.data);
         setData(result.data);
       } catch (error) {
         invalidTokenHandler(error.response?.status);

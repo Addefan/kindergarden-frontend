@@ -1,8 +1,8 @@
-import React from 'react';
-import { StyledSearchInput, StyledSearchIcon, StyledInputWrapper } from './styled';
+import React from "react";
+import { StyledSearchInput, StyledSearchIcon, StyledInputWrapper } from "./styled";
 
 const SearchInput = ({ onChange, placeholder }) => {
-  const handleChange = event => {
+  const handleChange = (event) => {
     const { value } = event?.target;
     onChange(value);
   };
@@ -10,7 +10,11 @@ const SearchInput = ({ onChange, placeholder }) => {
   return (
     <StyledInputWrapper>
       <StyledSearchIcon />
-      <StyledSearchInput placeholder={placeholder} onChange={event => handleChange(event)} data-testid="search-input" />
+      <StyledSearchInput
+        placeholder={placeholder}
+        onChange={(event) => handleChange(event)}
+        data-testid="search-input"
+      />
     </StyledInputWrapper>
   );
 };

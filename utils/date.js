@@ -1,14 +1,14 @@
 import moment from "moment";
-import {capitalize} from "./strings";
+import { capitalize } from "./strings";
 
-export const iso8601ToDatetimeLocal = (iso8601) =>  moment(iso8601).format("YYYY-MM-DDTHH:mm");
+export const iso8601ToDatetimeLocal = (iso8601) => moment(iso8601).format("YYYY-MM-DDTHH:mm");
 
 export const getCurrentPeriodMonth = () => {
   // TODO убрать отсюда и всегда испоьзовать с бекенда
   const monthsByPeriod = {
     9: ["9", "10", "11"],
     12: ["12", "1", "2", "3", "4"],
-    5: ["5", "6", "7", "8"]
+    5: ["5", "6", "7", "8"],
   };
   let periodMonth = 0;
 
@@ -45,5 +45,5 @@ export const checkDateYearAndMonthEqual = (date1, date2) => {
   if (isNaN(date1) || isNaN(date2) || !date1 || !date2) {
     return false;
   }
-  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth()
-}
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth();
+};

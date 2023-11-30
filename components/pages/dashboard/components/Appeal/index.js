@@ -1,1 +1,1 @@
-export { default } from './Appeal'
+export { default } from "./Appeal";

@@ -1,61 +1,63 @@
-import React, { useState } from 'react';
-import { useCreateVisit } from 'hooks/state/groups';
-import styled from 'styled-components';
-import { Tooltip, OverlayTrigger } from 'react-bootstrap';
+import React, { useState } from "react";
+import { useCreateVisit } from "hooks/state/groups";
+import styled from "styled-components";
+import { Tooltip, OverlayTrigger } from "react-bootstrap";
 
 const StyledCell = styled.td`
   cursor: pointer;
 
-  ${({ disabled }) => disabled && `
+  ${({ disabled }) =>
+    disabled &&
+    `
     background-color: gray !important;
     cursor: default;
   `}
 
-  :hover { 
+  :hover {
     background-color: #94e8ff;
   }
 `;
 
-export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true, }) => {
+export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true }) => {
   const [prop, setProp] = useState(status);
-  const { createVisit } = useCreateVisit({ onSubmit: () => {}});
+  const { createVisit } = useCreateVisit({ onSubmit: () => {} });
 
   const setStatus = () => {
     if (isHoliday || !isExist) {
       // TODO add alert
       return;
     }
-    let newStatus = '';
-    switch(prop) {
-      case '': {
-        newStatus = 'П';
+    let newStatus = "";
+    switch (prop) {
+      case "": {
+        newStatus = "П";
 
-        const element_visit = document.getElementById(`${childId}visiting`)
-        element_visit.innerText = Number((element_visit.innerText)) + 1
+        const element_visit = document.getElementById(`${childId}visiting`);
+        element_visit.innerText = Number(element_visit.innerText) + 1;
 
         break;
       }
-      case 'П': {
-        newStatus = 'Н';
+      case "П": {
+        newStatus = "Н";
 
-        const element_misss = document.getElementById(`${childId}visiting`)
-        element_misss.innerText = Number((element_misss.innerText)) - 1
+        const element_misss = document.getElementById(`${childId}visiting`);
+        element_misss.innerText = Number(element_misss.innerText) - 1;
 
-        const element_misss_second = document.getElementById(`${childId}missing`)
-        element_misss_second.innerText = Number((element_misss_second.innerText)) + 1
+        const element_misss_second = document.getElementById(`${childId}missing`);
+        element_misss_second.innerText = Number(element_misss_second.innerText) + 1;
 
         break;
       }
       default: {
-        newStatus = '';
+        newStatus = "";
 
-        const element_misss_second = document.getElementById(`${childId}missing`)
-        element_misss_second.innerText = Number((element_misss_second.innerText)) - 1
+        const element_misss_second = document.getElementById(`${childId}missing`);
+        element_misss_second.innerText = Number(element_misss_second.innerText) - 1;
       }
     }
     setProp(newStatus);
     createVisit(date, newStatus, childId, groupId);
-  }
+  };
 
   return (
     <>
@@ -64,11 +66,7 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
           key="top"
           placement="top"
           delay={{ show: 250, hide: 400 }}
-          overlay = {
-            <Tooltip id="tooltip-top">
-              {isHoliday ? 'Выходной' : 'Нет обучения'}
-            </Tooltip>
-          }
+          overlay={<Tooltip id="tooltip-top">{isHoliday ? "Выходной" : "Нет обучения"}</Tooltip>}
         >
           <StyledCell disabled onClick={setStatus} />
         </OverlayTrigger>
@@ -76,5 +74,5 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
         <StyledCell onClick={setStatus}>{prop}</StyledCell>
       )}
     </>
-  )
-}
+  );
+};

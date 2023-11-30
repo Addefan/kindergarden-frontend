@@ -1,5 +1,5 @@
-const nextRoutes = require('next-routes');
-const routes = require('./config/routes');
+const nextRoutes = require("next-routes");
+const routes = require("./config/routes");
 
 module.exports = nextRoutes()
   .add(routes.HOME)
@@ -28,5 +28,4 @@ module.exports = nextRoutes()
   .add(routes.EDIT_LESSON)
   .add(routes.SHOW_LESSON)
   .add(routes.EDIT_LESSONS_HOMEWORK)
-  .add(routes.ANALYTICS)
-;
+  .add(routes.ANALYTICS);

@@ -1,41 +1,37 @@
-import {useContext, useState} from "react";
-import {apiUrl} from "../utils";
+import { useContext, useState } from "react";
+import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
 import useNotifier from "../notifier";
 
-export const useCreateLesson = ({onSubmit}) => {
+export const useCreateLesson = ({ onSubmit }) => {
   const url = `${apiUrl}/lesson/`;
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState({});
-  const {getToken} = useContext(AuthContext);
+  const { getToken } = useContext(AuthContext);
 
   const createLesson = async (lessonData) => {
     setErrors({});
     setIsLoading(true);
 
-    const jsonData = lessonData.is_individual ?
-      JSON.stringify({...lessonData, group: undefined, child: +lessonData.child || undefined}) :
-      JSON.stringify({...lessonData, child: undefined, group: +lessonData.group || undefined});
+    const jsonData = lessonData.is_individual
+      ? JSON.stringify({ ...lessonData, group: undefined, child: +lessonData.child || undefined })
+      : JSON.stringify({ ...lessonData, child: undefined, group: +lessonData.group || undefined });
 
-    const response = await fetch(
-      url,
-      {
-        method: 'POST',
-        body: jsonData,
-        headers:
-          {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          },
-      }
-    )
+    const response = await fetch(url, {
+      method: "POST",
+      body: jsonData,
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    });
 
     if (!response.ok) {
-      setErrors({non_field_errors: ["Произошла незвестная ошибка"]});
+      setErrors({ non_field_errors: ["Произошла незвестная ошибка"] });
       const data = await response.json();
       setErrors(data);
-    } else onSubmit()
+    } else onSubmit();
 
     setIsLoading(false);
   };
@@ -53,28 +49,24 @@ export const useUpdateLesson = ({ onSubmit, id }) => {
     setErrors({});
     setIsLoading(true);
 
-    const jsonData = lessonData.is_individual ?
-        JSON.stringify({...lessonData, group: undefined, child: lessonData.child}) :
-        JSON.stringify({...lessonData, child: undefined, group: lessonData.group});
+    const jsonData = lessonData.is_individual
+      ? JSON.stringify({ ...lessonData, group: undefined, child: lessonData.child })
+      : JSON.stringify({ ...lessonData, child: undefined, group: lessonData.group });
 
-    const response = await fetch(
-      url,
-      {
-        method: 'PUT',
-        body: jsonData,
-        headers:
-          {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          },
-      }
-    )
+    const response = await fetch(url, {
+      method: "PUT",
+      body: jsonData,
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    });
     if (!response.ok) {
-      setErrors({non_field_errors: ["Произошла незвестная ошибка"]});
+      setErrors({ non_field_errors: ["Произошла незвестная ошибка"] });
       const data = await response.json();
       setErrors(data);
-    } else onSubmit()
+    } else onSubmit();
 
     setIsLoading(false);
   };
@@ -90,63 +82,55 @@ export const useDeleteLesson = ({ id }) => {
   const deleteLesson = async () => {
     setLoading(true);
 
-    fetch(
-      url,
-      {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-          'Authorization': `Token ${getToken()}`,
-        },
-      }
-    ).then( async response => {
-      if(!response.ok) {
+    fetch(url, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    }).then(async (response) => {
+      if (!response.ok) {
         const data = await response.json();
         console.log(data);
       }
       setLoading(false);
-    })
+    });
   };
 
   return [deleteLesson, loading];
 };
 
 export const useCreateOOD = ({ lessonId }) => {
-    const url = `${apiUrl}/lesson/${lessonId}/educational_activities/`;
-    const [loading, setLoading] = useState(false);
-    const {getToken} = useContext(AuthContext);
+  const url = `${apiUrl}/lesson/${lessonId}/educational_activities/`;
+  const [loading, setLoading] = useState(false);
+  const { getToken } = useContext(AuthContext);
 
-    const createOOD = async (areaData) => {
-        console.log(areaData)
-        setLoading(true);
-        // const jsonData = lessonData.is_individual ?
-        //     JSON.stringify({...lessonData, group: undefined, child: [+lessonData.child]}) :
-        //     JSON.stringify({...lessonData, child: undefined, group: [+lessonData.group]});
+  const createOOD = async (areaData) => {
+    console.log(areaData);
+    setLoading(true);
+    // const jsonData = lessonData.is_individual ?
+    //     JSON.stringify({...lessonData, group: undefined, child: [+lessonData.child]}) :
+    //     JSON.stringify({...lessonData, child: undefined, group: [+lessonData.group]});
 
+    fetch(url, {
+      method: "POST",
+      body: JSON.stringify([areaData]),
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    }).then(async (response) => {
+      if (!response.ok) {
+        const data = await response.json();
+        console.log(data);
+      } else window.location.reload();
+      setLoading(false);
+    });
+  };
 
-        fetch(
-            url,
-            {
-                method: 'POST',
-                body: JSON.stringify([areaData]),
-                headers: {
-                    'Content-Type': 'application/json',
-                    'accept': 'application/json',
-                    'Authorization': `Token ${getToken()}`,
-                },
-            }
-        ).then(async response => {
-            if (!response.ok) {
-                const data = await response.json();
-                console.log(data);
-            }
-            else window.location.reload();
-            setLoading(false);
-        })
-    };
-
-    return [createOOD, loading];
+  return [createOOD, loading];
 };
 
 export const useDeleteOOD = ({ lessonId, id }) => {
@@ -157,26 +141,21 @@ export const useDeleteOOD = ({ lessonId, id }) => {
   const deleteOOD = async () => {
     setLoading(true);
 
-    fetch(
-      url,
-      {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'accept': 'application/json',
-          'Authorization': `Token ${getToken()}`,
-        },
-      }
-    ).then( async response => {
-      if(!response.ok) {
+    fetch(url, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      },
+    }).then(async (response) => {
+      if (!response.ok) {
         const data = await response.json();
         console.log(data);
-      }
-      else window.location.reload();
+      } else window.location.reload();
       setLoading(false);
-    })
+    });
   };
 
   return [deleteOOD, loading];
 };
-

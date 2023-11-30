@@ -1,10 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 
-import AuthContext from 'contexts/auth-context';
+import AuthContext from "contexts/auth-context";
 import { apiUrl } from "../utils";
 
-export const useTestResult = (child_id, survey_id ) => {
+export const useTestResult = (child_id, survey_id) => {
   const url = `${apiUrl}/children/${child_id}/survey_result/${survey_id}/`;
   const [testResult, setTestResult] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -18,18 +18,18 @@ export const useTestResult = (child_id, survey_id ) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
-        console.log(result, "sdlfk;zsodupgozsugiorsluiyhrgo;z")
+        console.log(result, "sdlfk;zsodupgozsugiorsluiyhrgo;z");
         setTestResult(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -38,5 +38,5 @@ export const useTestResult = (child_id, survey_id ) => {
     fetchData();
   }, [url]);
 
-  return {testResult, isLoading, isError};
+  return { testResult, isLoading, isError };
 };

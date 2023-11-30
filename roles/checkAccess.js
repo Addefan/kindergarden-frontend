@@ -1,4 +1,4 @@
-import rules from './rules/rulesMap';
+import rules from "./rules/rulesMap";
 
 const checkAccess = (role, action) => {
   const permissions = rules[role];

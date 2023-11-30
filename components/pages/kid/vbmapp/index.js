@@ -1,1 +1,1 @@
-export { default } from './VbMappPage'
+export { default } from "./VbMappPage";

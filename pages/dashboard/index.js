@@ -1,1 +1,1 @@
-export { default } from 'components/pages/dashboard/index'
+export { default } from "components/pages/dashboard/index";

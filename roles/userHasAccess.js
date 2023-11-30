@@ -1,4 +1,4 @@
-import checkAccess from './checkAccess';
+import checkAccess from "./checkAccess";
 
 const userHasAccess = (user, action) => {
   if (!user || !action) return false;

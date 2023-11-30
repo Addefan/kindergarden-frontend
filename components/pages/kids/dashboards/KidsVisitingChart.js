@@ -1,6 +1,6 @@
-import React from 'react';
-import { Vega } from 'react-vega';
-import { spec, ChartWrapper  } from './styled';
+import React from "react";
+import { Vega } from "react-vega";
+import { spec, ChartWrapper } from "./styled";
 
 const KidsVisitingChart = ({ data, title }) => (
   <ChartWrapper>

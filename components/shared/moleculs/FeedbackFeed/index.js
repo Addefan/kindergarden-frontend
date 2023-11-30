@@ -1,1 +1,1 @@
-export { default } from './FeedbackFeed';
+export { default } from "./FeedbackFeed";

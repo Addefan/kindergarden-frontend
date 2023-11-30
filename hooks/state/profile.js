@@ -1,8 +1,8 @@
-import { useContext, useEffect, useState } from 'react';
-import axios from 'axios';
+import { useContext, useEffect, useState } from "react";
+import axios from "axios";
 
-import AuthContext from 'contexts/auth-context';
-import { apiUrl } from '../utils';
+import AuthContext from "contexts/auth-context";
+import { apiUrl } from "../utils";
 
 export const useProfile = () => {
   const urlProfile = `${apiUrl}/profile/`;
@@ -17,14 +17,14 @@ export const useProfile = () => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${token || getToken()}`, // TODO убрать вызов функции, токен должен приходить из контекста
-      }
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${token || getToken()}`, // TODO убрать вызов функции, токен должен приходить из контекста
+      };
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlProfile,
           headers,
         });

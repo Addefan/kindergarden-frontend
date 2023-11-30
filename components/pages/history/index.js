@@ -1,1 +1,1 @@
-export { default } from './LessonHistory'
+export { default } from "./LessonHistory";

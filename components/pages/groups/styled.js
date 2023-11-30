@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const LinkTh = styled.th`
   cursor: pointer;
@@ -6,27 +6,26 @@ export const LinkTh = styled.th`
 `;
 
 export const SelectContainer = styled.div`
-    @media screen and (max-width: 660px) {
-        display: block;
-    }
-`
+  @media screen and (max-width: 660px) {
+    display: block;
+  }
+`;
 
 export const NameContainer = styled.div`
-.child-input {
+  .child-input {
     @media screen and (max-width: 440px) {
-        min-width: auto;
+      min-width: auto;
     }
     @media screen and (min-width: 440px) {
-        min-width: 300px
+      min-width: 300px;
     }
-    
-}
-`
+  }
+`;
 
 export const PrintArea = styled.div`
-   @media print {
-       .noScroll {
-            overflow: hidden
-        }
+  @media print {
+    .noScroll {
+      overflow: hidden;
     }
-`
+  }
+`;
