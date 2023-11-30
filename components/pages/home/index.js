@@ -1,18 +1,37 @@
-import React from "react";
+import { useEffect } from "react";
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withOAuthFinish from 'hocs/withOAuthFinish';
-import {GridContainer} from "./components/GridContainer";
-import {MainWrapper} from "../../shared/atoms/MainWrapper/styled";
-import Header from "../../shared/moleculs/Header";
-import {cards} from "./data/cards";
+import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
+import { Router } from "routes";
+import { DASHBOARD, GROUPS, PARENTS_KIDS, PROFILE } from "config/routes";
 
-const HomePage = () => (
-        <>
-            <Header />
-            <MainWrapper>
-                <GridContainer rows={cards} />
-            </MainWrapper>
-        </>
-    )
+const HomePage = () => {
+  if (typeof window !== "undefined") {
+    // TODO: брать из API
+    const role = localStorage.getItem("role");
+
+    useEffect(() => {
+      switch(role) {
+        case PARENT: {
+          Router.push(PARENTS_KIDS.pattern) ;
+          break;
+        }
+        case SUPER_USER : {
+          Router.push(DASHBOARD.pattern);
+          break;
+        }
+        case EMPLOYEE : {
+          Router.push(GROUPS.pattern);
+          break;
+        }
+        default: {
+          Router.push(PROFILE.pattern);
+        }
+      }
+    })
+  }
+
+  return null
+}
 
 export default withOAuthFinish(withAuthSecurity(HomePage));
