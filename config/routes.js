@@ -32,4 +32,5 @@ module.exports = {
     SHOW_LESSON: {name: 'show_lesson', pattern: '/schedule/lesson/:id', page: 'schedule/lesson/[id]'},
     EDIT_LESSONS_HOMEWORK: {name: 'edit_lessons_homework', pattern: '/schedule/lesson/homework/:id', page: 'schedule/lesson/homework/[id]'},
     ANALYTICS: { name: 'analytics', pattern: '/analytics', page: 'analytics'},
+    CONSULTATIONS: { name: 'consultations', pattern: '/consultations', page: 'consultations'},
 };
