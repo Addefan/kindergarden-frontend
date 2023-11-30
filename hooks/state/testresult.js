@@ -26,7 +26,6 @@ export const useTestResult = (child_id, survey_id) => {
             Authorization: `Token ${getToken()}`,
           },
         });
-        console.log(result, "sdlfk;zsodupgozsugiorsluiyhrgo;z");
         setTestResult(result?.data);
       } catch (error) {
         invalidTokenHandler(error.response.status);

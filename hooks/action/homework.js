@@ -37,7 +37,7 @@ export const useCreateTask = ({ onSubmit, date, group }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else onSubmit();
       setLoading(false);
     });
@@ -82,7 +82,7 @@ export const useUpdateTask = ({ onSubmit, date, group, id }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else onSubmit();
       setLoading(false);
     });
@@ -126,7 +126,7 @@ export const useUpdateCourseTask = ({ onSubmit, date, course, id }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else onSubmit();
       setLoading(false);
     });
@@ -168,7 +168,7 @@ export const useCreateCourseTask = ({ onSubmit, date, course, course_event }) =>
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else onSubmit();
       setLoading(false);
     });
@@ -198,7 +198,7 @@ export const useCreateMart = ({ childId, taskId, onSubmit }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else onSubmit();
       setLoading(false);
     });
@@ -226,7 +226,7 @@ export const useCreateHomework = ({ onSubmit, lessonId }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else onSubmit();
       setLoading(false);
     });
@@ -254,7 +254,7 @@ export const useUpdateHomework = ({ onSubmit, id, lessonId }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else onSubmit();
       setLoading(false);
     });

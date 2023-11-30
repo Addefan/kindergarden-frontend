@@ -1,7 +1,7 @@
-import { apiUrlTestingSystem } from "../utils";
 import { useContext, useEffect, useState } from "react";
-import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
+import { apiUrlTestingSystem } from "../utils";
+import AuthContext from "../../contexts/auth-context";
 
 export const useDiagnostics = () => {
   const url = `${apiUrlTestingSystem}/diagnostics/`;

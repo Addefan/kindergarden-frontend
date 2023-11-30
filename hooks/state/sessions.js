@@ -1,7 +1,7 @@
-import { apiUrl, apiUrlTestingSystem } from "../utils";
 import { useContext, useEffect, useState } from "react";
-import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
+import { apiUrl, apiUrlTestingSystem } from "../utils";
+import AuthContext from "../../contexts/auth-context";
 import { milestoneTranslatedMap } from "../../components/pages/diagnostics/utils";
 import { getFullName } from "../../utils/getFullName";
 import { isObjectEmpty } from "../../utils/objects";
@@ -181,20 +181,22 @@ export const useVbmappAndMainDiagnosticsSessions = ({ child = {}, group = {}, ma
       return;
     }
 
-    let sessions = diagnosticsSessions.map((session) => {
-      const vbmappSession = vbmappSessions.find((vbmappSession) => vbmappSession.full_name === session.full_name);
+    let modifiedSessions = diagnosticsSessions.map((session) => {
+      const currentVbmappSession = vbmappSessions.find(
+        (vbmappSession) => vbmappSession.full_name === session.full_name
+      );
       return {
         ...session,
         results: {
-          "VB-MAPP": { ...vbmappSession.results },
+          "VB-MAPP": { ...currentVbmappSession?.results },
           ...session.results,
         },
       };
     });
 
-    if (!sessions.length) {
+    if (!modifiedSessions.length) {
       if (!isObjectEmpty(child)) {
-        sessions = [
+        modifiedSessions = [
           {
             id: 0,
             full_name: getFullName(child),
@@ -206,21 +208,21 @@ export const useVbmappAndMainDiagnosticsSessions = ({ child = {}, group = {}, ma
           },
         ];
       } else {
-        sessions = vbmappSessions.map((session) => {
+        modifiedSessions = vbmappSessions.map((session) => {
           // TODO находить детей по ID, а не по имени
-          const child = group.child_set.find((child) => getFullName(child) === session.full_name);
+          const sessionChild = group.child_set.find((currentChild) => getFullName(currentChild) === session.full_name);
           return {
             id: session.id,
-            full_name: getFullName(child),
+            full_name: getFullName(sessionChild),
             results: {
-              "VB-MAPP": { ...session.results },
+              "VB-MAPP": { ...session?.results },
             },
           };
         });
       }
     }
 
-    setSessions(sessions);
+    setSessions(modifiedSessions);
   }, [isLoading]);
 
   return [diagnostics, sessions, isLoading];

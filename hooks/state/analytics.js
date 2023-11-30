@@ -1,7 +1,7 @@
-import { apiUrl } from "../utils";
 import { useContext, useEffect, useState } from "react";
-import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
+import { apiUrl } from "../utils";
+import AuthContext from "../../contexts/auth-context";
 
 export const useCertificationsStat = () => {
   const url = `${apiUrl}/pedagogical_certifications/stats`;
@@ -12,18 +12,18 @@ export const useCertificationsStat = () => {
   };
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
-  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+  const [, setIsError] = useState(false);
+  const { getToken } = useContext(AuthContext);
 
   useEffect(() => {
-    const dataForPie = (data) => {
-      let labels = [];
-      let values = [];
-      data.map((element) => {
+    const dataForPie = (stats) => {
+      const labels = [];
+      const values = [];
+      stats.forEach((element) => {
         labels.push(categories[element.category]);
         values.push(element.quantity);
       });
-      return { labels: labels, values: values };
+      return { labels, values };
     };
     const fetchData = async () => {
       setIsError(false);
@@ -31,7 +31,7 @@ export const useCertificationsStat = () => {
       try {
         const response = await axios({
           method: "get",
-          url: url,
+          url,
           headers: {
             "Content-Type": "application/json",
             accept: "application/json",
@@ -54,27 +54,27 @@ export const useTableData = () => {
   const url = `${apiUrl}/specialists/`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
+  const [, setIsError] = useState(false);
   const [changedData, setChangedData] = useState({});
-  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+  const { getToken } = useContext(AuthContext);
 
   useEffect(() => {
     setIsLoading(true);
     // TODO методы должны назваться глаголами, а не существительными
-    const dataForTable = (data) => {
-      data = data.map((specialist) => {
+    const dataForTable = (tableData) => {
+      tableData = tableData.map((specialist) => {
         const modifiedSpecialist = {}; // Создаем объект для модифицированных свойств
-        for (const key in specialist) {
+        Object.keys(specialist).forEach((key) => {
           const value = specialist[key];
           if (Array.isArray(value) && value.length > 1) {
             modifiedSpecialist[key] = value.join(";\n");
           } else {
             modifiedSpecialist[key] = value;
           }
-        }
+        });
         return modifiedSpecialist;
       });
-      return data;
+      return tableData;
     };
     const fetchData = async () => {
       setIsError(false);
@@ -82,7 +82,7 @@ export const useTableData = () => {
       try {
         const response = await axios({
           method: "get",
-          url: url,
+          url,
           headers: {
             "Content-Type": "application/json",
             accept: "application/json",
@@ -103,7 +103,7 @@ export const useTableData = () => {
     const changedSpecialist = tableData
       .filter((specialit) => specialit.id === specialistID)
       .map((specialist) => ({ ...specialist, is_in_fam_sup_center: !specialist.is_in_fam_sup_center }));
-    fetch(url + `${specialistID}/`, {
+    fetch(`${url}${specialistID}/`, {
       method: "put",
       body: JSON.stringify(changedSpecialist.pop()),
       headers: {
@@ -112,7 +112,7 @@ export const useTableData = () => {
         Authorization: `Token ${getToken()}`,
       },
     })
-      .then(async (response) => {
+      .then(async () => {
         setChangedData(
           tableData.map((specialist) =>
             specialist.id === specialistID ? { ...changedSpecialist.pop() } : { ...specialist }

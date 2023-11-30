@@ -32,7 +32,7 @@ export const useChildren = () => {
       } catch (error) {
         invalidTokenHandler(error.response.status);
         setIsError(true);
-        console.log(error);
+        console.error(error);
       }
       setIsLoading(false);
     };
@@ -89,7 +89,7 @@ export const useChild = ({ id }) => {
       } catch (error) {
         invalidTokenHandler(error.response.status);
         setIsError(true);
-        console.log(error);
+        console.error(error);
       }
       setIsLoading(false);
     };

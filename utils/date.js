@@ -21,12 +21,11 @@ export const getCurrentPeriodMonth = () => {
   return +periodMonth;
 };
 
-export const dateToMonthAndYearString = (date) => {
-  return capitalize(date.toLocaleDateString("ru", { month: "long", year: "numeric" }));
-};
+export const dateToMonthAndYearString = (date) =>
+  capitalize(date.toLocaleDateString("ru", { month: "long", year: "numeric" }));
 
 export const getMonthsByRange = (startDate, endDate) => {
-  let start = new Date(new Date(startDate).setDate(1));
+  const start = new Date(new Date(startDate).setDate(1));
   const end = new Date(endDate).setDate(1);
   const months = [new Date(start)];
 
@@ -42,7 +41,7 @@ export const checkDateYearAndMonthEqual = (date1, date2) => {
   date1 = new Date(date1);
   date2 = new Date(date2);
 
-  if (isNaN(date1) || isNaN(date2) || !date1 || !date2) {
+  if (Number.isNaN(date1) || Number.isNaN(date2) || !date1 || !date2) {
     return false;
   }
   return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth();

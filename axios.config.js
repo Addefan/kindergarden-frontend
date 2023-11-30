@@ -1,5 +1,5 @@
-import { apiUrl } from "./hooks/utils";
 import axios from "axios";
+import { apiUrl } from "./hooks/utils";
 
 const api = axios.create({
   baseURL: apiUrl,
@@ -11,7 +11,7 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = typeof window !== "undefined" ? window.localStorage.getItem("accessToken") : "";
-  config.headers["Authorization"] = `Token ${token}`;
+  config.headers.Authorization = `Token ${token}`;
   return config;
 });
 

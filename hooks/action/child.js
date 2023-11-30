@@ -43,7 +43,7 @@ export const useUpdateChild = ({ id }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       }
       setLoading(false);
     });
@@ -71,7 +71,7 @@ export const useUpdateAnamnesis = ({ id }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       }
       setLoading(false);
     });
@@ -99,7 +99,7 @@ export const useUpdateCertificate = ({ id }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       }
       setLoading(false);
     });

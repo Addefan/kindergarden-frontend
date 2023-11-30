@@ -21,7 +21,7 @@ export const useCreateFeedback = () => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else window.location.reload(); // TODO убрать этот костыль
       setLoading(false);
     });

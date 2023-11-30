@@ -28,7 +28,6 @@ export const lessonHistory = () => {
           },
         });
 
-        console.log(result.data);
         setData(result.data);
       } catch (error) {
         invalidTokenHandler(error.response?.status);

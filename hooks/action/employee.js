@@ -44,7 +44,7 @@ export const useManipulationCertification = (specialistId, setLoading) => {
   const { setError } = useNotifier();
   const addEditCertificationAPI = async (certificationData, values, setValues, edit = false) => {
     setLoading(true);
-    fetch(!edit ? urlCertification : urlCertification + `${certificationData.id}/`, {
+    fetch(!edit ? urlCertification : `${urlCertification}${certificationData.id}/`, {
       method: !edit ? "POST" : "PUT",
       body: JSON.stringify({ ...certificationData, specialist: specialistId }),
       headers: {
@@ -68,7 +68,7 @@ export const useManipulationCertification = (specialistId, setLoading) => {
   };
   const deleteCertificationAPI = async (certificationData, values, setValues) => {
     setLoading(true);
-    fetch(urlCertification + `${certificationData.id}/`, {
+    fetch(`${urlCertification}${certificationData.id}/`, {
       method: "DELETE",
       body: JSON.stringify({ ...certificationData }),
       headers: {

@@ -45,8 +45,8 @@ const FeedbackFeed = ({ childId }) => {
                       <span aria-hidden="true">&laquo;</span>
                     </a>
                   </li>
-                  {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-noninteractive-element-interactions */}
                   {Array.from({ length: pageCount }, (_, i) => i + 1).map((i) => (
+                    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
                     <li onClick={() => setCurrentPage(i)} className="page-item">
                       <div className="page-link">{i}</div>
                     </li>

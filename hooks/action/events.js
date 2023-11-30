@@ -1,7 +1,7 @@
-import { apiUrl } from "../utils";
 import { useContext, useState } from "react";
-import AuthContext from "../../contexts/auth-context";
 import axios from "axios";
+import { apiUrl } from "../utils";
+import AuthContext from "../../contexts/auth-context";
 
 export const useCreateEvent = () => {
   const url = `${apiUrl}/event/`;
@@ -30,6 +30,7 @@ export const useCreateEvent = () => {
       invalidTokenHandler(error?.response?.status);
       setIsError(true);
       setIsLoading(false);
+      return {};
     }
   };
 
@@ -63,6 +64,7 @@ export const useUpdateEvent = () => {
       invalidTokenHandler(error?.response?.status);
       setIsError(true);
       setIsLoading(false);
+      return {};
     }
   };
 

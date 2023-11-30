@@ -185,7 +185,6 @@ export const useGroupAbsence = () => {
             Authorization: `Token ${getToken()}`,
           },
         });
-        console.log(result);
 
         setData(result?.data?.results);
       } catch (error) {

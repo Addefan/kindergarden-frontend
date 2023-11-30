@@ -1,7 +1,6 @@
 import { useContext, useState } from "react";
 import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
-import useNotifier from "../notifier";
 
 export const useCreateLesson = ({ onSubmit }) => {
   const url = `${apiUrl}/lesson/`;
@@ -92,7 +91,7 @@ export const useDeleteLesson = ({ id }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       }
       setLoading(false);
     });
@@ -107,7 +106,6 @@ export const useCreateOOD = ({ lessonId }) => {
   const { getToken } = useContext(AuthContext);
 
   const createOOD = async (areaData) => {
-    console.log(areaData);
     setLoading(true);
     // const jsonData = lessonData.is_individual ?
     //     JSON.stringify({...lessonData, group: undefined, child: [+lessonData.child]}) :
@@ -124,7 +122,7 @@ export const useCreateOOD = ({ lessonId }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else window.location.reload();
       setLoading(false);
     });
@@ -151,7 +149,7 @@ export const useDeleteOOD = ({ lessonId, id }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       } else window.location.reload();
       setLoading(false);
     });

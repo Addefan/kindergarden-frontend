@@ -9,7 +9,7 @@ const AuthContext = createContext({
   logout: () => {},
 });
 
-export const AuthContextProvider = (props) => {
+export const AuthContextProvider = ({ children }) => {
   const getToken = () => (typeof window !== "undefined" ? window.localStorage.getItem("accessToken") : "");
 
   const [token, setToken] = useState(getToken);
@@ -45,7 +45,7 @@ export const AuthContextProvider = (props) => {
     [userIsLogIn, loginHandler, logoutHandler]
   );
 
-  return <AuthContext.Provider value={contextValue}> {props.children} </AuthContext.Provider>;
+  return <AuthContext.Provider value={contextValue}> {children} </AuthContext.Provider>;
 };
 
 export default AuthContext;

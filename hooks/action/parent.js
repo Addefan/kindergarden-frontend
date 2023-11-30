@@ -24,9 +24,9 @@ export const useCreateParent = ({ onSubmit }) => {
       if (response.ok) {
         onSubmit();
       } else {
-        const data = await response.json();
-        setError(data);
-        console.log(data);
+        const error = await response.json();
+        setError(error);
+        console.error(error);
       }
       setLoading(false);
     });
@@ -54,7 +54,7 @@ export const useUpdateParent = ({ role }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       }
       setLoading(false);
     });

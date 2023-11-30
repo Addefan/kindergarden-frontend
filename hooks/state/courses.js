@@ -180,8 +180,6 @@ export const useIndividualVisits = () => {
           },
         });
 
-        console.log("useIndVisits", resultVisits);
-
         setData(resultVisits?.data?.results);
       } catch (error) {
         invalidTokenHandler(error.response.status);

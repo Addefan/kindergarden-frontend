@@ -24,7 +24,7 @@ export const useCreateVbmappInfo = ({ onSubmit }) => {
         onSubmit(data1);
       } else {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       }
       setLoading(false);
     });
@@ -67,7 +67,7 @@ export const useSaveVbmappData = ({ onSubmit }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const error = await response.json();
-        console.log(error);
+        console.error(error);
       }
     });
 
@@ -85,7 +85,7 @@ export const useSaveVbmappData = ({ onSubmit }) => {
     }).then(async (response) => {
       if (!response.ok) {
         const error = await response.json();
-        console.log(error);
+        console.error(error);
       }
     });
 
@@ -105,7 +105,7 @@ export const useSaveVbmappData = ({ onSubmit }) => {
         onSubmit(null);
       } else {
         const error = await response.json();
-        console.log(error);
+        console.error(error);
       }
       setLoading(false);
     });
@@ -132,7 +132,7 @@ export const useSaveColor = () => {
     }).then(async (response) => {
       if (!response.ok) {
         const data = await response.json();
-        console.log(data);
+        console.error(data);
       }
       setLoading(false);
     });

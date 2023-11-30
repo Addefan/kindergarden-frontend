@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import { Router } from "routes";
-import { PARENTS_KIDS, LOGIN, DASHBOARD, PROFILE, GROUPS } from "config/routes";
+import { PARENTS_KIDS, DASHBOARD, PROFILE, GROUPS } from "config/routes";
 import { EMPLOYEE, PARENT, SUPER_USER } from "roles/rolesMap";
 
 import AuthContext from "contexts/auth-context";
