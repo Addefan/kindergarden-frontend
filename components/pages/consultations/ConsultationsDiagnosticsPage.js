@@ -33,7 +33,7 @@ const ConsultationsDiagnosticsPage = () => {
         setConsultationsDiagnosticsToShow(data)
     }, [data]);
 
-    const getEvents = () => sortedEvents.map((element) =>
+    const getEvents = () => sortedEvents?.map((element) =>
         ({
             id: element.id,
             title: `${element.full_name}`,
