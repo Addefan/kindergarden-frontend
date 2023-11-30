@@ -58,7 +58,7 @@
     "build-css": "node-sass public/styles/_variables.scss -o public/styles/css",
     "eject": "react-scripts eject",
     "prepare": "husky install",
-    "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx",
+    "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx .",
     "format": "prettier --write .",
     "test": "react-scripts test",
     "test:jest": "jest --watch",
