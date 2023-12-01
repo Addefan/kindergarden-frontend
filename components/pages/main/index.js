@@ -7,7 +7,7 @@ import {cards} from "./data/cards";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 
 
-const HomePage = () => (
+const MainPage = () => (
         <>
             <Header />
             <MainWrapper>
@@ -16,4 +16,4 @@ const HomePage = () => (
         </>
     )
 
-export default withRoutesRules(withAuthSecurity(HomePage))
+export default withRoutesRules(withAuthSecurity(MainPage))
