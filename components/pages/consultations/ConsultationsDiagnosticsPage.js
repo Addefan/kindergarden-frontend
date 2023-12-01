@@ -67,7 +67,7 @@ const ConsultationsDiagnosticsPage = () => {
                             <div className="d-flex flex-column">
                                 <div className="d-flex flex-row align-items-center mb-3">
                                     <EditButton type="submit" onClick={() => onOpenDiagnosticsPage()}> Заявки на
-                                        диганостику </EditButton>
+                                        диагностику </EditButton>
                                     <EventsFilter filter={filter} setFilter={setFilter}/>
                                 </div>
                                 {role === EMPLOYEE &&

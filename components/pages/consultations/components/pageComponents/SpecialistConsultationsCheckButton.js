@@ -22,7 +22,7 @@ const SpecialistConsultationsCheckButton = ({allConsultationsDiagnostics, setSho
             <Form>
                 <CheckBox>
                     <Form.Check type="checkbox"
-                                label="Показать мои мероприятия"
+                                label="Показать мои записи"
                                 checked={flagSpecialistLessons}
                                 onChange={changeShowSpecialistDiagnostic}/>
                 </CheckBox>
