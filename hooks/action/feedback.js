@@ -26,7 +26,7 @@ export const useCreateFeedback = () => {
         const data = await response.json();
         console.log(data)
       }
-      else window.location.reload();
+      else window.location.reload(); // TODO убрать этот костыль
       setLoading(false);
     })
   };

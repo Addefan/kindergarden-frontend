@@ -4,12 +4,13 @@ import {apiUrl} from "../utils";
 import AuthContext from "../../contexts/auth-context";
 
 export const useLessons = () => {
-  const url = `${apiUrl}/lesson/`;
+  const urlAll = `${apiUrl}/lesson/`;
+
   const [data, setData] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const { getToken, invalidTokenHandler } = useContext(AuthContext);
-  
+
   useEffect(() => {
     const fetchData = async () => {
       setIsError(false);
@@ -18,7 +19,7 @@ export const useLessons = () => {
       try {
         const result = await axios({
           method: 'get',
-          url,
+          url: urlAll,
           headers: {
             'Content-Type': 'application/json',
             'accept': 'application/json',
@@ -36,10 +37,50 @@ export const useLessons = () => {
     };
 
     fetchData();
-  }, [url]);
+  }, [urlAll]);
 
   return { lessons: data, isLoading, isError };
-  
+
+};
+
+export const useAllLessons = () => {
+  const urlSpecialist = `${apiUrl}/lessons`;
+
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: 'get',
+          url: urlSpecialist,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          }
+        });
+
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error.response.status)
+        setIsError(true);
+      }
+
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlSpecialist]);
+
+  return { lessons: data, isLoading, isError };
+
 };
 
 export const useLesson = ({ id }) => {

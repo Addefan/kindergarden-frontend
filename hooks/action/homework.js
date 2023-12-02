@@ -78,7 +78,8 @@ export const useUpdateTask = ({ onSubmit, date, group, id }) => {
       const response = await axios.post(fileUrl, fd, { headers });
       taskfile_set = [...taskfile_set, response.data.id];
     }
-
+    
+    // TODO с какого перепуга тут fetch взялся, надо axios использовать
     fetch(
       url,
       {

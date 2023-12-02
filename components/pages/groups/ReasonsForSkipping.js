@@ -2,6 +2,7 @@ import React, {useContext, useState,} from 'react';
 import {Form} from "react-bootstrap";
 import { Typeahead, } from 'react-bootstrap-typeahead';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
+import moment from "moment/moment";
 import {apiUrl} from "../../../hooks/utils";
 import AuthContext from "../../../contexts/auth-context";
 
@@ -24,7 +25,7 @@ export const ReasonsForSkipping = ({ childId, selectedMonth, absenceData }) => {
                     'accept': 'application/json',
                     'Authorization': `Token ${getToken()}`,
               },
-              body: JSON.stringify({ child: childId, date: selectedMonth, reasons: reasonsData })
+              body: JSON.stringify({ child: childId, date: moment(selectedMonth).format('YYYY-MM-DD'), reasons: reasonsData })
           }
       )
   }

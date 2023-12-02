@@ -12,7 +12,7 @@ const UpdateVBMappLevels = ( vbmapps ) => {
         last_vbmapp_interpretations = last_vbmapp_interpretations[last_vbmapp_interpretations.length - 1];
         last_vbmapp_interpretations = last_vbmapp_interpretations.interpretations;
         if (last_vbmapp_interpretations.level_1) {
-            firstLevel = (<div><h5>Первый уровень Vbmapp</h5>
+            firstLevel = (<div><h5>Первый уровень VB-MAPP</h5>
                 <ModalContent>
                     {last_vbmapp_interpretations.level_1}
                 </ModalContent>
@@ -23,7 +23,7 @@ const UpdateVBMappLevels = ( vbmapps ) => {
         if (last_vbmapp_interpretations.level_2) {
             secondLevel = (<div>
                 <h5>
-                    Второй уровень Vbmapp
+                    Второй уровень VB-MAPP
                 </h5>
                 <ModalContent>
                     {last_vbmapp_interpretations.level_2}
@@ -35,7 +35,7 @@ const UpdateVBMappLevels = ( vbmapps ) => {
         if (last_vbmapp_interpretations.level_3) {
             thirdLevel = (<div>
                 <h5>
-                    Третий уровень Vbmapp
+                    Третий уровень VB-MAPP
                 </h5>
                 <ModalContent>
                     {last_vbmapp_interpretations.level_3}

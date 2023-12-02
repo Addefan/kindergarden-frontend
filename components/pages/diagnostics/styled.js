@@ -5,3 +5,7 @@ export const SelectContainer = styled.div`
         display: block;
     }
 `
+
+export const BlueLink = styled.a`
+  color: rgb(17, 85, 144);
+`

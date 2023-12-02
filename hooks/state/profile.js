@@ -5,13 +5,11 @@ import AuthContext from 'contexts/auth-context';
 import { apiUrl } from '../utils';
 
 export const useProfile = () => {
-
   const urlProfile = `${apiUrl}/profile/`;
-
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+  const { token, getToken, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -21,7 +19,7 @@ export const useProfile = () => {
       const headers = {
         'Content-Type': 'application/json',
         'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
+        'Authorization': `Token ${token || getToken()}`, // TODO убрать вызов функции, токен должен приходить из контекста
       }
 
       try {
@@ -34,17 +32,17 @@ export const useProfile = () => {
         setData({
           ...result?.data,
         });
-
-
       } catch (error) {
-        invalidTokenHandler(error.response?.status)
+        invalidTokenHandler(error.response?.status);
         setIsError(true);
       }
       setIsLoading(false);
     };
 
-    fetchData();
-  }, [urlProfile]);
+    if (token || getToken()) {
+      fetchData();
+    }
+  }, [urlProfile, token]);
 
   return { profile: data, isLoading, isError };
 };

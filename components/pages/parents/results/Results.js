@@ -8,7 +8,6 @@ import {
   Legend,
 } from 'chart.js';
 import { Radar } from 'react-chartjs-2';
-import moment from 'moment';
 
 import withAuthSecurity from 'hocs/withAuthSecurity';
 import withRoutesRules from 'hocs/withRoutesRules';
@@ -25,6 +24,9 @@ import {apiUrl} from "../../../../hooks/utils";
 import AuthContext from "../../../../contexts/auth-context";
 import UpdateVBMappLevels from "../../kid/vbmapp/UpdateVbmappLevels";
 import {ModalContent} from "../../kid/components/Modal/styled";
+import {useRadarChartData, useRadarChartVbmappData} from "../../../../hooks/state/child";
+import {getCurrentPeriodMonth} from "../../../../utils/date";
+import {useDiagnostics} from "../../../../hooks/state/diagnostics";
 // import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
 
 
@@ -35,11 +37,6 @@ const KidsPage = () => {
   let secondLevel = <></>;
   let thirdLevel = <></>;
   const [vbmapps, setVbmapps] = useState({});
-
-  const resultMonth = [
-      ['September', 'October', 'November'],
-      ['December', 'January', 'February', 'March', 'April'],
-      ['May', 'June', 'July', 'August']]
 
   const { profile, isLoading } = useProfile();
 
@@ -62,78 +59,102 @@ const KidsPage = () => {
     thirdLevel = something.thirdLevel;
   }
 
-  const [TestExist, setTestExist] = useState(false)
-  const [childTestings, setChildTestings] = useState([]);
+  const { data: radarChartData, isLoading: isRadarChartDataLoading } = useRadarChartData({ id: selectedChild.id });
+  const { data: radarChartVbmappData, isLoading: isRadarChartVbmappDataLoading } = useRadarChartVbmappData({ id: selectedChild.id });
+  const { diagnostics } = useDiagnostics();
   // const [modalActive, setModalActive] = useState(false)
   // const [modalContent, setModalContent] = useState('');
 
-  const resultlistPassedTestings =  childTestings?.map((testing) => {
-    let nowMonth = 0
-        if (resultMonth[0].includes(moment().format('MMM'))) {
-            nowMonth = 2
-        }
-        else if (resultMonth[1].includes(moment().format('MMM'))) {
-            nowMonth = 1
-        }
-        return(
-        testing?.is_active ? (
-            <div>
-                <h5>
-                    {testing.title}
-                </h5>
-                <ModalContent>
-                    {testing.survey_results[nowMonth].interpretation_results}
-                </ModalContent>
-            </div>
-        ) : null )});
+  const listPassedTestings = radarChartData.map((testing, index) => {
+    const nowMonth = getCurrentPeriodMonth();
+    const score = testing.sessions_grouped_by_month
+      .filter((result) => result.month === nowMonth)[0]
+      ?.sessions?.[0]?.score_count;
 
-  const labelsName = childTestings?.map((testing) => testing?.is_active ? (testing.title): null );
+    return (
+      <div key={index}>
+        <h5>
+          {testing.test_name}
+        </h5>
+        <ModalContent>
+          {score != null ? `Результат интерпретации: ${score}` : "Тестирование еще не пройдено" }
+        </ModalContent>
+      </div>
+    )
+  });
+
   const handleChangeChild = async (event) => {
     const findChild = child_set.find((childEl) => childEl.id === +event.target.value);
     if (findChild) {
       setSelectedChild(findChild);
-      const result = await axios({
-        method: 'get',
-        url: `${apiUrl}/children/${ findChild.id }/tests/`,
-        headers,
-      });
       const resultVbmapp = await axios({
         method: 'get',
         url: `${apiUrl}/vbmapps/`,
         params: {child: findChild.id, id: null },
         headers,
       });
-      if (result?.data.length !== 0){
-          setTestExist(true)
-        }
-      setChildTestings(result?.data)
       setVbmapps({
         ...resultVbmapp?.data?.results,
       });
+    } else {
+      setSelectedChild({});
     }
   }
 
-  const month = [[], [], []] // September, December, May
+  // TODO: take out radar chart to common component(s) (reuses on kid page)
+  // TODO убрать дублирование кода
+  const month = {"9": [], "12": [], "5": []} // September, December, May
+  const labelsName = [];
+
+  radarChartData?.forEach((testing) => {
+    labelsName.push(testing.test_name.split(/\s|-/));
+
+    let remainMonths = ["9", "12", "5"];
+    testing.sessions_grouped_by_month.forEach((result) => {
+      const { id: session_id, level, test_id } = result.sessions[0];
+      remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
+      month[result.month].push({r: level > 3 ? 3 : level, id: session_id, test_id});
+    });
+
+    remainMonths.forEach((remainMonth) => {
+      month[remainMonth].push({r: 0, id: null});
+    });
+  });
+
+  // VB-MAPP starts
+  labelsName.push("VB-MAPP");
+  let remainMonths = ["9", "12", "5"];
+
+  radarChartVbmappData?.forEach((result) => {
+    remainMonths = remainMonths.filter(remainMonth => +remainMonth !== result.month);
+    month[result.month].push({r: result.session.level, id: `VB-MAPP${result.month}`, isVbmapp: true})
+  })
+
+  remainMonths.forEach((remainMonth) => {
+    month[remainMonth].push({r: 0, id: null});
+  })
+  // VB-MAPP ends
+
+  const emptyDiagnostics = diagnostics.filter((diagnostic) => !radarChartData
+    .some(testing => diagnostic.name === testing.test_name));
+
+  emptyDiagnostics.forEach((diagnostic) => {
+    labelsName.push(diagnostic.name.split(/\s|-/));
+    listPassedTestings.push((
+      <div key={diagnostic.id}>
+        <h5>
+          {diagnostic.name}
+        </h5>
+        <ModalContent>
+          Тестирование еще не пройдено
+        </ModalContent>
+      </div>
+    ));
+    Object.keys(month).forEach((monthNumber) => month[monthNumber].push({r: 0, id: null}));
+  });
+
   const dataColor = [`rgb(136, 199, 130)`, `rgb(224, 137, 137)`, `rgb(112, 135, 192)`];
 
-  childTestings?.forEach((testing) => {
-    if ( testing?.survey_results[0].id ) {
-      month[2].push({r: testing?.survey_results[0]?.interpretation_level, id: testing?.survey_results[0].id});
-    } else {
-      month[2].push({r: 0, id: null});
-    }
-    if ( testing?.survey_results[1].id ) {
-      month[1].push({r: testing?.survey_results[1]?.interpretation_level, id: testing?.survey_results[1].id});
-    } else {
-      month[1].push({r: 0, id: null});
-    }
-    if ( testing?.survey_results[2].id ) {
-      month[0].push({r: testing?.survey_results[2]?.interpretation_level, id: testing?.survey_results[2].id});
-    }
-    else {
-      month[0].push({r: 0, id: null});
-    }
-  });
   const lineOptions = {
     plugins: {
       legend: {
@@ -170,7 +191,7 @@ const KidsPage = () => {
     datasets: [
       {
         label: 'Сентябрь',
-        data: month[0],
+        data: month["9"],
         fill: false,
         backgroundColor: dataColor[0],
         borderColor: dataColor[0],
@@ -181,7 +202,7 @@ const KidsPage = () => {
       },
       {
         label: 'Декабрь',
-        data: month[1],
+        data: month["12"],
         fill: false,
         backgroundColor: dataColor[1],
         borderColor: dataColor[1],
@@ -192,7 +213,7 @@ const KidsPage = () => {
       },
       {
         label: 'Май',
-        data: month[2],
+        data: month["5"],
         fill: false,
         backgroundColor: dataColor[2],
         borderColor: dataColor[2],
@@ -229,21 +250,21 @@ const KidsPage = () => {
             <div>
             {Object.keys(selectedChild).length ? (
               <>
-                <h1> Результаты </h1>
-                <Polar>
-                  <Radar
-                    data={ dataChart }
-                    options={ lineOptions }
-                  />
-                </Polar>
-                {firstLevel}
-                {secondLevel}
-                {thirdLevel}
-                { TestExist ? (
-                  <>
-                    {resultlistPassedTestings}
-                  </>
-                ): (<h6>Пока нет заключения</h6>)}
+                {(isRadarChartDataLoading || isRadarChartVbmappDataLoading) ? <Loader /> :
+                <>
+                  <h1> Результаты </h1>
+                  <Polar>
+                    <Radar
+                      data={ dataChart }
+                      options={ lineOptions }
+                    />
+                  </Polar>
+                  {firstLevel}
+                  {secondLevel}
+                  {thirdLevel}
+                  {listPassedTestings}
+                </>
+                }
                 <Title className="mt-8">Комментарии</Title>
                 <FeedbackFeed childId={selectedChild.id} />
               </>

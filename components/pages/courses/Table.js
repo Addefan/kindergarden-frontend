@@ -7,6 +7,7 @@ import Loader from 'components/shared/atoms/Loader';
 import { Cell } from './Cell';
 import { LinkTh } from './styled';
 
+// TODO убрать дублирование кода с группами
 const Table = ({ course, month, searchChild }) => {
   const date = useMemo(() => new Date(month), [month]);
   const startDate = useMemo(() => moment(date).startOf('month').format('YYYY-MM-DD'), [date]);
@@ -19,6 +20,7 @@ const Table = ({ course, month, searchChild }) => {
 
   useEffect(() => {
     if (searchChild !== '') {
+      // TODO заменить на filter()
       const findChild = attenders.find((child) => `${child.first_name} ${child.last_name}`.toLowerCase().indexOf(searchChild.toLowerCase()) !== -1);
       if (findChild) setFilterChildren([findChild]);
     } else {
@@ -30,6 +32,7 @@ const Table = ({ course, month, searchChild }) => {
   if (isLoading || isVisitsLoading || typeof events === 'undefined' || typeof visits === 'undefined') return <Loader />;
 
   const getStatus = (id, childId) => {
+    // TODO слишком большая сложность получается. Лучше подготовить объект в памяти, а потом из него вытаскивать по ключу нужное значение
     const res = visits[childId-1].group_visits.find((visit) => visit.course_event.id === +id && visit.child === childId);
     return typeof res !== 'undefined' ? res.status : '';
   }

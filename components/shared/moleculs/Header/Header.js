@@ -10,7 +10,7 @@ import {
   DIAGNOSTICS,
   SHOW_SCHEDULE,
   LESSON_HISTORY,
-  ANALYTICS,
+  ANALYTICS, CONSULTATIONS,
 } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import Nav from 'react-bootstrap/Nav';
@@ -23,57 +23,37 @@ import {
   showKidsPage,
   showKidsResultsPage,
   showParentVisitingButton,
-  showCoursesButton,
   showDiagnosticsButton,
   showLessonHistoryButton,
   showScheduleButton,
   showTestingSystemButton,
-  showExploreDataButton,
+  showExploreDataButton, showConsultationsButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
-import { useTestings } from '../../../../hooks/state/testings';
 import {HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle} from './styled';
-import { Banner, BannerCarousel } from '../Banner/Banner';
 import {apiHost, apiHostTestingSystem} from "../../../../hooks/utils";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
   const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : '';
-  const { data } = useTestings();
   const isShowGroupsButton = userHasAccess({ role }, showGroupsButton);
   const isShowAdministrationButton = userHasAccess({ role }, showAdministrationButton);
   const isShowAnalyticsButton = userHasAccess({ role }, showAnalyticsButton);
   const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
   const isShowKidsPage = userHasAccess({ role }, showKidsPage);
   const isShowKidsResultsPage = userHasAccess({ role }, showKidsResultsPage);
-  const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
   const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
   const isShowTestingSystemButton = userHasAccess({role}, showTestingSystemButton);
   const isShowExploreDataButton = userHasAccess({role}, showExploreDataButton);
+  const isShowConsultationsButton = userHasAccess({role}, showConsultationsButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
-  let isShowBanner = false;
-  if (Boolean(data.length) === true && isShowCoursesButton === true){
-    isShowBanner = true
-  }
 
   const { profile, isLoading } = useProfile();
 
-  const listTestings = data.map((testing) =>
-    testing.is_active ? (
-      <BannerCarousel.Item>
-        <Banner>
-          Просим вас пройти&nbsp;
-          <Banner.Link href={testing.url} target="_blank">
-            <u>{testing.title}</u>
-          </Banner.Link>
-        </Banner>
-      </BannerCarousel.Item>
-    ) : null,
-  );
 
   // TODO move outside
   const user =
@@ -191,13 +171,21 @@ export const Header = () => {
                  </Link>
                </Nav.Link>
            )}
+           {isShowConsultationsButton && (
+               <Nav.Link className="nav-item">
+                 <Link passHref route={CONSULTATIONS.pattern}>
+                   <LinTitle className="nav-link" rel="noreferrer">
+                     Консультации
+                   </LinTitle>
+                 </Link>
+               </Nav.Link>
+           )}
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
                 <Link passHref route={redirectUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: '10px' }} />
-
                     {user}
                   </LinTitle>
                 </Link>
@@ -206,7 +194,6 @@ export const Header = () => {
            </Navbar.Collapse>
         </HeaderContainer>
       </StyledNavbar>
-      { isShowBanner && <BannerCarousel>{listTestings}</BannerCarousel>}
     </>
   );
 };

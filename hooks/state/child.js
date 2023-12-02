@@ -48,7 +48,6 @@ export const useChildren = ( ) => {
 export const useChild = ({ id }) => {
   const urlChild = `${apiUrl}/children/${  id  }/`;
   const urlApplication = `${apiUrl}/children/application/`;
-  const urlChildTestings = `${apiUrl}/children/${  id  }/tests/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -80,12 +79,6 @@ export const useChild = ({ id }) => {
           headers,
         });
 
-        const testings = await axios({
-          method: 'get',
-          url: urlChildTestings,
-          headers,
-        });
-
         setData({
           ...result?.data,
           parent: result?.data?.user?.parent_set,
@@ -94,7 +87,6 @@ export const useChild = ({ id }) => {
           notAttended: result?.data?.group_truancies,
           individualAttended: result?.data?.individual_visits,
           individualNotAttended: result?.data?.individual_truancies,
-          testings: testings?.data,
         });
 
 
@@ -263,8 +255,48 @@ export const useRadarChartData = ({ id }) => {
       }
       setIsLoading(false);
     };
-    fetchData();
-  }, [url]);
+    if (id) {
+      fetchData();
+    }
+  }, [url, id]);
+
+  return {data, isLoading, isError};
+}
+
+export const useRadarChartVbmappData = ({ id }) => {
+  const url = `${apiUrl}/vbmapps/radar_chart`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json',
+            'Authorization': `Token ${getToken()}`,
+          },
+          params: {child_id: id},
+        })
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error?.response?.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    if (id) {
+      fetchData();
+    }
+  }, [url, id]);
 
   return {data, isLoading, isError};
 }

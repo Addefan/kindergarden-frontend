@@ -13,7 +13,7 @@ import withRoutesRules from "../../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../../hocs/withAuthSecurity";
 
 const ProfileEventsPage = () => {
-  moment.locale('ru');
+  moment.locale('ru'); // TODO вынести куда-нибудь
   const localizer = momentLocalizer(moment);
   const {events, isEventsLoading} = useEvents();
 

@@ -9,14 +9,14 @@ export const useCreateParent = ({ onSubmit }) => {
   const { getToken } = useContext(AuthContext);
   const { setError } = useNotifier();
 
-  const updateParent = async ({ work_company, work_position, phone, address_official, address_real, role, first_name, last_name, patronymic }) => {
+  const updateParent = async (data) => {
     setLoading(true);
 
     fetch(
       urlParent,
       {
         method: 'POST',
-        body: JSON.stringify({ work_position, work_company, phone, address_official, address_real, role, first_name, last_name, patronymic}),
+        body: JSON.stringify(data),
         headers: {
           'Content-Type': 'application/json',
           'accept': 'application/json',

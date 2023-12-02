@@ -10,7 +10,9 @@ const AuthContext = createContext({
 });
 
 export const AuthContextProvider = (props) => {
-  const [token, setToken] = useState(null);
+  const getToken = () => typeof window !== "undefined" ? window.localStorage.getItem('accessToken') : "";
+
+  const [token, setToken] = useState(getToken);
 
   const userIsLogIn = !!token;
 
@@ -23,22 +25,21 @@ export const AuthContextProvider = (props) => {
   };
 
   const invalidTokenHandler = (status) => {
-    if(status === 401) {
+    if (status === 401) {
       window.localStorage.removeItem('accessToken');
       Router.push(LOGIN.pattern);
       logoutHandler();
     }
   }
 
-  const getToken = () => window.localStorage.getItem('accessToken');
-
-  const contextValue =useMemo(() => ({
+  const contextValue = useMemo(() => ({
     token,
     isLoggedIn: userIsLogIn,
     login: loginHandler,
     logout: logoutHandler,
     invalidTokenHandler,
     getToken,
+    setToken,
   }), [userIsLogIn, loginHandler, logoutHandler]);
 
   return <AuthContext.Provider value={contextValue}> {props.children} </AuthContext.Provider>

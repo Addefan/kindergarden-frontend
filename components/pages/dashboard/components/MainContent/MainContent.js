@@ -11,6 +11,7 @@ import GroupsPieChart from '../../../kids/dashboards/GroupsPieChart';
 
 const MainContent = ({ data, groups }) => (
   <FullWidth>
+    {/* TODO удалить комментарии */}
     {/* <TopData> */}
     {/*  <PersonnelComposition /> */}
     {/*  <DataWrapper> */}

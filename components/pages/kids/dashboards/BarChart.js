@@ -6,6 +6,7 @@ import months from 'config/months';
 
 import { BarChartWrapper, Title } from './styled';
 
+// TODO это не BarChart, а график посещаемости. Переименовать
 const BarChart = ({ data }) => {
   const month1 = moment().subtract(1, 'months').month() + 1;
   const month2 = moment().subtract(2, 'months').month() + 1;

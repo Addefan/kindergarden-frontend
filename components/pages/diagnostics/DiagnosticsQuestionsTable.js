@@ -1,74 +1,59 @@
 import React from "react";
 import {Table} from "react-bootstrap";
-import {apiHostTestingSystem} from "../../../hooks/utils";
-import {Link} from "../../../routes";
-import {KID} from "../../../config/routes";
+import {getFullName} from "../../../utils/getFullName";
+import PassTestLink from "./PassTestLink";
+import ChildLink from "./ChildLink";
+import VbmappConclusion from "./VbmappConclusion";
+import MainDiagnosticsConclusion from "./MainDiagnosticsConclusion";
 
-const DiagnosticsQuestionsTable = ({ sessions, childrenList, diagnosticHash, conclusions }) => {
+const DiagnosticsQuestionsTable = ({sessions, childrenList, conclusions, diagnosticHash = ""}) => {
   const missedChildren = [...childrenList];
 
   return (
     <div className="overflow-auto">
       <Table striped bordered hover>
         <thead>
-          <tr>
-            <th>ФИО ребёнка</th>
-            {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
-              const childIndex = missedChildren.findIndex((child) => `${child.last_name} ${child.first_name} ${child.patronymic || "" }`.trim() === result.child.trim());
-              if (childIndex !== -1) {
-                const currentChild = missedChildren.splice(childIndex, 1)[0];
+        <tr>
+          <th>ФИО ребёнка</th>
+          {sessions?.[0]?.results && sessions?.[0]?.results.map((result, index) => {
+            // TODO детей надо сравнивать по ID, а не по имени
+            const childIndex = missedChildren.findIndex((child) => getFullName(child) === result.child);
+            if (childIndex === -1) {
+              return <></>;
+            }
 
-                return (
-                  <td key={index}>
-                    <Link route={KID.name} passHref params={{id: currentChild.id}}>
-                      <a style={{color: 'rgb(17, 85, 144)'}}>
-                        { `${currentChild.last_name} ${currentChild.first_name} ${currentChild.patronymic || "" }` }
-                      </a>
-                    </Link>
-                  </td>
-                )
-              }
-              return (<></>);
-            })}
-            {missedChildren.map(child => (
-              <td key={child.id}>
-                <Link route={KID.name} passHref params={{id: child.id}}>
-                  <a style={{color: 'rgb(17, 85, 144)'}}>
-                    { `${child.last_name} ${child.first_name} ${child.patronymic || "" }` }
-                  </a>
-                </Link>
-              </td>
-            ))}
-          </tr>
+            const currentChild = missedChildren.splice(childIndex, 1)[0];
+            return <ChildLink key={index} childId={currentChild.id} fullName={result.child}/>
+          })}
+
+          {missedChildren.map(child => <ChildLink key={child.id} childId={child.id} fullName={getFullName(child)}/>)}
+        </tr>
         </thead>
         <tbody>
-        {sessions.map((session, index) => (
-            <tr key={index}>
-              <th>{session.question}</th>
-              {session.results.map((result, result_index) => (
-                <td key={result_index}>{result.score}</td>
-              ))}
-              {index === 0 && missedChildren.map(child => (
-                <td key={child.id} rowSpan={999}>
-                  <div>Тестирование ещё не пройдено</div>
-                  <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
-                </td>
-              ))}
-            </tr>
-          )
+        {sessions?.map((session, index) => {
+            if (!session.results.length) {
+              return <></>;
+            }
+
+            return (
+              <tr key={index}>
+                <th>{session.question}</th>
+                {session.results.map((result, result_index) => (
+                  <td key={result_index}>{result.score}</td>
+                ))}
+                {index === 0 && missedChildren.map(child =>
+                  <PassTestLink key={child.id} isVbmapp={!diagnosticHash} diagnosticHash={diagnosticHash}
+                                childId={child.id} tdAttrs={{rowSpan: 999}}/>)}
+              </tr>
+            )
+          }
         )}
-        <tr>
-          <th>Общий балл</th>
-          {conclusions.map((conclusion) => (
-            <td>{ `${conclusion.score} (уровень ${conclusion.level})` }</td>
-          ))}
-          {JSON.stringify(missedChildren) === JSON.stringify(childrenList) && missedChildren.map(child => (
-            <td key={child.id}>
-              <div>Тестирование ещё не пройдено</div>
-              <b><u><a href={`${apiHostTestingSystem}/run_test/${diagnosticHash}/?child_id=${child.id}`}>Пройти</a></u></b>
-            </td>
-          ))}
-        </tr>
+        {!diagnosticHash ?
+          <VbmappConclusion conclusions={conclusions} missedChildren={missedChildren} childrenList={childrenList}
+                            diagnosticHash={diagnosticHash}/> :
+          <MainDiagnosticsConclusion conclusions={conclusions} missedChildren={missedChildren}
+                                     childrenList={childrenList} diagnosticHash={diagnosticHash}/>
+        }
         </tbody>
       </Table>
     </div>
