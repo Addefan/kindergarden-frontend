@@ -19,7 +19,7 @@ export const useProfile = () => {
       const headers = {
         'Content-Type': 'application/json',
         'accept': 'application/json',
-        'Authorization': `Token ${token || getToken()}`,
+        'Authorization': `Token ${token || getToken()}`, // TODO убрать вызов функции, токен должен приходить из контекста
       }
 
       try {

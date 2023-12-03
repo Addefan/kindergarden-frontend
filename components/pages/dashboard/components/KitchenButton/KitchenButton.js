@@ -5,7 +5,7 @@ import { CupIcon, KitchenIcon } from './styled';
 
 const KitchenButton = () => (
   <BudgetCardWrapper className="text-center">
-    <BudgetCardHeader>Питание </BudgetCardHeader>
+    <BudgetCardHeader>Питание</BudgetCardHeader>
     <Card.Body>
       <CupIcon />
       <KitchenIcon />

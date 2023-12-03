@@ -53,7 +53,7 @@ const GroupsPage = ({ query }) => {
 
     specStr = specialists.map((spec) => {
       const { first_name, last_name, patronymic } = spec.user;
-      return patronymic ? `${last_name  } ${first_name  } ${patronymic}` : `${first_name} ${last_name}`;
+      return patronymic ? `${last_name } ${first_name } ${patronymic}` : `${first_name} ${last_name}`;
     }).join(', ');
   }
 
@@ -97,6 +97,7 @@ const GroupsPage = ({ query }) => {
   }
 
   const handlePrint = () => {
+    // TODO переместить в CSS (@media print)
     const element = document.getElementById("hiddenScroll");
     element.style.overflowX = "visible";
     window.print();
@@ -133,9 +134,8 @@ const GroupsPage = ({ query }) => {
               <select id="month" className="form-control float-right" onChange={handleChangeMonth} defaultValue={currentDate}>
                 {!range.length && <option value={currentDate}>{dateToMonthAndYearString(currentDate)}</option>}
                 {range.map((date) => (
-                    <option key={date.getTime()} value={date} selected={checkDateYearAndMonthEqual(date, selectedMonth)}>{dateToMonthAndYearString(date)}</option>
-                  )
-                )}
+                  <option key={date.getTime()} value={date} selected={checkDateYearAndMonthEqual(date, selectedMonth)}>{dateToMonthAndYearString(date)}</option>
+                ))}
               </select>
             </div>
             <div className="input-group mb-2">

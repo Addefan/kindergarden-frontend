@@ -11,6 +11,7 @@ import {
   SHOW_SCHEDULE,
   LESSON_HISTORY,
   ANALYTICS,
+  CONSULTATIONS,
 } from 'config/routes';
 import { useProfile } from 'hooks/state/profile';
 import Nav from 'react-bootstrap/Nav';
@@ -27,6 +28,7 @@ import {
   showLessonHistoryButton,
   showScheduleButton,
   showExploreDataButton,
+  showConsultationsButton,
 } from 'roles/rules/pages';
 
 import { Person } from '@styled-icons/bootstrap';
@@ -46,6 +48,7 @@ export const Header = () => {
   const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
   const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
   const isShowExploreDataButton = userHasAccess({role}, showExploreDataButton);
+  const isShowConsultationsButton = userHasAccess({role}, showConsultationsButton);
   const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
 
 
@@ -158,13 +161,21 @@ export const Header = () => {
                  </Link>
                </Nav.Link>
            )}
+           {isShowConsultationsButton && (
+               <Nav.Link className="nav-item">
+                 <Link passHref route={CONSULTATIONS.pattern}>
+                   <LinTitle className="nav-link" rel="noreferrer">
+                     Консультации
+                   </LinTitle>
+                 </Link>
+               </Nav.Link>
+           )}
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
                 <Link passHref route={redirectUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: '10px' }} />
-
                     {user}
                   </LinTitle>
                 </Link>

@@ -163,7 +163,9 @@ export const useVbMappData = ({ child_id, id }) => {
       setIsLoading(false);
     };
 
-    fetchData();
+    if (child_id) {
+      fetchData();
+    }
   }, [child_id, id]);
 
   return { vbmappData: data, vbmapps: infoData, isLoading, isError };

@@ -15,15 +15,15 @@ import { Calendar } from '@styled-icons/bootstrap';
 import { dateRange } from 'config/utils';
 import Table from './Table';
 
+// TODO вынести в константы и заменить все такие же переменные в других файлах на использование этой константы
+// все использования можно найти при поиске по проекту по 'numeric'
 const dateOptions = { month: 'long', year: 'numeric' };
 
 const CoursesPage = () => {
-  
   const { data: courses, isLoading } = useCourses();
   const [selectedCourse, setSelectedCourse] = useState(undefined);
 
-  const currentDate = new Date();
-  const currentDateStr = moment(currentDate).format('YYYY-MM-DD');
+  const currentDateStr = moment().format('YYYY-MM-DD');
   
   let range = [currentDateStr];
   const [selectedMonth, setSelectedMonth] = useState(currentDateStr);

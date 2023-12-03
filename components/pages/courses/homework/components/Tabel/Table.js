@@ -8,6 +8,7 @@ const Table = ({ attenders, searchChild, marks }) => {
 
   useEffect(() => {
     if (searchChild !== '') {
+      // TODO переписать на filter
       const findChild = attenders.find((child) => `${child.first_name} ${child.last_name}`.toLowerCase().indexOf(searchChild.toLowerCase()) !== -1);
       if (findChild) setFilterChildren([findChild]);
     } else {

@@ -65,6 +65,7 @@ export const TitleInfo = styled.span`
   font-weight: bold;
 `
 
+// TODO move to shared, после этого удалить компонент, если он не используется больше нигде
 export const MainContent = styled.div`
   flex-grow: 1;
 

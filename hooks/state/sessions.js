@@ -177,35 +177,44 @@ export const useVbmappAndMainDiagnosticsSessions = ({child = {}, group = {}, mai
 
     let sessions = diagnosticsSessions.map((session) => {
       const vbmappSession = vbmappSessions.find((vbmappSession) => vbmappSession.full_name === session.full_name);
+      const vbmappSessionResults = vbmappSession && {...vbmappSession.results};
       return {
         ...session,
         results: {
-          "VB-MAPP": {...vbmappSession.results}, ...session.results
+          ...session.results,
+          "VB-MAPP": vbmappSessionResults,
         }
       }
     });
 
-    if (!sessions.length) {
+    let hasUnhandledChild = false;
+    if (!isObjectEmpty(group)) {
+      if (!group.child_set.every(child => sessions.some(session => getFullName(child) === session.full_name))) {
+        hasUnhandledChild = true;
+      }
+    }
+
+    if (!sessions.length || hasUnhandledChild) {
       if (!isObjectEmpty(child)) {
-        sessions = [
-          {
+        sessions.push({
             id: 0,
             full_name: getFullName(child),
             results: vbmappSessions[0]?.results ? {
               "VB-MAPP": {...vbmappSessions[0]?.results}
             } : {}
-          }
-        ];
+        });
       } else {
-        sessions = vbmappSessions.map((session) => {
+        sessions.push(...vbmappSessions.map((session) => {
+          // TODO находить детей по ID, а не по имени
           const child = group.child_set.find((child) => getFullName(child) === session.full_name);
           return {
             id: session.id,
             full_name: getFullName(child),
             results: {
               "VB-MAPP": {...session.results}
+            }
           }
-        }})
+        }))
       }
     }
 

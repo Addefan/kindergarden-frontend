@@ -43,8 +43,10 @@ export const useGroups = () => {
   return { data, isLoading, isError };
 };
 
+// TODO внутри речь про поиск детей, а хук почему-то group visits называется
 export const useGroupVisits = (child, groupId, year, month) => {
   let urlVisits
+  // TODO собирать параметры на уровне axios, а не вручную
   if (!child) {
       urlVisits = `${apiUrl}/children_search/?group=${groupId}&date__year=${year}&date__month=${month}`
   }

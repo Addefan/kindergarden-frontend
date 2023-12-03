@@ -3,6 +3,7 @@ import { Link } from 'routes';
 import { EMPLOYEES_DASHBOARD } from 'config/routes';
 import { Name, Count, ItemWrapper, PersonnelWrapper } from './styled';
 
+// TODO удалить, потмоу что закомментировано в другом месте
 const personnel = [
   {
     name: 'Сотрудники',

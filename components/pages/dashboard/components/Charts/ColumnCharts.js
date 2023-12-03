@@ -21,6 +21,7 @@ const dataStyles = {
   }
 }
 
+// TODO не выглядит как используемое. Убрать, если это действительно так
 const complexSettings = {
   width: 400,
   height: 350,

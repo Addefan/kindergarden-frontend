@@ -55,7 +55,8 @@ export const useSaveVbmappData = ({ onSubmit }) => {
       });
       sendingData = [...sendingData, send];
     })
-
+    // TODO посылать 3 запроса в параллели
+    // TODO убрать then(), как так используется await
     await fetch(
       urlLvl1,
       {

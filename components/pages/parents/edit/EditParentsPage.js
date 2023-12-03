@@ -31,6 +31,7 @@ const EditParentsPage = ({ query }) => {
     const newParent = parents.find(item => parent === item.role);
     setCurrentParent(newParent || {})
     setTimeout(async () => {
+      // TODO убрать и протестировать, влияет ли это на что-то
       setIsChanging(false);
     }, 500);
   }, [parent, parents]);
@@ -39,7 +40,7 @@ const EditParentsPage = ({ query }) => {
     if (!parent) Router.push({
       pathname: PARENTS_EDIT.pattern,
       query: {
-        parent: 'мать'
+        parent: parentsRoles.MOTHER
       }
     })
   }, [parent]);

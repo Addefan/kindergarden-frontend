@@ -196,6 +196,8 @@ const LessonHistory = () => {
     const handleChangeMonth = (event) => {
         setSelectedMonth(event.target.value);
     }
+
+    // TOOD слишком много верстки, надо разбить компоненты
     return (
         <NotifierProvider>
             <Header/>
@@ -268,9 +270,7 @@ const LessonHistory = () => {
                                     <thead>
                                     <tr>
                                         {Array.from({length: resultTable.labels.length}, (_, index) => (
-                                                <>
-                                                    <th>{tableLabels[resultTable.labels[index]]}</th>
-                                                </>
+                                                <th>{tableLabels[resultTable.labels[index]]}</th>
                                             )
                                         )}
 

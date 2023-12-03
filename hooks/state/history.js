@@ -3,6 +3,7 @@ import axios from 'axios';
 import AuthContext from 'contexts/auth-context';
 import { apiUrl } from '../utils';
 
+// TODO название хука должно начинаться с use...
 export const lessonHistory = () => {
   const url = `${apiUrl}/profile/specialist/timetable/`;
 

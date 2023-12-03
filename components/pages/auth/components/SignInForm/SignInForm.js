@@ -9,7 +9,7 @@ import { useSignIn } from 'hooks/action/auth';
 import useNotifier from 'hooks/notifier';
 import {apiUrl, backendOAuthUrl} from 'hooks/utils';
 import Loader from "components/shared/atoms/Loader";
-import { FormWrapper } from '../SignUpForm/styled';
+import { FormWrapper } from '../../styled';
 
 const validationSchema = Yup.object().shape({
   password: Yup.string()

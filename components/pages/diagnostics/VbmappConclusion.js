@@ -18,6 +18,7 @@ const VbmappConclusion = ({conclusions, missedChildren, childrenList, diagnostic
       {conclusions?.map((conclusion, index) => (
         <td key={index}>{conclusion.level}</td>
       ))}
+      {/* TODO лучше сравнить не сами объекты, а кол-во. Кажется, разницы здесь не будет */}
       {isObjectsEqual(missedChildren, childrenList) && missedChildren.map(child => <PassTestLink key={child.id}
                                                                                                  isVbmapp={!diagnosticHash}
                                                                                                  diagnosticHash={diagnosticHash}
