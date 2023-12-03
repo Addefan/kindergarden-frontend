@@ -20,6 +20,7 @@ import {
   PARENTS_RESULTS, 
   ANALYTICS,
   PROFILE_EVENTS,
+  MAIN,
   CONSULTATIONS,
  } from 'config/routes';
 import * as pages from 'config/routes';
@@ -53,6 +54,7 @@ const [
   VISIT_EDIT_LESSONS_HOMEWORK,
   VISIT_ANALYTICS,
   VISIT_PROFILE_EVENTS,
+  VISIT_MAIN,
   VISIT_CONSULTATIONS
 ] = [
   VBMAPP,
@@ -76,6 +78,7 @@ const [
   EDIT_LESSONS_HOMEWORK,
   ANALYTICS,
   PROFILE_EVENTS,
+  MAIN,
   CONSULTATIONS,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
 
@@ -96,6 +99,7 @@ const employeeVisitRules = [
   VISIT_SHOW_LESSONS,
   VISIT_EDIT_LESSONS_HOMEWORK,
   VISIT_PROFILE_EVENTS,
+  VISIT_MAIN,
   VISIT_CONSULTATIONS,
 ];
 
@@ -119,6 +123,7 @@ const superUserVisitRules = [
   VISIT_EDIT_LESSONS_HOMEWORK,
   VISIT_ANALYTICS,
   VISIT_PROFILE_EVENTS,
+  VISIT_MAIN,
   VISIT_CONSULTATIONS,
 ];
 

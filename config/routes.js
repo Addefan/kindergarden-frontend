@@ -1,5 +1,6 @@
 module.exports = {
     HOME: { name: 'home', pattern: '/', page: 'index' },
+    MAIN: { name: 'main', pattern: '/main', page: 'main' },
     LOGIN: { name: 'login', pattern: '/auth/login', page: 'auth/login' },
     DASHBOARD: { name: 'dashboard', pattern: '/dashboard', page: 'Dashboard'},
     KID: { name: 'kid', pattern: '/kid/:id', page: 'kid/[id]/index'},
