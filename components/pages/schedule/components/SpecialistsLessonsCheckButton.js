@@ -24,7 +24,7 @@ const SpecialistsLessonsCheckButton = ({ allLessons, setShowLessons }) => {
       <CheckBox className="ms-3">
         <Form.Check
           type="checkbox"
-          label="Показать мои уроки"
+          label="Показать мои занятия"
           checked={flagSpecialistLessons}
           onChange={changeLessons}
         />
