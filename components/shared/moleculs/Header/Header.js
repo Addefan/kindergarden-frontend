@@ -9,6 +9,7 @@ import { showKidsPage } from "roles/rules/pages";
 
 import { Person } from "@styled-icons/bootstrap";
 import { HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle } from "./styled";
+import { HeaderLink } from "../../atoms/HeaderLink";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
@@ -39,7 +40,10 @@ export const Header = () => {
           </Link>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse className="collapse navbar-collapse" id="navbarColor02">
-            <Nav className="me-auto" />
+            <Nav className="me-auto">
+              <HeaderLink title="Администрирование сайта" link="http://ds.kpfu.ru/wp-admin/" />
+              <HeaderLink title="Моя почта" link="https://ex.kpfu.ru" />
+            </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
                 <Link passHref route={redirectUrl}>
