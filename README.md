@@ -1,20 +1,11 @@
 # kfu-kindergarten frontend
 
-### Install dependencies:
+### Локальный запуск
 
-Run `yarn`
+1. `yarn` - установка зависимостей и git-хуков
+2. `yarn dev` - запуск сервера для разработки на `http://localhost:3000/`
 
-### Development server
-
-Run `yarn dev` for a dev server. Navigate to `http://localhost:3000/`. 
-##### The app will automatically reload if you change any of the source files.
-
-###
-`yarn lint` - check linter errors
-
-###
-
-`yarn test` - run tests
+`yarn format && yarn lint` - ручной запуск линтеров
 
 ### Переопределение хоста бекенда
 
@@ -26,7 +17,8 @@ Run `yarn dev` for a dev server. Navigate to `http://localhost:3000/`.
 - `master` - ветка разработки, автоматически деплоится на стейджинг
 - `prod` - ветка с версией для промышленного использования, автоматически деплоится на прод
 
-**Процесс релиза**
+### Процесс релиза
+
 - `git checkout prod` - перейти в ветку `prod`
 - `git merge master --no-ff` - слить изменения из ветки `master`
 - `git tag YYYY-MM-DD` - поставить тег релиза
