@@ -11,5 +11,5 @@ export const showTestResultPage = "show:testresult:page";
 export const showLessonHistoryButton = "show:history:button";
 export const showScheduleButton = "show:schedule:button";
 export const showTestingSystemButton = "show:testingsystem:button";
-
 export const showExploreDataButton = "show:showexploredata:button";
+export const showConsultationsButton = "show:showconsultations:button";

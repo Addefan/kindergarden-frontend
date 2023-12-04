@@ -3,6 +3,7 @@ const routes = require("./config/routes");
 
 module.exports = nextRoutes()
   .add(routes.HOME)
+  .add(routes.MAIN)
   .add(routes.LOGIN)
   .add(routes.DASHBOARD)
   .add(routes.KID)
@@ -28,4 +29,5 @@ module.exports = nextRoutes()
   .add(routes.EDIT_LESSON)
   .add(routes.SHOW_LESSON)
   .add(routes.EDIT_LESSONS_HOMEWORK)
-  .add(routes.ANALYTICS);
+  .add(routes.ANALYTICS)
+  .add(routes.CONSULTATIONS);

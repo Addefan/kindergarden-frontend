@@ -11,6 +11,7 @@ import {
   SHOW_SCHEDULE,
   LESSON_HISTORY,
   ANALYTICS,
+  CONSULTATIONS,
 } from "config/routes";
 import { useProfile } from "hooks/state/profile";
 import Nav from "react-bootstrap/Nav";
@@ -26,13 +27,13 @@ import {
   showDiagnosticsButton,
   showLessonHistoryButton,
   showScheduleButton,
-  showTestingSystemButton,
   showExploreDataButton,
+  showConsultationsButton,
 } from "roles/rules/pages";
 
 import { Person } from "@styled-icons/bootstrap";
 import { HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle } from "./styled";
-import { apiHost, apiHostTestingSystem } from "../../../../hooks/utils";
+import { apiHost } from "../../../../hooks/utils";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
@@ -46,8 +47,8 @@ export const Header = () => {
   const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
   const isShowLessonHistoryButton = userHasAccess({ role }, showLessonHistoryButton);
   const isShowScheduleButton = userHasAccess({ role }, showScheduleButton);
-  const isShowTestingSystemButton = userHasAccess({ role }, showTestingSystemButton);
   const isShowExploreDataButton = userHasAccess({ role }, showExploreDataButton);
+  const isShowConsultationsButton = userHasAccess({ role }, showConsultationsButton);
   const redirectUrl = role === "parent" ? PARENTS_PAGE.name : PROFILE.name;
 
   const { profile, isLoading } = useProfile();
@@ -150,21 +151,20 @@ export const Header = () => {
                   </Link>
                 </Nav.Link>
               )}
-              {isShowTestingSystemButton && (
-                <li className="nav-item" style={{ marginTop: "0.5rem" }}>
-                  <form action={`${apiHostTestingSystem}/login/`}>
-                    <input type="hidden" name="token" value={accessToken} />
-                    <button type="submit" className="nav-link" style={{ background: "none", border: "none" }}>
-                      Система тестирования
-                    </button>
-                  </form>
-                </li>
-              )}
               {isShowExploreDataButton && (
                 <Nav.Link className="nav-item">
                   <Link passHref route={ANALYTICS.pattern}>
                     <LinTitle className="nav-link" rel="noreferrer">
                       Аналитика руководителя
+                    </LinTitle>
+                  </Link>
+                </Nav.Link>
+              )}
+              {isShowConsultationsButton && (
+                <Nav.Link className="nav-item">
+                  <Link passHref route={CONSULTATIONS.pattern}>
+                    <LinTitle className="nav-link" rel="noreferrer">
+                      Консультации
                     </LinTitle>
                   </Link>
                 </Nav.Link>
@@ -175,7 +175,6 @@ export const Header = () => {
                 <Link passHref route={redirectUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: "10px" }} />
-
                     {user}
                   </LinTitle>
                 </Link>

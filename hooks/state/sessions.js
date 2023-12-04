@@ -181,44 +181,58 @@ export const useVbmappAndMainDiagnosticsSessions = ({ child = {}, group = {}, ma
       return;
     }
 
-    let modifiedSessions = diagnosticsSessions.map((session) => {
+    const modifiedSessions = diagnosticsSessions.map((session) => {
       const currentVbmappSession = vbmappSessions.find(
         (vbmappSession) => vbmappSession.full_name === session.full_name
       );
+      const currentVbmappSessionResults = currentVbmappSession && { ...currentVbmappSession.results };
       return {
         ...session,
         results: {
-          "VB-MAPP": { ...currentVbmappSession?.results },
           ...session.results,
+          "VB-MAPP": currentVbmappSessionResults,
         },
       };
     });
 
-    if (!modifiedSessions.length) {
+    let hasUnhandledChild = false;
+    if (!isObjectEmpty(group)) {
+      if (
+        !group.child_set.every((currentChild) =>
+          modifiedSessions.some((session) => getFullName(currentChild) === session.full_name)
+        )
+      ) {
+        hasUnhandledChild = true;
+      }
+    }
+
+    if (!modifiedSessions.length || hasUnhandledChild) {
       if (!isObjectEmpty(child)) {
-        modifiedSessions = [
-          {
-            id: 0,
-            full_name: getFullName(child),
-            results: vbmappSessions[0]?.results
-              ? {
-                  "VB-MAPP": { ...vbmappSessions[0]?.results },
-                }
-              : {},
-          },
-        ];
-      } else {
-        modifiedSessions = vbmappSessions.map((session) => {
-          // TODO находить детей по ID, а не по имени
-          const sessionChild = group.child_set.find((currentChild) => getFullName(currentChild) === session.full_name);
-          return {
-            id: session.id,
-            full_name: getFullName(sessionChild),
-            results: {
-              "VB-MAPP": { ...session?.results },
-            },
-          };
+        modifiedSessions.push({
+          id: 0,
+          full_name: getFullName(child),
+          results: vbmappSessions[0]?.results
+            ? {
+                "VB-MAPP": { ...vbmappSessions[0]?.results },
+              }
+            : {},
         });
+      } else {
+        modifiedSessions.push(
+          ...vbmappSessions.map((session) => {
+            // TODO находить детей по ID, а не по имени
+            const sessionChild = group.child_set.find(
+              (currentChild) => getFullName(currentChild) === session.full_name
+            );
+            return {
+              id: session.id,
+              full_name: getFullName(sessionChild),
+              results: {
+                "VB-MAPP": { ...session?.results },
+              },
+            };
+          })
+        );
       }
     }
 
