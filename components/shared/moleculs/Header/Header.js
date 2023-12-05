@@ -1,21 +1,21 @@
 import React from "react";
 import { Link } from "routes";
-import { PROFILE, PARENTS_KIDS, PARENTS_PAGE } from "config/routes";
+import { PROFILE, PARENTS_PAGE, MAIN } from "config/routes";
 import { useProfile } from "hooks/state/profile";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-import userHasAccess from "roles/userHasAccess";
-import { showKidsPage } from "roles/rules/pages";
 
 import { Person } from "@styled-icons/bootstrap";
 import { HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle } from "./styled";
 import { HeaderLink } from "../../atoms/HeaderLink";
+import { links } from "./data";
+import { PARENT } from "../../../../roles/rolesMap";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
   const role = typeof window !== "undefined" ? window.localStorage.getItem("role") : "";
-  const isShowKidsPage = userHasAccess({ role }, showKidsPage);
-  const redirectUrl = role === "parent" ? PARENTS_PAGE.name : PROFILE.name;
+  const profileURL = role === PARENT ? PARENTS_PAGE.name : PROFILE.name;
+  const mainURL = role === PARENT ? PARENTS_PAGE.name : MAIN.name;
 
   const { profile, isLoading } = useProfile();
 
@@ -32,7 +32,7 @@ export const Header = () => {
     <>
       <StyledNavbar expand="lg" variant="dark">
         <HeaderContainer className="noPrint">
-          <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
+          <Link passHref route={mainURL}>
             <Title className="navbar-brand">
               <StyledImage alt="logo" src={logo} />
               Детский сад КФУ
@@ -41,12 +41,13 @@ export const Header = () => {
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse className="collapse navbar-collapse" id="navbarColor02">
             <Nav className="me-auto">
-              <HeaderLink title="Администрирование сайта" link="http://ds.kpfu.ru/wp-admin/" />
-              <HeaderLink title="Моя почта" link="https://ex.kpfu.ru" />
+              {links.map(({ title, link }) => (
+                <HeaderLink title={title} link={link} />
+              ))}
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
-                <Link passHref route={redirectUrl}>
+                <Link passHref route={profileURL}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: "10px" }} />
                     {user}
