@@ -7,7 +7,7 @@ const SpecialistsInfoTable = ({ tableData, handleChange }) => (
     <thead>
       <BaseTableRow>
         <TableHeader15>ФИО</TableHeader15>
-        <TableHeader5>Центр семейного сопровождения</TableHeader5>
+        <TableHeader5>Консультация с родителями</TableHeader5>
         <TableHeader20>Группы</TableHeader20>
         <TableHeader15>Образование</TableHeader15>
         <TableHeader5>Стаж</TableHeader5>
