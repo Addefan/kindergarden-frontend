@@ -15,8 +15,8 @@ import userHasAccess from "../../../../roles/userHasAccess";
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
   const role = typeof window !== "undefined" ? window.localStorage.getItem("role") : "";
-  const profileURL = role === PARENT ? PARENTS_PAGE.name : PROFILE.name;
-  const mainURL = role === PARENT ? PARENTS_PAGE.name : MAIN.name;
+  const profileUrl = role === PARENT ? PARENTS_PAGE.name : PROFILE.name;
+  const mainUrl = role === PARENT ? PARENTS_PAGE.name : MAIN.name;
 
   const { profile, isLoading } = useProfile();
 
@@ -33,7 +33,7 @@ export const Header = () => {
     <>
       <StyledNavbar expand="lg" variant="dark">
         <HeaderContainer className="noPrint">
-          <Link passHref route={mainURL}>
+          <Link passHref route={mainUrl}>
             <Title className="navbar-brand">
               <StyledImage alt="logo" src={logo} />
               Детский сад КФУ
@@ -49,7 +49,7 @@ export const Header = () => {
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
-                <Link passHref route={profileURL}>
+                <Link passHref route={profileUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
                     <Person width={20} height={20} style={{ marginRight: "10px" }} />
                     {user}
