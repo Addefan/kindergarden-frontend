@@ -10,6 +10,7 @@ import { HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle } from "./s
 import { HeaderLink } from "../../atoms/HeaderLink";
 import { links } from "./data";
 import { PARENT } from "../../../../roles/rolesMap";
+import userHasAccess from "../../../../roles/userHasAccess";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
@@ -41,9 +42,10 @@ export const Header = () => {
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse className="collapse navbar-collapse" id="navbarColor02">
             <Nav className="me-auto">
-              {links.map(({ title, link }) => (
-                <HeaderLink title={title} link={link} />
-              ))}
+              {links.map(
+                ({ title, link, permission }, index) =>
+                  userHasAccess({ role }, permission) && <HeaderLink key={index} title={title} link={link} />
+              )}
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
