@@ -17,6 +17,7 @@ import {
   showTestingSystemButton,
   showExploreDataButton,
   showConsultationsButton,
+  showPrimaryDiagnosticsButton,
 } from "./pages";
 
 export default {
@@ -31,6 +32,7 @@ export default {
     showTestResultPage,
     showTestingSystemButton,
     showConsultationsButton,
+    showPrimaryDiagnosticsButton,
   ],
   [PARENT]: [...parentVisitRules, showKidsPage, showKidsResultsPage, showParentVisitingButton, showScheduleButton],
   [HEAD]: [],
@@ -48,5 +50,6 @@ export default {
     showTestingSystemButton,
     showExploreDataButton,
     showConsultationsButton,
+    showPrimaryDiagnosticsButton,
   ],
 };

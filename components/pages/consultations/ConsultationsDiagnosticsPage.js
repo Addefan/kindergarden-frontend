@@ -17,6 +17,8 @@ import ModalConsultationInfo from "./components/pageComponents/ModalConsultation
 import EditEventModal from "./components/EditEventModal";
 import theme from "../../../public/styles/theme";
 import { PARENT, EMPLOYEE } from "../../../roles/rolesMap";
+import { Router } from "../../../routes";
+import { PRIMARY_DIAGNOSTICS } from "../../../config/routes";
 
 const ConsultationsDiagnosticsPage = () => {
   const role = localStorage.getItem("role");
@@ -53,7 +55,7 @@ const ConsultationsDiagnosticsPage = () => {
     setCalendarEventToShow({});
   };
   const onOpenDiagnosticsPage = () => {
-    // TODO open diagnostic page to set time
+    Router.pushRoute(PRIMARY_DIAGNOSTICS.name);
   };
   return (
     <NotifierProvider>
