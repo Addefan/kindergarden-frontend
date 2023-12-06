@@ -4,6 +4,7 @@ import { EDIT_LESSON, EDIT_LESSONS_HOMEWORK, SHOW_SCHEDULE } from "config/routes
 import Alert from "react-bootstrap/Alert";
 import { SubTitle, Text, EditButton, MainText } from "../styled";
 import { useDeleteLesson } from "../../../../hooks/action/lessons";
+import ButtonSpinner from "../../../shared/atoms/Spinner/ButtonSpinner";
 
 const Lesson = ({ lesson, homework, role, OOD }) => {
   const lessonId = lesson.id;
@@ -93,7 +94,8 @@ const Lesson = ({ lesson, homework, role, OOD }) => {
           <Link passHref route={EDIT_LESSONS_HOMEWORK.name} params={{ id: homeworkId, lessonId }}>
             <EditButton type="button">Изменить ДЗ</EditButton>
           </Link>
-          <EditButton type="button" onClick={onDeleteLesson}>
+          <EditButton type="button" onClick={onDeleteLesson} disabled={isDeleteLoading}>
+            <ButtonSpinner isLoading={isDeleteLoading} />
             Удалить занятие
           </EditButton>
         </>

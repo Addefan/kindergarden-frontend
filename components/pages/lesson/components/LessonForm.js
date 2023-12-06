@@ -1,9 +1,10 @@
 import * as Yup from "yup";
 import { Formik } from "formik";
 import React from "react";
-import { Form, Spinner } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import Alert from "react-bootstrap/Alert";
 import { StyledButton } from "../../homework/components/TaskForm/styled";
+import ButtonSpinner from "../../../shared/atoms/Spinner/ButtonSpinner";
 
 const validationSchema = Yup.object().shape({
   title: Yup.string().required("Это обязательное поле"),
@@ -202,9 +203,7 @@ const LessonForm = ({
             ) : null}
           </Form.Group>
           <StyledButton variant="primary" type="submit" disabled={isLessonLoading}>
-            {isLessonLoading && (
-              <Spinner as="span" animation="border" size="sm" role="status" aria-hidden="true" className="me-2" />
-            )}
+            <ButtonSpinner isLoading={isLessonLoading} />
             <span>Сохранить</span>
           </StyledButton>
         </Form>
