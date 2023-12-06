@@ -5,16 +5,24 @@ import NotifierProvider from "../../../contexts/NotifierContext";
 import Header from "../../shared/moleculs/Header";
 import { MainWrapper } from "../../shared/atoms/MainWrapper/styled";
 import Notifier from "../../shared/atoms/Notifier";
+import { useSpecialist } from "../../../hooks/state/employee";
+import PrimaryDiagnosticsRequest from "./components/PrimaryDiagnosticsRequests";
+import Loader from "../../shared/atoms/Loader";
 
-const PrimaryDiagnosticsPage = () => (
-  <NotifierProvider>
-    <Header />
-    <MainWrapper>
-      <div className="container-fluid">
-        <h1>hello</h1>
-      </div>
-    </MainWrapper>
-    <Notifier />
-  </NotifierProvider>
-);
+const PrimaryDiagnosticsPage = () => {
+  const { specialist, specialistIsLoading } = useSpecialist();
+  return (
+    <NotifierProvider>
+      <Header />
+      <MainWrapper>
+        <div className="container-fluid">
+          {specialistIsLoading ? <Loader/> :
+            <PrimaryDiagnosticsRequest specialistId={specialist.id}/>
+          }
+        </div>
+      </MainWrapper>
+      <Notifier />
+    </NotifierProvider>
+  );
+};
 export default withRoutesRules(withAuthSecurity(PrimaryDiagnosticsPage));
