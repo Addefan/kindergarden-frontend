@@ -9,30 +9,44 @@ export const DiagnosticBlock = styled.div(
     margin: 10px 0;
   `
 );
-export const ButtonDay = styled.button(
-  ({ theme: { colors } }) => css`
-    padding: 5px 15px;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 5px;
-    background: rgba(138, 136, 136, 0.15);
-    height: 55px;
-    width: 50px;
-    color: black;
-    border: 1px solid white;
-  `
-);
-export const ButtonDayActive = styled.button(
-  ({ theme: { colors } }) => css`
-    padding: 5px 15px;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 5px;
-    height: 55px;
-    width: 50px;
-    color: black;
-    border: 1px solid white;
-    background: rgba(138, 136, 136, 0.52);
 
-  `
-);
+export const MyBtnBase = styled.button`
+  padding: 5px 15px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid;
+  border-radius: 5px;
+`;
+
+export const MyBtn = styled(MyBtnBase)`
+  background: rgba(40, 93, 156, 0.55);
+`;
+
+export const MyBtnActive = styled(MyBtnBase)`
+  background: #285d9c;
+`;
+
+export const MyBtnDay = styled(MyBtnBase)`
+  background: rgba(138, 136, 136, 0.15);
+  height: 55px;
+  width: 50px;
+  color: black;
+  border: 1px solid white;
+`;
+
+export const MyBtnDayActive = styled(MyBtnDay)`
+  background: rgba(138, 136, 136, 0.52);
+`;
+
+export const MyBtnTime = styled(MyBtnBase)`
+  background: rgba(40, 93, 156, 0.5);
+  height: 35px;
+  width: 70px;
+  border: 1px solid rgba(40, 93, 156, 0.55);
+  margin: 1px;
+`;
+
+export const MyBtnTimeActive = styled(MyBtnTime)`
+  background: #285d9c;
+`;
