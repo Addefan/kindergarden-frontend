@@ -1,13 +1,25 @@
 import React from "react";
-import { Link } from "routes";
-import { EDIT_LESSON, EDIT_LESSONS_HOMEWORK } from "config/routes";
+import { Link, Router } from "routes";
+import { EDIT_LESSON, EDIT_LESSONS_HOMEWORK, SHOW_SCHEDULE } from "config/routes";
+import Alert from "react-bootstrap/Alert";
 import { SubTitle, Text, EditButton, MainText } from "../styled";
+import { useDeleteLesson } from "../../../../hooks/action/lessons";
 
 const Lesson = ({ lesson, homework, role, OOD }) => {
   const lessonId = lesson.id;
 
   const homeworkList = homework.length > 0 ? [homework.find((h) => h.lesson.id === lessonId)] : [];
   const homeworkId = homeworkList.length > 0 && homeworkList[0] !== undefined ? homeworkList[0].id : 0;
+
+  const [deleteLesson, isDeleteLoading, isDeleteError] = useDeleteLesson({ id: lessonId });
+
+  const onDeleteLesson = async () => {
+    await deleteLesson();
+
+    if (!isDeleteLoading && !isDeleteError) {
+      Router.pushRoute(SHOW_SCHEDULE.name);
+    }
+  };
 
   return (
     <div className="container-fluid">
@@ -74,12 +86,16 @@ const Lesson = ({ lesson, homework, role, OOD }) => {
       </div>
       {role !== "parent" && (
         <>
+          {isDeleteError && <Alert variant="danger">Произошла ошибка при удалении</Alert>}
           <Link passHref route={EDIT_LESSON.name} params={{ id: lessonId }}>
             <EditButton type="button">Редактировать занятие</EditButton>
           </Link>
           <Link passHref route={EDIT_LESSONS_HOMEWORK.name} params={{ id: homeworkId, lessonId }}>
             <EditButton type="button">Изменить ДЗ</EditButton>
           </Link>
+          <EditButton type="button" onClick={onDeleteLesson}>
+            Удалить занятие
+          </EditButton>
         </>
       )}
     </div>
