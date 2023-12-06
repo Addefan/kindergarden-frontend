@@ -20,7 +20,7 @@ const DiagnosticInfo = ({ diagnosticInfo, availableTimes }) => {
         <div className="d-flex flex-column">
           <SelectDay availableDates={availableTimes} activeDate={activeDate}
                      changeActiveDate={changeActiveDate} />
-          {/*<SelectTime available_times={availableTimes} activeDate={activeDate}/>;*/}
+          <SelectTime availableDates={availableTimes} activeDate={activeDate}/>
           <div className="d-flex flex-row justify-content-between">
             <MyBtnActive onClick={() => setShowCalendar(false)}>Скрыть</MyBtnActive>
             <MyBtnActive>Записать</MyBtnActive>

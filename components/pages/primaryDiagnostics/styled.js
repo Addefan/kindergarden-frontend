@@ -5,7 +5,7 @@ export const DiagnosticBlock = styled.div(
     border-radius: 7px;
     border: 2px solid ${colors.darkBlue};
     color: ${colors.darkBlue};
-    padding: 0.5rem 1rem;
+    padding: 1rem 1.4rem;
     margin: 10px 0;
   `
 );
