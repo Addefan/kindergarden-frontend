@@ -41,7 +41,7 @@ export const Title = styled(Navbar.Brand)(
   `
 );
 
-export const LinTitle = styled.a`
+export const LinTitle = styled.span`
   font-weight: normal;
 `;
 
