@@ -60,6 +60,7 @@
     "prepare": "husky install",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx .",
     "format": "prettier --write .",
+    "precommit": "export CHANGED_FILES=$(git diff --name-only --diff-filter d HEAD | xargs) && prettier --write $CHANGED_FILES && eslint --fix --ext .js,.jsx,.ts,.tsx $CHANGED_FILES",
     "test": "react-scripts test",
     "test:jest": "jest --watch",
     "test:ci": "jest",
@@ -107,9 +108,8 @@
     "pretty-quick": "^3.1.0"
   },
   "lint-staged": {
-    "*.{js, jsx, css, cscc, html}": [
-      "yarn format",
-      "yarn lint"
+    "*.{js, jsx, css, scss, html}": [
+      "yarn precommit"
     ]
   }
 }
