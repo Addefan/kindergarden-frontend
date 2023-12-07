@@ -57,4 +57,4 @@ export const MyBtnTimeActive = styled(MyBtnTime)`
 
 export const MyHref = styled.span`
   cursor: pointer;
-`
+`;

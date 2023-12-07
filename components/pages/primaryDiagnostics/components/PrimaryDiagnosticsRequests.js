@@ -36,10 +36,12 @@ const PrimaryDiagnosticsRequests = ({ specialistId }) => {
         <div>
           {dataPrimaryDiagnostics.map((diagnostic) => (
             <div>
-              <DiagnosticInfo diagnosticInfo={diagnostic}
-                              availableTimes={dataAvailableTimes?.available_times} specialistId={specialistId}
-                              fetchFunctions={[fetchDataAvailableTimes, fetchDataPrimaryDiagnostics]}>
-              </DiagnosticInfo>
+              <DiagnosticInfo
+                diagnosticInfo={diagnostic}
+                availableTimes={dataAvailableTimes?.available_times}
+                specialistId={specialistId}
+                fetchFunctions={[fetchDataAvailableTimes, fetchDataPrimaryDiagnostics]}
+               />
             </div>
           ))}
         </div>

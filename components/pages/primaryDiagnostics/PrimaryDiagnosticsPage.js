@@ -16,9 +16,7 @@ const PrimaryDiagnosticsPage = () => {
       <Header />
       <MainWrapper>
         <div className="container-fluid">
-          {specialistIsLoading ? <Loader/> :
-            <PrimaryDiagnosticsRequests specialistId={specialist.id}/>
-          }
+          {specialistIsLoading ? <Loader /> : <PrimaryDiagnosticsRequests specialistId={specialist.id} />}
         </div>
       </MainWrapper>
       <Notifier />

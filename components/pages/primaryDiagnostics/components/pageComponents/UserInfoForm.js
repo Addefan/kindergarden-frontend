@@ -3,7 +3,7 @@ import { Formik } from "formik";
 import { Col, Container, Form, Row } from "react-bootstrap";
 import { MyBtnModalClose } from "../../styled";
 
-const userInfoForm = ({ diagnosticInfo, submitFunc, isLoading, closeFunction}) => {
+const userInfoForm = ({ diagnosticInfo, submitFunc, isLoading, closeFunction }) => {
   const initialValue = {
     full_name: diagnosticInfo?.full_name,
     phone_number: diagnosticInfo?.phone_number,
@@ -130,8 +130,7 @@ const userInfoForm = ({ diagnosticInfo, submitFunc, isLoading, closeFunction}) =
         )}
       </Formik>
     </Container>
-  )
+  );
 };
-
 
 export default userInfoForm;
