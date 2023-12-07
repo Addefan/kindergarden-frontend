@@ -37,7 +37,7 @@ const PrimaryDiagnosticsRequests = ({ specialistId }) => {
           {dataPrimaryDiagnostics.map((diagnostic) => (
             <div>
               <DiagnosticInfo diagnosticInfo={diagnostic}
-                              availableTimes={dataAvailableTimes?.available_times}>
+                              availableTimes={dataAvailableTimes?.available_times} specialistId={specialistId}>
               </DiagnosticInfo>
             </div>
           ))}

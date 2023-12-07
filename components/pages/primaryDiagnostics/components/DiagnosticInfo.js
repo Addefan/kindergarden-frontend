@@ -4,10 +4,8 @@ import CustomCalendar from "./pageComponents/CustomCalendar";
 import ModalDiagnosticInfo from "./pageComponents/ModalDiagnosticInfo";
 import UserInfoForm from "./pageComponents/UserInfoForm";
 import { EMPLOYEE } from "../../../../roles/rolesMap";
-import SpecialistConsultationsCheckButton
-  from "../../consultations/components/pageComponents/SpecialistConsultationsCheckButton";
 
-const DiagnosticInfo = ({ diagnosticInfo, availableTimes }) => {
+const DiagnosticInfo = ({ diagnosticInfo, availableTimes, specialistId }) => {
   const role = localStorage.getItem("role");
   const [showCustomCalendar, setShowCustomCalendar] = useState(false);
   const [showPatientInfo, setShowPatientInfo] = useState(false);
@@ -36,13 +34,12 @@ const DiagnosticInfo = ({ diagnosticInfo, availableTimes }) => {
                                handleClose={() => closeModalForm(setShowCustomCalendar)}
                                show={showCustomCalendar}>
             {{
-              child1: <CustomCalendar availableTimes={availableTimes}
+              child1: <CustomCalendar availableTimes={availableTimes} diagnosticInfo={diagnosticInfo} specialistId={specialistId}
                                       closeFunction={() => closeModalForm(setShowCustomCalendar)} />,
             }}
           </ModalDiagnosticInfo>
         </>)
       }
-
     </DiagnosticBlock>
   );
 };

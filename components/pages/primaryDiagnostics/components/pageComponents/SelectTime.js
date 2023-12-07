@@ -1,15 +1,14 @@
 import React, { useState } from "react";
 import { MyBtn, MyBtnActive, MyBtnTime, MyBtnTimeActive } from "../../styled";
 
-const SelectTime = ({ availableDates, activeDate }) => {
-  const [currentTime, setCurrentTime] = useState({});
+const SelectTime = ({ availableDates, activeDate, sendData, setSendData, specialistId}) => {
   const clickedButton = (e) => {
-    console.log(e);
-    setCurrentTime(
-      {
-          start: JSON.parse(e.target.value).start,
-          end: JSON.parse(e.target.value).end }
-    )
+    setSendData(prevSendData => ({
+      ...prevSendData,
+      start_time: JSON.parse(e.target.value).start,
+      end_time: JSON.parse(e.target.value).end,
+      specialist: specialistId,
+    }));
   };
   return (
     <div className="d-flex mb-3 flex-wrap justify-content-center">
@@ -17,7 +16,7 @@ const SelectTime = ({ availableDates, activeDate }) => {
         return availableDate?.date === activeDate ? (
           <>
             {availableDate.timeslots.map((time, index) => (
-              currentTime?.start === time.start ?
+              sendData?.start_time === time.start ?
                 <MyBtnTimeActive key={index}
                     value={JSON.stringify(time)}
                     onClick={(e) => clickedButton(e)}

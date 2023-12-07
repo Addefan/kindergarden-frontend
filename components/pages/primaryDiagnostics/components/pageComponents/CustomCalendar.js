@@ -2,20 +2,36 @@ import SelectDay from "./SelectDay";
 import SelectTime from "./SelectTime";
 import { MyBtnActive, MyBtnModalClose } from "../../styled";
 import React, { useState } from "react";
+import { useApiRequest } from "../../../../../hooks/api";
+import { apiUrl } from "../../../../../hooks/utils";
 
-const CustomCalendar = ({closeFunction, availableTimes}) => {
+const CustomCalendar = ({availableTimes, diagnosticInfo, closeFunction, specialistId}) => {
   const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
+  const [sendData, setSendData] = useState(diagnosticInfo)
+  const {
+    fetchData: fetchDataSetTime,
+    isLoading: isLoadingSetTime,
+    data: dataDiagnosticInfo,
+  } = useApiRequest({
+    method: "put",
+    url:  `${apiUrl}/primaryDiagnostics/${diagnosticInfo.id}/`,
+    requestData: sendData,
+  });
   const changeActiveDate = (activeDate) => {
     setActiveDate(activeDate);
   };
+  const submitCalendar = () => {
+    fetchDataSetTime()
+    closeFunction()
+  }
   return (
     <div className="d-flex flex-column">
       <SelectDay availableDates={availableTimes} activeDate={activeDate}
                  changeActiveDate={changeActiveDate} />
-      <SelectTime availableDates={availableTimes} activeDate={activeDate} />
+      <SelectTime availableDates={availableTimes} activeDate={activeDate} sendData={sendData} setSendData={setSendData} specialistId={specialistId} />
       <div className="d-flex flex-row justify-content-between">
         <MyBtnModalClose onClick={closeFunction}>Закрыть</MyBtnModalClose>
-        <MyBtnActive>Записать</MyBtnActive>
+        <MyBtnActive onClick={submitCalendar}>Записать</MyBtnActive>
       </div>
     </div>
   );
