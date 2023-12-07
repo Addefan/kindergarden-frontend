@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { useApiRequest } from "../../../../../hooks/api";
 import { apiUrl } from "../../../../../hooks/utils";
 
-const CustomCalendar = ({availableTimes, diagnosticInfo, closeFunction, specialistId}) => {
+const CustomCalendar = ({availableTimes, diagnosticInfo, closeFunction, specialistId, fetchFunctions}) => {
   const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
   const [sendData, setSendData] = useState(diagnosticInfo)
   const {
@@ -21,7 +21,11 @@ const CustomCalendar = ({availableTimes, diagnosticInfo, closeFunction, speciali
     setActiveDate(activeDate);
   };
   const submitCalendar = () => {
-    fetchDataSetTime()
+    fetchDataSetTime().then(
+      fetchFunctions[0]()
+    ).then(
+      fetchFunctions[1]()
+    )
     closeFunction()
   }
   return (

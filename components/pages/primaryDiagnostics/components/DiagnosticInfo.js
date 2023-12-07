@@ -5,7 +5,7 @@ import ModalDiagnosticInfo from "./pageComponents/ModalDiagnosticInfo";
 import UserInfoForm from "./pageComponents/UserInfoForm";
 import { EMPLOYEE } from "../../../../roles/rolesMap";
 
-const DiagnosticInfo = ({ diagnosticInfo, availableTimes, specialistId }) => {
+const DiagnosticInfo = ({ diagnosticInfo, availableTimes, specialistId, fetchFunctions}) => {
   const role = localStorage.getItem("role");
   const [showCustomCalendar, setShowCustomCalendar] = useState(false);
   const [showPatientInfo, setShowPatientInfo] = useState(false);
@@ -35,7 +35,7 @@ const DiagnosticInfo = ({ diagnosticInfo, availableTimes, specialistId }) => {
                                show={showCustomCalendar}>
             {{
               child1: <CustomCalendar availableTimes={availableTimes} diagnosticInfo={diagnosticInfo} specialistId={specialistId}
-                                      closeFunction={() => closeModalForm(setShowCustomCalendar)} />,
+                                      closeFunction={() => closeModalForm(setShowCustomCalendar)} fetchFunctions={fetchFunctions} />,
             }}
           </ModalDiagnosticInfo>
         </>)
