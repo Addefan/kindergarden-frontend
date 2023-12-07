@@ -3,33 +3,40 @@ import { DiagnosticBlock, MyBtn, MyBtnActive } from "../styled";
 import SelectDay from "./pageComponents/SelectDay";
 import { Button } from "react-bootstrap";
 import SelectTime from "./pageComponents/SelectTime";
+import CustomCalendar from "./pageComponents/CustomCalendar";
+import ModalDiagnosticInfo from "./pageComponents/ModalDiagnosticInfo";
+import UserInfo from "./pageComponents/UserInfo";
 
 const DiagnosticInfo = ({ diagnosticInfo, availableTimes }) => {
-  const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
-  const [showCalendar, setShowCalendar] = useState(false);
-  const changeActiveDate = (activeDate) => {
-    setActiveDate(activeDate);
-  };
+  const [showCustomCalendar, setShowCustomCalendar] = useState(false);
+  const [showPatientInfo, setShowPatientInfo] = useState(false);
+
+  const closeModalForm = (setCloseFunction) => {
+    setCloseFunction(false)
+  }
   return (
     <DiagnosticBlock className="d-flex justify-content-between">
       <div className="d-flex flex-column justify-content-center">
-        <h4>{diagnosticInfo.full_name} {diagnosticInfo.phone_number}</h4>
-        <span>Читать подробнее</span>
+        <h4>{diagnosticInfo.full_name}</h4>
+        <span onClick={() => setShowPatientInfo(true)}>Читать подробнее</span>
+        <ModalDiagnosticInfo title={"Информация о диагностике"}
+                             size="lg"
+                             handleClose={() => closeModalForm(setShowPatientInfo)}
+                             show={showPatientInfo}>
+          {{
+            child1: <UserInfo diagnosticInfo={diagnosticInfo} closeFunction={() => closeModalForm(setShowPatientInfo)} />,
+          }}
+        </ModalDiagnosticInfo>
       </div>
-      {showCalendar ?
-        <div className="d-flex flex-column">
-          <SelectDay availableDates={availableTimes} activeDate={activeDate}
-                     changeActiveDate={changeActiveDate} />
-          <SelectTime availableDates={availableTimes} activeDate={activeDate}/>
-          <div className="d-flex flex-row justify-content-between">
-            <MyBtnActive onClick={() => setShowCalendar(false)}>Скрыть</MyBtnActive>
-            <MyBtnActive>Записать</MyBtnActive>
-          </div>
-        </div> :
-        <MyBtnActive onClick={() => setShowCalendar(true)}>Календарь</MyBtnActive>
-      }
+      <MyBtnActive onClick={() => setShowCustomCalendar(true)}>Календарь</MyBtnActive>
+      <ModalDiagnosticInfo title={"Запись пациента"}
+               handleClose={() => closeModalForm(setShowCustomCalendar)}
+               show={showCustomCalendar}>
+        {{
+          child1: <CustomCalendar availableTimes={availableTimes} closeFunction={() => closeModalForm(setShowCustomCalendar)} />,
+        }}
+      </ModalDiagnosticInfo>
     </DiagnosticBlock>
-  )
-    ;
+  );
 };
 export default DiagnosticInfo;

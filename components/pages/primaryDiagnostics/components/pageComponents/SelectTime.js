@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { MyBtn, MyBtnActive, MyBtnTime, MyBtnTimeActive } from "../../styled";
 
-const SelectTime = ({ availableDates, activeDate, specialistId }) => {
+const SelectTime = ({ availableDates, activeDate }) => {
   const [currentTime, setCurrentTime] = useState({});
   const clickedButton = (e) => {
     console.log(e);
