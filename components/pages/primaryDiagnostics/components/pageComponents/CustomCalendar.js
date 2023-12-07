@@ -4,6 +4,8 @@ import { MyBtnActive, MyBtnModalClose } from "../../styled";
 import React, { useState } from "react";
 import { useApiRequest } from "../../../../../hooks/api";
 import { apiUrl } from "../../../../../hooks/utils";
+import Loader from "../../../consultations/components/pageComponents/Loader";
+import EditForm from "../../../consultations/components/pageComponents/EditForm";
 
 const CustomCalendar = ({availableTimes, diagnosticInfo, closeFunction, specialistId, fetchFunctions}) => {
   const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
@@ -20,16 +22,20 @@ const CustomCalendar = ({availableTimes, diagnosticInfo, closeFunction, speciali
   const changeActiveDate = (activeDate) => {
     setActiveDate(activeDate);
   };
-  const submitCalendar = () => {
-    fetchDataSetTime().then(
-      fetchFunctions[0]()
-    ).then(
-      fetchFunctions[1]()
-    )
-    closeFunction()
-  }
+  const submitCalendar = async () => {
+    try {
+      await fetchDataSetTime();
+      await fetchFunctions[0]();
+      await fetchFunctions[1]();
+    } catch (error) {
+      console.error(error);
+    } finally {
+      closeFunction();
+    }
+  };
   return (
-    <div className="d-flex flex-column">
+  isLoadingSetTime ? <Loader /> :
+  <div className="d-flex flex-column">
       <SelectDay availableDates={availableTimes} activeDate={activeDate}
                  changeActiveDate={changeActiveDate} />
       <SelectTime availableDates={availableTimes} activeDate={activeDate} sendData={sendData} setSendData={setSendData} specialistId={specialistId} />

@@ -16,7 +16,7 @@ const DiagnosticInfo = ({ diagnosticInfo, availableTimes, specialistId, fetchFun
     <DiagnosticBlock className="d-flex justify-content-between">
       <div className="d-flex flex-column justify-content-center">
         <h4>{diagnosticInfo.full_name}</h4>
-        <MyHref onClick={() => setShowPatientInfo(true)}><u>Читать подробнее</u></MyHref>
+        <MyHref onClick={() => setShowPatientInfo(true)}><u>Подробнее о заявке</u></MyHref>
         <ModalDiagnosticInfo title={"Информация о диагностике"}
                              size="lg"
                              handleClose={() => closeModalForm(setShowPatientInfo)}
@@ -29,8 +29,8 @@ const DiagnosticInfo = ({ diagnosticInfo, availableTimes, specialistId, fetchFun
       </div>
       {role === EMPLOYEE && (
         <>
-          <MyBtnActive onClick={() => setShowCustomCalendar(true)}>Календарь</MyBtnActive>
-          <ModalDiagnosticInfo title={"Запись пациента"}
+          <MyBtnActive onClick={() => setShowCustomCalendar(true)}>Записать на диагностику</MyBtnActive>
+          <ModalDiagnosticInfo title={"Выбор даты и времени"}
                                handleClose={() => closeModalForm(setShowCustomCalendar)}
                                show={showCustomCalendar}>
             {{
