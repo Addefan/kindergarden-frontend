@@ -13,12 +13,12 @@ import { useAllConsultationsDiagnostics, useFilterConsultationsDiagnostics } fro
 import SpecialistConsultationsCheckButton from "./components/pageComponents/SpecialistConsultationsCheckButton";
 import { CalendarStyle, EditButton } from "./styled";
 import EventsFilter from "./components/pageComponents/EventsFilter";
-import ModalConsultationInfo from "./components/pageComponents/ModalConsultationInfo";
 import EditEventModal from "./components/EditEventModal";
 import theme from "../../../public/styles/theme";
 import { PARENT, EMPLOYEE } from "../../../roles/rolesMap";
 import { Router } from "../../../routes";
 import { PRIMARY_DIAGNOSTICS } from "../../../config/routes";
+import InfoModal from "../../shared/moleculs/ConsultationsDiagnocticsInfoModal/InfoModal";
 
 const ConsultationsDiagnosticsPage = () => {
   const role = localStorage.getItem("role");
@@ -82,7 +82,7 @@ const ConsultationsDiagnosticsPage = () => {
                 )}
               </div>
             )}
-            <ModalConsultationInfo
+            <InfoModal
               title="Информация о мероприятии"
               handleClose={() => closeModalForm(setShowModalForm)}
               size="lg"
@@ -92,7 +92,7 @@ const ConsultationsDiagnosticsPage = () => {
                 calendarEvent={calendarEventToShow}
                 closeModalForm={() => closeModalForm(setShowModalForm)}
               />
-            </ModalConsultationInfo>
+            </InfoModal>
 
             <CalendarStyle>
               <FullCalendar
