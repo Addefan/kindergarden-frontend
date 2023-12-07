@@ -23,19 +23,21 @@ const PrimaryDiagnosticsRequests = ({ specialistId }) => {
   });
 
   useEffect(() => {
-    fetchDataAvailableTimes();
+    if (specialistId) {
+      fetchDataAvailableTimes();
+    }
     fetchDataPrimaryDiagnostics();
   }, []);
   return (
     <div>
-      {isLoadingAvailableTimesIsLoading || isLoadingPrimaryDiagnostics || !specialistId ? (
+      {isLoadingAvailableTimesIsLoading || isLoadingPrimaryDiagnostics ? (
         <Loader />
       ) : (
         <div>
           {dataPrimaryDiagnostics.map((diagnostic) => (
             <div>
               <DiagnosticInfo diagnosticInfo={diagnostic}
-                              availableTimes={dataAvailableTimes.available_times}>
+                              availableTimes={dataAvailableTimes?.available_times}>
               </DiagnosticInfo>
             </div>
           ))}
