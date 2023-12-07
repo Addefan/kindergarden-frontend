@@ -4,7 +4,7 @@ import { useApiRequest } from "../../../../hooks/api";
 import { apiUrl } from "../../../../hooks/utils";
 import DiagnosticInfo from "./DiagnosticInfo";
 
-const PrimaryDiagnosticsRequest = ({ specialistId }) => {
+const PrimaryDiagnosticsRequests = ({ specialistId }) => {
   const {
     fetchData: fetchDataAvailableTimes,
     isLoading: isLoadingAvailableTimesIsLoading,
@@ -44,4 +44,4 @@ const PrimaryDiagnosticsRequest = ({ specialistId }) => {
     </div>
   );
 };
-export default PrimaryDiagnosticsRequest;
+export default PrimaryDiagnosticsRequests;

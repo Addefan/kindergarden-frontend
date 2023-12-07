@@ -19,6 +19,10 @@ export const MyBtnBase = styled.button`
   border-radius: 5px;
 `;
 
+export const MyBtnModalClose = styled(MyBtnBase)`
+  background: #6c757d;
+`;
+
 export const MyBtn = styled(MyBtnBase)`
   background: rgba(40, 93, 156, 0.55);
 `;
@@ -50,3 +54,7 @@ export const MyBtnTime = styled(MyBtnBase)`
 export const MyBtnTimeActive = styled(MyBtnTime)`
   background: #285d9c;
 `;
+
+export const MyHref = styled.span`
+  cursor: pointer;
+`

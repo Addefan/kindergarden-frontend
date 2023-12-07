@@ -1,11 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { DiagnosticBlock, MyBtn, MyBtnActive } from "../styled";
-import SelectDay from "./pageComponents/SelectDay";
-import { Button } from "react-bootstrap";
-import SelectTime from "./pageComponents/SelectTime";
+import React, {useState } from "react";
+import { DiagnosticBlock, MyBtn, MyBtnActive, MyHref } from "../styled";
 import CustomCalendar from "./pageComponents/CustomCalendar";
 import ModalDiagnosticInfo from "./pageComponents/ModalDiagnosticInfo";
-import UserInfo from "./pageComponents/UserInfo";
+import UserInfoForm from "./pageComponents/UserInfoForm";
 
 const DiagnosticInfo = ({ diagnosticInfo, availableTimes }) => {
   const [showCustomCalendar, setShowCustomCalendar] = useState(false);
@@ -18,13 +15,13 @@ const DiagnosticInfo = ({ diagnosticInfo, availableTimes }) => {
     <DiagnosticBlock className="d-flex justify-content-between">
       <div className="d-flex flex-column justify-content-center">
         <h4>{diagnosticInfo.full_name}</h4>
-        <span onClick={() => setShowPatientInfo(true)}>Читать подробнее</span>
+        <MyHref onClick={() => setShowPatientInfo(true)}><u>Читать подробнее</u></MyHref>
         <ModalDiagnosticInfo title={"Информация о диагностике"}
                              size="lg"
                              handleClose={() => closeModalForm(setShowPatientInfo)}
                              show={showPatientInfo}>
           {{
-            child1: <UserInfo diagnosticInfo={diagnosticInfo} closeFunction={() => closeModalForm(setShowPatientInfo)} />,
+            child1: <UserInfoForm diagnosticInfo={diagnosticInfo} closeFunction={() => closeModalForm(setShowPatientInfo)} />,
           }}
         </ModalDiagnosticInfo>
       </div>

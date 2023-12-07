@@ -1,6 +1,6 @@
 import SelectDay from "./SelectDay";
 import SelectTime from "./SelectTime";
-import { MyBtnActive } from "../../styled";
+import { MyBtnActive, MyBtnModalClose } from "../../styled";
 import React, { useState } from "react";
 
 const CustomCalendar = ({closeFunction, availableTimes}) => {
@@ -14,7 +14,7 @@ const CustomCalendar = ({closeFunction, availableTimes}) => {
                  changeActiveDate={changeActiveDate} />
       <SelectTime availableDates={availableTimes} activeDate={activeDate} />
       <div className="d-flex flex-row justify-content-between">
-        <MyBtnActive onClick={closeFunction}>Скрыть</MyBtnActive>
+        <MyBtnModalClose onClick={closeFunction}>Закрыть</MyBtnModalClose>
         <MyBtnActive>Записать</MyBtnActive>
       </div>
     </div>
