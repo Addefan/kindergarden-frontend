@@ -114,7 +114,7 @@ const KidsPage = () => {
   });
 
   // VB-MAPP starts
-  labelsName.push("VB-MAPP");
+  labelsName.push("Поведение");
   let remainMonths = ["9", "12", "5"];
 
   radarChartVbmappData?.forEach((result) => {
