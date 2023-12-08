@@ -49,3 +49,8 @@ export const StyledImage = styled.img`
   height: 2.5rem;
   padding-right: 0.7rem;
 `;
+
+export const HeaderButton = styled.button`
+  background: none;
+  border: none;
+`;
