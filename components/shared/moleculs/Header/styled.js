@@ -53,4 +53,8 @@ export const StyledImage = styled.img`
 export const HeaderButton = styled.button`
   background: none;
   border: none;
+
+  @media (min-width: 992px) {
+    margin-left: 0.5rem;
+  }
 `;

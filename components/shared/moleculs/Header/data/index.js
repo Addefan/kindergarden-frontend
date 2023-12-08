@@ -25,19 +25,19 @@ export const links = Object.freeze([
     permission: showManagementButton,
   },
   {
-    title: Pages.EMAIL,
-    link: "https://ex.kpfu.ru",
-    permission: showEmailButton,
+    title: Pages.DASHBOARD,
+    link: DASHBOARD.pattern,
+    permission: showAnalyticsButton,
+  },
+  {
+    title: Pages.ANALYTICS,
+    link: ANALYTICS.pattern,
+    permission: showExploreDataButton,
   },
   {
     title: Pages.LESSON_HISTORY,
     link: LESSON_HISTORY.pattern,
     permission: showLessonHistoryButton,
-  },
-  {
-    title: Pages.DASHBOARD,
-    link: DASHBOARD.pattern,
-    permission: showAnalyticsButton,
   },
   {
     title: Pages.PARENT_VISITING,
@@ -50,13 +50,13 @@ export const links = Object.freeze([
     permission: showKidsResultsPage,
   },
   {
-    title: Pages.ANALYTICS,
-    link: ANALYTICS.pattern,
-    permission: showExploreDataButton,
-  },
-  {
     title: Pages.SCHEDULE,
     link: SHOW_SCHEDULE.pattern,
     permission: showScheduleButton,
+  },
+  {
+    title: Pages.EMAIL,
+    link: "https://ex.kpfu.ru",
+    permission: showEmailButton,
   },
 ]);
