@@ -1,7 +1,10 @@
 import React from "react";
-import { Router } from "routes";
-import { EDIT_LESSON, EDIT_LESSONS_HOMEWORK } from "config/routes";
+import { Link, Router } from "routes";
+import { EDIT_LESSON, EDIT_LESSONS_HOMEWORK, SHOW_SCHEDULE } from "config/routes";
+import Alert from "react-bootstrap/Alert";
 import { SubTitle, Text, EditButton, MainText } from "../styled";
+import { useDeleteLesson } from "../../../../hooks/action/lessons";
+import ButtonSpinner from "../../../shared/atoms/Spinner/ButtonSpinner";
 
 const Lesson = ({ lesson, homework, role, OOD }) => {
   const lessonId = lesson.id;
@@ -9,13 +12,14 @@ const Lesson = ({ lesson, homework, role, OOD }) => {
   const homeworkList = homework.length > 0 ? [homework.find((h) => h.lesson.id === lessonId)] : [];
   const homeworkId = homeworkList.length > 0 && homeworkList[0] !== undefined ? homeworkList[0].id : 0;
 
-  // TODO переделать в ссылки, оставив дизайн таким же
-  const onLessonClick = () => {
-    Router.pushRoute(EDIT_LESSON.name, { id: lessonId });
-  };
+  const [deleteLesson, isDeleteLoading, isDeleteError] = useDeleteLesson({ id: lessonId });
 
-  const onHomeworkClick = () => {
-    Router.pushRoute(EDIT_LESSONS_HOMEWORK.name, { id: homeworkId, lessonId });
+  const onDeleteLesson = async () => {
+    await deleteLesson();
+
+    if (!isDeleteLoading && !isDeleteError) {
+      Router.pushRoute(SHOW_SCHEDULE.name);
+    }
   };
 
   return (
@@ -50,7 +54,7 @@ const Lesson = ({ lesson, homework, role, OOD }) => {
           <SubTitle> Домашнее задание: </SubTitle>
         </MainText>
         {homeworkList?.map((h) => (
-          <Text>
+          <Text key={h?.id}>
             <SubTitle> {h?.title} </SubTitle> {h?.description}
           </Text>
         ))}
@@ -83,11 +87,16 @@ const Lesson = ({ lesson, homework, role, OOD }) => {
       </div>
       {role !== "parent" && (
         <>
-          <EditButton type="submit" onClick={() => onLessonClick()}>
-            Редактировать занятие
-          </EditButton>
-          <EditButton type="submit" onClick={() => onHomeworkClick()}>
-            Изменить ДЗ
+          {isDeleteError && <Alert variant="danger">Произошла ошибка при удалении</Alert>}
+          <Link passHref route={EDIT_LESSON.name} params={{ id: lessonId }}>
+            <EditButton type="button">Редактировать занятие</EditButton>
+          </Link>
+          <Link passHref route={EDIT_LESSONS_HOMEWORK.name} params={{ id: homeworkId, lessonId }}>
+            <EditButton type="button">Изменить ДЗ</EditButton>
+          </Link>
+          <EditButton type="button" onClick={onDeleteLesson} disabled={isDeleteLoading}>
+            <ButtonSpinner isLoading={isDeleteLoading} />
+            Удалить занятие
           </EditButton>
         </>
       )}
