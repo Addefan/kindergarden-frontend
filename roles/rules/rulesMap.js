@@ -24,8 +24,6 @@ export default {
     showVbmappButton,
     showCoursesButton,
     showLessonHistoryButton,
-    showTestResultPage,
-    showTestingSystemButton,
     showConsultationsButton,
     showPrimaryDiagnosticsButton,
     showEmailButton,
