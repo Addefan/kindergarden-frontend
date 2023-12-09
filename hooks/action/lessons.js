@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
+import api from "../../axios.config";
 
 export const useCreateLesson = ({ onSubmit }) => {
   const url = `${apiUrl}/lesson/`;
@@ -75,29 +76,24 @@ export const useUpdateLesson = ({ onSubmit, id }) => {
 
 export const useDeleteLesson = ({ id }) => {
   const url = `${apiUrl}/lesson/${id}/`;
-  const [loading, setLoading] = useState(false);
-  const { getToken } = useContext(AuthContext);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
 
   const deleteLesson = async () => {
-    setLoading(true);
+    setIsError(false);
+    setIsLoading(true);
 
-    fetch(url, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        accept: "application/json",
-        Authorization: `Token ${getToken()}`,
-      },
-    }).then(async (response) => {
-      if (!response.ok) {
-        const data = await response.json();
-        console.error(data);
-      }
-      setLoading(false);
-    });
+    try {
+      await api.delete(url);
+    } catch (error) {
+      setIsError(true);
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  return [deleteLesson, loading];
+  return [deleteLesson, isLoading, isError];
 };
 
 export const useCreateOOD = ({ lessonId }) => {

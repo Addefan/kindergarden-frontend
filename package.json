@@ -107,9 +107,9 @@
     "pretty-quick": "^3.1.0"
   },
   "lint-staged": {
-    "*.{js, jsx, css, cscc, html}": [
+    "*.{js, jsx, css, scss, html}": [
       "yarn format",
-      "yarn lint"
+      "yarn lint --cache"
     ]
   }
 }

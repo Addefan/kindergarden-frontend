@@ -41,11 +41,20 @@ export const Title = styled(Navbar.Brand)(
   `
 );
 
-export const LinTitle = styled.a`
+export const LinTitle = styled.span`
   font-weight: normal;
 `;
 
 export const StyledImage = styled.img`
   height: 2.5rem;
   padding-right: 0.7rem;
+`;
+
+export const HeaderButton = styled.button`
+  background: none;
+  border: none;
+
+  @media (min-width: 992px) {
+    margin-left: 0.5rem;
+  }
 `;
