@@ -264,7 +264,7 @@ const RightUserInfo = ({ child, userId }) => {
           {firstLevel}
           {secondLevel}
           {thirdLevel}
-          {listPassedTestings}
+          {/* {listPassedTestings} */}
           <Title>Комментарии</Title>
           <FeedbackFeed childId={id} />
           <FeedbackForm childId={id} />
