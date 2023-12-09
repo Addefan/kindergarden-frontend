@@ -10,8 +10,12 @@ import theme from "public/styles/theme";
 import { customTheme } from "public/styles/bootstrapTheme";
 import { AuthContextProvider } from "contexts/auth-context";
 import BootstrapProvider from "@bootstrap-styled/provider";
+import moment from "moment";
+import "moment/locale/ru";
 
 Sentry.init({ dsn: "https://8b462cca7d0f47c1ba5983c6a4e1b453@sentry.uenv.ru/16" });
+
+moment.locale("ru");
 
 class MyApp extends App {
   render() {

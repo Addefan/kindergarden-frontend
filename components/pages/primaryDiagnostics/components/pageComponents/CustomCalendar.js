@@ -2,21 +2,13 @@ import React, { useState } from "react";
 import SelectDay from "./SelectDay";
 import SelectTime from "./SelectTime";
 import { MyBtnActive, MyBtnModalClose } from "../../styled";
-import { useApiRequest } from "../../../../../hooks/api";
-import { apiUrl } from "../../../../../hooks/utils";
 import Loader from "../../../consultations/components/pageComponents/Loader";
+import { usePrimaryDiagnosticsTimeSelect } from "../../../../../hooks/action/primaryDiagnostics";
 
 const CustomCalendar = ({ availableTimes, diagnosticInfo, closeFunction, specialistId, fetchFunctions }) => {
   const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
   const [sendData, setSendData] = useState(diagnosticInfo);
-  const {
-    fetchData: fetchDataSetTime,
-    isLoading: isLoadingSetTime,
-  } = useApiRequest({
-    method: "put",
-    url: `${apiUrl}/primaryDiagnostics/${diagnosticInfo.id}/`,
-    requestData: sendData,
-  });
+  const { fetchDataSetTime, isLoadingSetTime } = usePrimaryDiagnosticsTimeSelect({ diagnosticInfo, sendData });
   const changeActiveDate = (currentActiveDate) => {
     setActiveDate(currentActiveDate);
   };

@@ -1,23 +1,22 @@
 import React from "react";
-import { weekDays } from "../../mappers";
+import moment from "moment";
 import { MyBtnDay, MyBtnDayActive } from "../../styled";
+import { capitalize } from "../../../../../utils/strings";
 
 const SelectDay = ({ availableDates, activeDate, changeActiveDate }) => (
-    <div className="d-flex mb-3 justify-content-center align-items-center">
-      {availableDates.map((availableDate, index) => {
-
-          const fullDate = new Date(availableDate?.date);
-          return activeDate === availableDate.date ? (
-            <MyBtnDayActive key={index} onClick={() => changeActiveDate(availableDate.date)}>
-              {weekDays[fullDate.getDay()]} {fullDate.getDate()}
-            </MyBtnDayActive>
-          ) : (
-            <MyBtnDay key={index} onClick={() => changeActiveDate(availableDate.date)} variant="primary">
-              {weekDays[fullDate.getDay()]} {fullDate.getDate()}
-            </MyBtnDay>
-          );
-
-      })}
-    </div>
-  );
+  <div className="d-flex mb-3 justify-content-center align-items-center">
+    {availableDates.map((availableDate, index) => {
+      const fullDate = moment(availableDate?.date);
+      return activeDate === availableDate.date ? (
+        <MyBtnDayActive key={index} onClick={() => changeActiveDate(availableDate.date)}>
+          {capitalize(fullDate.format("dd"))} {fullDate.format("DD")}
+        </MyBtnDayActive>
+      ) : (
+        <MyBtnDay key={index} onClick={() => changeActiveDate(availableDate.date)} variant="primary">
+          {capitalize(fullDate.format("dd"))} {fullDate.format("DD")}
+        </MyBtnDay>
+      );
+    })}
+  </div>
+);
 export default SelectDay;

@@ -1,26 +1,15 @@
 import React, { useEffect } from "react";
 import Loader from "../../../shared/atoms/Loader";
-import { useApiRequest } from "../../../../hooks/api";
-import { apiUrl } from "../../../../hooks/utils";
 import DiagnosticInfo from "./DiagnosticInfo";
+import {
+  usePrimaryDiagnostics,
+  usePrimaryDiagnosticsSpecialistAvailableTimes,
+} from "../../../../hooks/state/primaryDiagnostics";
 
 const PrimaryDiagnosticsRequests = ({ specialistId }) => {
-  const {
-    fetchData: fetchDataAvailableTimes,
-    isLoading: isLoadingAvailableTimesIsLoading,
-    data: dataAvailableTimes,
-  } = useApiRequest({
-    method: "get",
-    url: `${apiUrl}/primaryDiagnostics/specialistAvailableTimes/${specialistId}`,
-  });
-  const {
-    fetchData: fetchDataPrimaryDiagnostics,
-    isLoading: isLoadingPrimaryDiagnostics,
-    data: dataPrimaryDiagnostics,
-  } = useApiRequest({
-    method: "get",
-    url: `${apiUrl}/primaryDiagnostics/`,
-  });
+  const { fetchDataAvailableTimes, isLoadingAvailableTimesIsLoading, dataAvailableTimes } =
+    usePrimaryDiagnosticsSpecialistAvailableTimes({ specialistId });
+  const { fetchDataPrimaryDiagnostics, isLoadingPrimaryDiagnostics, dataPrimaryDiagnostics } = usePrimaryDiagnostics();
 
   useEffect(() => {
     if (specialistId) {
@@ -41,7 +30,7 @@ const PrimaryDiagnosticsRequests = ({ specialistId }) => {
                 availableTimes={dataAvailableTimes?.available_times}
                 specialistId={specialistId}
                 fetchFunctions={[fetchDataAvailableTimes, fetchDataPrimaryDiagnostics]}
-               />
+              />
             </div>
           ))}
         </div>

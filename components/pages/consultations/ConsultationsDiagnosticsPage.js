@@ -16,7 +16,7 @@ import EventsFilter from "./components/pageComponents/EventsFilter";
 import EditEventModal from "./components/EditEventModal";
 import theme from "../../../public/styles/theme";
 import { PARENT, EMPLOYEE } from "../../../roles/rolesMap";
-import { Router } from "../../../routes";
+import { Link } from "../../../routes";
 import { PRIMARY_DIAGNOSTICS } from "../../../config/routes";
 import InfoModal from "../../shared/moleculs/ConsultationsDiagnocticsInfoModal/InfoModal";
 
@@ -54,9 +54,7 @@ const ConsultationsDiagnosticsPage = () => {
     setCloseFunction(false);
     setCalendarEventToShow({});
   };
-  const onOpenDiagnosticsPage = () => {
-    Router.pushRoute(PRIMARY_DIAGNOSTICS.name);
-  };
+
   return (
     <NotifierProvider>
       <Header />
@@ -68,10 +66,9 @@ const ConsultationsDiagnosticsPage = () => {
             {role !== PARENT && (
               <div className="d-flex flex-column">
                 <div className="d-flex flex-row align-items-center mb-3">
-                  <EditButton type="submit" onClick={() => onOpenDiagnosticsPage()}>
-                    {" "}
-                    Заявки на диагностику{" "}
-                  </EditButton>
+                  <Link passHref route={PRIMARY_DIAGNOSTICS.name}>
+                    <EditButton type="button">Заявки на диагностику</EditButton>
+                  </Link>
                   <EventsFilter filter={filter} setFilter={setFilter} />
                 </div>
                 {role === EMPLOYEE && (
