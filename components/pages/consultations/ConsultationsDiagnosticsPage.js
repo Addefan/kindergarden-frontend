@@ -13,10 +13,12 @@ import { useAllConsultationsDiagnostics, useFilterConsultationsDiagnostics } fro
 import SpecialistConsultationsCheckButton from "./components/pageComponents/SpecialistConsultationsCheckButton";
 import { CalendarStyle, EditButton } from "./styled";
 import EventsFilter from "./components/pageComponents/EventsFilter";
-import ModalConsultationInfo from "./components/pageComponents/ModalConsultationInfo";
 import EditEventModal from "./components/EditEventModal";
 import theme from "../../../public/styles/theme";
 import { PARENT, EMPLOYEE } from "../../../roles/rolesMap";
+import { Link } from "../../../routes";
+import { PRIMARY_DIAGNOSTICS } from "../../../config/routes";
+import InfoModal from "../../shared/moleculs/ConsultationsDiagnocticsInfoModal/InfoModal";
 
 const ConsultationsDiagnosticsPage = () => {
   const role = localStorage.getItem("role");
@@ -52,9 +54,7 @@ const ConsultationsDiagnosticsPage = () => {
     setCloseFunction(false);
     setCalendarEventToShow({});
   };
-  const onOpenDiagnosticsPage = () => {
-    // TODO open diagnostic page to set time
-  };
+
   return (
     <NotifierProvider>
       <Header />
@@ -66,10 +66,9 @@ const ConsultationsDiagnosticsPage = () => {
             {role !== PARENT && (
               <div className="d-flex flex-column">
                 <div className="d-flex flex-row align-items-center mb-3">
-                  <EditButton type="submit" onClick={() => onOpenDiagnosticsPage()}>
-                    {" "}
-                    Заявки на диагностику{" "}
-                  </EditButton>
+                  <Link passHref route={PRIMARY_DIAGNOSTICS.name}>
+                    <EditButton type="button">Заявки на диагностику</EditButton>
+                  </Link>
                   <EventsFilter filter={filter} setFilter={setFilter} />
                 </div>
                 {role === EMPLOYEE && (
@@ -80,7 +79,7 @@ const ConsultationsDiagnosticsPage = () => {
                 )}
               </div>
             )}
-            <ModalConsultationInfo
+            <InfoModal
               title="Информация о мероприятии"
               handleClose={() => closeModalForm(setShowModalForm)}
               size="lg"
@@ -90,7 +89,7 @@ const ConsultationsDiagnosticsPage = () => {
                 calendarEvent={calendarEventToShow}
                 closeModalForm={() => closeModalForm(setShowModalForm)}
               />
-            </ModalConsultationInfo>
+            </InfoModal>
 
             <CalendarStyle>
               <FullCalendar

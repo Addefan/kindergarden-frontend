@@ -46,4 +46,5 @@ module.exports = {
   },
   ANALYTICS: { name: "analytics", pattern: "/analytics", page: "analytics" },
   CONSULTATIONS: { name: "consultations", pattern: "/consultations", page: "consultations" },
+  PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", pattern: "/primaryDiagnostics", page: "primaryDiagnostics" },
 };

@@ -1,7 +1,7 @@
 import React from "react";
 import Modal from "react-bootstrap/Modal";
 
-const ModalConsultationInfo = ({ children, ...props }) => (
+const InfoModal = ({ children, ...props }) => (
   <Modal
     show={props.show}
     onHide={() => props.handleClose(false)}
@@ -24,4 +24,4 @@ const ModalConsultationInfo = ({ children, ...props }) => (
   </Modal>
 );
 
-export default ModalConsultationInfo;
+export default InfoModal;

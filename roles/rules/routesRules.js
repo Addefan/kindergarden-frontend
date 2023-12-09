@@ -22,6 +22,7 @@ import {
   PROFILE_EVENTS,
   MAIN,
   CONSULTATIONS,
+  PRIMARY_DIAGNOSTICS,
 } from "config/routes";
 import * as pages from "config/routes";
 
@@ -56,6 +57,7 @@ const [
   VISIT_PROFILE_EVENTS,
   VISIT_MAIN,
   VISIT_CONSULTATIONS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ] = [
   VBMAPP,
   PARENTS_PAGE,
@@ -80,6 +82,7 @@ const [
   PROFILE_EVENTS,
   MAIN,
   CONSULTATIONS,
+  PRIMARY_DIAGNOSTICS,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
 
 const employeeVisitRules = [
@@ -100,6 +103,7 @@ const employeeVisitRules = [
   VISIT_PROFILE_EVENTS,
   VISIT_MAIN,
   VISIT_CONSULTATIONS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ];
 
 const parentVisitRules = [
@@ -124,6 +128,7 @@ const superUserVisitRules = [
   VISIT_PROFILE_EVENTS,
   VISIT_MAIN,
   VISIT_CONSULTATIONS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ];
 
 export { employeeVisitRules, defaultPage, getVisitRuleFromPattern, parentVisitRules, superUserVisitRules };

@@ -8,5 +8,7 @@ export const showCoursesButton = "show:groups:button";
 export const showLessonHistoryButton = "show:history:button";
 export const showScheduleButton = "show:schedule:button";
 export const showExploreDataButton = "show:showexploredata:button";
+export const showConsultationsButton = "show:showconsultations:button";
+export const showPrimaryDiagnosticsButton = "show:showprimarydiagnostics:button";
 export const showManagementButton = "show:management:button";
 export const showEmailButton = "show:email:button";
