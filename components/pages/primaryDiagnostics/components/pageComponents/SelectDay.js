@@ -9,11 +9,11 @@ const SelectDay = ({ availableDates, activeDate, changeActiveDate }) => (
       const fullDate = moment(availableDate?.date);
       return activeDate === availableDate.date ? (
         <MyBtnDayActive key={index} onClick={() => changeActiveDate(availableDate.date)}>
-          {capitalize(fullDate.format("dd"))} {fullDate.format("DD")}
+          {capitalize(fullDate.format("dd DD"))}
         </MyBtnDayActive>
       ) : (
         <MyBtnDay key={index} onClick={() => changeActiveDate(availableDate.date)} variant="primary">
-          {capitalize(fullDate.format("dd"))} {fullDate.format("DD")}
+          {capitalize(fullDate.format("dd DD"))}
         </MyBtnDay>
       );
     })}
