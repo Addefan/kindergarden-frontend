@@ -3,17 +3,39 @@ import { employeeVisitRules, parentVisitRules, superUserVisitRules } from "./rou
 
 import {
   showVbmappButton,
+  showAdministrationButton,
+  showAnalyticsButton,
   showKidsPage,
   showKidsResultsPage,
-  showTestResultPage,
+  showParentVisitingButton,
+  showCoursesButton,
+  showScheduleButton,
+  showLessonHistoryButton,
+  showExploreDataButton,
   showEmailButton,
   showManagementButton,
 } from "./pages";
 
 export default {
-  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showTestResultPage, showManagementButton, showEmailButton],
-  [PARENT]: [...parentVisitRules, showKidsPage, showKidsResultsPage],
+  [EMPLOYEE]: [
+    ...employeeVisitRules,
+    showVbmappButton,
+    showCoursesButton,
+    showLessonHistoryButton,
+    showEmailButton,
+    showManagementButton,
+  ],
+  [PARENT]: [...parentVisitRules, showKidsPage, showKidsResultsPage, showParentVisitingButton, showScheduleButton],
   [HEAD]: [],
   [ADMIN]: [],
-  [SUPER_USER]: [...superUserVisitRules, showVbmappButton, showTestResultPage, showManagementButton, showEmailButton],
+  [SUPER_USER]: [
+    ...superUserVisitRules,
+    showAdministrationButton,
+    showAnalyticsButton,
+    showVbmappButton,
+    showCoursesButton,
+    showExploreDataButton,
+    showEmailButton,
+    showManagementButton,
+  ],
 };

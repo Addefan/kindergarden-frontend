@@ -6,17 +6,21 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 
 import { Person } from "@styled-icons/bootstrap";
-import { HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle } from "./styled";
+import { HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle, HeaderButton } from "./styled";
 import { HeaderLink } from "../../atoms/HeaderLink";
 import { links } from "./data";
 import { PARENT } from "../../../../roles/rolesMap";
 import userHasAccess from "../../../../roles/userHasAccess";
+import RedirectForm from "../RedirectForm/RedirectForm";
+import { apiHost } from "../../../../hooks/utils";
+import { showAdministrationButton } from "../../../../roles/rules/pages";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
   const role = typeof window !== "undefined" ? window.localStorage.getItem("role") : "";
   const profileUrl = role === PARENT ? PARENTS_PAGE.name : PROFILE.name;
   const mainUrl = role === PARENT ? PARENTS_PAGE.name : MAIN.name;
+  const isShowAdministrationButton = userHasAccess({ role }, showAdministrationButton);
 
   const { profile, isLoading } = useProfile();
 
@@ -45,6 +49,15 @@ export const Header = () => {
               {links.map(
                 ({ title, link, permission }, index) =>
                   userHasAccess({ role }, permission) && <HeaderLink key={index} title={title} link={link} />
+              )}
+              {isShowAdministrationButton && (
+                <li className="nav-item my-2">
+                  <RedirectForm
+                    method="post"
+                    redirectURL={`${apiHost}/admin/autologin/`}
+                    Button={<HeaderButton className="nav-link">Управление</HeaderButton>}
+                  />
+                </li>
               )}
             </Nav>
             <ul className="navbar-nav d-flex">
