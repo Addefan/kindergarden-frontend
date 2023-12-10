@@ -29,3 +29,17 @@ export const PrintArea = styled.div`
     }
   }
 `;
+
+export const StyledCell = styled.td`
+  cursor: pointer;
+
+  ${({ disabled }) =>
+    disabled &&
+    `
+    background-color: gray !important;
+    cursor: default;
+  `}
+  :hover {
+    background-color: #94e8ff;
+  }
+`;

@@ -67,6 +67,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                 </Link>
               ))}
               <th style={{ writingMode: "vertical-rl" }}>Пропуск</th>
+              <th style={{ writingMode: "vertical-rl" }}>По болезни</th>
               <th style={{ writingMode: "vertical-rl" }}>Посещение</th>
             </tr>
           </thead>
@@ -101,6 +102,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                   );
                 })}
                 <td id={`${child.id}missing`}>{getDaysCount(child.id, "Н")}</td>
+                <td id={`${child.id}illness`}>{getDaysCount(child.id, "Б")}</td>
                 <td id={`${child.id}visiting`}>{getDaysCount(child.id, "П")}</td>
               </tr>
             ))}

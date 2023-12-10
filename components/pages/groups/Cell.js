@@ -1,22 +1,7 @@
 import React, { useState } from "react";
 import { useCreateVisit } from "hooks/state/groups";
-import styled from "styled-components";
 import { Tooltip, OverlayTrigger } from "react-bootstrap";
-
-const StyledCell = styled.td`
-  cursor: pointer;
-
-  ${({ disabled }) =>
-    disabled &&
-    `
-    background-color: gray !important;
-    cursor: default;
-  `}
-
-  :hover {
-    background-color: #94e8ff;
-  }
-`;
+import { StyledCell } from "./styled";
 
 export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true }) => {
   const [prop, setProp] = useState(status);
@@ -27,7 +12,7 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
       // TODO add alert
       return;
     }
-    let newStatus = "";
+    let newStatus;
     switch (prop) {
       case "": {
         newStatus = "П";
@@ -38,9 +23,20 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
         break;
       }
       case "П": {
-        newStatus = "Н";
+        newStatus = "Б";
 
         const element_misss = document.getElementById(`${childId}visiting`);
+        element_misss.innerText = Number(element_misss.innerText) - 1;
+
+        const element_misss_second = document.getElementById(`${childId}illness`);
+        element_misss_second.innerText = Number(element_misss_second.innerText) + 1;
+
+        break;
+      }
+      case "Б": {
+        newStatus = "Н";
+
+        const element_misss = document.getElementById(`${childId}illness`);
         element_misss.innerText = Number(element_misss.innerText) - 1;
 
         const element_misss_second = document.getElementById(`${childId}missing`);
