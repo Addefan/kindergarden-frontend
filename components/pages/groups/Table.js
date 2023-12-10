@@ -2,18 +2,16 @@ import React, { useMemo } from "react";
 import moment from "moment";
 import { Link } from "routes";
 import { KID, SHOW_HOMEWORK } from "config/routes";
-import { useGroupVisits, useGroupAbsence } from "hooks/state/groups";
+import { useGroupVisits } from "hooks/state/groups";
 import Loader from "components/shared/atoms/Loader";
 import { Cell } from "./Cell";
 import { LinkTh } from "./styled";
-import { ReasonsForSkipping } from "./ReasonsForSkipping";
 import { checkDateYearAndMonthEqual } from "../../../utils/date";
 
 // TODO убрать дублирование кода с курсами
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
   const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
-  const { data: groupAbsence } = useGroupAbsence();
 
   const { created_at, graduated_at } = data;
   // const [filterChildren, setFilterChildren] = useState(child_set);
@@ -39,13 +37,6 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
     const res = personalVisits.group_visits.find((visit) => visit.date === d);
     return typeof res !== "undefined" ? res.status : "";
-  };
-
-  const getAbsence = (childId) => {
-    const childAbsence = groupAbsence.find(
-      (absence) => absence.child === childId && absence.date === moment(selectedMonth).format("YYYY-MM-DD")
-    );
-    return typeof childAbsence !== "undefined" ? childAbsence.reasons : [];
   };
 
   const getDate = (day) => {
@@ -77,7 +68,6 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
               ))}
               <th style={{ writingMode: "vertical-rl" }}>Пропуск</th>
               <th style={{ writingMode: "vertical-rl" }}>Посещение</th>
-              <th>Причина пропуска</th>
             </tr>
           </thead>
 
@@ -112,13 +102,6 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                 })}
                 <td id={`${child.id}missing`}>{getDaysCount(child.id, "Н")}</td>
                 <td id={`${child.id}visiting`}>{getDaysCount(child.id, "П")}</td>
-                <td>
-                  <ReasonsForSkipping
-                    childId={child.id}
-                    selectedMonth={selectedMonth}
-                    absenceData={getAbsence(child.id)}
-                  />
-                </td>
               </tr>
             ))}
           </tbody>
