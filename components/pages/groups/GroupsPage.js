@@ -16,6 +16,7 @@ import { Calendar, PrinterFill } from "@styled-icons/bootstrap";
 import Table from "./Table";
 import { SelectContainer, PrintArea } from "./styled";
 import { checkDateYearAndMonthEqual, dateToMonthAndYearString, getMonthsByRange } from "../../../utils/date";
+import GroupsContextProvider from "../../../contexts/GroupsContext";
 
 const GroupsPage = ({ query }) => {
   const { group: defaultGroup } = query;
@@ -111,92 +112,98 @@ const GroupsPage = ({ query }) => {
   if (isLoading || typeof groups === "undefined") return <Loader />;
 
   return (
-    <NotifierProvider>
-      <Header />
-      <MainWrapper>
-        <div className="container-fluid">
-          <SelectContainer className="btn-toolbar mb-3 mt-2">
-            <div className="input-group me-2 mb-2" role="group" aria-label="First group">
-              <label className="input-group-text btn-group-header" htmlFor="group">
-                Группы
-              </label>
-              <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
-                <option value={0}>Не выбрано</option>
-                {groups.map((group) => (
-                  <option key={group.id} value={group.id}>
-                    {group.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <ChildrenSearch handleChangeSearch={handleChangeSearch} />
-            <div className="input-group me-2 mb-2">
-              <label className="input-group-text" htmlFor="month">
-                <Calendar width={16} height={16} />
-              </label>
-              <select
-                id="month"
-                className="form-control float-right"
-                onChange={handleChangeMonth}
-                defaultValue={currentDate}
-              >
-                {!range.length && <option value={currentDate}>{dateToMonthAndYearString(currentDate)}</option>}
-                {range.map((date) => (
-                  <option key={date.getTime()} value={date} selected={checkDateYearAndMonthEqual(date, selectedMonth)}>
-                    {dateToMonthAndYearString(date)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="input-group mb-2">
-              <button
-                id="print-button"
-                type="button"
-                className="btn btn-outline-secondary btn-print"
-                onClick={handlePrint}
-                disabled={!selectedGroup}
-              >
-                <PrinterFill className="me-2 noScroll" width={16} height={16} />
-                Печать
-              </button>
-            </div>
-          </SelectContainer>
+    <GroupsContextProvider>
+      <NotifierProvider>
+        <Header />
+        <MainWrapper>
+          <div className="container-fluid">
+            <SelectContainer className="btn-toolbar mb-3 mt-2">
+              <div className="input-group me-2 mb-2" role="group" aria-label="First group">
+                <label className="input-group-text btn-group-header" htmlFor="group">
+                  Группы
+                </label>
+                <select className="form-select" id="group" defaultValue={defaultGroup} onChange={handleChangeGroup}>
+                  <option value={0}>Не выбрано</option>
+                  {groups.map((group) => (
+                    <option key={group.id} value={group.id}>
+                      {group.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <ChildrenSearch handleChangeSearch={handleChangeSearch} />
+              <div className="input-group me-2 mb-2">
+                <label className="input-group-text" htmlFor="month">
+                  <Calendar width={16} height={16} />
+                </label>
+                <select
+                  id="month"
+                  className="form-control float-right"
+                  onChange={handleChangeMonth}
+                  defaultValue={currentDate}
+                >
+                  {!range.length && <option value={currentDate}>{dateToMonthAndYearString(currentDate)}</option>}
+                  {range.map((date) => (
+                    <option
+                      key={date.getTime()}
+                      value={date}
+                      selected={checkDateYearAndMonthEqual(date, selectedMonth)}
+                    >
+                      {dateToMonthAndYearString(date)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="input-group mb-2">
+                <button
+                  id="print-button"
+                  type="button"
+                  className="btn btn-outline-secondary btn-print"
+                  onClick={handlePrint}
+                  disabled={!selectedGroup}
+                >
+                  <PrinterFill className="me-2 noScroll" width={16} height={16} />
+                  Печать
+                </button>
+              </div>
+            </SelectContainer>
 
-          {selectedGroup ? (
-            <>
-              <PrintArea>
-                <div style={{ overflowX: "auto" }} id="hiddenScroll">
-                  <Table
-                    defaultGroup={defaultGroup}
-                    data={selectedGroup}
-                    selectedMonth={selectedMonth}
-                    searchChild={searchChild}
-                  />
+            {selectedGroup ? (
+              <>
+                <PrintArea>
+                  <div style={{ overflowX: "auto" }} id="hiddenScroll">
+                    <Table
+                      defaultGroup={defaultGroup}
+                      data={selectedGroup}
+                      selectedMonth={selectedMonth}
+                      searchChild={searchChild}
+                    />
 
-                  {specStr && (
-                    <p>
-                      <b>Специалисты, работающие в группе:</b> {specStr}
-                    </p>
-                  )}
-                </div>
-              </PrintArea>
-            </>
-          ) : (
-            searchChild &&
-            groups.map((group) => (
-              <Table
-                key={group.id}
-                defaultGroup={group.id}
-                data={group}
-                selectedMonth={selectedMonth}
-                searchChild={searchChild}
-              />
-            ))
-          )}
-        </div>
-      </MainWrapper>
-      <Notifier />
-    </NotifierProvider>
+                    {specStr && (
+                      <p>
+                        <b>Специалисты, работающие в группе:</b> {specStr}
+                      </p>
+                    )}
+                  </div>
+                </PrintArea>
+              </>
+            ) : (
+              searchChild &&
+              groups.map((group) => (
+                <Table
+                  key={group.id}
+                  defaultGroup={group.id}
+                  data={group}
+                  selectedMonth={selectedMonth}
+                  searchChild={searchChild}
+                />
+              ))
+            )}
+          </div>
+        </MainWrapper>
+        <Notifier />
+      </NotifierProvider>
+    </GroupsContextProvider>
   );
 };
 

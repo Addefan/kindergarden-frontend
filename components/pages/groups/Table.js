@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useContext, useEffect, useMemo } from "react";
 import moment from "moment";
 import { Link } from "routes";
 import { KID, SHOW_HOMEWORK } from "config/routes";
@@ -7,9 +7,12 @@ import Loader from "components/shared/atoms/Loader";
 import { Cell } from "./Cell";
 import { LinkTh } from "./styled";
 import { checkDateYearAndMonthEqual } from "../../../utils/date";
+import { GroupsContext } from "../../../contexts/GroupsContext";
 
 // TODO убрать дублирование кода с курсами
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
+  const { setVisits } = useContext(GroupsContext);
+
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
   const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
 
@@ -26,6 +29,19 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
 
   const { data: visits, isLoading } = useGroupVisits(searchChild, data.id, date.getFullYear(), date.getMonth() + 1);
   const { groupVisits, holidays } = visits;
+  useEffect(() => {
+    if (isLoading) {
+      return;
+    }
+
+    setVisits(
+      groupVisits?.map((visit) => ({
+        childId: visit.id,
+        visits: visit.group_visits,
+      }))
+    );
+  }, [isLoading]);
+
   if (isLoading || typeof groupVisits === "undefined" || typeof holidays === "undefined") return <Loader />;
 
   const checkIsHolidayDate = (d) => {
