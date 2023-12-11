@@ -21,16 +21,16 @@ export const Cell = ({ childId, visit: currentVisit, isHoliday = false, isExist 
   //   }
   //   let newStatus;
   //   switch (prop) {
-  //     case "": {
-  //       newStatus = "П";
+  //     case visitStatuses.EMPTY: {
+  //       newStatus = visitStatuses.VISITING;
   //
   //       const element_visit = document.getElementById(`${childId}visiting`);
   //       element_visit.innerText = Number(element_visit.innerText) + 1;
   //
   //       break;
   //     }
-  //     case "П": {
-  //       newStatus = "Б";
+  //     case visitStatuses.VISITING: {
+  //       newStatus = visitStatuses.ILLNESS;
   //
   //       const element_misss = document.getElementById(`${childId}visiting`);
   //       element_misss.innerText = Number(element_misss.innerText) - 1;
@@ -40,8 +40,8 @@ export const Cell = ({ childId, visit: currentVisit, isHoliday = false, isExist 
   //
   //       break;
   //     }
-  //     case "Б": {
-  //       newStatus = "Н";
+  //     case visitStatuses.ILLNESS: {
+  //       newStatus = visitStatuses.SKIPPING;
   //
   //       const element_misss = document.getElementById(`${childId}illness`);
   //       element_misss.innerText = Number(element_misss.innerText) - 1;
@@ -52,7 +52,7 @@ export const Cell = ({ childId, visit: currentVisit, isHoliday = false, isExist 
   //       break;
   //     }
   //     default: {
-  //       newStatus = "";
+  //       newStatus = visitStatuses.EMPTY;
   //
   //       const element_misss_second = document.getElementById(`${childId}missing`);
   //       element_misss_second.innerText = Number(element_misss_second.innerText) - 1;
