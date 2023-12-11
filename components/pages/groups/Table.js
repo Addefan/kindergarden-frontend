@@ -49,10 +49,10 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
     return typeof res !== "undefined";
   };
 
-  const getStatus = (d, childId) => {
+  const getVisit = (d, childId) => {
     const personalVisits = groupVisits.find((visit) => visit.id === childId);
     const res = personalVisits.group_visits.find((visit) => visit.date === d);
-    return typeof res !== "undefined" ? res.status : "";
+    return typeof res !== "undefined" ? res : {};
   };
 
   const getDate = (day) => {
@@ -102,7 +102,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                 {Array.from({ length: daysCount }, (_, day) => {
                   const newDate = new Date(date.getFullYear(), date.getMonth(), day + 1);
                   const cellDate = moment(newDate).format("YYYY-MM-DD");
-                  const cellStatus = getStatus(cellDate, child.id);
+                  const cellVisit = getVisit(cellDate, child.id);
                   const isHoliday = checkIsHolidayDate(cellDate);
                   const isExist = cellDate < graduated_at && cellDate > created_at;
 
@@ -111,7 +111,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                       childId={child.id}
                       groupId={data.id}
                       date={cellDate}
-                      status={cellStatus}
+                      visit={cellVisit}
                       isExist={isExist}
                       isHoliday={isHoliday}
                     />
