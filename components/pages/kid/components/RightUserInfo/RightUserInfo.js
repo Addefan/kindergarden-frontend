@@ -13,8 +13,6 @@ import { useTestings } from "../../../../../hooks/state/testings";
 import { usePortrait } from "../../../../../hooks/state/portrait_tests";
 import Loader from "../../../../shared/atoms/Loader";
 import { ModalContent } from "../Modal/styled";
-import { useVbMappData } from "../../../../../hooks/state/vbmapp";
-import UpdateVBMappLevels from "../../vbmapp/UpdateVbmappLevels";
 import { apiHostTestingSystem } from "../../../../../hooks/utils";
 import { useRadarChartData, useRadarChartVbmappData } from "../../../../../hooks/state/child";
 import { getCurrentPeriodMonth } from "../../../../../utils/date";
@@ -31,18 +29,18 @@ const RightUserInfo = ({ child, userId }) => {
   const { data: radarChartVbmappData, isLoading: isRadarChartVbmappDataLoading } = useRadarChartVbmappData({ id });
   const { diagnostics } = useDiagnostics();
   const { data, isLoading } = useTestings(id);
-  const { vbmapps } = useVbMappData({ child_id: id, id: null });
+  // const { vbmapps } = useVbMappData({ child_id: id, id: null });
 
-  let firstLevel = <></>;
-  let secondLevel = <></>;
-  let thirdLevel = <></>;
-
-  const something = UpdateVBMappLevels(vbmapps);
-  if (something.updated) {
-    firstLevel = something.firstLevel;
-    secondLevel = something.secondLevel;
-    thirdLevel = something.thirdLevel;
-  }
+  // let firstLevel = <></>;
+  // let secondLevel = <></>;
+  // let thirdLevel = <></>;
+  //
+  // const something = UpdateVBMappLevels(vbmapps);
+  // if (something.updated) {
+  //   firstLevel = something.firstLevel;
+  //   secondLevel = something.secondLevel;
+  //   thirdLevel = something.thirdLevel;
+  // }
 
   // TODO: take out radar chart to common component(s) (reuses on parent results page)
 
@@ -267,12 +265,11 @@ const RightUserInfo = ({ child, userId }) => {
               </Polar>
             </div>
           )}
-          {firstLevel}
-          {secondLevel}
-          {thirdLevel}
+          {/* {firstLevel}/ */}
+          {/* {secondLevel */}
+          {/* {thirdLevel} */}
           {
             <>
-              <h5>Заключение</h5>
               <Button style={{ backgroundColor: "#115590", marginBottom: "12px" }} onClick={() => UploadDOCX(id)}>
                 Скачать заключение
               </Button>
