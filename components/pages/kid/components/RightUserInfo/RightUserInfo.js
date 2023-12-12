@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { Radar } from "react-chartjs-2";
 import { VBMAPP } from "config/routes";
 import { Link, Router } from "routes";
@@ -6,6 +6,7 @@ import userHasAccess from "roles/userHasAccess";
 import { showVbmappButton } from "roles/rules/pages";
 import FeedbackFeed from "components/shared/moleculs/FeedbackFeed";
 import { ArcElement, Chart as ChartJS, Legend, RadialLinearScale, Tooltip } from "chart.js";
+import { Button } from "react-bootstrap";
 import { LeftColumn, Title, VbmappLink, Polar } from "./styled";
 import FeedbackForm from "../FeedbackForm";
 import { useTestings } from "../../../../../hooks/state/testings";
@@ -237,6 +238,11 @@ const RightUserInfo = ({ child, userId }) => {
       </VbmappLink>
     ) : null
   );
+
+  const UploadDOCX = useCallback((childId) => {
+    window.open(`${apiHostTestingSystem}/child/${childId}/conclusions/`);
+  }, []);
+
   return (
     <>
       {isLoading ? (
@@ -264,6 +270,14 @@ const RightUserInfo = ({ child, userId }) => {
           {firstLevel}
           {secondLevel}
           {thirdLevel}
+          {
+            <>
+              <h5>Заключение</h5>
+              <Button style={{ backgroundColor: "#115590", marginBottom: "12px" }} onClick={() => UploadDOCX(id)}>
+                Скачать заключение
+              </Button>
+            </>
+          }
           {/* {listPassedTestings} */}
           <Title>Комментарии</Title>
           <FeedbackFeed childId={id} />
