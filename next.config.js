@@ -7,7 +7,7 @@ const withTM = require("next-transpile-modules")([
 ]);
 
 module.exports = withTM({
-  trailingSlash: false,
+  trailingSlash: true,
   env: {
     API_URL: process.env.API_URL,
     BACKEND_OAUTH_URL: process.env.BACKEND_OAUTH_URL,
