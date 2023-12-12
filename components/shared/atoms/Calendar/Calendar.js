@@ -1,13 +1,13 @@
-import React from 'react';
-import DatePicker from 'react-datepicker';
-import ru from 'date-fns/locale/ru';
-import { DatePickerWrapper } from './styled';
+import React from "react";
+import DatePicker from "react-datepicker";
+import ru from "date-fns/locale/ru";
+import { DatePickerWrapper } from "./styled";
 import "react-datepicker/dist/react-datepicker.css";
 
 const Calendar = () => {
   const selectedDate = null;
 
-  return(
+  return (
     <DatePickerWrapper>
       <DatePicker
         selected={selectedDate}
@@ -24,6 +24,7 @@ const Calendar = () => {
         inline
       />
     </DatePickerWrapper>
-)}
+  );
+};
 
 export default Calendar;

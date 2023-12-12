@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const StartEndButton = styled.button(
   ({ theme: { colors } }) => css`
@@ -8,12 +8,12 @@ export const StartEndButton = styled.button(
     padding: 0.5rem;
     border: none;
     border-radius: 0.3rem;
-    
+
     &:hover {
       background: ${colors.darkBlue};
     }
-    
-`)
+  `
+);
 
 export const DeleteVBmappButton = styled.button(
   ({ theme: { colors } }) => css`
@@ -23,47 +23,47 @@ export const DeleteVBmappButton = styled.button(
     padding: 0.5rem;
     border: none;
     border-radius: 0.3rem;
-    
+
     &:hover {
       background: ${colors.darkBlue};
     }
     &:disabled {
-    background: grey;
-    }  
-    
-`)
-
+      background: grey;
+    }
+  `
+);
 
 export const Wrapper = styled.div`
-    @media screen and (max-width: 440px) {
-        display: block;
-        column-gap: 0rem;
-    }
-    @media screen and (min-width: 440px) {
-        display: flex;
-        column-gap: 1rem;
-    }
-`
+  @media screen and (max-width: 440px) {
+    display: block;
+    column-gap: 0rem;
+  }
+  @media screen and (min-width: 440px) {
+    display: flex;
+    column-gap: 1rem;
+  }
+`;
 
 export const LeftColumn = styled.div`
-  flex: 50%; 
-  
+  flex: 50%;
+
   p {
     margin: 0;
   }
-`
+`;
 
 export const Title = styled.h3(
   ({ theme: { colors } }) => css`
     color: ${colors.blue};
-    font-weight: bold;  
+    font-weight: bold;
     margin-top: 1.5rem;
     font-size: 1.5rem;
-`);
+  `
+);
 
 export const TitleInfo = styled.span`
   font-weight: bold;
-`
+`;
 
 // TODO move to shared, после этого удалить компонент, если он не используется больше нигде
 export const MainContent = styled.div`
@@ -85,11 +85,11 @@ export const MainContent = styled.div`
     height: 25px;
     padding: 0;
   }
-  
+
   .table-name {
     text-align: left;
   }
-  
+
   .days {
     table {
       width: 100%;
@@ -110,21 +110,19 @@ export const MainContent = styled.div`
       }
     }
   }
-  
+
   @media screen and (max-width: 415px) {
-      max-width: calc(100% - 8rem);
-      margin: 0 1.5rem;
+    max-width: calc(100% - 8rem);
+    margin: 0 1.5rem;
   }
-  
+
   @media screen and (min-width: 415px) {
-      max-width: calc(100% - 14rem);
-      margin: 0 3rem;
+    max-width: calc(100% - 14rem);
+    margin: 0 3rem;
   }
-  
+
   @media screen and (max-width: 360px) {
-      max-width: calc(100% - 6rem);
-      margin: 0 0rem;
+    max-width: calc(100% - 6rem);
+    margin: 0 0rem;
   }
-`
-
-
+`;

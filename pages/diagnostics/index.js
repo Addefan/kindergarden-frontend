@@ -1,1 +1,1 @@
-export { default } from 'components/pages/diagnostics/index'
+export { default } from "components/pages/diagnostics/index";

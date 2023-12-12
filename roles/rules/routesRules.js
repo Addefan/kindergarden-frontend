@@ -17,18 +17,20 @@ import {
   EDIT_LESSON,
   SHOW_LESSON,
   EDIT_LESSONS_HOMEWORK,
-  PARENTS_RESULTS, 
+  PARENTS_RESULTS,
   ANALYTICS,
   PROFILE_EVENTS,
+  MAIN,
   CONSULTATIONS,
- } from 'config/routes';
-import * as pages from 'config/routes';
+  PRIMARY_DIAGNOSTICS,
+} from "config/routes";
+import * as pages from "config/routes";
 
 const defaultPage = DASHBOARD.pattern;
 
-const getVisitRuleFromPattern = pagePattern => {
+const getVisitRuleFromPattern = (pagePattern) => {
   const pageName = Object.values(pages).find(({ pattern, page }) => [pattern, `/${page}`].includes(pagePattern))?.name;
-  return pageName ? `${pageName}-page:visit` : '';
+  return pageName ? `${pageName}-page:visit` : "";
 };
 
 const [
@@ -53,7 +55,9 @@ const [
   VISIT_EDIT_LESSONS_HOMEWORK,
   VISIT_ANALYTICS,
   VISIT_PROFILE_EVENTS,
-  VISIT_CONSULTATIONS
+  VISIT_MAIN,
+  VISIT_CONSULTATIONS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ] = [
   VBMAPP,
   PARENTS_PAGE,
@@ -76,9 +80,10 @@ const [
   EDIT_LESSONS_HOMEWORK,
   ANALYTICS,
   PROFILE_EVENTS,
+  MAIN,
   CONSULTATIONS,
+  PRIMARY_DIAGNOSTICS,
 ].map(({ pattern }) => getVisitRuleFromPattern(pattern));
-
 
 const employeeVisitRules = [
   VISIT_VBMAPP,
@@ -96,7 +101,9 @@ const employeeVisitRules = [
   VISIT_SHOW_LESSONS,
   VISIT_EDIT_LESSONS_HOMEWORK,
   VISIT_PROFILE_EVENTS,
+  VISIT_MAIN,
   VISIT_CONSULTATIONS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ];
 
 const parentVisitRules = [
@@ -106,7 +113,7 @@ const parentVisitRules = [
   VISIT_PARENTS_RESULTS,
   VISIT_SHOW_SCHEDULE,
   VISIT_SHOW_LESSONS,
-]
+];
 
 const superUserVisitRules = [
   VISIT_GROUPS,
@@ -119,13 +126,9 @@ const superUserVisitRules = [
   VISIT_EDIT_LESSONS_HOMEWORK,
   VISIT_ANALYTICS,
   VISIT_PROFILE_EVENTS,
+  VISIT_MAIN,
   VISIT_CONSULTATIONS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ];
 
-export {
-  employeeVisitRules,
-  defaultPage,
-  getVisitRuleFromPattern,
-  parentVisitRules,
-  superUserVisitRules,
-};
+export { employeeVisitRules, defaultPage, getVisitRuleFromPattern, parentVisitRules, superUserVisitRules };

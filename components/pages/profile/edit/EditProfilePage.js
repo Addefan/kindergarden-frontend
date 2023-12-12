@@ -1,5 +1,5 @@
 import React from "react";
-import {useSpecialist} from "hooks/state/employee";
+import { useSpecialist } from "hooks/state/employee";
 
 import { MainWrapper } from "components/shared/atoms/MainWrapper/styled";
 import { MainContent } from "components/pages/kid/components/LeftUserInfo/styled";
@@ -29,6 +29,6 @@ const EditProfilePage = () => {
       </NotifierProvider>
     </>
   );
-}
+};
 
 export default EditProfilePage;

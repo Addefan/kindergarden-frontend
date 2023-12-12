@@ -1,15 +1,15 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
-import useAlert from 'hooks/alert';
-import { Banner } from '../../moleculs/Banner/Banner';
+import React, { useState, useCallback, useEffect, useRef } from "react";
+import useAlert from "hooks/alert";
+import { Banner } from "../../moleculs/Banner/Banner";
 
 const CustomAlert = () => {
   const { message, variant, clearMessage } = useAlert();
   const [show, setShow] = useState(false);
-  const [showingMessage, setShowingMmessage] = useState('');
+  const [showingMessage, setShowingMmessage] = useState("");
   const wrapperRef = useRef(null);
 
   useEffect(() => {
-    if (message !== '') {
+    if (message !== "") {
       setShow(true);
       setShowingMmessage(message);
     }
@@ -29,18 +29,18 @@ const CustomAlert = () => {
     };
 
     if (show) {
-      document.addEventListener('click', handleOutsideClick);
+      document.addEventListener("click", handleOutsideClick);
     } else {
-      document.removeEventListener('click', handleOutsideClick);
+      document.removeEventListener("click", handleOutsideClick);
     }
 
     return () => {
-      document.removeEventListener('click', handleOutsideClick);
+      document.removeEventListener("click", handleOutsideClick);
     };
   }, [show, toggleDropdown]);
 
   return (
-    <div ref={wrapperRef} style={{ position: 'absolute', transform: 'translateY(-100%)' }}>
+    <div ref={wrapperRef} style={{ position: "absolute", transform: "translateY(-100%)" }}>
       {show && (
         <Banner variant={variant}>
           <Banner.Heading>{showingMessage}</Banner.Heading>

@@ -1,1 +1,1 @@
-export { default } from './KitchenButton'
+export { default } from "./KitchenButton";

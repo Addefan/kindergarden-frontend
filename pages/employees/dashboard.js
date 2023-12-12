@@ -1,1 +1,1 @@
-export { default } from 'components/pages/employees/dashboard'
+export { default } from "components/pages/employees/dashboard";

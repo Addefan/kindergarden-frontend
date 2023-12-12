@@ -1,7 +1,7 @@
-import React from 'react';
-import { Pie } from 'react-chartjs-2';
-import theme from '../../../../public/styles/theme';
-import { Title } from './styled';
+import React from "react";
+import { Pie } from "react-chartjs-2";
+import theme from "../../../../public/styles/theme";
+import { Title } from "./styled";
 
 const GroupsPieChart = ({ groups }) => {
   if (!groups) {
@@ -10,7 +10,7 @@ const GroupsPieChart = ({ groups }) => {
 
   const colors = [
     theme.colors.lightBlue,
-    'rgba(54, 162, 235, 1)',
+    "rgba(54, 162, 235, 1)",
     theme.colors.yellowF5,
     theme.colors.green,
     theme.colors.lightGray,

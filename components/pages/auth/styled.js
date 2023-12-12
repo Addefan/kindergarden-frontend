@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const AuthWrapper = styled.div(
   ({ theme: { colors } }) => css`
@@ -7,7 +7,8 @@ export const AuthWrapper = styled.div(
     padding: 50px 0;
     overflow: auto;
     position: relative;
-`)
+  `
+);
 
 export const FormWrapper = styled.div(
   ({ theme: { colors }, isSubmitting }) => css`
@@ -22,27 +23,27 @@ export const FormWrapper = styled.div(
       font-weight: bold;
       margin-bottom: 1rem;
     }
-    
+
     button {
       background: ${colors.blue};
       margin-top: 1rem;
       padding: 0.7rem;
       border: 1px solid ${colors.blue};
       opacity: ${isSubmitting ? 0.5 : 1};
-      
+
       &:hover {
         background: ${colors.darkBlue};
       }
     }
-    
+
     input {
       background: ${isSubmitting ? colors.lightGray : colors.white};
     }
-    
+
     .error-message {
       color: ${colors.red};
     }
-    
+
     .error {
       border: 1px solid ${colors.red};
     }
@@ -52,13 +53,14 @@ export const FormWrapper = styled.div(
       cursor: pointer;
     }
 
-    &.roles { 
+    &.roles {
       display: flex;
       justify-content: center;
       flex-direction: column;
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50% , -50% );
+      transform: translate(-50%, -50%);
     }
-`)
+  `
+);

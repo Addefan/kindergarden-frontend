@@ -1,1 +1,7 @@
-*.d.ts
+node_modules
+.next
+.husky
+out
+
+README.md
+.eslintcache

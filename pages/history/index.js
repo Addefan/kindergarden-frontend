@@ -1,1 +1,1 @@
-export { default } from 'components/pages/history'
+export { default } from "components/pages/history";

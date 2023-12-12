@@ -1,5 +1,5 @@
-import styled from 'styled-components';
-import { ReactComponent as SearchIcon } from 'public/image/loupe.svg';
+import styled from "styled-components";
+import { ReactComponent as SearchIcon } from "public/image/loupe.svg";
 
 export const StyledSearchInput = styled.input`
   border-radius: 4px;

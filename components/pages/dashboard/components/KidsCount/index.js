@@ -1,1 +1,1 @@
-export { default } from './KidsCount'
+export { default } from "./KidsCount";

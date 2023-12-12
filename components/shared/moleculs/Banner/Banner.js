@@ -1,6 +1,6 @@
-import styled from 'styled-components';
-import Alert from 'react-bootstrap/Alert';
-import Carousel from 'react-bootstrap/Carousel';
+import styled from "styled-components";
+import Alert from "react-bootstrap/Alert";
+import Carousel from "react-bootstrap/Carousel";
 
 export const BannerCarousel = styled(Carousel)`
   .carousel-control-prev,

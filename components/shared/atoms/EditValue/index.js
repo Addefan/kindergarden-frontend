@@ -1,1 +1,1 @@
-export { default } from './EditValue'
+export { default } from "./EditValue";

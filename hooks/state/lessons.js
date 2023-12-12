@@ -1,6 +1,6 @@
-import {useContext, useEffect, useState} from "react";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
-import {apiUrl} from "../utils";
+import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
 
 export const useLessons = () => {
@@ -18,18 +18,18 @@ export const useLessons = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlAll,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -40,7 +40,6 @@ export const useLessons = () => {
   }, [urlAll]);
 
   return { lessons: data, isLoading, isError };
-
 };
 
 export const useAllLessons = () => {
@@ -58,18 +57,18 @@ export const useAllLessons = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlSpecialist,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -80,7 +79,6 @@ export const useAllLessons = () => {
   }, [urlSpecialist]);
 
   return { lessons: data, isLoading, isError };
-
 };
 
 export const useLesson = ({ id }) => {
@@ -97,17 +95,17 @@ export const useLesson = ({ id }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -118,7 +116,6 @@ export const useLesson = ({ id }) => {
   }, [url]);
 
   return { lesson: data, isLoading, isError };
-
 };
 
 export const useOOD = ({ lessonId }) => {
@@ -135,17 +132,17 @@ export const useOOD = ({ lessonId }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error)
+        invalidTokenHandler(error);
         setIsError(true);
       }
 
@@ -156,7 +153,6 @@ export const useOOD = ({ lessonId }) => {
   }, [url]);
 
   return { OOD: data, isLoading, isError };
-
 };
 
 export const useEducationalAreas = () => {
@@ -173,18 +169,18 @@ export const useEducationalAreas = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -195,5 +191,4 @@ export const useEducationalAreas = () => {
   }, [url]);
 
   return { data, isLoading, isError };
-
 };

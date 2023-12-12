@@ -1,1 +1,1 @@
-export { default } from './ChildrenSearch'
+export { default } from "./ChildrenSearch";

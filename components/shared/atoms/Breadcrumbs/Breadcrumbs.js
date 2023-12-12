@@ -1,9 +1,10 @@
-import React from 'react';
-import { Link } from 'routes';
+import React from "react";
+import { Link } from "routes";
 
-import { BreadcrumbsNav, BreadcrumbLink } from './styled';
+import { BreadcrumbsNav, BreadcrumbLink } from "./styled";
 
-const Breadcrumbs = ({ links }) => links ? (
+const Breadcrumbs = ({ links }) =>
+  links ? (
     <BreadcrumbsNav data-testid="breadcrumbs">
       {links.map((item, i) => (
         <Link key={i} passHref route={item.url} params={item.params}>

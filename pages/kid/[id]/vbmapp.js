@@ -1,1 +1,1 @@
-export { default } from 'components/pages/kid/vbmapp'
+export { default } from "components/pages/kid/vbmapp";

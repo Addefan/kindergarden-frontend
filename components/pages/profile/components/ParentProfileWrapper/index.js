@@ -1,1 +1,1 @@
-export { default } from './ParentProfileWrapper'
+export { default } from "./ParentProfileWrapper";

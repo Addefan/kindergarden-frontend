@@ -1,4 +1,4 @@
-import styled, { keyframes, css } from 'styled-components';
+import styled, { keyframes, css } from "styled-components";
 
 const spinnerFade = keyframes`
   0% {
@@ -90,5 +90,5 @@ export const StyledSpinner = styled.div(
       animation-delay: 0.913s;
       transform: rotate(330deg);
     }
-  `,
+  `
 );

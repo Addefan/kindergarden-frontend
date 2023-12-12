@@ -1,7 +1,7 @@
-import { useContext, useEffect, useState } from 'react';
-import axios from 'axios';
-import AuthContext from 'contexts/auth-context';
-import { apiUrl } from '../utils';
+import { useContext, useEffect, useState } from "react";
+import axios from "axios";
+import AuthContext from "contexts/auth-context";
+import { apiUrl } from "../utils";
 
 export const useDashboardData = () => {
   const url = `${apiUrl}/dashboard/`;
@@ -17,14 +17,14 @@ export const useDashboardData = () => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        accept: 'application/json',
+        "Content-Type": "application/json",
+        accept: "application/json",
         Authorization: `Token ${getToken()}`,
       };
 
       try {
         const response = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers,
         });

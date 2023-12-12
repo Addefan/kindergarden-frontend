@@ -1,4 +1,4 @@
-import styled, {css} from "styled-components";
+import styled, { css } from "styled-components";
 
 export const EditButton = styled.button(
   ({ theme: { colors } }) => css`
@@ -11,43 +11,44 @@ export const EditButton = styled.button(
     padding: 0.5rem 1rem;
     width: 13rem;
     text-align: center;
-`);
+  `
+);
 export const CheckBox = styled.div(
-    ({ theme: { colors } }) => css`
+  ({ theme: { colors } }) => css`
     color: ${colors.darkBlue};
-`);
+  `
+);
 
 export const CalendarStyle = styled.div`
- .fc-view {
+  .fc-view {
     overflow-x: auto;
- }
+  }
 
-.fc-view > table {
+  .fc-view > table {
     min-width: 100%;
     width: 1000px;
- }
-      
-.fc-time-grid .fc-slats {
+  }
+
+  .fc-time-grid .fc-slats {
     z-index: 4;
     pointer-events: none;
- }
+  }
 
-.fc-event-title {
-  margin: 1px;
-  padding: 1px;
-  white-space: normal;
-}
+  .fc-event-title {
+    margin: 1px;
+    padding: 1px;
+    white-space: normal;
+  }
 
-.fc-h-event .fc-event-main-frame {
+  .fc-h-event .fc-event-main-frame {
     display: block;
-}
+  }
 
-.fc-direction-ltr .fc-toolbar > * > :not(:first-child) {
+  .fc-direction-ltr .fc-toolbar > * > :not(:first-child) {
     margin-left: 0rem;
-}
+  }
 
-.fc-today-button {
+  .fc-today-button {
     margin-right: 0.75rem;
-}
+  }
 `;
-

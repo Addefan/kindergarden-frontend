@@ -1,13 +1,13 @@
-import React from 'react';
-import withAuthSecurity from 'hocs/withAuthSecurity';
+import React from "react";
+import withAuthSecurity from "hocs/withAuthSecurity";
 
-import { useDashboardData } from 'hooks/state/chart';
-import { useGroups } from 'hooks/state/groups';
+import { useDashboardData } from "hooks/state/chart";
+import { useGroups } from "hooks/state/groups";
 
-import Loader from 'components/shared/atoms/Loader';
-import { MainWrapper } from 'components/shared/atoms/MainWrapper/styled';
-import Header from 'components/shared/moleculs/Header';
-import MainContent from '../components/MainContent';
+import Loader from "components/shared/atoms/Loader";
+import { MainWrapper } from "components/shared/atoms/MainWrapper/styled";
+import Header from "components/shared/moleculs/Header";
+import MainContent from "../components/MainContent";
 
 const DashboardPage = () => {
   const { data: groups, isLoading } = useGroups();

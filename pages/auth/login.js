@@ -1,1 +1,1 @@
-export { default } from 'components/pages/auth/login'
+export { default } from "components/pages/auth/login";

@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const KidInfoWrapper = styled.div`
   display: flex;
@@ -23,7 +23,7 @@ export const KidDate = styled.span(
   ({ theme: { colors } }) => css`
     color: ${colors.grey98};
     font-size: 1rem;
-  `,
+  `
 );
 
 export const StyledImage = styled.img`
@@ -47,5 +47,5 @@ export const StyledImageWrapper = styled.div(
     overflow: hidden;
 
     ${styles && styles(theme)}
-  `,
+  `
 );

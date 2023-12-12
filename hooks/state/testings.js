@@ -1,9 +1,9 @@
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
-import AuthContext from 'contexts/auth-context';
-import {apiUrlTestingSystem} from "../utils";
+import AuthContext from "contexts/auth-context";
+import { apiUrlTestingSystem } from "../utils";
 
-export const useTestings = (id=null) => {
+export const useTestings = (id = null) => {
   const url = `${apiUrlTestingSystem}/tests/?child_id=${id}`;
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -17,17 +17,17 @@ export const useTestings = (id=null) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response?.status)
+        invalidTokenHandler(error.response?.status);
         setIsError(true);
       }
 
@@ -36,5 +36,5 @@ export const useTestings = (id=null) => {
     fetchData();
   }, [url]);
 
-  return {data, isLoading, isError};
+  return { data, isLoading, isError };
 };

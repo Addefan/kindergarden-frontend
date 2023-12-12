@@ -1,1 +1,1 @@
-export { default } from './SpecialistsInfoTable'
+export { default } from "./SpecialistsInfoTable";

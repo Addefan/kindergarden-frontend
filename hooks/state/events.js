@@ -1,7 +1,7 @@
-import {apiUrl} from "../utils";
-import {useContext, useEffect, useState} from "react";
-import AuthContext from "../../contexts/auth-context";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
+import { apiUrl } from "../utils";
+import AuthContext from "../../contexts/auth-context";
 
 export const useEvents = () => {
   const url = `${apiUrl}/event/`;
@@ -20,13 +20,13 @@ export const useEvents = () => {
           method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
           },
-        })
+        });
         setData(
-          result?.data?.results.map(event => ({
+          result?.data?.results.map((event) => ({
             ...event,
             started_at: new Date(event.started_at),
             ended_at: new Date(event.ended_at),
@@ -41,5 +41,5 @@ export const useEvents = () => {
     fetchData();
   }, [url]);
 
-  return {events: data, isEventsLoading: isLoading, isEventsError: isError};
-}
+  return { events: data, isEventsLoading: isLoading, isEventsError: isError };
+};
