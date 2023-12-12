@@ -1,8 +1,8 @@
 import axios from "axios";
-import { apiUrl } from "./hooks/utils";
+import { apiHost } from "./hooks/utils";
 
 const api = axios.create({
-  baseURL: apiUrl,
+  baseURL: apiHost,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
