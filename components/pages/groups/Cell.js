@@ -1,62 +1,104 @@
-import React, { useState } from "react";
-import { useCreateVisit } from "hooks/state/groups";
-import styled from "styled-components";
+import React, { useContext, useEffect, useMemo } from "react";
+import { useCreateVisit, useDeleteVisit, useUpdateVisit } from "hooks/action/groups";
 import { Tooltip, OverlayTrigger } from "react-bootstrap";
+import { StyledCell } from "./styled";
+import { GroupsContext } from "../../../contexts/GroupsContext";
+import { visitStatuses } from "../../../utils/enums";
+import { apiUrl } from "../../../hooks/utils";
 
-const StyledCell = styled.td`
-  cursor: pointer;
+export const Cell = ({ childId, visit: currentVisit, date, isHoliday = false, isExist = true }) => {
+  const { visits, setVisits } = useContext(GroupsContext);
+  const status = useMemo(
+    () =>
+      visits?.find((visit) => visit.childId === childId)?.visits?.find((visit) => visit.id === currentVisit.id)
+        ?.status || "",
+    [visits]
+  );
 
-  ${({ disabled }) =>
-    disabled &&
-    `
-    background-color: gray !important;
-    cursor: default;
-  `}
+  const { createVisit, isVisitCreating, newVisit } = useCreateVisit();
+  const { updateVisit, isVisitUpdating, updatedVisit } = useUpdateVisit();
+  const { deleteVisit, isVisitDeleting } = useDeleteVisit();
 
-  :hover {
-    background-color: #94e8ff;
-  }
-`;
+  const isLoading = isVisitCreating || isVisitUpdating || isVisitDeleting;
 
-export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExist = true }) => {
-  const [prop, setProp] = useState(status);
-  const { createVisit } = useCreateVisit({ onSubmit: () => {} });
+  useEffect(() => {
+    if (Array.isArray(newVisit)) {
+      return;
+    }
 
-  const setStatus = () => {
+    setVisits((prev) =>
+      prev.map((visit) => {
+        if (visit.childId !== childId) {
+          return visit;
+        }
+        return { ...visit, visits: [...visit.visits, newVisit] };
+      })
+    );
+  }, [newVisit]);
+
+  useEffect(() => {
+    if (Array.isArray(updatedVisit)) {
+      return;
+    }
+
+    setVisits((prev) =>
+      prev.map((visit) => {
+        if (visit.childId !== childId) {
+          return visit;
+        }
+        return {
+          ...visit,
+          visits: visit.visits.map((nestedVisit) => {
+            if (nestedVisit.id === currentVisit.id) {
+              return updatedVisit;
+            }
+            return nestedVisit;
+          }),
+        };
+      })
+    );
+  }, [updatedVisit]);
+
+  const changeStatus = async () => {
     if (isHoliday || !isExist) {
       // TODO add alert
       return;
     }
-    let newStatus = "";
-    switch (prop) {
-      case "": {
-        newStatus = "П";
 
-        const element_visit = document.getElementById(`${childId}visiting`);
-        element_visit.innerText = Number(element_visit.innerText) + 1;
+    if (isLoading) {
+      return;
+    }
 
+    let newStatus;
+    switch (status) {
+      case visitStatuses.EMPTY: {
+        newStatus = visitStatuses.VISITING;
+        await createVisit({ date, status: newStatus, child: childId });
         break;
       }
-      case "П": {
-        newStatus = "Н";
-
-        const element_misss = document.getElementById(`${childId}visiting`);
-        element_misss.innerText = Number(element_misss.innerText) - 1;
-
-        const element_misss_second = document.getElementById(`${childId}missing`);
-        element_misss_second.innerText = Number(element_misss_second.innerText) + 1;
-
+      case visitStatuses.VISITING: {
+        newStatus = visitStatuses.ILLNESS;
+        await updateVisit({ date, status: newStatus, child: childId }, `${apiUrl}/groupVisits/${currentVisit.id}/`);
+        break;
+      }
+      case visitStatuses.ILLNESS: {
+        newStatus = visitStatuses.SKIPPING;
+        await updateVisit({ date, status: newStatus, child: childId }, `${apiUrl}/groupVisits/${currentVisit.id}/`);
         break;
       }
       default: {
-        newStatus = "";
-
-        const element_misss_second = document.getElementById(`${childId}missing`);
-        element_misss_second.innerText = Number(element_misss_second.innerText) - 1;
+        newStatus = visitStatuses.EMPTY;
+        await deleteVisit({}, `${apiUrl}/groupVisits/${currentVisit.id}/`);
+        setVisits((prev) =>
+          prev?.map((visit) => {
+            if (visit.childId !== childId) {
+              return visit;
+            }
+            return { ...visit, visits: visit.visits.filter((nestedVisit) => nestedVisit.id !== currentVisit.id) };
+          })
+        );
       }
     }
-    setProp(newStatus);
-    createVisit(date, newStatus, childId, groupId);
   };
 
   return (
@@ -68,10 +110,12 @@ export const Cell = ({ childId, status, groupId, date, isHoliday = false, isExis
           delay={{ show: 250, hide: 400 }}
           overlay={<Tooltip id="tooltip-top">{isHoliday ? "Выходной" : "Нет обучения"}</Tooltip>}
         >
-          <StyledCell disabled onClick={setStatus} />
+          <StyledCell disabled />
         </OverlayTrigger>
       ) : (
-        <StyledCell onClick={setStatus}>{prop}</StyledCell>
+        <StyledCell disabled={isLoading} onClick={changeStatus}>
+          {status}
+        </StyledCell>
       )}
     </>
   );

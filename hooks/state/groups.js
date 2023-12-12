@@ -1,7 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import AuthContext from "contexts/auth-context";
 import axios from "axios";
-import useNotifier from "../notifier";
 import { apiUrl } from "../utils";
 
 export const useGroups = () => {
@@ -130,73 +129,6 @@ export const useChildGroupVisits = (childId, year, month) => {
 
     fetchData();
   }, [urlVisits]);
-
-  return { data, isLoading, isError };
-};
-
-export const useCreateVisit = ({ onSubmit }) => {
-  const [loading, setLoading] = useState(false);
-  const { setError } = useNotifier();
-  const { getToken } = useContext(AuthContext);
-
-  const createVisit = async (date, status, child, course) => {
-    setLoading(true);
-    fetch(`${apiUrl}/groupVisits/`, {
-      method: "post",
-      body: JSON.stringify({ date, status, child, group: parseInt(course, 10) }),
-      headers: {
-        "Content-Type": "application/json",
-        accept: "application/json",
-        Authorization: `Token ${getToken()}`,
-      },
-    }).then(async (response) => {
-      if (response.ok) {
-        onSubmit();
-      } else {
-        const data = await response.json();
-        setError(data[Object.keys(data)[0]][0]);
-      }
-      setLoading(false);
-    });
-  };
-
-  return { loading, createVisit };
-};
-
-export const useGroupAbsence = () => {
-  const url = `${apiUrl}/groupAbsence/`;
-  const [data, setData] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(false);
-  const { getToken, invalidTokenHandler } = useContext(AuthContext);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      setIsError(false);
-      setIsLoading(true);
-
-      try {
-        const result = await axios({
-          method: "get",
-          url,
-          headers: {
-            "Content-Type": "application/json",
-            accept: "application/json",
-            Authorization: `Token ${getToken()}`,
-          },
-        });
-
-        setData(result?.data?.results);
-      } catch (error) {
-        invalidTokenHandler(error.response.status);
-        setIsError(true);
-      }
-
-      setIsLoading(false);
-    };
-
-    fetchData();
-  }, [url]);
 
   return { data, isLoading, isError };
 };

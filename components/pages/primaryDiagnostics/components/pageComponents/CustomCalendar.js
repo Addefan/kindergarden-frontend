@@ -8,13 +8,13 @@ import { usePrimaryDiagnosticsTimeSelect } from "../../../../../hooks/action/pri
 const CustomCalendar = ({ availableTimes, diagnosticInfo, closeFunction, specialistId, fetchFunctions }) => {
   const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
   const [sendData, setSendData] = useState(diagnosticInfo);
-  const { fetchDataSetTime, isLoadingSetTime } = usePrimaryDiagnosticsTimeSelect({ diagnosticInfo, sendData });
+  const { fetchDataSetTime, isLoadingSetTime } = usePrimaryDiagnosticsTimeSelect({ diagnosticInfo });
   const changeActiveDate = (currentActiveDate) => {
     setActiveDate(currentActiveDate);
   };
   const submitCalendar = async () => {
     try {
-      await fetchDataSetTime();
+      await fetchDataSetTime(sendData);
       await fetchFunctions[0]();
       await fetchFunctions[1]();
     } catch (error) {
