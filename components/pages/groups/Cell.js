@@ -1,11 +1,13 @@
-import React, { useContext, useMemo } from "react";
-// import { useCreateVisit } from "hooks/state/groups";
+import React, { useContext, useEffect, useMemo } from "react";
+import { useCreateVisit, useDeleteVisit, useUpdateVisit } from "hooks/action/groups";
 import { Tooltip, OverlayTrigger } from "react-bootstrap";
 import { StyledCell } from "./styled";
 import { GroupsContext } from "../../../contexts/GroupsContext";
+import { visitStatuses } from "../../../utils/enums";
+import { apiUrl } from "../../../hooks/utils";
 
-export const Cell = ({ childId, visit: currentVisit, isHoliday = false, isExist = true }) => {
-  const { visits } = useContext(GroupsContext);
+export const Cell = ({ childId, visit: currentVisit, date, isHoliday = false, isExist = true }) => {
+  const { visits, setVisits } = useContext(GroupsContext);
   const status = useMemo(
     () =>
       visits?.find((visit) => visit.childId === childId)?.visits?.find((visit) => visit.id === currentVisit.id)
@@ -13,54 +15,91 @@ export const Cell = ({ childId, visit: currentVisit, isHoliday = false, isExist 
     [visits]
   );
 
-  // const { createVisit } = useCreateVisit({ onSubmit: () => {} });
-  // const setStatus = () => {
-  //   if (isHoliday || !isExist) {
-  //     // TODO add alert
-  //     return;
-  //   }
-  //   let newStatus;
-  //   switch (prop) {
-  //     case visitStatuses.EMPTY: {
-  //       newStatus = visitStatuses.VISITING;
-  //
-  //       const element_visit = document.getElementById(`${childId}visiting`);
-  //       element_visit.innerText = Number(element_visit.innerText) + 1;
-  //
-  //       break;
-  //     }
-  //     case visitStatuses.VISITING: {
-  //       newStatus = visitStatuses.ILLNESS;
-  //
-  //       const element_misss = document.getElementById(`${childId}visiting`);
-  //       element_misss.innerText = Number(element_misss.innerText) - 1;
-  //
-  //       const element_misss_second = document.getElementById(`${childId}illness`);
-  //       element_misss_second.innerText = Number(element_misss_second.innerText) + 1;
-  //
-  //       break;
-  //     }
-  //     case visitStatuses.ILLNESS: {
-  //       newStatus = visitStatuses.SKIPPING;
-  //
-  //       const element_misss = document.getElementById(`${childId}illness`);
-  //       element_misss.innerText = Number(element_misss.innerText) - 1;
-  //
-  //       const element_misss_second = document.getElementById(`${childId}missing`);
-  //       element_misss_second.innerText = Number(element_misss_second.innerText) + 1;
-  //
-  //       break;
-  //     }
-  //     default: {
-  //       newStatus = visitStatuses.EMPTY;
-  //
-  //       const element_misss_second = document.getElementById(`${childId}missing`);
-  //       element_misss_second.innerText = Number(element_misss_second.innerText) - 1;
-  //     }
-  //   }
-  //   setProp(newStatus);
-  //   createVisit(date, newStatus, childId, groupId);
-  // };
+  const { createVisit, isVisitCreating, newVisit } = useCreateVisit();
+  const { updateVisit, isVisitUpdating, updatedVisit } = useUpdateVisit();
+  const { deleteVisit, isVisitDeleting } = useDeleteVisit();
+
+  const isLoading = isVisitCreating || isVisitUpdating || isVisitDeleting;
+
+  useEffect(() => {
+    if (Array.isArray(newVisit)) {
+      return;
+    }
+
+    setVisits((prev) =>
+      prev.map((visit) => {
+        if (visit.childId !== childId) {
+          return visit;
+        }
+        return { ...visit, visits: [...visit.visits, newVisit] };
+      })
+    );
+  }, [newVisit]);
+
+  useEffect(() => {
+    if (Array.isArray(updatedVisit)) {
+      return;
+    }
+
+    setVisits((prev) =>
+      prev.map((visit) => {
+        if (visit.childId !== childId) {
+          return visit;
+        }
+        return {
+          ...visit,
+          visits: visit.visits.map((nestedVisit) => {
+            if (nestedVisit.id === currentVisit.id) {
+              return updatedVisit;
+            }
+            return nestedVisit;
+          }),
+        };
+      })
+    );
+  }, [updatedVisit]);
+
+  const changeStatus = async () => {
+    if (isHoliday || !isExist) {
+      // TODO add alert
+      return;
+    }
+
+    if (isLoading) {
+      return;
+    }
+
+    let newStatus;
+    switch (status) {
+      case visitStatuses.EMPTY: {
+        newStatus = visitStatuses.VISITING;
+        await createVisit({ date, status: newStatus, child: childId });
+        break;
+      }
+      case visitStatuses.VISITING: {
+        newStatus = visitStatuses.ILLNESS;
+        await updateVisit({ date, status: newStatus, child: childId }, `${apiUrl}/groupVisits/${currentVisit.id}/`);
+        break;
+      }
+      case visitStatuses.ILLNESS: {
+        newStatus = visitStatuses.SKIPPING;
+        await updateVisit({ date, status: newStatus, child: childId }, `${apiUrl}/groupVisits/${currentVisit.id}/`);
+        break;
+      }
+      default: {
+        newStatus = visitStatuses.EMPTY;
+        await deleteVisit({}, `${apiUrl}/groupVisits/${currentVisit.id}/`);
+        setVisits((prev) =>
+          prev?.map((visit) => {
+            if (visit.childId !== childId) {
+              return visit;
+            }
+            return { ...visit, visits: visit.visits.filter((nestedVisit) => nestedVisit.id !== currentVisit.id) };
+          })
+        );
+      }
+    }
+  };
 
   return (
     <>
@@ -74,7 +113,9 @@ export const Cell = ({ childId, visit: currentVisit, isHoliday = false, isExist 
           <StyledCell disabled />
         </OverlayTrigger>
       ) : (
-        <StyledCell onClick={() => {}}>{status}</StyledCell>
+        <StyledCell disabled={isLoading} onClick={changeStatus}>
+          {status}
+        </StyledCell>
       )}
     </>
   );
