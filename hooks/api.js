@@ -9,7 +9,7 @@ export const useApiRequest = ({ method, url = null }) => {
   const { invalidTokenHandler } = useContext(AuthContext);
 
   const fetchData = async (requestData, requestUrl = url) => {
-    const requestConfig = { method, requestUrl };
+    const requestConfig = { method, url: requestUrl };
     const dataParam = method === "get" ? "params" : "data";
     requestConfig[dataParam] = requestData;
 
