@@ -12,7 +12,7 @@ import CountCell from "./CountCell";
 
 // TODO убрать дублирование кода с курсами
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
-  const { setVisits } = useContext(GroupsContext);
+  const { visits, setVisits } = useContext(GroupsContext);
 
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
   const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
@@ -51,8 +51,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   };
 
   const getVisit = (d, childId) => {
-    const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.find((visit) => visit.date === d);
+    const personalVisits = visits?.find((visit) => visit.childId === childId);
+    const res = personalVisits?.visits?.find((visit) => visit.date === d);
     return typeof res !== "undefined" ? res : {};
   };
 
@@ -110,21 +110,9 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                     />
                   );
                 })}
-                <CountCell
-                  childId={child.id}
-                  visitStatus={visitStatuses.SKIPPING}
-                  selectedMonth={selectedMonth}
-                 />
-                <CountCell
-                  childId={child.id}
-                  visitStatus={visitStatuses.ILLNESS}
-                  selectedMonth={selectedMonth}
-                 />
-                <CountCell
-                  childId={child.id}
-                  visitStatus={visitStatuses.VISITING}
-                  selectedMonth={selectedMonth}
-                 />
+                <CountCell childId={child.id} visitStatus={visitStatuses.SKIPPING} selectedMonth={selectedMonth} />
+                <CountCell childId={child.id} visitStatus={visitStatuses.ILLNESS} selectedMonth={selectedMonth} />
+                <CountCell childId={child.id} visitStatus={visitStatuses.VISITING} selectedMonth={selectedMonth} />
               </tr>
             ))}
           </tbody>
