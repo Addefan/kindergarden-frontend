@@ -6,8 +6,9 @@ import { useGroupVisits } from "hooks/state/groups";
 import Loader from "components/shared/atoms/Loader";
 import { Cell } from "./Cell";
 import { LinkTh } from "./styled";
-import { checkDateYearAndMonthEqual } from "../../../utils/date";
 import { GroupsContext } from "../../../contexts/GroupsContext";
+import { visitStatuses } from "../../../utils/enums";
+import CountCell from "./CountCell";
 
 // TODO убрать дублирование кода с курсами
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
@@ -27,8 +28,8 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   //   }
   // }, [searchChild, child_set]);
 
-  const { data: visits, isLoading } = useGroupVisits(searchChild, data.id, date.getFullYear(), date.getMonth() + 1);
-  const { groupVisits, holidays } = visits;
+  const { data: apiVisits, isLoading } = useGroupVisits(searchChild, data.id, date.getFullYear(), date.getMonth() + 1);
+  const { groupVisits, holidays } = apiVisits;
   useEffect(() => {
     if (isLoading) {
       return;
@@ -61,14 +62,6 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
     return newDay.toISOString().split("T")[0];
   };
 
-  const getDaysCount = (childId, visitStatus) => {
-    const personalVisits = groupVisits.find((visit) => visit.id === childId);
-    const res = personalVisits.group_visits.filter(
-      (visit) => checkDateYearAndMonthEqual(visit.date, selectedMonth) && visit.status === visitStatus
-    );
-    return typeof res !== "undefined" ? res.length : 0;
-  };
-
   return (
     <table className="table table-light table-bordered">
       {groupVisits.length > 0 && (
@@ -89,7 +82,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
           </thead>
 
           <tbody>
-            {visits.groupVisits.map((child, index) => (
+            {groupVisits.map((child, index) => (
               <tr>
                 <td>{index + 1}</td>
                 <td className="table-name">
@@ -117,9 +110,21 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
                     />
                   );
                 })}
-                <td id={`${child.id}missing`}>{getDaysCount(child.id, "Н")}</td>
-                <td id={`${child.id}illness`}>{getDaysCount(child.id, "Б")}</td>
-                <td id={`${child.id}visiting`}>{getDaysCount(child.id, "П")}</td>
+                <CountCell
+                  childId={child.id}
+                  visitStatus={visitStatuses.SKIPPING}
+                  selectedMonth={selectedMonth}
+                 />
+                <CountCell
+                  childId={child.id}
+                  visitStatus={visitStatuses.ILLNESS}
+                  selectedMonth={selectedMonth}
+                 />
+                <CountCell
+                  childId={child.id}
+                  visitStatus={visitStatuses.VISITING}
+                  selectedMonth={selectedMonth}
+                 />
               </tr>
             ))}
           </tbody>
