@@ -22,7 +22,16 @@ const VisitCalendar = ({ child, group }) => {
     formatDate.getFullYear(),
     formatDate.getMonth() + 1
   );
-  const { tasks } = useTasks({ group: group.id, year: formatDate.getFullYear(), month: formatDate.getMonth() + 1 });
+  let tasks = [];
+  if (group) {
+    const tasksHookResult = useTasks({
+      group: group.id,
+      year: formatDate.getFullYear(),
+      month: formatDate.getMonth() + 1,
+    });
+    tasks = tasksHookResult.tasks;
+  }
+
   const { data: courseEvents, isLoading: courseEventsIsLoading } = useEvents(child.id, startDate, finishDate);
 
   const getEvents = () => {
