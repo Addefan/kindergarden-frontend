@@ -1,1 +1,1 @@
-export { default } from "./ProfileMenusPage"
+export { default } from "./ProfileMenusPage";

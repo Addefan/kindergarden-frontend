@@ -1,1 +1,1 @@
-export { default } from 'components/pages/profile/menus/index'
+export { default } from "components/pages/profile/menus/index";

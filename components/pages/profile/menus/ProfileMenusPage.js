@@ -1,7 +1,7 @@
 import React from "react";
 import ProfileMenuForm from "./ProfileMenuForm";
 import ProfileMenuList from "./ProfileMenuList";
-import {EMPLOYEE, SUPER_USER} from "../../../../roles/rolesMap";
+import { EMPLOYEE, SUPER_USER } from "../../../../roles/rolesMap";
 import withAuthSecurity from "../../../../hocs/withAuthSecurity";
 import Header from "../../../shared/moleculs/Header";
 
@@ -14,9 +14,9 @@ const ProfileMenusPage = () => {
       <div className="p-4">
         <ProfileMenuList />
         <hr />
-        { [EMPLOYEE, SUPER_USER].includes(role) && <ProfileMenuForm /> }
+        {[EMPLOYEE, SUPER_USER].includes(role) && <ProfileMenuForm />}
       </div>
-     </>
+    </>
   );
 };
 
