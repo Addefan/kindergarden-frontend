@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Table } from "react-bootstrap";
-import { useMenus } from "../../../../hooks/state/menus";
-import Loader from "../../../shared/atoms/Loader";
+import { useMenus } from "../../../hooks/state/menus";
+import Loader from "../../shared/atoms/Loader";
 
 const ProfileMenuList = () => {
   const { fetchMenus, isMenusLoading, menus } = useMenus();

@@ -1,11 +1,4 @@
-import {
-  DIAGNOSTICS,
-  GROUPS,
-  PROFILE,
-  PROFILE_EVENTS as EVENTS,
-  CONSULTATIONS,
-  PROFILE_MENUS as MENUS,
-} from "config/routes";
+import { DIAGNOSTICS, GROUPS, PROFILE, EVENTS, CONSULTATIONS, MENUS } from "config/routes";
 import { Pages } from "./enum";
 import { SHOW_SCHEDULE as SCHEDULE } from "../../../../config/routes";
 import { apiHostTestingSystem } from "../../../../hooks/utils";

@@ -1,9 +1,9 @@
 import React from "react";
 import Modal from "react-bootstrap/Modal";
 import Alert from "react-bootstrap/Alert";
-import { useCreateEvent } from "../../../../hooks/action/events";
+import { useCreateEvent } from "../../../hooks/action/events";
 import EventForm from "./EventForm";
-import Loader from "../../../shared/atoms/Loader";
+import Loader from "../../shared/atoms/Loader";
 
 const ProfileCreateEventModal = ({ show, setShow, event, updateEvents }) => {
   const { createEvent, isEventCreatingLoading, isEventCreatingError } = useCreateEvent();

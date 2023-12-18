@@ -4,13 +4,13 @@ import "react-big-calendar/lib/css/react-big-calendar.css";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import moment from "moment";
 import "moment/locale/ru";
-import Header from "../../../shared/moleculs/Header";
-import { useEvents } from "../../../../hooks/state/events";
-import Loader from "../../../shared/atoms/Loader";
+import Header from "../../shared/moleculs/Header";
+import { useEvents } from "../../../hooks/state/events";
+import Loader from "../../shared/atoms/Loader";
 import ProfileCreateEventModal from "./ProfileCreateEventModal";
 import ProfileEditEventModal from "./ProfileEditEventModal";
-import withRoutesRules from "../../../../hocs/withRoutesRules";
-import withAuthSecurity from "../../../../hocs/withAuthSecurity";
+import withRoutesRules from "../../../hocs/withRoutesRules";
+import withAuthSecurity from "../../../hocs/withAuthSecurity";
 
 const ProfileEventsPage = () => {
   moment.locale("ru"); // TODO вынести куда-нибудь
