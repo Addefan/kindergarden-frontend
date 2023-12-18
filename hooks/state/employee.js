@@ -1,10 +1,9 @@
-import { useContext, useEffect, useState } from 'react';
-import AuthContext from 'contexts/auth-context';
-import axios from 'axios';
-import { apiUrl } from '../utils';
+import { useContext, useEffect, useState } from "react";
+import AuthContext from "contexts/auth-context";
+import axios from "axios";
+import { apiUrl } from "../utils";
 
 export const useSpecialist = () => {
-
   const urlSpecialist = `${apiUrl}/profile/specialist/`;
 
   const [data, setData] = useState({});
@@ -19,14 +18,14 @@ export const useSpecialist = () => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
-      }
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      };
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlSpecialist,
           headers,
         });
@@ -35,11 +34,9 @@ export const useSpecialist = () => {
           ...result?.data,
           parent: result?.data,
         });
-
-
       } catch (error) {
-        invalidTokenHandler(error.response.status)
-        setHasData(false)
+        invalidTokenHandler(error.response.status);
+        setHasData(false);
         setIsError(true);
       }
       setIsLoading(false);
@@ -48,5 +45,5 @@ export const useSpecialist = () => {
     fetchData();
   }, [urlSpecialist]);
 
-  return { specialist: data, isLoading, isError, hasData };
+  return { specialist: data, specialistIsLoading: isLoading, isError, hasData };
 };

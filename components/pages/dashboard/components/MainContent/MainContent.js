@@ -1,16 +1,17 @@
-import React from 'react';
+import React from "react";
 
-import { FlexDiv } from 'components/pages/kids/dashboards/styled';
-import VisitingBarChart from 'components/pages/kids/dashboards/VisitingBarChart';
+import { FlexDiv } from "components/pages/kids/dashboards/styled";
+import VisitingBarChart from "components/pages/kids/dashboards/VisitingBarChart";
 
 // import PersonnelComposition from '../PersonnelComposition';
 // import { ChartsWrapper, TopData, DataWrapper, FullWidth } from './styled';
 // import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
-import { ChartsWrapper,  FullWidth } from './styled';
-import GroupsPieChart from '../../../kids/dashboards/GroupsPieChart';
+import { ChartsWrapper, FullWidth } from "./styled";
+import GroupsPieChart from "../../../kids/dashboards/GroupsPieChart";
 
 const MainContent = ({ data, groups }) => (
   <FullWidth>
+    {/* TODO удалить комментарии */}
     {/* <TopData> */}
     {/*  <PersonnelComposition /> */}
     {/*  <DataWrapper> */}

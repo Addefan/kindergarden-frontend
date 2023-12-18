@@ -1,1 +1,1 @@
-export { default } from './AsideColumn'
+export { default } from "./AsideColumn";

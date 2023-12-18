@@ -1,14 +1,15 @@
-import styled, {css} from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const Text = styled.div`
   font-size: 1.1rem;
-`
+`;
 
 export const MainText = styled.div(
   ({ theme: { colors } }) => css`
     font-size: 1.1rem;
     color: ${colors.darkBlue};
-`);
+  `
+);
 
 export const SubTitle = styled.span`
   margin-right: 1rem;
@@ -28,7 +29,8 @@ export const EditButton = styled.button(
     padding: 0.5rem 1rem;
     width: 15rem;
     text-align: center;
-`);
+  `
+);
 
 export const DeleteButton = styled.button(
   ({ theme: { colors } }) => css`
@@ -42,4 +44,5 @@ export const DeleteButton = styled.button(
     padding: 0.5rem 1rem;
     width: 15rem;
     text-align: center;
-`);
+  `
+);

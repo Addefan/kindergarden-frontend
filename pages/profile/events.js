@@ -1,1 +1,1 @@
-export { default } from 'components/pages/profile/events/index'
+export { default } from "components/pages/profile/events/index";

@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
-import AuthContext from 'contexts/auth-context';
+import AuthContext from "contexts/auth-context";
 import { apiUrl } from "../utils";
 
 export const usePortrait = () => {
@@ -17,18 +17,18 @@ export const usePortrait = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setPortrait(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -37,5 +37,5 @@ export const usePortrait = () => {
     fetchData();
   }, [url]);
 
-  return {portrait, isLoading, isError};
+  return { portrait, isLoading, isError };
 };

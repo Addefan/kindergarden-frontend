@@ -1,8 +1,7 @@
-import { EMPLOYEE, HEAD, PARENT, ADMIN, SUPER_USER } from '../rolesMap';
-import { employeeVisitRules, parentVisitRules, superUserVisitRules } from './routesRules';
+import { EMPLOYEE, HEAD, PARENT, ADMIN, SUPER_USER } from "../rolesMap";
+import { employeeVisitRules, parentVisitRules, superUserVisitRules } from "./routesRules";
 
 import {
-  showGroupsButton,
   showVbmappButton,
   showAdministrationButton,
   showAnalyticsButton,
@@ -10,18 +9,39 @@ import {
   showKidsResultsPage,
   showParentVisitingButton,
   showCoursesButton,
-  showDiagnosticsButton,
   showScheduleButton,
   showLessonHistoryButton,
-  showTestResultPage,
-  showTestingSystemButton,
   showExploreDataButton,
-} from './pages';
+  showConsultationsButton,
+  showPrimaryDiagnosticsButton,
+  showEmailButton,
+  showManagementButton,
+} from "./pages";
 
 export default {
-  [EMPLOYEE]: [...employeeVisitRules, showVbmappButton, showGroupsButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showLessonHistoryButton, showTestResultPage, showTestingSystemButton],
+  [EMPLOYEE]: [
+    ...employeeVisitRules,
+    showVbmappButton,
+    showCoursesButton,
+    showLessonHistoryButton,
+    showConsultationsButton,
+    showPrimaryDiagnosticsButton,
+    showEmailButton,
+    showManagementButton,
+  ],
   [PARENT]: [...parentVisitRules, showKidsPage, showKidsResultsPage, showParentVisitingButton, showScheduleButton],
   [HEAD]: [],
   [ADMIN]: [],
-  [SUPER_USER]: [...superUserVisitRules, showAdministrationButton, showAnalyticsButton, showGroupsButton, showVbmappButton, showCoursesButton, showDiagnosticsButton, showScheduleButton, showTestResultPage, showTestingSystemButton, showExploreDataButton]
-}
+  [SUPER_USER]: [
+    ...superUserVisitRules,
+    showAdministrationButton,
+    showAnalyticsButton,
+    showVbmappButton,
+    showCoursesButton,
+    showExploreDataButton,
+    showConsultationsButton,
+    showPrimaryDiagnosticsButton,
+    showEmailButton,
+    showManagementButton,
+  ],
+};

@@ -2,12 +2,7 @@
   "env": {
     "jest": true
   },
-  "extends": [
-    "airbnb",
-    "prettier",
-    "plugin:testing-library/react",
-    "plugin:jest-dom/recommended"
-  ],
+  "extends": ["airbnb", "prettier", "plugin:testing-library/react", "plugin:jest-dom/recommended"],
   "parser": "babel-eslint",
   "globals": {
     "document": true,
@@ -16,42 +11,39 @@
     "navigator": true,
     "fetch": true
   },
-  "plugins": [
-    "prettier",
-    "react-hooks",
-    "testing-library",
-    "jest-dom"
-  ],
+  "plugins": ["prettier", "react-hooks", "testing-library", "jest-dom"],
   "rules": {
-    "react/jsx-filename-extension": [
-      1,
-      { "extensions": [".js", ".jsx", ".tsx", ".ts"] }
+    "react/boolean-prop-naming": ["error"],
+    "react/destructuring-assignment": ["error", "always"],
+    "react/function-component-definition": [
+      "error",
+      { "namedComponents": "arrow-function", "unnamedComponents": "arrow-function" }
     ],
-    "react/destructuring-assignment": 0,
-    "react/jsx-one-expression-per-line": "off",
+    "react/jsx-closing-tag-location": ["error"],
+    "react/jsx-filename-extension": ["warn", { "extensions": [".js", ".jsx", ".tsx", ".ts"] }],
+    "react/prop-types": ["off"],
     "react/jsx-props-no-spreading": "off",
-    "react/prop-types": 0,
-    "react/no-array-index-key": 0,
-    "react/no-did-update-set-state": "off",
-    "global-require": "warn",
-    "no-underscore-dangle": [2, { "allow": [ "__STORE__" ] }],
-    "no-param-reassign": 1,
-    "jsx-a11y/label-has-for": [ 1, {
-      "components": [ "Label" ],
-      "required": {
-        "some": [ "nesting", "id" ]
-      },
-      "allowChildren": false
-    }],
-    "jsx-a11y/media-has-caption": 1,
-    "jsx-a11y/anchor-is-valid": 0,
-    "max-len": 0,
+    "react/no-array-index-key": "warn",
+    "import/prefer-default-export": "off",
+    "jsx-a11y/anchor-is-valid": "off",
     "camelcase": "off",
-    "no-unused-expressions": "warn",
+    "no-param-reassign": "warn",
+    "no-console": ["error", { "allow": ["warn", "error"] }],
     "no-nested-ternary": "off",
+    "global-require": "warn",
+    "no-underscore-dangle": ["error", { "allow": ["__STORE__"] }],
+    "jsx-a11y/label-has-for": [
+      "warn",
+      {
+        "components": ["Label"],
+        "required": {
+          "some": ["nesting", "id"]
+        },
+        "allowChildren": false
+      }
+    ],
+    "jsx-a11y/media-has-caption": "warn",
     "react-hooks/exhaustive-deps": "warn",
-    "import/prefer-default-export": 0,
-    "import/no-unresolved": "off",
     "import/extensions": [
       "error",
       {

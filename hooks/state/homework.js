@@ -1,8 +1,8 @@
-import { useContext, useEffect, useState } from 'react';
-import axios from 'axios';
+import { useContext, useEffect, useState } from "react";
+import axios from "axios";
 
-import AuthContext from 'contexts/auth-context';
-import { apiUrl } from '../utils';
+import AuthContext from "contexts/auth-context";
+import { apiUrl } from "../utils";
 
 export const useTask = ({ date, group }) => {
   const url = `${apiUrl}/groupTasks/`;
@@ -17,20 +17,23 @@ export const useTask = ({ date, group }) => {
       setIsLoading(true);
 
       try {
+        // TODO сделать API слой с axios инстансом (axios.create())
+        // TODO этот инстанс будет записывать в себя токен, и вся эта логика с токеном не будет растекаться по всему приложению
+        // и вот эта тема с индикатором загрузки и ошибками тоже должна быть вынесена в отдельную функцию
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           params: { group, date },
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -57,30 +60,29 @@ export const useTaskById = ({ id, refetchTask }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
       setIsLoading(false);
     };
 
-    if(id) fetchData();
-  }, [ id, refetchTask ]);
+    if (id) fetchData();
+  }, [id, refetchTask]);
 
   return { task: data, isLoading, isError };
 };
-
 
 export const useTasks = ({ group, year, month }) => {
   const url = `${apiUrl}/groupTasks/`;
@@ -96,19 +98,19 @@ export const useTasks = ({ group, year, month }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           params: { group, date__year: year, date__month: month },
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -135,19 +137,19 @@ export const useCourseTask = ({ event }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           params: { course_event: event },
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -174,18 +176,18 @@ export const useCourseTasks = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -212,18 +214,18 @@ export const useHomeworks = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -234,7 +236,6 @@ export const useHomeworks = () => {
   }, [url]);
 
   return { homeworks: data, isLoading, isError };
-
 };
 
 export const useHomework = ({ id }) => {
@@ -251,18 +252,18 @@ export const useHomework = ({ id }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -273,5 +274,4 @@ export const useHomework = ({ id }) => {
   }, [url]);
 
   return { homework: data, isLoading, isError };
-
 };

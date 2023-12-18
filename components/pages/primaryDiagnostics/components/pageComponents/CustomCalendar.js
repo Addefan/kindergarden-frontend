@@ -1,0 +1,45 @@
+import React, { useState } from "react";
+import SelectDay from "./SelectDay";
+import SelectTime from "./SelectTime";
+import { MyBtnActive, MyBtnModalClose } from "../../styled";
+import Loader from "../../../consultations/components/pageComponents/Loader";
+import { usePrimaryDiagnosticsTimeSelect } from "../../../../../hooks/action/primaryDiagnostics";
+
+const CustomCalendar = ({ availableTimes, diagnosticInfo, closeFunction, specialistId, fetchFunctions }) => {
+  const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
+  const [sendData, setSendData] = useState(diagnosticInfo);
+  const { fetchDataSetTime, isLoadingSetTime } = usePrimaryDiagnosticsTimeSelect({ diagnosticInfo });
+  const changeActiveDate = (currentActiveDate) => {
+    setActiveDate(currentActiveDate);
+  };
+  const submitCalendar = async () => {
+    try {
+      await fetchDataSetTime(sendData);
+      await fetchFunctions[0]();
+      await fetchFunctions[1]();
+    } catch (error) {
+      console.error(error);
+    } finally {
+      closeFunction();
+    }
+  };
+  return isLoadingSetTime ? (
+    <Loader />
+  ) : (
+    <div className="d-flex flex-column">
+      <SelectDay availableDates={availableTimes} activeDate={activeDate} changeActiveDate={changeActiveDate} />
+      <SelectTime
+        availableDates={availableTimes}
+        activeDate={activeDate}
+        sendData={sendData}
+        setSendData={setSendData}
+        specialistId={specialistId}
+      />
+      <div className="d-flex flex-row justify-content-between">
+        <MyBtnModalClose onClick={closeFunction}>Закрыть</MyBtnModalClose>
+        <MyBtnActive onClick={submitCalendar}>Записать</MyBtnActive>
+      </div>
+    </div>
+  );
+};
+export default CustomCalendar;

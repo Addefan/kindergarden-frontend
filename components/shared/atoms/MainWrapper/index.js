@@ -1,1 +1,1 @@
-export MainWrapper from './styled'
+export MainWrapper from "./styled";

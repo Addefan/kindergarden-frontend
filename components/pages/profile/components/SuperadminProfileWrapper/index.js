@@ -1,1 +1,1 @@
-export { default } from './SuperadminProfileWrapper'
+export { default } from "./SuperadminProfileWrapper";

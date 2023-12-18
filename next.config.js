@@ -1,4 +1,4 @@
-const withTM = require('next-transpile-modules')([
+const withTM = require("next-transpile-modules")([
   "@fullcalendar/common",
   "@babel/preset-react",
   "@fullcalendar/common",
@@ -7,10 +7,15 @@ const withTM = require('next-transpile-modules')([
 ]);
 
 module.exports = withTM({
-  exportTrailingSlash: true,
+  trailingSlash: true,
   env: {
     API_URL: process.env.API_URL,
     BACKEND_OAUTH_URL: process.env.BACKEND_OAUTH_URL,
     SENTRY_DSN: process.env.SENTRY_DSN,
-  }
+  },
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
 });

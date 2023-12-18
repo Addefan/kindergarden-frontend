@@ -1,11 +1,11 @@
-import React from 'react';
+import React from "react";
 import Modal from "react-bootstrap/Modal";
 import Alert from "react-bootstrap/Alert";
-import {useCreateEvent} from "../../../../hooks/action/events";
+import { useCreateEvent } from "../../../../hooks/action/events";
 import EventForm from "./EventForm";
 import Loader from "../../../shared/atoms/Loader";
 
-const ProfileCreateEventModal = ({show, setShow, event, updateEvents}) => {
+const ProfileCreateEventModal = ({ show, setShow, event, updateEvents }) => {
   const { createEvent, isEventCreatingLoading, isEventCreatingError } = useCreateEvent();
 
   const handleClose = () => setShow(false);
@@ -17,18 +17,16 @@ const ProfileCreateEventModal = ({show, setShow, event, updateEvents}) => {
       updateEvents(createdEvent);
       switchShow();
     }
-  }
+  };
 
   return (
     <Modal centered show={show} onHide={handleClose}>
       <Modal.Header closeButton>
-        <Modal.Title>
-          Создание меропрятия
-        </Modal.Title>
+        <Modal.Title>Создание меропрятия</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        { isEventCreatingError && <Alert variant="danger">Произошла ошибка</Alert> }
-        { isEventCreatingLoading && <Loader /> }
+        {isEventCreatingError && <Alert variant="danger">Произошла ошибка</Alert>}
+        {isEventCreatingLoading && <Loader />}
         <EventForm onSubmit={onSubmit} event={event} isLoading={isEventCreatingLoading} />
       </Modal.Body>
     </Modal>

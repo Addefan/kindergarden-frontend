@@ -1,15 +1,16 @@
-import {useContext, useEffect, useState} from "react";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
-import {apiUrl} from "../utils";
+import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
 
 export const useLessons = () => {
-  const url = `${apiUrl}/lesson/`;
+  const urlAll = `${apiUrl}/lesson/`;
+
   const [data, setData] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const { getToken, invalidTokenHandler } = useContext(AuthContext);
-  
+
   useEffect(() => {
     const fetchData = async () => {
       setIsError(false);
@@ -17,18 +18,18 @@ export const useLessons = () => {
 
       try {
         const result = await axios({
-          method: 'get',
-          url,
+          method: "get",
+          url: urlAll,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -36,10 +37,48 @@ export const useLessons = () => {
     };
 
     fetchData();
-  }, [url]);
+  }, [urlAll]);
 
   return { lessons: data, isLoading, isError };
-  
+};
+
+export const useAllLessons = () => {
+  const urlSpecialist = `${apiUrl}/lessons`;
+
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url: urlSpecialist,
+          headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
+        });
+
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error.response.status);
+        setIsError(true);
+      }
+
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [urlSpecialist]);
+
+  return { lessons: data, isLoading, isError };
 };
 
 export const useLesson = ({ id }) => {
@@ -56,17 +95,17 @@ export const useLesson = ({ id }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -77,7 +116,6 @@ export const useLesson = ({ id }) => {
   }, [url]);
 
   return { lesson: data, isLoading, isError };
-
 };
 
 export const useOOD = ({ lessonId }) => {
@@ -94,17 +132,17 @@ export const useOOD = ({ lessonId }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error)
+        invalidTokenHandler(error);
         setIsError(true);
       }
 
@@ -115,7 +153,6 @@ export const useOOD = ({ lessonId }) => {
   }, [url]);
 
   return { OOD: data, isLoading, isError };
-
 };
 
 export const useEducationalAreas = () => {
@@ -132,18 +169,18 @@ export const useEducationalAreas = () => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data);
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 
@@ -154,5 +191,4 @@ export const useEducationalAreas = () => {
   }, [url]);
 
   return { data, isLoading, isError };
-
 };

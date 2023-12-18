@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
-import AuthContext from 'contexts/auth-context';
+import AuthContext from "contexts/auth-context";
 import { apiUrl } from "../utils";
 
 export const useFeedbacks = ({ page, child }) => {
@@ -18,21 +18,20 @@ export const useFeedbacks = ({ page, child }) => {
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url,
           params: { page_size: 5, page, child },
           headers: {
-            'Content-Type': 'application/json',
-            'accept': 'application/json',
-            'Authorization': `Token ${getToken()}`,
-          }
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
         });
 
         setData(result?.data?.results);
         setCount(result?.data?.count);
-
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
 

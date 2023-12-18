@@ -1,30 +1,37 @@
-import React from 'react'
-import { Bar } from 'react-chartjs-2'
-import theme from 'public/styles/theme';
-import moment from 'moment';
-import months from 'config/months';
+import React from "react";
+import { Bar } from "react-chartjs-2";
+import theme from "public/styles/theme";
+import moment from "moment";
+import months from "config/months";
 
-import { BarChartWrapper, Title } from './styled';
+import { BarChartWrapper, Title } from "./styled";
 
+// TODO это не BarChart, а график посещаемости. Переименовать
 const BarChart = ({ data }) => {
-  const month1 = moment().subtract(1, 'months').month() + 1;
-  const month2 = moment().subtract(2, 'months').month() + 1;
-  const month3 = moment().subtract(3, 'months').month() + 1;
+  const month1 = moment().subtract(1, "months").month() + 1;
+  const month2 = moment().subtract(2, "months").month() + 1;
+  const month3 = moment().subtract(3, "months").month() + 1;
   let chartValues = {};
 
-  data.forEach(val => {
+  data.forEach((val) => {
     const name = val.group;
-    if(chartValues[name]){
-      chartValues = {...chartValues, [name]: [...chartValues[name], val.value]}
-    }
-    else chartValues = {...chartValues, [name]: [val.value]}
+    if (chartValues[name]) {
+      chartValues = { ...chartValues, [name]: [...chartValues[name], val.value] };
+    } else chartValues = { ...chartValues, [name]: [val.value] };
   });
 
-  const colors = [theme.colors.lightBlue, 'rgba(54, 162, 235, 1)', theme.colors.yellowF5, theme.colors.green, theme.colors.lightGray, theme.colors.red];
+  const colors = [
+    theme.colors.lightBlue,
+    "rgba(54, 162, 235, 1)",
+    theme.colors.yellowF5,
+    theme.colors.green,
+    theme.colors.lightGray,
+    theme.colors.red,
+  ];
 
   let datasets = [];
-  Object.keys(chartValues).forEach((item, i ) => {
-    datasets = [...datasets, {label: item, data: chartValues[item], backgroundColor: colors[i] }]
+  Object.keys(chartValues).forEach((item, i) => {
+    datasets = [...datasets, { label: item, data: chartValues[item], backgroundColor: colors[i] }];
   });
 
   return (
@@ -55,10 +62,11 @@ const BarChart = ({ data }) => {
               },
             },
           }}
-          type='bar'/>
+          type="bar"
+        />
       </BarChartWrapper>
     </div>
-  )
-}
+  );
+};
 
-export default BarChart
+export default BarChart;

@@ -1,9 +1,9 @@
-import React from 'react';
-import { Link } from 'routes';
-import { KIDS_GROUPS } from 'config/routes';
-import { ColumnWrapper } from 'components/pages/dashboard/components/KidsColumn/styled';
-import Calendar from 'components/shared/atoms/Calendar';
-import { InfoTitle, InfoWrapper } from './styled';
+import React from "react";
+import { Link } from "routes";
+import { KIDS_GROUPS } from "config/routes";
+import { ColumnWrapper } from "components/pages/dashboard/components/KidsColumn/styled";
+import Calendar from "components/shared/atoms/Calendar";
+import { InfoTitle, InfoWrapper } from "./styled";
 
 const AsideColumn = () => (
   <ColumnWrapper>

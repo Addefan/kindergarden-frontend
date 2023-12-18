@@ -1,1 +1,1 @@
-export { default } from './KidsColumn'
+export { default } from "./KidsColumn";

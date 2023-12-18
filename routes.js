@@ -1,9 +1,9 @@
-const nextRoutes = require('next-routes');
-const routes = require('./config/routes');
+const nextRoutes = require("next-routes");
+const routes = require("./config/routes");
 
 module.exports = nextRoutes()
   .add(routes.HOME)
-  // .add(routes.SIGN_UP)
+  .add(routes.MAIN)
   .add(routes.LOGIN)
   .add(routes.DASHBOARD)
   .add(routes.KID)
@@ -13,8 +13,10 @@ module.exports = nextRoutes()
   .add(routes.KIDS_GROUPS)
   .add(routes.VBMAPP)
   .add(routes.PROFILE)
-  .add(routes.PROFILE_PARENT)
   .add(routes.PROFILE_EDIT)
+  .add(routes.PROFILE_EVENTS)
+  .add(routes.PROFILE_MENUS)
+  .add(routes.PROFILE_PARENT)
   .add(routes.GROUPS)
   .add(routes.SHOW_HOMEWORK)
   .add(routes.EDIT_HOMEWORK)
@@ -29,6 +31,5 @@ module.exports = nextRoutes()
   .add(routes.SHOW_LESSON)
   .add(routes.EDIT_LESSONS_HOMEWORK)
   .add(routes.ANALYTICS)
-  .add(routes.PROFILE_EVENTS)
-  .add(routes.PROFILE_MENUS)
-;
+  .add(routes.CONSULTATIONS)
+  .add(routes.PRIMARY_DIAGNOSTICS);

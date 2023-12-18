@@ -1,1 +1,1 @@
-export { default } from "./EmployeeProfileWrapper"
+export { default } from "./EmployeeProfileWrapper";

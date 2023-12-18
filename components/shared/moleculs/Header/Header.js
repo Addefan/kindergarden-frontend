@@ -1,79 +1,28 @@
-import React from 'react';
-import { Link } from 'routes';
-import {
-  PROFILE,
-  GROUPS,
-  DASHBOARD,
-  PARENTS_KIDS,
-  PARENTS_RESULTS,
-  PARENTS_PAGE,
-  DIAGNOSTICS,
-  SHOW_SCHEDULE,
-  LESSON_HISTORY,
-  ANALYTICS,
-} from 'config/routes';
-import { useProfile } from 'hooks/state/profile';
-import Nav from 'react-bootstrap/Nav';
-import Navbar from 'react-bootstrap/Navbar';
-import userHasAccess from 'roles/userHasAccess';
-import {
-  showGroupsButton,
-  showAdministrationButton,
-  showAnalyticsButton,
-  showKidsPage,
-  showKidsResultsPage,
-  showParentVisitingButton,
-  showCoursesButton,
-  showDiagnosticsButton,
-  showLessonHistoryButton,
-  showScheduleButton,
-  showTestingSystemButton,
-  showExploreDataButton,
-} from 'roles/rules/pages';
+import React from "react";
+import { Link } from "routes";
+import { PROFILE, PARENTS_PAGE, MAIN } from "config/routes";
+import { useProfile } from "hooks/state/profile";
+import Nav from "react-bootstrap/Nav";
+import Navbar from "react-bootstrap/Navbar";
 
-import { Person } from '@styled-icons/bootstrap';
-import { useTestings } from '../../../../hooks/state/testings';
-import {HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle} from './styled';
-import { Banner, BannerCarousel } from '../Banner/Banner';
-import {apiHost} from "../../../../hooks/utils";
+import { Person } from "@styled-icons/bootstrap";
+import { HeaderContainer, Title, StyledImage, StyledNavbar, LinTitle, HeaderButton } from "./styled";
+import { HeaderLink } from "../../atoms/HeaderLink";
+import { links } from "./data";
+import { PARENT } from "../../../../roles/rolesMap";
+import userHasAccess from "../../../../roles/userHasAccess";
+import RedirectForm from "../RedirectForm/RedirectForm";
+import { apiHost } from "../../../../hooks/utils";
+import { showAdministrationButton } from "../../../../roles/rules/pages";
 
 export const Header = () => {
   const logo = `/image/logo_circle.png`;
-  const role = typeof window !== 'undefined' ? window.localStorage.getItem('role') : '';
-  const { data } = useTestings();
-  const isShowGroupsButton = userHasAccess({ role }, showGroupsButton);
+  const role = typeof window !== "undefined" ? window.localStorage.getItem("role") : "";
+  const profileUrl = role === PARENT ? PARENTS_PAGE.name : PROFILE.name;
+  const mainUrl = role === PARENT ? PARENTS_PAGE.name : MAIN.name;
   const isShowAdministrationButton = userHasAccess({ role }, showAdministrationButton);
-  const isShowAnalyticsButton = userHasAccess({ role }, showAnalyticsButton);
-  const isShowVisitiongButton = userHasAccess({ role }, showParentVisitingButton);
-  const isShowKidsPage = userHasAccess({ role }, showKidsPage);
-  const isShowKidsResultsPage = userHasAccess({ role }, showKidsResultsPage);
-  const isShowCoursesButton = userHasAccess({ role }, showCoursesButton);
-  const isShowDiagnosticsButton = userHasAccess({ role }, showDiagnosticsButton);
-  const isShowLessonHistoryButton = userHasAccess({role}, showLessonHistoryButton);
-  const isShowScheduleButton = userHasAccess({role}, showScheduleButton);
-  const isShowTestingSystemButton = userHasAccess({role}, showTestingSystemButton);
-  const isShowExploreDataButton = userHasAccess({role}, showExploreDataButton);
-  const redirectUrl = role === 'parent' ? PARENTS_PAGE.name : PROFILE.name;
-
-  let isShowBanner = false;
-  if (Boolean(data.length) === true && isShowCoursesButton === true){
-    isShowBanner = true
-  }
 
   const { profile, isLoading } = useProfile();
-
-  const listTestings = data.map((testing) =>
-    testing.is_active ? (
-      <BannerCarousel.Item>
-        <Banner>
-          Просим вас пройти&nbsp;
-          <Banner.Link href={testing.url} target="_blank">
-            <u>{testing.title}</u>
-          </Banner.Link>
-        </Banner>
-      </BannerCarousel.Item>
-    ) : null,
-  );
 
   // TODO move outside
   const user =
@@ -82,131 +31,48 @@ export const Header = () => {
     ${profile?.first_name && `${profile?.first_name[0].toUpperCase()}.`}
     ${profile?.patronymic && `${profile?.patronymic[0].toUpperCase()}.`}
   `
-      : '';
-
-  const accessToken = typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : '';
+      : "";
 
   return (
     <>
       <StyledNavbar expand="lg" variant="dark">
         <HeaderContainer className="noPrint">
-          <Link passHref route={isShowKidsPage ? PARENTS_KIDS.name : redirectUrl}>
+          <Link passHref route={mainUrl}>
             <Title className="navbar-brand">
-              <StyledImage alt='logo' src={logo}/>
-              Детский сад КФУ</Title>
+              <StyledImage alt="logo" src={logo} />
+              Детский сад КФУ
+            </Title>
           </Link>
-         <Navbar.Toggle aria-controls="basic-navbar-nav" />
-           <Navbar.Collapse className="collapse navbar-collapse" id="navbarColor02">
-         <Nav className="me-auto">
-              {isShowGroupsButton && (
-                <Nav.Link className="nav-item">
-                  <Link passHref route={GROUPS.pattern}>
-                    <LinTitle className="nav-link" rel="noreferrer">
-                      Посещаемость
-                    </LinTitle>
-                  </Link>
-                </Nav.Link>
-              )}
-              {isShowScheduleButton && (
-                 <Nav.Link className="nav-item">
-                  <Link passHref route={SHOW_SCHEDULE.pattern}>
-                    <LinTitle className="nav-link" rel="noreferrer">
-                      Расписание
-                    </LinTitle>
-                  </Link>
-                </Nav.Link>
-              )}
-
-              {isShowDiagnosticsButton && (
-                <Nav.Link className="nav-item">
-                  <Link passHref route={DIAGNOSTICS.pattern}>
-                    <LinTitle className="nav-link" rel="noreferrer">
-                      Диагностики
-                    </LinTitle>
-                  </Link>
-                </Nav.Link>
-              )}
-              {isShowLessonHistoryButton && (
-                <Nav.Link className="nav-item">
-                  <Link passHref route={LESSON_HISTORY.pattern}>
-                    <LinTitle className="nav-link" rel="noreferrer">
-                      История занятий
-                    </LinTitle>
-                  </Link>
-                </Nav.Link>
-              )}
-              {isShowAnalyticsButton && (
-                <Nav.Link className="nav-item">
-                  <Link passHref route={DASHBOARD.pattern}>
-                    <LinTitle className="nav-link" rel="noreferrer">
-                      Аналитика
-                    </LinTitle>
-                  </Link>
-                </Nav.Link>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse className="collapse navbar-collapse" id="navbarColor02">
+            <Nav className="me-auto">
+              {links.map(
+                ({ title, link, permission }, index) =>
+                  userHasAccess({ role }, permission) && <HeaderLink key={index} title={title} link={link} />
               )}
               {isShowAdministrationButton && (
-                <li className="nav-item" style={{marginTop: '0.5rem'}}>
-                  <form method="post" action={`${apiHost}/admin/autologin/`}>
-                    <input type="hidden" name="token" value={accessToken} />
-                    <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
-                      Управление
-                    </button>
-                  </form>
+                <li className="nav-item my-2">
+                  <RedirectForm
+                    method="post"
+                    redirectURL={`${apiHost}/admin/autologin/`}
+                    Button={<HeaderButton className="nav-link">Управление</HeaderButton>}
+                  />
                 </li>
               )}
-              {isShowVisitiongButton && (
-                <Nav.Link className="nav-item">
-                  <Link passHref route={PARENTS_KIDS.name}>
-                    <LinTitle className="nav-link" rel="noreferrer">
-                      Посещаемость
-                    </LinTitle>
-                  </Link>
-                </Nav.Link>
-              )}
-              {isShowKidsResultsPage && (
-                <Nav.Link className="nav-item">
-                  <Link passHref route={PARENTS_RESULTS.pattern}>
-                    <LinTitle className="nav-link" rel="noreferrer">
-                      Результаты диагностик
-                    </LinTitle>
-                  </Link>
-                </Nav.Link>
-              )}
-              {isShowTestingSystemButton && (
-                <li className="nav-item" style={{marginTop: '0.5rem'}}>
-                  <form action={`${apiHost}/testing_system/login/`}>
-                    <input type="hidden" name="token" value={accessToken} />
-                    <button type="submit" className="nav-link" style={{ background: 'none', border: 'none' }}>
-                      Система тестирования
-                    </button>
-                  </form>
-                </li>
-              )}
-           {isShowExploreDataButton && (
-               <Nav.Link className="nav-item">
-                 <Link passHref route={ANALYTICS.pattern}>
-                   <LinTitle className="nav-link" rel="noreferrer">
-                     Аналитика руководитея
-                   </LinTitle>
-                 </Link>
-               </Nav.Link>
-           )}
             </Nav>
             <ul className="navbar-nav d-flex">
               <Nav.Link className="nav-item">
-                <Link passHref route={redirectUrl}>
+                <Link passHref route={profileUrl}>
                   <LinTitle className="nav-link d-flex align-items-center" rel="noreferrer">
-                    <Person width={20} height={20} style={{ marginRight: '10px' }} />
-
+                    <Person width={20} height={20} style={{ marginRight: "10px" }} />
                     {user}
                   </LinTitle>
                 </Link>
               </Nav.Link>
             </ul>
-           </Navbar.Collapse>
+          </Navbar.Collapse>
         </HeaderContainer>
       </StyledNavbar>
-      { isShowBanner && <BannerCarousel>{listTestings}</BannerCarousel>}
     </>
   );
 };

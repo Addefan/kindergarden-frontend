@@ -1,9 +1,9 @@
-import { useContext, useEffect, useState } from 'react';
-import AuthContext from 'contexts/auth-context';
-import axios from 'axios';
-import { apiUrl } from '../utils';
+import { useContext, useEffect, useState } from "react";
+import AuthContext from "contexts/auth-context";
+import axios from "axios";
+import { apiUrl, apiUrlTestingSystem } from "../utils";
 
-export const useChildren = ( ) => {
+export const useChildren = () => {
   const urlChildren = `${apiUrl}/children/`;
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -16,25 +16,23 @@ export const useChildren = ( ) => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
-      }
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      };
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlChildren,
           headers,
         });
 
         setData(result?.data);
-
-
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
-        console.log(error)
+        console.error(error);
       }
       setIsLoading(false);
     };
@@ -46,9 +44,8 @@ export const useChildren = ( ) => {
 };
 
 export const useChild = ({ id }) => {
-  const urlChild = `${apiUrl}/children/${  id  }/`;
+  const urlChild = `${apiUrl}/children/${id}/`;
   const urlApplication = `${apiUrl}/children/application/`;
-  const urlChildTestings = `${apiUrl}/children/${  id  }/tests/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -61,28 +58,22 @@ export const useChild = ({ id }) => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
-      }
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      };
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlChild,
           headers,
         });
 
         const application = await axios({
-          method: 'get',
+          method: "get",
           url: urlApplication,
           params: { child: id },
-          headers,
-        });
-
-        const testings = await axios({
-          method: 'get',
-          url: urlChildTestings,
           headers,
         });
 
@@ -94,14 +85,11 @@ export const useChild = ({ id }) => {
           notAttended: result?.data?.group_truancies,
           individualAttended: result?.data?.individual_visits,
           individualNotAttended: result?.data?.individual_truancies,
-          testings: testings?.data,
         });
-
-
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
-        console.log(error)
+        console.error(error);
       }
       setIsLoading(false);
     };
@@ -113,8 +101,7 @@ export const useChild = ({ id }) => {
 };
 
 export const useChildById = ({ id }) => {
-
-  const urlChild = `${apiUrl}/children/${  id  }/`;
+  const urlChild = `${apiUrl}/children/${id}/`;
 
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -127,21 +114,21 @@ export const useChildById = ({ id }) => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
-      }
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      };
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlChild,
           headers,
         });
 
         setData({ ...result?.data });
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
       setIsLoading(false);
@@ -167,21 +154,21 @@ export const useAnamnesis = ({ id }) => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
-      }
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      };
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlAnamnesis,
           headers,
         });
 
         setData({ ...result?.data });
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
       setIsLoading(false);
@@ -191,7 +178,7 @@ export const useAnamnesis = ({ id }) => {
   }, [urlAnamnesis]);
 
   return { anamnesis: data, isLoading, isError };
-}
+};
 
 export const useCertificate = ({ id }) => {
   const urlCertificate = `${apiUrl}/children/${id}/birthCertificate/`;
@@ -207,21 +194,21 @@ export const useCertificate = ({ id }) => {
       setIsLoading(true);
 
       const headers = {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'Authorization': `Token ${getToken()}`,
-      }
+        "Content-Type": "application/json",
+        accept: "application/json",
+        Authorization: `Token ${getToken()}`,
+      };
 
       try {
         const result = await axios({
-          method: 'get',
+          method: "get",
           url: urlCertificate,
           headers,
         });
 
         setData({ ...result?.data });
       } catch (error) {
-        invalidTokenHandler(error.response.status)
+        invalidTokenHandler(error.response.status);
         setIsError(true);
       }
       setIsLoading(false);
@@ -231,4 +218,80 @@ export const useCertificate = ({ id }) => {
   }, [urlCertificate]);
 
   return { certificate: data, isLoading, isError };
-}
+};
+
+export const useRadarChartData = ({ id }) => {
+  const url = `${apiUrlTestingSystem}/radarChart/`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
+          params: { child_id: id },
+        });
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error?.response?.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    if (id) {
+      fetchData();
+    }
+  }, [url, id]);
+
+  return { data, isLoading, isError };
+};
+
+export const useRadarChartVbmappData = ({ id }) => {
+  const url = `${apiUrl}/vbmapps/radar_chart`;
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const { getToken, invalidTokenHandler } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsError(false);
+      setIsLoading(true);
+
+      try {
+        const result = await axios({
+          method: "get",
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Token ${getToken()}`,
+          },
+          params: { child_id: id },
+        });
+        setData(result?.data);
+      } catch (error) {
+        invalidTokenHandler(error?.response?.status);
+        setIsError(true);
+      }
+      setIsLoading(false);
+    };
+    if (id) {
+      fetchData();
+    }
+  }, [url, id]);
+
+  return { data, isLoading, isError };
+};

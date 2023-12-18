@@ -1,44 +1,63 @@
-import React, { useEffect, useState } from 'react';
-import { Dropdown, ButtonGroup } from 'react-bootstrap';
-import theme from 'public/styles/theme';
-import { ColumnItem, menuItemStyle, menuStyle, menuDeleteColorStyle } from './styled';
+import React, { useEffect, useState } from "react";
+import { Dropdown, ButtonGroup } from "react-bootstrap";
+import theme from "public/styles/theme";
+import { ColumnItem, menuItemStyle, menuStyle, menuDeleteColorStyle } from "./styled";
 
-const TableItem = ({ i, data, setData, value, levelNumber, item, color, setColor, currentColor, isColored })  => {
+const TableItem = ({
+  i,
+  data,
+  setData,
+  value,
+  levelNumber,
+  item,
+  color,
+  setColor,
+  currentColor,
+  isColored,
+  isStarted,
+}) => {
   const [isColor, setIsColor] = useState(false);
 
   // set 1 at the filled square index
   const set = () => {
-    if(color !== '') {
+    if (color !== "") {
       const initialData = [];
-      Object.assign(initialData, data)
-      const val = data[levelNumber].columns[item].value.split('');
+      Object.assign(initialData, data);
+      const val = data[levelNumber].columns[item].value.split("");
       val[i] = 1;
-      initialData[levelNumber].columns[item].value = val.join('');
+      initialData[levelNumber].columns[item].value = val.join("");
       setData(initialData);
     }
-  }
+  };
+
+  const handleTableItemClick = (themeColor) => {
+    if (!isStarted) {
+      return;
+    }
+    set();
+    setColor(themeColor);
+  };
 
   useEffect(() => {
-    if(value === '1') setIsColor(true);
+    if (value === "1") setIsColor(true);
   }, [value]);
 
+  return (
+    <ColumnItem color={isColor ? color : isColored ? currentColor : ""}>
+      <Dropdown as={ButtonGroup}>
+        <Dropdown.Toggle id="dropdown-split-basic" />
 
-
-  return(
-  <ColumnItem  color={isColor ? color : isColored ? currentColor : ''}>
-    <Dropdown as={ButtonGroup}>
-      <Dropdown.Toggle id="dropdown-split-basic" />
-
-      <Dropdown.Menu style={menuStyle}>
-        <Dropdown.Item onClick={() => {set(); setColor('')}} style={menuDeleteColorStyle}>X</Dropdown.Item>
-        <Dropdown.Item onClick={() => {set(); setColor(theme.colors.color1)}} style={menuItemStyle(theme.colors.color1)} />
-        <Dropdown.Item onClick={() => {set(); setColor(theme.colors.color2)}} style={menuItemStyle(theme.colors.color2)} />
-        <Dropdown.Item onClick={() => {set(); setColor(theme.colors.color3)}} style={menuItemStyle(theme.colors.color3)} />
-        <Dropdown.Item onClick={() => {set(); setColor(theme.colors.color4)}} style={menuItemStyle(theme.colors.color4)} />
-      </Dropdown.Menu>
-    </Dropdown>
-  </ColumnItem>
-)
-}
+        <Dropdown.Menu style={menuStyle}>
+          <Dropdown.Item onClick={() => handleTableItemClick("")} style={menuDeleteColorStyle}>
+            X
+          </Dropdown.Item>
+          {[theme.colors.color1, theme.colors.color2, theme.colors.color3, theme.colors.color4].map((themeColor) => (
+            <Dropdown.Item onClick={() => handleTableItemClick(themeColor)} style={menuItemStyle(themeColor)} />
+          ))}
+        </Dropdown.Menu>
+      </Dropdown>
+    </ColumnItem>
+  );
+};
 
 export default TableItem;

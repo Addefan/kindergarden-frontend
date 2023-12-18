@@ -1,1 +1,1 @@
-export { default }  from './KidsGroupList'
+export { default } from "./KidsGroupList";

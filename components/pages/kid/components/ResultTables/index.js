@@ -1,1 +1,1 @@
-export { default } from './ResultTables'
+export { default } from "./ResultTables";

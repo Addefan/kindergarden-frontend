@@ -1,1 +1,1 @@
-export { default } from './ParantsHomeworkPage';
+export { default } from "./ParantsHomeworkPage";

@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const DatePickerWrapper = styled.div(
   ({ theme: { colors } }) => css`
@@ -14,7 +14,7 @@ export const DatePickerWrapper = styled.div(
     }
 
     .react-datepicker {
-      font-family: 'Proxima Nova Rg', Arial, sans-serif;
+      font-family: "Proxima Nova Rg", Arial, sans-serif;
       &__input-container {
         width: 100%;
       }
@@ -62,7 +62,7 @@ export const DatePickerWrapper = styled.div(
       .react-datepicker__month-text {
         line-height: 1.5rem;
       }
-      
+
       .react-datepicker__day {
         line-height: 1.2rem;
       }
@@ -112,5 +112,5 @@ export const DatePickerWrapper = styled.div(
         }
       }
     }
-  `,
+  `
 );

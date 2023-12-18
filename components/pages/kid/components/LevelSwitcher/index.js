@@ -1,1 +1,1 @@
-export { default } from './LevelSwitcher'
+export { default } from "./LevelSwitcher";

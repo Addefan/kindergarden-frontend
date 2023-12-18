@@ -1,10 +1,10 @@
-import React from 'react';
-import NotifierProvider from 'contexts/NotifierContext';
-import Notifier from 'components/shared/atoms/Notifier/Notifier';
+import React from "react";
+import NotifierProvider from "contexts/NotifierContext";
+import Notifier from "components/shared/atoms/Notifier/Notifier";
 
-import withoutAuthSecurity from 'hocs/withoutAuthSecurity';
-import SignInForm from './components/SignInForm';
-import { AuthWrapper } from './styled';
+import withoutAuthSecurity from "hocs/withoutAuthSecurity";
+import SignInForm from "./components/SignInForm";
+import { AuthWrapper } from "./styled";
 
 const SignInPage = () => (
   <NotifierProvider>
@@ -13,6 +13,6 @@ const SignInPage = () => (
     </AuthWrapper>
     <Notifier />
   </NotifierProvider>
-)
+);
 
 export default withoutAuthSecurity(SignInPage);

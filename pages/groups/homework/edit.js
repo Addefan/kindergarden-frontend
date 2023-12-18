@@ -1,1 +1,1 @@
-export { default } from 'components/pages/homework/edit'
+export { default } from "components/pages/homework/edit";

@@ -1,16 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import useNotifier from 'hooks/notifier'
-import { Toast, ToastContainer } from 'react-bootstrap';
-import { StyledToast, Wrapper } from './styled';
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import useNotifier from "hooks/notifier";
+import { Toast, ToastContainer } from "react-bootstrap";
+import { StyledToast, Wrapper } from "./styled";
 
 const Notifier = () => {
   const { message, type, clearMessage } = useNotifier();
   const [show, setShow] = useState(false);
-  const [showingMessage, setShowingMmessage] = useState('');
+  const [showingMessage, setShowingMmessage] = useState("");
   const wrapperRef = useRef(null);
 
   useEffect(() => {
-    if(message !== ''){
+    if (message !== "") {
       setShow(true);
       setShowingMmessage(message);
     }
@@ -22,7 +22,7 @@ const Notifier = () => {
   }, [show, clearMessage]);
 
   useEffect(() => {
-    const handleOutsideClick = event => {
+    const handleOutsideClick = (event) => {
       if (wrapperRef.current && wrapperRef.current.contains(event.target)) {
         return;
       }
@@ -30,37 +30,37 @@ const Notifier = () => {
     };
 
     if (show) {
-      document.addEventListener('click', handleOutsideClick);
+      document.addEventListener("click", handleOutsideClick);
     } else {
-      document.removeEventListener('click', handleOutsideClick);
+      document.removeEventListener("click", handleOutsideClick);
     }
 
     return () => {
-      document.removeEventListener('click', handleOutsideClick);
+      document.removeEventListener("click", handleOutsideClick);
     };
   }, [show, toggleDropdown]);
 
-
-  if(type === "update") return (
-    <Wrapper>
-      <div id="liveAlertPlaceholder" className="alert alert-success alert-dismissible fade show" role="alert">
-        {showingMessage}
-        <button type="button" className="close" data-dismiss="alert" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-    </Wrapper>
-  )
+  if (type === "update")
+    return (
+      <Wrapper>
+        <div id="liveAlertPlaceholder" className="alert alert-success alert-dismissible fade show" role="alert">
+          {showingMessage}
+          <button type="button" className="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </Wrapper>
+    );
 
   return (
     <div ref={wrapperRef}>
-      {show &&
-        <ToastContainer style={{ 'margin-top': '7%'}} position='top-center'>
+      {show && (
+        <ToastContainer style={{ "margin-top": "7%" }} position="top-center">
           <StyledToast animation>
             <Toast.Body>{showingMessage}</Toast.Body>
           </StyledToast>
         </ToastContainer>
-      }
+      )}
     </div>
   );
 };
