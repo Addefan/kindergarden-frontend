@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import moment from "moment/moment";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
@@ -7,6 +7,7 @@ import Loader from "../../shared/atoms/Loader";
 import { useMenus } from "../../../hooks/state/menus";
 /* eslint-disable */
 import "react-big-calendar/lib/css/react-big-calendar.css";
+import MenuModal from "./MenuModal";
 
 const MenusPage = () => {
   const localizer = momentLocalizer(moment);
@@ -15,6 +16,23 @@ const MenusPage = () => {
   useEffect(async () => {
     await fetchMenus({});
   }, []);
+
+  const updateMenus = (newMenu) => {
+    const existingMenuIndex = menus.findIndex((menu) => menu.id === newMenu.id);
+
+    if (existingMenuIndex === -1) {
+      menus.push(newMenu);
+    } else {
+      menus[existingMenuIndex] = newMenu;
+    }
+  };
+
+  const [currentMenu, setCurrentMenu] = useState({});
+  const [showMenu, setShowMenu] = useState(false);
+  const onSelectMenu = (slotInfo) => {
+    setCurrentMenu(slotInfo);
+    setShowMenu(true);
+  };
 
   return (
     <>
@@ -29,6 +47,7 @@ const MenusPage = () => {
             localizer={localizer}
             events={menus}
             views={["month", "week", "day"]}
+            onSelectEvent={onSelectMenu}
             selectable
             style={{ height: 600 }}
             messages={{
@@ -42,6 +61,7 @@ const MenusPage = () => {
           />
         )}
       </div>
+      <MenuModal show={showMenu} setShow={setShowMenu} menu={currentMenu} updateMenus={updateMenus} />
     </>
   );
 };
