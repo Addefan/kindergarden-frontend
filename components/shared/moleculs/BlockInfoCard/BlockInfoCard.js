@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import EditLink from "components/shared/atoms/EditLink";
 import EditValue from "components/shared/atoms/EditValue";
 import { Title, StyledButton, FlexItem, FlexWrapper, SmallFlexItem } from "./styled";
@@ -6,6 +6,9 @@ import { Title, StyledButton, FlexItem, FlexWrapper, SmallFlexItem } from "./sty
 const BlockInfoCard = ({ data, title, canEdit = true }) => {
   const [isEditState, setIsEditState] = useState(false);
   const [dataState, setDataState] = useState(data);
+  useEffect(() => {
+    setDataState(data);
+  }, [data]);
 
   const addField = () => {
     setDataState([...dataState, { date: "", initialValue: "" }]);
@@ -18,7 +21,8 @@ const BlockInfoCard = ({ data, title, canEdit = true }) => {
       {dataState?.map(({ date, initialValue }) => (
         <FlexWrapper>
           <SmallFlexItem>
-            <EditValue data={dataState} setDataState={setDataState} isEdit={isEditState} initialValue={date} />
+            {" "}
+            <EditValue data={dataState} setDataState={setDataState} isEdit={isEditState} initialValue={date} />{" "}
           </SmallFlexItem>
           <FlexItem>
             <EditValue
