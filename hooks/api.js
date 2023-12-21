@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import AuthContext from "../contexts/auth-context";
 import api from "../axios.config";
 
-export const useApiRequest = ({ method, url = null }) => {
+export const useApiRequest = ({ method, url = null, modifyData = (data) => data }) => {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -18,7 +18,7 @@ export const useApiRequest = ({ method, url = null }) => {
 
     try {
       const response = await api.request(requestConfig);
-      setData(response?.data);
+      setData(modifyData(response?.data));
     } catch (e) {
       invalidTokenHandler(e.response.status);
       setError(e.response.data.detail);
