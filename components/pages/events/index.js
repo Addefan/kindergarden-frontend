@@ -1,1 +1,1 @@
-export { default } from "./ProfileEventsPage";
+export { default } from "./EventsPage";

@@ -8,7 +8,7 @@ import { useMenus } from "../../../hooks/state/menus";
 /* eslint-disable */
 import "react-big-calendar/lib/css/react-big-calendar.css";
 
-const ProfileMenusPage = () => {
+const MenusPage = () => {
   const localizer = momentLocalizer(moment);
   const { fetchMenus, isMenusLoading, menus } = useMenus();
 
@@ -25,7 +25,7 @@ const ProfileMenusPage = () => {
           <Loader />
         ) : (
           <Calendar
-            className="p-4"
+            className="px-4 pb-4"
             localizer={localizer}
             events={menus}
             views={["month", "week", "day"]}
@@ -46,4 +46,4 @@ const ProfileMenusPage = () => {
   );
 };
 
-export default withAuthSecurity(ProfileMenusPage);
+export default withAuthSecurity(MenusPage);

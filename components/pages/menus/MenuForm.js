@@ -10,13 +10,11 @@ const validationSchema = Yup.object().shape({
   ),
 });
 
-const initialValue = {
-  date: "",
-  dishes: [{ name: "" }],
-};
-
-const ProfileMenuForm = () => {
-  const onSubmit = () => {};
+const MenuForm = (menu = {}, onSubmit) => {
+  const initialValue = {
+    date: menu?.date || "",
+    dishes: menu?.dishes || [{ name: "" }],
+  };
 
   return (
     <>
@@ -79,4 +77,4 @@ const ProfileMenuForm = () => {
   );
 };
 
-export default ProfileMenuForm;
+export default MenuForm;
