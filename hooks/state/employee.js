@@ -45,5 +45,5 @@ export const useSpecialist = () => {
     fetchData();
   }, [urlSpecialist]);
 
-  return { specialist: data, specialistIsLoading: isLoading, isError, hasData };
+  return { specialist: data, isLoading, isError, hasData };
 };

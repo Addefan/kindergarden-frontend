@@ -10,7 +10,7 @@ import PrimaryDiagnosticsRequests from "./components/PrimaryDiagnosticsRequests"
 import Loader from "../../shared/atoms/Loader";
 
 const PrimaryDiagnosticsPage = () => {
-  const { specialist, specialistIsLoading } = useSpecialist();
+  const { specialist, isLoading: specialistIsLoading } = useSpecialist();
   return (
     <NotifierProvider>
       <Header />

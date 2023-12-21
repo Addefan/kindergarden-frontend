@@ -6,7 +6,7 @@ import { useSpecialist } from "../../../../../hooks/state/employee";
 import { useSpecialistsConsultationsDiagnostics } from "../../../../../hooks/state/consultations";
 
 const SpecialistConsultationsCheckButton = ({ allConsultationsDiagnostics, setShowConsultationsDiagnostics }) => {
-  const { specialist, specialistIsLoading } = useSpecialist();
+  const { specialist, isLoading: specialistIsLoading } = useSpecialist();
   const { data: specialistsConsultationsDiagnostics, isLoading: setSpecialistsConsultationsDiagnostics } =
     useSpecialistsConsultationsDiagnostics({ specialistId: specialist?.id });
   const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false);
