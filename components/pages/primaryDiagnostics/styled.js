@@ -44,14 +44,20 @@ export const MyBtnDayActive = styled(MyBtnDay)`
 `;
 
 export const MyBtnTime = styled(MyBtnBase)`
-  background: rgba(40, 93, 156, 0.5);
+  background: white;
   height: 35px;
   width: 70px;
-  border: 1px solid rgba(40, 93, 156, 0.55);
+  border: 1px solid #285d9c;
   margin: 1px;
+  color: #285d9c;
+  &:hover {
+    color: white;
+    background: #285d9c;
+  }
 `;
 
 export const MyBtnTimeActive = styled(MyBtnTime)`
+  color: white;
   background: #285d9c;
 `;
 
