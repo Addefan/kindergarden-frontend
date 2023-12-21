@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import Loader from "components/shared/atoms/Loader";
 import Header from "components/shared/moleculs/Header";
+import { Col, Container, Row } from "react-bootstrap";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
 import { useCertificationsStat, useTableData } from "../../../hooks/state/analytics";
 import CertificationsPieChart from "./components/Charts/CertificationsPieChart";
 import SpecialistsInfoTable from "./components/Table";
-import { ChartsWrapper } from "./styled";
+import { ChartsWrapper, PieChartWrapper, GroupAttendanceFormButton } from "./styled";
 import { useGroups } from "../../../hooks/state/groups";
 
 import { useApiRequest } from "../../../hooks/api";
@@ -50,20 +51,31 @@ const AnalyticsPage = () => {
         <Loader />
       ) : (
         <ChartsWrapper>
-          <DateSelect initialValue={date} handleChangeDate={handleChangeDate} />
-          <div className="input-group me-2 mb-2" role="group" aria-label="First group">
-            <FormSelect defaultValue={null} labelId="group" handleChangeValue={handleChangeGroup}>
-              <>
-                <option value={null}>Все группы</option>
-                {groups.map((group) => (
-                  <option key={group.id} value={group.id}>
-                    {group.name}
-                  </option>
-                ))}
-              </>
-            </FormSelect>
-          </div>
-          <GroupAttendancePieChart groupAttendanceData={groupAttendanceData} />
+          <Container className="m-0">
+            <Row>
+              <Col className="ps-0">
+                <PieChartWrapper>
+                  <GroupAttendancePieChart groupAttendanceData={groupAttendanceData} />
+                </PieChartWrapper>
+              </Col>
+              <Col className="pt-2">
+                <DateSelect initialValue={date} handleChangeDate={handleChangeDate} />
+                <div className="input-group me-2 my-2" role="group" aria-label="First group">
+                  <FormSelect defaultValue={null} labelId="group" handleChangeValue={handleChangeGroup}>
+                    <>
+                      <option value={null}>Все группы</option>
+                      {groups.map((group) => (
+                        <option key={group.id} value={group.id}>
+                          {group.name}
+                        </option>
+                      ))}
+                    </>
+                  </FormSelect>
+                </div>
+                <GroupAttendanceFormButton>Применить</GroupAttendanceFormButton>
+              </Col>
+            </Row>
+          </Container>
           <CertificationsPieChart employeesPedagogicalCertification={data} />
           <SpecialistsInfoTable tableData={info} handleChange={changeTableData} />
         </ChartsWrapper>
