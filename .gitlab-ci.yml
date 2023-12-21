@@ -8,8 +8,8 @@ deploy_prod:
     - docker build --build-arg SENTRY_DSN=$SENTRY_DSN -f deploy/Dockerfile -t ds_frontend:latest .
     # deploy
     - >
-      docker run -ti --rm
-      -v /srv/ds_frontend_host:/app/out_on_host
+      docker run --rm
+      -v /srv/ds_frontend:/app/out_on_host
       ds_frontend:latest
       sh -c "rm -rf /app/out_on_host/* && cp -r /app/out/* /app/out_on_host"
   tags:

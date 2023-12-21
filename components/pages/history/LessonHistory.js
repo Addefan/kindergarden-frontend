@@ -124,17 +124,8 @@ const LessonHistory = () => {
 
   const handleExport = useCallback((start_date) => {
     const start = moment(start_date).format("YYYY-MM-01");
-    const end = moment(start_date).format("YYYY-MM-") + moment().daysInMonth();
-    let url = "";
-    if (resultTable.labels.length === 0) {
-      url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
-    } else {
-      let fields = "";
-      for (let i = 0; i < resultTable.labels.length; i += 1) {
-        fields += `&fields=${resultTable.labels[i]}`;
-      }
-      url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}${fields}`;
-    }
+    const end = moment(start_date).endOf("month").format("YYYY-MM-DD");
+    const url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
 
     axios.get(url, { responseType: "blob", headers: { Authorization: `Token ${getToken()}` } }).then((response) => {
       const href = URL.createObjectURL(response.data);
@@ -196,7 +187,7 @@ const LessonHistory = () => {
     setSelectedMonth(event.target.value);
   };
 
-  // TOOD слишком много верстки, надо разбить компоненты
+  // TODO слишком много верстки, надо разбить компоненты
   return (
     <NotifierProvider>
       <Header />
