@@ -34,6 +34,8 @@ const MenusPage = () => {
     setShowMenu(true);
   };
 
+  const onStartEdit = () => {};
+
   return (
     <>
       <Header />
@@ -61,7 +63,13 @@ const MenusPage = () => {
           />
         )}
       </div>
-      <MenuModal show={showMenu} setShow={setShowMenu} menu={currentMenu} updateMenus={updateMenus} />
+      <MenuModal
+        show={showMenu}
+        setShow={setShowMenu}
+        menu={currentMenu}
+        updateMenus={updateMenus}
+        onStartEdit={onStartEdit}
+      />
     </>
   );
 };

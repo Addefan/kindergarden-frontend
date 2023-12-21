@@ -4,8 +4,14 @@ import Alert from "react-bootstrap/Alert";
 import { Button, ListGroup } from "react-bootstrap";
 import { useDeleteMenu } from "../../../hooks/action/menus";
 import ButtonSpinner from "../../shared/atoms/Spinner/ButtonSpinner";
+import userHasAccess from "../../../roles/userHasAccess";
+import { showDeleteAndUpdateMenuButtons } from "../../../roles/rules/pages";
 
-const MenuModal = ({ show, setShow, menu, updateMenus }) => {
+const MenuModal = ({ show, setShow, menu, updateMenus, onStartEdit }) => {
+  const isShowDeleteAndUpdateMenuButtons = userHasAccess(
+    { role: window.localStorage.getItem("role") },
+    showDeleteAndUpdateMenuButtons
+  );
   const { deleteMenu, isMenuDeleting, deletingError } = useDeleteMenu({ id: menu.id });
 
   const handleClose = () => setShow(false);
@@ -26,17 +32,24 @@ const MenuModal = ({ show, setShow, menu, updateMenus }) => {
       </Modal.Header>
       <Modal.Body>
         {deletingError && <Alert variant="danger">Произошла ошибка при удалении</Alert>}
-        <ListGroup as="ol" numbered className="mb-3">
+        <ListGroup as="ol" numbered>
           {menu.dishes?.map((dish) => (
             <ListGroup.Item as="li" key={dish.id}>
               {dish.name}
             </ListGroup.Item>
           ))}
         </ListGroup>
-        <Button variant="danger" type="submit" onClick={onDeleteClick} disabled={isMenuDeleting}>
-          <ButtonSpinner isLoading={isMenuDeleting} />
-          Удалить меню
-        </Button>
+        {isShowDeleteAndUpdateMenuButtons && (
+          <div className="mt-3">
+            <Button variant="primary" onClick={onStartEdit} className="me-2">
+              Редактировать меню
+            </Button>
+            <Button variant="danger" type="submit" onClick={onDeleteClick} disabled={isMenuDeleting}>
+              <ButtonSpinner isLoading={isMenuDeleting} />
+              Удалить меню
+            </Button>
+          </div>
+        )}
       </Modal.Body>
     </Modal>
   );

@@ -16,6 +16,7 @@ import {
   showPrimaryDiagnosticsButton,
   showEmailButton,
   showManagementButton,
+  showDeleteAndUpdateMenuButtons,
 } from "./pages";
 
 export default {
@@ -28,6 +29,7 @@ export default {
     showPrimaryDiagnosticsButton,
     showEmailButton,
     showManagementButton,
+    showDeleteAndUpdateMenuButtons,
   ],
   [PARENT]: [...parentVisitRules, showKidsPage, showKidsResultsPage, showParentVisitingButton, showScheduleButton],
   [HEAD]: [],
@@ -43,5 +45,6 @@ export default {
     showPrimaryDiagnosticsButton,
     showEmailButton,
     showManagementButton,
+    showDeleteAndUpdateMenuButtons,
   ],
 };

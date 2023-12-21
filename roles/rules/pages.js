@@ -12,3 +12,4 @@ export const showConsultationsButton = "show:showconsultations:button";
 export const showPrimaryDiagnosticsButton = "show:showprimarydiagnostics:button";
 export const showManagementButton = "show:management:button";
 export const showEmailButton = "show:email:button";
+export const showDeleteAndUpdateMenuButtons = "show:deleteandupdatemenu:button";
