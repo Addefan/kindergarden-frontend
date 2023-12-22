@@ -1,78 +1,61 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Loader from "components/shared/atoms/Loader";
 import Header from "components/shared/moleculs/Header";
 import { Col, Container, Row } from "react-bootstrap";
+import Alert from "react-bootstrap/Alert";
+import moment from "moment";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
 import { useCertificationsStat, useTableData } from "../../../hooks/state/analytics";
 import CertificationsPieChart from "./components/Charts/CertificationsPieChart";
 import SpecialistsInfoTable from "./components/Table";
-import { ChartsWrapper, PieChartWrapper, GroupAttendanceFormButton } from "./styled";
-import { useGroups } from "../../../hooks/state/groups";
+import { ChartsWrapper, PieChartWrapper } from "./styled";
 
 import { useApiRequest } from "../../../hooks/api";
 import { apiUrl } from "../../../hooks/utils";
 import { GroupAttendancePieChart } from "./components/Charts/GroupAttendancePieChart";
-import { FormSelect } from "../../shared/moleculs/FormComponents/FormSelect";
-import { DateSelect } from "../../shared/moleculs/FormComponents/DateSelect";
+import { GroupAttendanceFilterPanel } from "./components/GroupAttendanceFilterPanel";
 
 const AnalyticsPage = () => {
-  const [date, setDate] = useState("2023-11-02");
-  const handleChangeDate = (event) => {
-    setDate(event.target.value);
-  };
-  const [selectedGroup, setSelectedGroup] = useState("");
   const {
     data: groupAttendanceData,
     fetchData: fetchGroupAttendanceData,
     isLoading: isGroupAttendanceLoading,
   } = useApiRequest({ method: "get" });
-  useEffect(() => {
-    fetchGroupAttendanceData({ date }, `${apiUrl}/attendance`);
-  }, [selectedGroup, date]);
-  const { data: groups } = useGroups();
-  const handleChangeGroup = (event) => {
-    if (event.target.value) {
-      const id = +event.target.value;
-      const newGroup = groups.find((group) => group.id === id);
-
-      setSelectedGroup(newGroup);
-    } else {
-      setSelectedGroup(null);
-    }
-  };
-
+  const groupAttendanceUrl = `${apiUrl}/attendance`;
   const { data, isLoading } = useCertificationsStat();
   const { data: info, isLoading: loading, changeTableData } = useTableData();
+  useEffect(() => {
+    fetchGroupAttendanceData({ date: moment().format("YYYY-MM-DD") }, `${apiUrl}/attendance`);
+  }, []);
+
   return (
     <>
       <Header />
-      {isLoading || loading || isGroupAttendanceLoading ? (
+      {isLoading || loading ? (
         <Loader />
       ) : (
         <ChartsWrapper>
           <Container className="m-0">
             <Row>
               <Col className="ps-0">
-                <PieChartWrapper>
-                  <GroupAttendancePieChart groupAttendanceData={groupAttendanceData} />
-                </PieChartWrapper>
+                {isGroupAttendanceLoading ? (
+                  <Loader />
+                ) : groupAttendanceData.total === 0 ? (
+                  <Alert variant="warning mt-2">
+                    <h3 className="text-center">Нет данных</h3>
+                  </Alert>
+                ) : (
+                  <PieChartWrapper>
+                    <GroupAttendancePieChart groupAttendanceData={groupAttendanceData} />
+                  </PieChartWrapper>
+                )}
               </Col>
               <Col className="pt-2">
-                <DateSelect initialValue={date} handleChangeDate={handleChangeDate} />
-                <div className="input-group me-2 my-2" role="group" aria-label="First group">
-                  <FormSelect defaultValue={null} labelId="group" handleChangeValue={handleChangeGroup}>
-                    <>
-                      <option value={null}>Все группы</option>
-                      {groups.map((group) => (
-                        <option key={group.id} value={group.id}>
-                          {group.name}
-                        </option>
-                      ))}
-                    </>
-                  </FormSelect>
-                </div>
-                <GroupAttendanceFormButton>Применить</GroupAttendanceFormButton>
+                <GroupAttendanceFilterPanel
+                  fetchGroupAttendanceData={fetchGroupAttendanceData}
+                  groupAttendanceUrl={groupAttendanceUrl}
+                />
               </Col>
             </Row>
           </Container>

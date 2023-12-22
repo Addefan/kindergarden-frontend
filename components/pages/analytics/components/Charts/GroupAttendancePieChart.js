@@ -4,7 +4,7 @@ import { StatusEnum } from "../../data";
 
 export const GroupAttendancePieChart = ({ groupAttendanceData }) => (
   <PieChart
-    title="Аналитика посещения детей"
+    title="Посещаемость детей"
     labels={Object.values(StatusEnum)}
     values={[groupAttendanceData.attended.count, groupAttendanceData.not_attended.count]}
   />
