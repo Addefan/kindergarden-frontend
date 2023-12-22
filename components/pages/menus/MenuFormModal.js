@@ -4,7 +4,7 @@ import Alert from "react-bootstrap/Alert";
 import Loader from "../../shared/atoms/Loader";
 import MenuForm from "./MenuForm";
 import { useCreateMenu, useUpdateMenu } from "../../../hooks/action/menus";
-import { iso8601ToDayMonthYear } from "../../../utils/date";
+import { menuToCalendarEvent } from "./utils";
 
 const MenuFormModal = ({ show, setShow, menu, updateMenus }) => {
   const isCreating = menu.id === undefined; // creating or updating menu
@@ -15,28 +15,12 @@ const MenuFormModal = ({ show, setShow, menu, updateMenus }) => {
   const { updateMenu, isMenuUpdating, updateError } = useUpdateMenu({ id: menu.id });
 
   const onSubmit = async (values) => {
-    if (!isCreating) {
-      const updatedMenu = await updateMenu(values);
-      if (!updateError) {
-        updateMenus({
-          ...updatedMenu,
-          title: `Меню на ${iso8601ToDayMonthYear(menu.date)}`,
-          start: new Date(`${updatedMenu.date} 09:00`),
-          end: new Date(`${updatedMenu.date} 18:00`),
-        });
-        switchShow();
-      }
-    } else {
-      const createdMenu = await createMenu(values);
-      if (!createError) {
-        updateMenus({
-          ...createdMenu,
-          title: `Меню на ${iso8601ToDayMonthYear(menu.date)}`,
-          start: new Date(`${createdMenu.date} 09:00`),
-          end: new Date(`${createdMenu.date} 18:00`),
-        });
-        switchShow();
-      }
+    const action = isCreating ? createMenu : updateMenu;
+    const error = isCreating ? createError : updateError;
+    const newMenu = await action(values);
+    if (!error) {
+      updateMenus(menuToCalendarEvent(newMenu));
+      switchShow();
     }
   };
 

@@ -1,15 +1,9 @@
-import moment from "moment";
 import { apiUrl } from "../utils";
 import { useApiRequest } from "../api";
+import { menuToCalendarEvent } from "../../components/pages/menus/utils";
 
 export const useMenus = () => {
-  const modifyMenus = (menus) =>
-    menus.map((menu) => ({
-      title: `Меню на ${moment(menu.date).format("DD.MM.YYYY")}`,
-      start: new Date(`${menu.date} 09:00`),
-      end: new Date(`${menu.date} 18:00`),
-      ...menu,
-    }));
+  const modifyMenus = (menus) => menus.map((menu) => menuToCalendarEvent(menu));
 
   const {
     fetchData: fetchMenus,

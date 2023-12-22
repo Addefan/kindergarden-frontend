@@ -9,7 +9,7 @@ import { useMenus } from "../../../hooks/state/menus";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import MenuModal from "./MenuModal";
 import MenuFormModal from "./MenuFormModal";
-import { iso8601ToDayMonthYear } from "../../../utils/date";
+import { dateToIso8601 } from "../../../utils/date";
 
 const MenusPage = () => {
   const localizer = momentLocalizer(moment);
@@ -43,7 +43,7 @@ const MenusPage = () => {
   };
   const onSelectSlot = (slotInfo) => {
     setCurrentMenu({
-      date: iso8601ToDayMonthYear(slotInfo.start),
+      date: dateToIso8601(slotInfo.start),
     });
     setShowFormMenu(true);
   };

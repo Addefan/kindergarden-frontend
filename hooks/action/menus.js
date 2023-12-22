@@ -20,7 +20,7 @@ export const useUpdateMenu = ({ id }) => {
     error: updateError,
   } = useApiRequest({
     method: "put",
-    url: `${apiUrl}/menu/${id}`,
+    url: `${apiUrl}/menu/${id}/`,
   });
   return { updateMenu, isMenuUpdating, updateError };
 };
@@ -32,7 +32,7 @@ export const useDeleteMenu = ({ id }) => {
     error: deleteError,
   } = useApiRequest({
     method: "delete",
-    url: `${apiUrl}/menu/${id}`,
+    url: `${apiUrl}/menu/${id}/`,
   });
   return { deleteMenu, isMenuDeleting, deleteError };
 };
