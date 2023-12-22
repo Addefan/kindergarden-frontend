@@ -41,7 +41,7 @@ const MenuModal = ({ show, setShow, menu, updateMenus, onStartEdit }) => {
         </ListGroup>
         {isShowDeleteAndUpdateMenuButtons && (
           <div className="mt-3">
-            <Button variant="primary" onClick={onStartEdit} className="me-2">
+            <Button variant="primary" onClick={onStartEdit} className="me-2" disabled={isMenuDeleting}>
               Редактировать меню
             </Button>
             <Button variant="danger" type="submit" onClick={onDeleteClick} disabled={isMenuDeleting}>

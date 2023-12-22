@@ -1,7 +1,6 @@
 import React from "react";
 import Modal from "react-bootstrap/Modal";
 import Alert from "react-bootstrap/Alert";
-import Loader from "../../shared/atoms/Loader";
 import MenuForm from "./MenuForm";
 import { useCreateMenu, useUpdateMenu } from "../../../hooks/action/menus";
 import { menuToCalendarEvent } from "./utils";
@@ -32,8 +31,7 @@ const MenuFormModal = ({ show, setShow, menu, updateMenus }) => {
       <Modal.Body>
         {createError && <Alert variant="danger">Произошла ошибка при создании</Alert>}
         {updateError && <Alert variant="danger">Произошла ошибка при редактировании</Alert>}
-        {(isMenuCreating || isMenuUpdating) && <Loader />}
-        <MenuForm className="mb-3" menu={menu} onSubmit={onSubmit} />
+        <MenuForm className="mb-3" menu={menu} onSubmit={onSubmit} isLoading={isMenuCreating || isMenuUpdating} />
       </Modal.Body>
     </Modal>
   );

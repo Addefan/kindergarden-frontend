@@ -2,6 +2,7 @@ import React from "react";
 import * as Yup from "yup";
 import { Button, Form } from "react-bootstrap";
 import { FieldArray, Formik } from "formik";
+import ButtonSpinner from "../../shared/atoms/Spinner/ButtonSpinner";
 
 const validationSchema = Yup.object().shape({
   date: Yup.date().required("Это обязательное поле"),
@@ -10,7 +11,7 @@ const validationSchema = Yup.object().shape({
   ),
 });
 
-const MenuForm = ({ menu = {}, onSubmit }) => {
+const MenuForm = ({ menu = {}, onSubmit, isLoading }) => {
   const initialValue = {
     id: menu?.id,
     date: menu?.date || "",
@@ -55,19 +56,30 @@ const MenuForm = ({ menu = {}, onSubmit }) => {
                         <Form.Control.Feedback type="invalid">{errors?.dishes?.[index]?.name}</Form.Control.Feedback>
                       </div>
                       {index > 0 && (
-                        <Button variant="danger" className="align-self-start" onClick={() => remove(index)}>
+                        <Button
+                          variant="danger"
+                          className="align-self-start"
+                          onClick={() => remove(index)}
+                          disabled={isLoading}
+                        >
                           Удалить блюдо
                         </Button>
                       )}
                     </div>
                   ))}
-                  <Button className="d-block mb-3" variant="outline-primary" onClick={() => push("")}>
+                  <Button
+                    className="d-block mb-3"
+                    variant="outline-primary"
+                    onClick={() => push("")}
+                    disabled={isLoading}
+                  >
                     Добавить блюдо
                   </Button>
                 </>
               )}
             </FieldArray>
-            <Button variant="primary" type="submit">
+            <Button variant="primary" type="submit" disabled={isLoading}>
+              {isLoading && <ButtonSpinner isLoading={isLoading} />}
               Сохранить меню
             </Button>
           </Form>
