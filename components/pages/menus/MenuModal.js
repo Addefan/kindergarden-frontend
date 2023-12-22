@@ -12,14 +12,14 @@ const MenuModal = ({ show, setShow, menu, updateMenus, onStartEdit }) => {
     { role: window.localStorage.getItem("role") },
     showDeleteAndUpdateMenuButtons
   );
-  const { deleteMenu, isMenuDeleting, deletingError } = useDeleteMenu({ id: menu.id });
+  const { deleteMenu, isMenuDeleting, deleteError } = useDeleteMenu({ id: menu.id });
 
   const handleClose = () => setShow(false);
   const switchShow = () => setShow(!show);
 
   const onDeleteClick = async () => {
     await deleteMenu({});
-    if (!deletingError) {
+    if (!deleteError) {
       updateMenus({ id: menu.id });
       switchShow();
     }
@@ -31,7 +31,7 @@ const MenuModal = ({ show, setShow, menu, updateMenus, onStartEdit }) => {
         <Modal.Title>{menu.title}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        {deletingError && <Alert variant="danger">Произошла ошибка при удалении</Alert>}
+        {deleteError && <Alert variant="danger">Произошла ошибка при удалении</Alert>}
         <ListGroup as="ol" numbered>
           {menu.dishes?.map((dish) => (
             <ListGroup.Item as="li" key={dish.id}>

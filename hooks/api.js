@@ -13,17 +13,20 @@ export const useApiRequest = ({ method, url = null, modifyData = (data) => data 
     const dataParam = method === "get" ? "params" : "data";
     requestConfig[dataParam] = requestData;
 
+    let result = null;
     setError(null);
     setIsLoading(true);
 
     try {
       const response = await api.request(requestConfig);
-      setData(modifyData(response?.data));
+      result = modifyData(response?.data);
+      setData(result);
     } catch (e) {
       invalidTokenHandler(e.response.status);
       setError(e.response.data.detail);
     }
     setIsLoading(false);
+    return result;
   };
 
   return { fetchData, isLoading, data, error };

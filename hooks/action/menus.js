@@ -4,35 +4,35 @@ import { apiUrl } from "../utils";
 export const useCreateMenu = () => {
   const {
     fetchData: createMenu,
-    isLoading: isMenusCreating,
-    data: menu,
+    isLoading: isMenuCreating,
+    error: createError,
   } = useApiRequest({
     method: "post",
     url: `${apiUrl}/menu/`,
   });
-  return { createMenu, isMenusCreating, menu };
+  return { createMenu, isMenuCreating, createError };
 };
 
 export const useUpdateMenu = ({ id }) => {
   const {
     fetchData: updateMenu,
     isLoading: isMenuUpdating,
-    data: menu,
+    error: updateError,
   } = useApiRequest({
     method: "put",
     url: `${apiUrl}/menu/${id}`,
   });
-  return { updateMenu, isMenuUpdating, menu };
+  return { updateMenu, isMenuUpdating, updateError };
 };
 
 export const useDeleteMenu = ({ id }) => {
   const {
     fetchData: deleteMenu,
     isLoading: isMenuDeleting,
-    error: deletingError,
+    error: deleteError,
   } = useApiRequest({
     method: "delete",
     url: `${apiUrl}/menu/${id}`,
   });
-  return { deleteMenu, isMenuDeleting, deletingError };
+  return { deleteMenu, isMenuDeleting, deleteError };
 };
