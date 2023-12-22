@@ -3,6 +3,8 @@ import { capitalize } from "./strings";
 
 export const iso8601ToDatetimeLocal = (iso8601) => moment(iso8601).format("YYYY-MM-DDTHH:mm");
 
+export const iso8601ToDayMonthYear = (iso8601) => moment(iso8601).format("DD.MM.YYYY");
+
 export const getCurrentPeriodMonth = () => {
   // TODO убрать отсюда и всегда испоьзовать с бекенда
   const monthsByPeriod = {

@@ -10,18 +10,18 @@ const validationSchema = Yup.object().shape({
   ),
 });
 
-const MenuForm = (menu = {}, onSubmit) => {
+const MenuForm = ({ menu = {}, onSubmit }) => {
   const initialValue = {
+    id: menu?.id,
     date: menu?.date || "",
     dishes: menu?.dishes || [{ name: "" }],
   };
 
   return (
     <>
-      <h1>Создание меню</h1>
       <Formik validationSchema={validationSchema} onSubmit={onSubmit} initialValues={initialValue}>
         {({ values, errors, touched, handleChange, handleBlur, handleSubmit }) => (
-          <Form onSubmit={handleSubmit} className="w-25">
+          <Form onSubmit={handleSubmit}>
             <Form.Label className="mb-1">Дата</Form.Label>
             <div className="mb-3">
               <Form.Control

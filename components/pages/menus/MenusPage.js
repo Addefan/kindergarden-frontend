@@ -8,6 +8,8 @@ import { useMenus } from "../../../hooks/state/menus";
 /* eslint-disable */
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import MenuModal from "./MenuModal";
+import MenuFormModal from "./MenuFormModal";
+import { iso8601ToDayMonthYear } from "../../../utils/date";
 
 const MenusPage = () => {
   const localizer = momentLocalizer(moment);
@@ -29,18 +31,28 @@ const MenusPage = () => {
 
   const [currentMenu, setCurrentMenu] = useState({});
   const [showMenu, setShowMenu] = useState(false);
-  const onSelectMenu = (slotInfo) => {
-    setCurrentMenu(slotInfo);
+  const onSelectMenu = (menu) => {
+    setCurrentMenu(menu);
     setShowMenu(true);
   };
 
-  const onStartEdit = () => {};
+  const [showFormMenu, setShowFormMenu] = useState(false);
+  const onStartEdit = () => {
+    setShowMenu(false);
+    setShowFormMenu(true);
+  };
+  const onSelectSlot = (slotInfo) => {
+    setCurrentMenu({
+      date: iso8601ToDayMonthYear(slotInfo.start),
+    });
+    setShowFormMenu(true);
+  };
 
   return (
     <>
       <Header />
       <div className="p-4">
-        <h1 class="text-center">Меню по дням</h1>
+        <h1 className="text-center">Меню по дням</h1>
         {isMenusLoading ? (
           <Loader />
         ) : (
@@ -50,6 +62,7 @@ const MenusPage = () => {
             events={menus}
             views={["month", "week", "day"]}
             onSelectEvent={onSelectMenu}
+            onSelectSlot={onSelectSlot}
             selectable
             style={{ height: 600 }}
             messages={{
@@ -70,6 +83,7 @@ const MenusPage = () => {
         updateMenus={updateMenus}
         onStartEdit={onStartEdit}
       />
+      <MenuFormModal show={showFormMenu} setShow={setShowFormMenu} menu={currentMenu} updateMenus={updateMenus} />
     </>
   );
 };
