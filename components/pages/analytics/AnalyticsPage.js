@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import Loader from "components/shared/atoms/Loader";
 import Header from "components/shared/moleculs/Header";
 import { Col, Container, Row } from "react-bootstrap";
-import Alert from "react-bootstrap/Alert";
 import moment from "moment";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
@@ -26,7 +25,7 @@ const AnalyticsPage = () => {
   const { data, isLoading } = useCertificationsStat();
   const { data: info, isLoading: loading, changeTableData } = useTableData();
   useEffect(() => {
-    fetchGroupAttendanceData({ date: moment().format("YYYY-MM-DD") }, `${apiUrl}/attendance`);
+    fetchGroupAttendanceData({ date: moment().format("YYYY-MM-DD") }, groupAttendanceUrl);
   }, []);
 
   return (
@@ -36,15 +35,13 @@ const AnalyticsPage = () => {
         <Loader />
       ) : (
         <ChartsWrapper>
-          <Container className="m-0">
+          <Container className="mx-0">
             <Row>
               <Col className="ps-0">
                 {isGroupAttendanceLoading ? (
                   <Loader />
                 ) : groupAttendanceData.total === 0 ? (
-                  <Alert variant="warning mt-2">
-                    <h3 className="text-center">Нет данных</h3>
-                  </Alert>
+                  <h3 className="text-center pt-2">Нет данных</h3>
                 ) : (
                   <PieChartWrapper>
                     <GroupAttendancePieChart groupAttendanceData={groupAttendanceData} />

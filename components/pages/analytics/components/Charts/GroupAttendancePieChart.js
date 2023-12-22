@@ -3,18 +3,22 @@ import PieChart from "../../../../shared/atoms/PieChart/PieChart";
 import { StatusEnum } from "../../data";
 
 export const GroupAttendancePieChart = ({ groupAttendanceData }) => {
+  const statusTooltips = Object.entries(StatusEnum).map(([key, value]) => [value, key.toLowerCase()]);
+  const getLabelCache = () => {
+    const cache = {};
+    statusTooltips.forEach(([key, value]) => {
+      cache[key] = `${key}: ${groupAttendanceData[value].count} (${groupAttendanceData[value].percentage})`;
+    });
+    return cache;
+  };
+  const labelCache = getLabelCache();
+
   const tooltip = {
     tooltip: {
       enabled: true,
       callbacks: {
         label(context) {
-          // eslint-disable-next-line no-restricted-syntax
-          for (const [key, value] of Object.entries(StatusEnum).map((item) => [item[0].toLowerCase(), item[1]])) {
-            if (value === context.label) {
-              return `${context.label}: ${groupAttendanceData[key].count} (${groupAttendanceData[key].percentage})`;
-            }
-          }
-          return ``;
+          return labelCache[context.label];
         },
       },
     },
