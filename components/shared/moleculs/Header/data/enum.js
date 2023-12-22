@@ -7,4 +7,5 @@ export const Pages = Object.freeze({
   DIAGNOSTICS_RESULTS: "Результаты диагностик",
   ANALYTICS: "Аналитика руководителя",
   SCHEDULE: "Расписание",
+  MENUS: "Меню",
 });

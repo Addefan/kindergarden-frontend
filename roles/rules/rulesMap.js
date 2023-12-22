@@ -17,6 +17,7 @@ import {
   showEmailButton,
   showManagementButton,
   showDeleteAndUpdateMenuButtons,
+  showMenusButton,
 } from "./pages";
 
 export default {
@@ -31,7 +32,14 @@ export default {
     showManagementButton,
     showDeleteAndUpdateMenuButtons,
   ],
-  [PARENT]: [...parentVisitRules, showKidsPage, showKidsResultsPage, showParentVisitingButton, showScheduleButton],
+  [PARENT]: [
+    ...parentVisitRules,
+    showKidsPage,
+    showKidsResultsPage,
+    showParentVisitingButton,
+    showScheduleButton,
+    showMenusButton,
+  ],
   [HEAD]: [],
   [ADMIN]: [],
   [SUPER_USER]: [

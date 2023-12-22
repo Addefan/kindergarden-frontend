@@ -47,8 +47,10 @@ export const Header = () => {
           <Navbar.Collapse className="collapse navbar-collapse" id="navbarColor02">
             <Nav className="me-auto">
               {links.map(
-                ({ title, link, permission }, index) =>
-                  userHasAccess({ role }, permission) && <HeaderLink key={index} title={title} link={link} />
+                ({ title, link, permission, external }, index) =>
+                  userHasAccess({ role }, permission) && (
+                    <HeaderLink key={index} title={title} link={link} external={external} />
+                  )
               )}
               {isShowAdministrationButton && (
                 <li className="nav-item my-2">
