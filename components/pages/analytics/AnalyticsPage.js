@@ -11,6 +11,7 @@ import { ChartsWrapper } from "./styled";
 const AnalyticsPage = () => {
   const { data, isLoading } = useCertificationsStat();
   const { data: info, isLoading: loading, changeTableData } = useTableData();
+
   return (
     <>
       <Header />

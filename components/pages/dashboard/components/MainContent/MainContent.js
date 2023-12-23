@@ -8,6 +8,7 @@ import VisitingBarChart from "components/pages/kids/dashboards/VisitingBarChart"
 // import { Count, ItemWrapper, Name, PersonnelWrapper } from '../PersonnelComposition/styled';
 import { ChartsWrapper, FullWidth } from "./styled";
 import GroupsPieChart from "../../../kids/dashboards/GroupsPieChart";
+import { GroupAttendanceComponent } from "../GroupAttendance/GroupAttendanceComponent";
 
 const MainContent = ({ data, groups }) => (
   <FullWidth>
@@ -31,6 +32,7 @@ const MainContent = ({ data, groups }) => (
     {/* </TopData> */}
     <ChartsWrapper>
       <FlexDiv>
+        <GroupAttendanceComponent groups={groups} />
         <VisitingBarChart title="Присутствовали" data={data.visits} />
         <VisitingBarChart title="Отсутствовали" data={data.truancies} />
         <GroupsPieChart groups={groups} />

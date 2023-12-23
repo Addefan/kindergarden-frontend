@@ -1,0 +1,47 @@
+import React, { useState } from "react";
+import moment from "moment";
+import { DateSelect } from "../../../../shared/moleculs/FormComponents/DateSelect";
+import { FormSelect } from "../../../../shared/moleculs/FormComponents/FormSelect";
+import { GroupAttendanceFormButton } from "./styled";
+
+export const GroupAttendanceFilterPanel = ({ fetchGroupAttendanceData, groupAttendanceUrl, groups }) => {
+  const getGroupAttendanceUrl = (group) => (group ? `${groupAttendanceUrl}/${group.id}` : groupAttendanceUrl);
+  const [date, setDate] = useState(moment().format("YYYY-MM-DD"));
+  const handleChangeDate = (event) => {
+    setDate(event.target.value);
+  };
+  const [selectedGroup, setSelectedGroup] = useState(null);
+  const handleChangeGroup = (event) => {
+    if (event.target.value) {
+      const id = +event.target.value;
+      const newGroup = groups.find((group) => group.id === id);
+
+      setSelectedGroup(newGroup);
+    } else {
+      setSelectedGroup(null);
+    }
+  };
+
+  return (
+    <>
+      <DateSelect initialValue={date} handleChangeDate={handleChangeDate} />
+      <div className="input-group me-2 my-2" role="group" aria-label="First group">
+        <FormSelect defaultValue={null} labelId="group" handleChangeValue={handleChangeGroup}>
+          <>
+            <option value={null}>Все группы</option>
+            {groups.map((group) => (
+              <option key={group.id} value={group.id}>
+                {group.name}
+              </option>
+            ))}
+          </>
+        </FormSelect>
+      </div>
+      <GroupAttendanceFormButton
+        onClick={() => fetchGroupAttendanceData({ date }, getGroupAttendanceUrl(selectedGroup))}
+      >
+        Применить
+      </GroupAttendanceFormButton>
+    </>
+  );
+};
