@@ -17,6 +17,7 @@ import {
   showEmailButton,
   showManagementButton,
   showDeleteAndUpdateMenuButtons,
+  clickMenuSlot,
   showMenusButton,
 } from "./pages";
 
@@ -31,6 +32,7 @@ export default {
     showEmailButton,
     showManagementButton,
     showDeleteAndUpdateMenuButtons,
+    clickMenuSlot,
   ],
   [PARENT]: [
     ...parentVisitRules,
@@ -54,5 +56,6 @@ export default {
     showEmailButton,
     showManagementButton,
     showDeleteAndUpdateMenuButtons,
+    clickMenuSlot,
   ],
 };

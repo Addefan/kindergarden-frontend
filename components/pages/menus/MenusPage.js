@@ -10,10 +10,14 @@ import "react-big-calendar/lib/css/react-big-calendar.css";
 import MenuModal from "./MenuModal";
 import MenuFormModal from "./MenuFormModal";
 import { dateToIso8601 } from "../../../utils/date";
+import userHasAccess from "../../../roles/userHasAccess";
+import { clickMenuSlot } from "../../../roles/rules/pages";
 
 const MenusPage = () => {
   const localizer = momentLocalizer(moment);
   const { fetchMenus, isMenusLoading, menus } = useMenus();
+
+  const canClickMenuSlot = userHasAccess({ role: window.localStorage.getItem("role") }, clickMenuSlot);
 
   useEffect(async () => {
     await fetchMenus({});
@@ -42,6 +46,10 @@ const MenusPage = () => {
     setShowFormMenu(true);
   };
   const onSelectSlot = (slotInfo) => {
+    if (!canClickMenuSlot) {
+      return;
+    }
+
     setCurrentMenu({
       date: dateToIso8601(slotInfo.start),
     });
