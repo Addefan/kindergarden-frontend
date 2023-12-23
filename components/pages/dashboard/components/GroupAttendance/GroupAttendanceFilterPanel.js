@@ -1,18 +1,16 @@
 import React, { useState } from "react";
 import moment from "moment";
-import { useGroups } from "../../../../hooks/state/groups";
-import { GroupAttendanceFormButton } from "../styled";
-import { DateSelect } from "../../../shared/moleculs/FormComponents/DateSelect";
-import { FormSelect } from "../../../shared/moleculs/FormComponents/FormSelect";
+import { DateSelect } from "../../../../shared/moleculs/FormComponents/DateSelect";
+import { FormSelect } from "../../../../shared/moleculs/FormComponents/FormSelect";
+import { GroupAttendanceFormButton } from "./styled";
 
-export const GroupAttendanceFilterPanel = ({ fetchGroupAttendanceData, groupAttendanceUrl }) => {
+export const GroupAttendanceFilterPanel = ({ fetchGroupAttendanceData, groupAttendanceUrl, groups }) => {
   const getGroupAttendanceUrl = (group) => (group ? `${groupAttendanceUrl}/${group.id}` : groupAttendanceUrl);
   const [date, setDate] = useState(moment().format("YYYY-MM-DD"));
   const handleChangeDate = (event) => {
     setDate(event.target.value);
   };
   const [selectedGroup, setSelectedGroup] = useState(null);
-  const { data: groups } = useGroups();
   const handleChangeGroup = (event) => {
     if (event.target.value) {
       const id = +event.target.value;
