@@ -33,11 +33,13 @@ const MenuModal = ({ show, setShow, menu, updateMenus, onStartEdit }) => {
       <Modal.Body>
         {deleteError && <Alert variant="danger">Произошла ошибка при удалении</Alert>}
         <ListGroup as="ol" numbered>
-          {menu.dishes?.map((dish) => (
-            <ListGroup.Item as="li" key={dish.id}>
-              {dish.name}
-            </ListGroup.Item>
-          ))}
+          {menu.dishes
+            ?.sort((a, b) => (a.id > b.id ? 1 : -1))
+            ?.map((dish) => (
+              <ListGroup.Item as="li" key={dish.id}>
+                {dish.name}
+              </ListGroup.Item>
+            ))}
         </ListGroup>
         {isShowDeleteAndUpdateMenuButtons && (
           <div className="mt-3">
