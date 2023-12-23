@@ -108,8 +108,8 @@
   },
   "lint-staged": {
     "*.{js, jsx, css, scss, html}": [
-      "yarn format",
-      "yarn lint --cache"
+      "prettier --write",
+      "eslint --fix"
     ]
   }
 }

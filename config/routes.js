@@ -15,7 +15,6 @@ module.exports = {
   GROUPS: { name: "groups", pattern: "/groups", page: "groups" },
   PROFILE: { name: "profile", pattern: "/profile", page: "profile/index" },
   PROFILE_EDIT: { name: "editProfile", pattern: "/profile/edit", page: "profile/edit" },
-  PROFILE_EVENTS: { name: "profile_events", pattern: "/profile/events", page: "profile/events" },
   PROFILE_PARENT: { name: "profile_parent", pattern: "/profile/:name", page: "parent/name" },
   SHOW_HOMEWORK: { name: "show_homework", pattern: "/groups/homework", page: "groups/homework" },
   EDIT_HOMEWORK: { name: "edit_homework", pattern: "/groups/homework/edit", page: "groups/homework/edit" },
@@ -47,4 +46,6 @@ module.exports = {
   ANALYTICS: { name: "analytics", pattern: "/analytics", page: "analytics" },
   CONSULTATIONS: { name: "consultations", pattern: "/consultations", page: "consultations" },
   PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", pattern: "/primaryDiagnostics", page: "primaryDiagnostics" },
+  EVENTS: { name: "events", pattern: "/events", page: "events" },
+  MENUS: { name: "menus", pattern: "/menus", page: "menus" },
 };

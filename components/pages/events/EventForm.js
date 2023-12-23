@@ -3,7 +3,7 @@ import { Formik } from "formik";
 import * as Yup from "yup";
 import { Button, Form } from "react-bootstrap";
 import moment from "moment";
-import { iso8601ToDatetimeLocal } from "../../../../utils/date";
+import { iso8601ToDatetimeLocal } from "../../../utils/date";
 
 const isDate = (date) => moment(date).isValid();
 

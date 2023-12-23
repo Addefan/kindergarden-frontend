@@ -1,7 +1,7 @@
 import React from "react";
 
 import { Router, Link } from "routes";
-import { PROFILE_EDIT, PROFILE_EVENTS } from "config/routes";
+import { PROFILE_EDIT } from "config/routes";
 import { useSpecialist } from "hooks/state/employee";
 
 import UserInfoCard from "components/shared/moleculs/UserInfoCard";
@@ -27,9 +27,6 @@ const EmployeeProfileWrapper = ({ role }) => {
         <>
           <Link passHref route={PROFILE_EDIT.name}>
             <EditButton> Редактировать </EditButton>
-          </Link>
-          <Link passHref route={PROFILE_EVENTS.pattern}>
-            Мероприятия
           </Link>
           <UserInfoCard
             email={user?.email}
