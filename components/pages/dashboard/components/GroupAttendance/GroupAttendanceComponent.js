@@ -1,24 +1,19 @@
 import React, { useEffect } from "react";
 import moment from "moment";
 import { Col, Container, Row } from "react-bootstrap";
-import { useApiRequest } from "../../../../../hooks/api";
 import Loader from "../../../../shared/atoms/Loader";
 import { Title } from "../../../kids/dashboards/styled";
 import { PieChartWrapper } from "./styled";
 import { GroupAttendancePieChart } from "../Charts/GroupAttendancePieChart";
 import { GroupAttendanceFilterPanel } from "./GroupAttendanceFilterPanel";
-import { apiUrl } from "../../../../../hooks/utils";
+import { useGroupAttendance } from "../../../../../hooks/state/groupAttendance";
 
 export const GroupAttendanceComponent = ({ groups }) => {
-  const {
-    data: groupAttendanceData,
-    fetchData: fetchGroupAttendanceData,
-    isLoading: isGroupAttendanceLoading,
-  } = useApiRequest({ method: "get" });
-  const groupAttendanceUrl = `${apiUrl}/attendance`;
+  const { groupAttendanceData, fetchGroupAttendanceData, isGroupAttendanceLoading, groupAttendanceUrl } =
+    useGroupAttendance();
   useEffect(() => {
-    fetchGroupAttendanceData({ date: moment().format("YYYY-MM-DD") }, groupAttendanceUrl);
-  }, [groupAttendanceUrl]);
+    fetchGroupAttendanceData({ date: moment().format("YYYY-MM-DD") });
+  }, []);
 
   return (
     <Container className="mx-0">

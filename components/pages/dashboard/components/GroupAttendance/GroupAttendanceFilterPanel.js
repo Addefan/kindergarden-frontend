@@ -24,7 +24,7 @@ export const GroupAttendanceFilterPanel = ({ fetchGroupAttendanceData, groupAtte
 
   return (
     <>
-      <DateSelect initialValue={date} handleChangeDate={handleChangeDate} />
+      <DateSelect title="Дата&nbsp;&nbsp;&nbsp;" initialValue={date} handleChangeDate={handleChangeDate} />
       <div className="input-group me-2 my-2" role="group" aria-label="First group">
         <FormSelect defaultValue={null} labelId="group" handleChangeValue={handleChangeGroup}>
           <>
