@@ -8,7 +8,7 @@ export const ReportFilterPanel = ({ fetchReportData }) => {
   const handleReportButtonClick = () => {
     const [startDate, endDate] = dateRange.map((item) => item.format("YYYY-MM-DD"));
 
-    fetchReportData({ start_date: startDate, end_date: endDate });
+    fetchReportData({ start_date: startDate, end_date: endDate, page: 1 });
   };
 
   const handleDateRangeChange = (selectedRange) => {
