@@ -1,4 +1,4 @@
-import { DIAGNOSTICS, GROUPS, PROFILE, PROFILE_EVENTS as EVENTS, CONSULTATIONS } from "config/routes";
+import { DIAGNOSTICS, GROUPS, PROFILE, EVENTS, CONSULTATIONS, MENUS } from "config/routes";
 import { Pages } from "./enum";
 import { SHOW_SCHEDULE as SCHEDULE } from "../../../../config/routes";
 import { apiHostTestingSystem } from "../../../../hooks/utils";
@@ -49,8 +49,8 @@ export const cards = [
   [
     {
       title: Pages.MENU,
-      url: "",
-    }, // TODO add link
+      url: MENUS.pattern,
+    },
     {
       title: Pages.REPORTS,
       url: "",
