@@ -15,9 +15,22 @@ export const ReportFilterPanel = ({ fetchReportData }) => {
     setDateRange(selectedRange);
   };
 
+  const handleDateRangeClose = () => {
+    if (dateRange.length === 1) {
+      dateRange.push(...dateRange);
+    }
+    setDateRange(dateRange);
+  };
+
   return (
     <Form className="d-flex flex-column justify-content-center gap-2 w-25 mb-4">
-      <DatePicker value={dateRange} onChange={handleDateRangeChange} range dateSeparator=" - " />
+      <DatePicker
+        value={dateRange}
+        onChange={handleDateRangeChange}
+        onClose={handleDateRangeClose}
+        range
+        dateSeparator=" - "
+      />
       <ReportFormButton onClick={handleReportButtonClick}>Применить</ReportFormButton>
     </Form>
   );
