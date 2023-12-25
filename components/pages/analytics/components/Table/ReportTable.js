@@ -2,7 +2,7 @@ import React from "react";
 import { Row, Table } from "react-bootstrap";
 import moment from "moment";
 import { ReportTableHeaders } from "./data";
-import { BaseTableHead, BaseTableRow } from "./styled";
+import { BaseTableRow, TableHeader } from "./styled";
 import { ReportSubTable } from "./ReportSubTable";
 
 export const ReportTable = ({ reportData }) => {
@@ -26,7 +26,7 @@ export const ReportTable = ({ reportData }) => {
     <Table hover>
       <thead>
         {ReportTableHeaders.map((header) => (
-          <BaseTableHead>{header}</BaseTableHead>
+          <TableHeader $width={header.width}>{header.title}</TableHeader>
         ))}
       </thead>
       <tbody>
