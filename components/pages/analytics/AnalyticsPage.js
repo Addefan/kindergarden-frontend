@@ -19,6 +19,7 @@ const AnalyticsPage = () => {
   const { data: info, isLoading: loading, changeTableData } = useTableData();
   const { reportData, fetchReportData, isReportLoading } = useReport();
   const { childrenCountData, fetchChildrenCountData, isChildrenCountLoading } = useChildrenCount();
+
   useEffect(() => {
     fetchReportData({
       start_date: new DateObject().format("YYYY-MM-DD"),

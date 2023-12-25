@@ -3,18 +3,21 @@ import DatePicker, { DateObject } from "react-multi-date-picker";
 import Form from "react-bootstrap/Form";
 import { ReportFilterFormButton, ReportFormButton } from "./styled";
 import { useExportReport } from "../../../../../hooks/state/exportReport";
-import { apiUrl } from "../../../../../hooks/utils";
 
 export const ReportFilterPanel = ({ fetchReportData }) => {
-  const { fetchExportReportData } = useExportReport();
+  const { fetchExportedReportData, downloadBlob } = useExportReport();
   const [dateRange, setDateRange] = useState([new DateObject(), new DateObject()]);
-  const handleReportButtonAction = (fetchMethod) => {
+  const handleReportButtonClick = () => {
     const [startDate, endDate] = dateRange.map((item) => item.format("YYYY-MM-DD"));
 
-    fetchMethod({ start_date: startDate, end_date: endDate });
+    fetchReportData({ start_date: startDate, end_date: endDate });
   };
-  const handleReportButtonClick = () => handleReportButtonAction(fetchReportData);
-  const handleExportReportButtonClick = () => handleReportButtonAction(fetchExportReportData);
+  const handleExportReportButtonClick = () => {
+    const [startDate, endDate] = dateRange.map((item) => item.format("YYYY-MM-DD"));
+    fetchExportedReportData({ start_date: startDate, end_date: endDate }).then((responseData) => {
+      downloadBlob({ data: responseData, fileName: `report_${startDate}_${endDate}.xlsx` });
+    });
+  };
 
   const handleDateRangeChange = (selectedRange) => {
     setDateRange(selectedRange);
@@ -40,9 +43,6 @@ export const ReportFilterPanel = ({ fetchReportData }) => {
       <ReportFormButton variant="success" onClick={handleExportReportButtonClick}>
         Экспортировать
       </ReportFormButton>
-      <a href={`${apiUrl}/report/download`} download>
-        abc
-      </a>
     </Form>
   );
 };
