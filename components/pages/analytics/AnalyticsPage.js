@@ -9,19 +9,24 @@ import CertificationsPieChart from "./components/Charts/CertificationsPieChart";
 import SpecialistsInfoTable from "./components/Table";
 import { ChartsWrapper } from "./styled";
 import { ReportTable } from "./components/Table/ReportTable";
-import { ReportFilterPanel } from "./components/ReportFilterPanel";
+import { ReportFilterPanel } from "./components/FilterPanel/ReportFilterPanel";
 import { useReport } from "../../../hooks/state/report";
+import { Title } from "../kids/dashboards/styled";
+import { useChildrenCount } from "../../../hooks/state/childrenCount";
 
 const AnalyticsPage = () => {
   const { data, isLoading } = useCertificationsStat();
   const { data: info, isLoading: loading, changeTableData } = useTableData();
   const { reportData, fetchReportData, isReportLoading } = useReport();
-
+  const { childrenCountData, fetchChildrenCountData, isChildrenCountLoading } = useChildrenCount();
   useEffect(() => {
     fetchReportData({
       start_date: new DateObject().format("YYYY-MM-DD"),
       end_date: new DateObject().format("YYYY-MM-DD"),
     });
+  }, []);
+  useEffect(() => {
+    fetchChildrenCountData();
   }, []);
 
   return (
@@ -31,6 +36,9 @@ const AnalyticsPage = () => {
         <Loader />
       ) : (
         <ChartsWrapper>
+          <Title>
+            Количество детей в детском саду: {isChildrenCountLoading ? <Loader /> : childrenCountData.children_count}
+          </Title>
           <ReportFilterPanel fetchReportData={fetchReportData} />
           {isReportLoading ? <Loader /> : <ReportTable reportData={reportData} />}
           <CertificationsPieChart employeesPedagogicalCertification={data} />
