@@ -3,7 +3,22 @@ import { Pie } from "react-chartjs-2";
 import theme from "public/styles/theme";
 import { PieWrapper } from "./styled";
 
-const PieChart = ({ labels, values, title }) => {
+const PieChart = ({ labels, values, title, tooltip = {} }) => {
+  const options = {
+    plugins: {
+      legend: {
+        position: "right",
+      },
+      title: {
+        display: true,
+        text: title,
+        font: {
+          size: 16,
+        },
+      },
+      ...tooltip,
+    },
+  };
   const data = {
     labels,
     datasets: [
@@ -24,24 +39,7 @@ const PieChart = ({ labels, values, title }) => {
 
   return (
     <PieWrapper>
-      <Pie
-        options={{
-          plugins: {
-            legend: {
-              position: "right",
-            },
-            title: {
-              display: true,
-              text: title,
-              font: {
-                size: 16,
-              },
-            },
-          },
-        }}
-        data={data}
-        type="pit"
-      />
+      <Pie options={options} data={data} type="pit" />
     </PieWrapper>
   );
 };

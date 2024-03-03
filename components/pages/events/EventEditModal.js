@@ -2,11 +2,11 @@ import React from "react";
 import Modal from "react-bootstrap/Modal";
 import Alert from "react-bootstrap/Alert";
 import { Button } from "react-bootstrap";
-import { useDeleteEvent, useUpdateEvent } from "../../../../hooks/action/events";
+import { useDeleteEvent, useUpdateEvent } from "../../../hooks/action/events";
 import EventForm from "./EventForm";
-import Loader from "../../../shared/atoms/Loader";
+import Loader from "../../shared/atoms/Loader";
 
-const ProfileCreateEventModal = ({ show, setShow, event, updateEvents }) => {
+const EventEditModal = ({ show, setShow, event, updateEvents }) => {
   const { updateEvent, isEventUpdatingLoading, isEventUpdatingError } = useUpdateEvent();
   const { deleteEvent, isEventDeletingLoading, isEventDeletingError } = useDeleteEvent();
 
@@ -47,4 +47,4 @@ const ProfileCreateEventModal = ({ show, setShow, event, updateEvents }) => {
   );
 };
 
-export default ProfileCreateEventModal;
+export default EventEditModal;
