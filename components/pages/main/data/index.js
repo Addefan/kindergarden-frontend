@@ -55,5 +55,10 @@ export const cards = [
       title: Pages.REPORTS,
       url: "",
     }, // TODO add link
+    {
+      title: Pages.APPLICATIONS,
+      url: `${apiHostTestingSystem}/login/`,
+      next: "/admin/testing_system/yandexformresult/",
+    },
   ],
 ];
