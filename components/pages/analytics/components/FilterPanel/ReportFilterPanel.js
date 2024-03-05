@@ -11,17 +11,18 @@ export const ReportFilterPanel = ({ fetchReportData }) => {
   const { fetchExportedData: fetchExportedReportData, downloadBlob } = useExport({
     exportUrl: `${apiUrl}/report/download`,
   });
+
   const [dateRange, setDateRange] = useState([new DateObject(), new DateObject()]);
   const handleReportButtonClick = () => {
     const [startDate, endDate] = dateRange.map((item) => item.format("YYYY-MM-DD"));
 
     fetchReportData({ start_date: startDate, end_date: endDate });
   };
-  const handleExportReportButtonClick = () => {
+
+  const handleExportReportButtonClick = async () => {
     const [startDate, endDate] = dateRange.map((item) => item.format("YYYY-MM-DD"));
-    fetchExportedReportData({ start_date: startDate, end_date: endDate }).then((responseData) => {
-      downloadBlob({ data: responseData, fileName: `report_${startDate}_${endDate}.xlsx` });
-    });
+    const responseData = await fetchExportedReportData({ start_date: startDate, end_date: endDate });
+    downloadBlob({ data: responseData, fileName: `report_${startDate}_${endDate}.xlsx` });
   };
 
   const handleDateRangeChange = (selectedRange) => {

@@ -26,6 +26,7 @@ const AnalyticsPage = () => {
       end_date: new DateObject().format("YYYY-MM-DD"),
     });
   }, []);
+
   useEffect(() => {
     fetchChildrenCountData();
   }, []);
