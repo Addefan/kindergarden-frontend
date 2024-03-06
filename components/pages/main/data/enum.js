@@ -10,4 +10,5 @@ export const Pages = Object.freeze({
   EVENTS: "Мероприятия",
   MENU: "Меню",
   REPORTS: "Отчеты по дням",
+  APPLICATIONS: "Заявки",
 });
