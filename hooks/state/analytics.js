@@ -3,6 +3,23 @@ import axios from "axios";
 import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
 
+import { useApiRequest } from "../api";
+
+export const useConsultationsDiagnosticsReport = () => {
+  const consultationsDiagnosticsReportUrl = `${apiUrl}/...`;
+  const {
+    data: ConsultationsDiagnosticsReportData,
+    fetchData: fetchConsultationsDiagnosticsReportData,
+    isLoading: isConsultationsDiagnosticsReportLoading,
+  } = useApiRequest({ method: "get", url: consultationsDiagnosticsReportUrl });
+
+  return {
+    ConsultationsDiagnosticsReportData,
+    fetchConsultationsDiagnosticsReportData,
+    isConsultationsDiagnosticsReportLoading,
+  };
+};
+
 export const useCertificationsStat = () => {
   const url = `${apiUrl}/pedagogical_certifications/stats`;
   const categories = {
