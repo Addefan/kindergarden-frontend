@@ -3,19 +3,36 @@ import axios from "axios";
 import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
 
-import { useApiRequest } from "../api";
+// import { useApiRequest } from "../api";
 
 export const useConsultationsDiagnosticsReport = () => {
-  const consultationsDiagnosticsReportUrl = `${apiUrl}/...`;
-  const {
-    data: ConsultationsDiagnosticsReportData,
-    fetchData: fetchConsultationsDiagnosticsReportData,
-    isLoading: isConsultationsDiagnosticsReportLoading,
-  } = useApiRequest({ method: "get", url: consultationsDiagnosticsReportUrl });
+  // const consultationsDiagnosticsReportUrl = `${apiUrl}/...`;
+  // const {
+  //   data: consultationsDiagnosticsReportData,
+  //   fetchData: fetchConsultationsDiagnosticsReportData,
+  //   isLoading: isConsultationsDiagnosticsReportLoading,
+  // } = useApiRequest({ method: "get", url: consultationsDiagnosticsReportUrl });
 
+  const consultationsDiagnosticsReportData = {
+    completed: {
+      consultations: 10,
+      primary_diagnostics: 20,
+    },
+    diagnoses: {
+      consultations: {
+        aut_spec_dis: 2,
+        other: 8,
+      },
+      primary_diagnostics: {
+        aut_spec_dis: 13,
+        other: 7,
+      },
+    },
+  };
+  // const fetchConsultationsDiagnosticsReportData = func()
+  const isConsultationsDiagnosticsReportLoading = false;
   return {
-    ConsultationsDiagnosticsReportData,
-    fetchConsultationsDiagnosticsReportData,
+    consultationsDiagnosticsReportData,
     isConsultationsDiagnosticsReportLoading,
   };
 };

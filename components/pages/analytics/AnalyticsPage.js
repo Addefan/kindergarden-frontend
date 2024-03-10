@@ -4,7 +4,7 @@ import Header from "components/shared/moleculs/Header";
 import { DateObject } from "react-multi-date-picker";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
-import { useCertificationsStat, useTableData } from "../../../hooks/state/analytics";
+import { useCertificationsStat, useConsultationsDiagnosticsReport, useTableData } from "../../../hooks/state/analytics";
 import CertificationsPieChart from "./components/Charts/CertificationsPieChart";
 import SpecialistsInfoTable from "./components/Table";
 import { ChartsWrapper } from "./styled";
@@ -13,10 +13,17 @@ import { ReportFilterPanel } from "./components/FilterPanel/ReportFilterPanel";
 import { useReport } from "../../../hooks/state/report";
 import { Title } from "../kids/dashboards/styled";
 import { useChildrenCount } from "../../../hooks/state/childrenCount";
+import ConsultationsDiagnosticsCountBarChart from "./components/Charts/ConsultationsDiagnosticsCountBarChart";
+import ConsultationsDiagnosticsDiagnosesBarChart from "./components/Charts/ConsultationsDiagnosticsDiagnosesBarChart";
 
 const AnalyticsPage = () => {
   const { data, isLoading } = useCertificationsStat();
   const { data: info, isLoading: loading, changeTableData } = useTableData();
+  const {
+    consultationsDiagnosticsReportData,
+    // fetchConsultationsDiagnosticsReportData,
+    isConsultationsDiagnosticsReportLoading,
+  } = useConsultationsDiagnosticsReport();
   const { reportData, fetchReportData, isReportLoading } = useReport();
   const { childrenCountData, fetchChildrenCountData, isChildrenCountLoading } = useChildrenCount();
 
@@ -31,6 +38,10 @@ const AnalyticsPage = () => {
     fetchChildrenCountData();
   }, []);
 
+  // useEffect(() => {
+  //   fetchConsultationsDiagnosticsReportData();
+  // }, []);
+
   return (
     <>
       <Header />
@@ -43,6 +54,21 @@ const AnalyticsPage = () => {
           </Title>
           <ReportFilterPanel fetchReportData={fetchReportData} />
           {isReportLoading ? <Loader /> : <ReportTable reportData={reportData} />}
+          {isConsultationsDiagnosticsReportLoading ? (
+            <Loader />
+          ) : (
+            <div className="d-flex flex-row">
+              <ConsultationsDiagnosticsCountBarChart
+                title="Пройденные консультации и первичные диагностики"
+                data={consultationsDiagnosticsReportData}
+               />
+              <ConsultationsDiagnosticsDiagnosesBarChart
+                title="Результаты"
+                data={consultationsDiagnosticsReportData}
+               />
+            </div>
+          )}
+
           <CertificationsPieChart employeesPedagogicalCertification={data} />
           <SpecialistsInfoTable tableData={info} handleChange={changeTableData} />
         </ChartsWrapper>
