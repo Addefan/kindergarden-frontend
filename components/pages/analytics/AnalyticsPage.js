@@ -4,8 +4,12 @@ import Header from "components/shared/moleculs/Header";
 import { DateObject } from "react-multi-date-picker";
 import withRoutesRules from "../../../hocs/withRoutesRules";
 import withAuthSecurity from "../../../hocs/withAuthSecurity";
-import { useCertificationsStat, useConsultationsDiagnosticsReport, useTableData } from "../../../hooks/state/analytics";
-import CertificationsPieChart from "./components/Charts/CertificationsPieChart";
+import {
+  useCertificationsStat,
+  useConsultationsDiagnosticsAnalytics,
+  useTableData,
+} from "../../../hooks/state/analytics";
+import AnalyticsPieChart from "./components/Charts/AnalyticsPieChart";
 import SpecialistsInfoTable from "./components/Table";
 import { ChartsWrapper } from "./styled";
 import { ReportTable } from "./components/Table/ReportTable";
@@ -22,8 +26,9 @@ const AnalyticsPage = () => {
   const {
     consultationsDiagnosticsReportData,
     fetchConsultationsDiagnosticsReportData,
+    prepareDataForPieChart,
     isConsultationsDiagnosticsReportLoading,
-  } = useConsultationsDiagnosticsReport();
+  } = useConsultationsDiagnosticsAnalytics();
   const { reportData, fetchReportData, isReportLoading } = useReport();
   const { childrenCountData, fetchChildrenCountData, isChildrenCountLoading } = useChildrenCount();
 
@@ -66,7 +71,24 @@ const AnalyticsPage = () => {
             </div>
           )}
 
-          <CertificationsPieChart employeesPedagogicalCertification={data} />
+          <div className="d-flex flex-row">
+            <AnalyticsPieChart title="Категориальный уровень педагогов" data={data} />
+
+            {isConsultationsDiagnosticsReportLoading ? (
+              <Loader />
+            ) : (
+              <div className="d-flex flex-row">
+                <AnalyticsPieChart
+                  title="Возраста детей с диагнозом РАС"
+                  data={prepareDataForPieChart(consultationsDiagnosticsReportData?.ages.aut_spec_dis)}
+                />
+                <AnalyticsPieChart
+                  title="Возраста детей с другим диагнозом"
+                  data={prepareDataForPieChart(consultationsDiagnosticsReportData?.ages.other)}
+                />
+              </div>
+            )}
+          </div>
           <SpecialistsInfoTable tableData={info} handleChange={changeTableData} />
         </ChartsWrapper>
       )}
