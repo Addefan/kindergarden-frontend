@@ -6,6 +6,6 @@ export const visitStatuses = Object.freeze({
 });
 
 export const translate = Object.freeze({
-  consultations: "Консультации",
-  primary_diagnostics: "Первичные диагностики",
+  consultation: "Консультации",
+  diagnostic: "Первичные диагностики",
 });

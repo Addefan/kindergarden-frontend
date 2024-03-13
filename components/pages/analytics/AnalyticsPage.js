@@ -21,11 +21,15 @@ const AnalyticsPage = () => {
   const { data: info, isLoading: loading, changeTableData } = useTableData();
   const {
     consultationsDiagnosticsReportData,
-    // fetchConsultationsDiagnosticsReportData,
+    fetchConsultationsDiagnosticsReportData,
     isConsultationsDiagnosticsReportLoading,
   } = useConsultationsDiagnosticsReport();
   const { reportData, fetchReportData, isReportLoading } = useReport();
   const { childrenCountData, fetchChildrenCountData, isChildrenCountLoading } = useChildrenCount();
+
+  useEffect(() => {
+    fetchConsultationsDiagnosticsReportData();
+  }, []);
 
   useEffect(() => {
     fetchReportData({
@@ -37,10 +41,6 @@ const AnalyticsPage = () => {
   useEffect(() => {
     fetchChildrenCountData();
   }, []);
-
-  // useEffect(() => {
-  //   fetchConsultationsDiagnosticsReportData();
-  // }, []);
 
   return (
     <>
@@ -61,11 +61,8 @@ const AnalyticsPage = () => {
               <ConsultationsDiagnosticsCountBarChart
                 title="Пройденные консультации и первичные диагностики"
                 data={consultationsDiagnosticsReportData}
-               />
-              <ConsultationsDiagnosticsDiagnosesBarChart
-                title="Результаты"
-                data={consultationsDiagnosticsReportData}
-               />
+              />
+              <ConsultationsDiagnosticsDiagnosesBarChart title="Результаты" data={consultationsDiagnosticsReportData} />
             </div>
           )}
 
