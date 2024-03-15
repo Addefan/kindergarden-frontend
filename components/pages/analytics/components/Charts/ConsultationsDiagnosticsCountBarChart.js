@@ -1,7 +1,7 @@
 import React from "react";
 import DefaultBarChart from "components/pages/kids/dashboards/DefaultBarChart";
 import theme from "public/styles/theme";
-import { translate } from "../../../../../utils/enums";
+import { translateDiagnosticConsultation } from "../../../../../utils/enums";
 
 const ConsultationsDiagnosticsCountBarChart = ({ title, data }) => {
   if (!data) {
@@ -11,7 +11,7 @@ const ConsultationsDiagnosticsCountBarChart = ({ title, data }) => {
 
   const labels = ["Количество пройденных консультации и первичных диагностик"];
   const datasets = Object.entries(data.completed).map(([label, value], i) => ({
-    label: translate[label],
+    label: translateDiagnosticConsultation[label],
     data: [value],
     backgroundColor: colors[i % colors.length],
   }));
