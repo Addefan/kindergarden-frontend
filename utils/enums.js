@@ -4,3 +4,8 @@ export const visitStatuses = Object.freeze({
   ILLNESS: "Б",
   SKIPPING: "Н",
 });
+
+export const translateDiagnosticConsultation = Object.freeze({
+  consultation: "Консультации",
+  diagnostic: "Первичные диагностики",
+});

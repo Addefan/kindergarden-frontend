@@ -2,6 +2,52 @@ import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { apiUrl } from "../utils";
 import AuthContext from "../../contexts/auth-context";
+import { useApiRequest } from "../api";
+
+const modifyDataConsultationsDiagnosticsAnalytics = (data) => {
+  Object.entries(data.ages).forEach(([, info]) => {
+    Object.entries(info).forEach(([age]) => {
+      if (age % 10 === 1 && age % 100 !== 11) {
+        info[`${age} год`] = info[age];
+      } else if ([2, 3, 4].includes(age % 10) && ![12, 13, 14].includes(age % 100)) {
+        info[`${age} года`] = info[age];
+      } else {
+        info[`${age} лет`] = info[age];
+      }
+      delete info[age];
+    });
+  });
+  return data;
+};
+const prepareDataForPieChart = (data) => {
+  const labels = [];
+  const values = [];
+  Object.entries(data).forEach(([key, value]) => {
+    labels.push(key);
+    values.push(value);
+  });
+  return { labels, values };
+};
+
+export const useConsultationsDiagnosticsAnalytics = () => {
+  const consultationsDiagnosticsReportUrl = `${apiUrl}/consultationsPrimaryDiagnosticAnalytics`;
+  const {
+    data: consultationsDiagnosticsReportData,
+    fetchData: fetchConsultationsDiagnosticsReportData,
+    isLoading: isConsultationsDiagnosticsReportLoading,
+  } = useApiRequest({
+    method: "get",
+    url: consultationsDiagnosticsReportUrl,
+    modifyData: modifyDataConsultationsDiagnosticsAnalytics,
+  });
+
+  return {
+    consultationsDiagnosticsReportData,
+    fetchConsultationsDiagnosticsReportData,
+    prepareDataForPieChart,
+    isConsultationsDiagnosticsReportLoading,
+  };
+};
 
 export const useCertificationsStat = () => {
   const url = `${apiUrl}/pedagogical_certifications/stats`;
