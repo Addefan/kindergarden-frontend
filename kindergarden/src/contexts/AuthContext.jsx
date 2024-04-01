@@ -2,6 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import { clearToken, getToken } from "@/services/localData.js";
 import { useLogin } from "@/hooks/action/auth.js";
 import { useProfile } from "@/hooks/state/profile.js";
+import Loader from "@/components/UI/loader/Loader.jsx";
 
 const AuthContext = createContext({});
 
@@ -65,7 +66,9 @@ export const AuthContextProvider = ({ children }) => {
     profileError,
   };
 
-  return <AuthContext.Provider value={contextValue}>{ children }</AuthContext.Provider>
+  return isProfileLoading ?
+    <Loader /> :
+    <AuthContext.Provider value={contextValue}>{ children }</AuthContext.Provider>
 }
 
 export default AuthContext
