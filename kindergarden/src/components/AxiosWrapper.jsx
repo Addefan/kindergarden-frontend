@@ -6,12 +6,15 @@ const AxiosWrapper = ({ children }) => {
   const { token, invalidTokenHandler } = useContext(AuthContext);
 
   useEffect(() => {
-    const requestInterceptor = api.interceptors.request.use((config) => {
+    const requestInterceptor = api.interceptors.request.use(
+      (config) => {
       config.headers.Authorization = `Token ${token}`;
       return config;
     });
 
-    const responseInterceptor = api.interceptors.response.use((error) => {
+    const responseInterceptor = api.interceptors.response.use(
+      (response) => response,
+      (error) => {
       invalidTokenHandler(error.response.status);
       return error;
     })

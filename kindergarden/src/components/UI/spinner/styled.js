@@ -26,6 +26,7 @@ export const StyledSpinner = styled.div(
       width: 0.06em;
       height: 0.2em;
       border-radius: 0.0555em;
+      /* TODO: add import these theme styles */
       background-color: ${colors.darkBlue};
       transform-origin: center -0.2222em;
       animation: ${spinnerFade} 1s infinite linear;
