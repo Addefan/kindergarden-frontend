@@ -1,5 +1,6 @@
 import { createContext, useState } from "react";
 import { clearToken, getToken } from "@/services/localData.js";
+import { useLogin } from "@/hooks/action/auth.js";
 
 const AuthContext = createContext({});
 
@@ -8,12 +9,23 @@ export const AuthContextProvider = ({ children }) => {
   const [role, setRole] = useState(null);
   const [profile, setProfile] = useState(null);
 
-  const login = () => {
+  const { loginOnBackend, isLoginLoading } = useLogin();
 
+  const login = async ({ email, password }) => {
+    const userData = await loginOnBackend({ email, password });
+    setToken(userData.token);
+    setRole(userData.role);
+    setProfile({
+      userId: userData.user_id,
+      firstName: userData.first_name,
+      lastName: userData.last_name,
+    });
+    // TODO: redirect logic
+    // TODO: handle errors
   };
 
   const fetchProfile = () => {
-
+    // TODO: call useProfile on first app render
   };
 
   const logout = () => {
@@ -28,6 +40,9 @@ export const AuthContextProvider = ({ children }) => {
     role,
     profile,
     logout,
+
+    loginOnBackend,
+    isLoginLoading,
   };
 
   return <AuthContext.Provider value={contextValue}>{ children }</AuthContext.Provider>
