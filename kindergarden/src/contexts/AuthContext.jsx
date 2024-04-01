@@ -9,7 +9,7 @@ export const AuthContextProvider = ({ children }) => {
   const [role, setRole] = useState(null);
   const [profile, setProfile] = useState(null);
 
-  const { loginOnBackend, isLoginLoading } = useLogin();
+  const { loginOnBackend, isLoginLoading, loginError } = useLogin();
 
   const login = async ({ email, password }) => {
     const userData = await loginOnBackend({ email, password });
@@ -21,7 +21,6 @@ export const AuthContextProvider = ({ children }) => {
       lastName: userData.last_name,
     });
     // TODO: redirect logic
-    // TODO: handle errors
   };
 
   const fetchProfile = () => {
@@ -43,6 +42,7 @@ export const AuthContextProvider = ({ children }) => {
 
     loginOnBackend,
     isLoginLoading,
+    loginError,
   };
 
   return <AuthContext.Provider value={contextValue}>{ children }</AuthContext.Provider>

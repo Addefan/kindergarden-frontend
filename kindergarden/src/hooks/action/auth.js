@@ -6,10 +6,11 @@ export const useLogin = () => {
     fetchData: loginOnBackend,
     isLoading: isLoginLoading,
     data: userData,
+    error: loginError,
   } = useApiRequest({
     method: "post",
     url: `${apiUrl}/auth/login/`,
   });
 
-  return { loginOnBackend, isLoginLoading, userData };
+  return { loginOnBackend, isLoginLoading, loginError, userData };
 };
