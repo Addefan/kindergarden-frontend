@@ -23,6 +23,13 @@ export const AuthContextProvider = ({ children }) => {
     // TODO: redirect logic
   };
 
+  const invalidTokenHandler = (status) => {
+    if (status === 401) {
+      logout();
+      // TODO: Router.push(LOGIN.pattern);
+    }
+  };
+
   const fetchProfile = () => {
     // TODO: call useProfile on first app render
   };
@@ -39,6 +46,7 @@ export const AuthContextProvider = ({ children }) => {
     role,
     profile,
     logout,
+    invalidTokenHandler,
 
     loginOnBackend,
     isLoginLoading,

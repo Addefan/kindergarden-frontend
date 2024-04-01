@@ -20,7 +20,6 @@ export const useApiRequest = ({ method, url = null, modifyData = (data) => data,
       result = modifyData(response?.data);
       setData(result);
     } catch (e) {
-      // TODO: maybe add invalidTokenHandler(e.response.status);
       setError(e.response.data.detail || e.message);
     }
     setIsLoading(false);
