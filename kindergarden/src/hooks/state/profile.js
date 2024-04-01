@@ -5,11 +5,12 @@ export const useProfile = () => {
   const {
     fetchData: fetchProfile,
     isLoading: isProfileLoading,
+    error: profileError,
     data: profile,
   } = useApiRequest({
     method: "get",
     url: `${apiUrl}/profile/`,
   });
 
-  return { fetchProfile, isProfileLoading, profile };
+  return { fetchProfile, isProfileLoading, profileError, profile };
 };
