@@ -23,6 +23,7 @@ export const AuthContextProvider = ({ children }) => {
       firstName: userData.first_name,
       lastName: userData.last_name,
     });
+    await getProfile();
     // TODO: redirect logic
   };
 
