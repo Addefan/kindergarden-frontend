@@ -25,7 +25,7 @@ const SuperadminProfileWrapper = ({ role }) => {
           <UserInfoCard
             email={profile?.email}
             roleName={role === "specialist" ? "Специалист" : "Администратор"}
-            avatar="/image/img.png"
+            avatar={profile?.photo_url}
             fullName={fullName}
           />
         </>

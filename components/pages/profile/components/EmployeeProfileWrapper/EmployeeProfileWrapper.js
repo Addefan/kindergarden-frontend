@@ -31,7 +31,7 @@ const EmployeeProfileWrapper = ({ role }) => {
           <UserInfoCard
             email={user?.email}
             roleName={role === "specialist" ? "Специалист" : "Администратор"}
-            avatar="/image/img.png"
+            avatar={user?.photo_url}
             fullName={fullName}
           />
           <EmployeesInfo specialist={specialist} data={EmployeeInfo(specialist)} />

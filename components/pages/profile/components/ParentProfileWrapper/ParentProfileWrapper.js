@@ -21,7 +21,7 @@ const ParentProfileWrapper = () => {
 
       {!(isLoading || loadingMe) && (
         <>
-          <UserInfoCard roleName="Родитель" avatar="/image/img.png" email={profile?.email} fullName={fullName} />
+          <UserInfoCard roleName="Родитель" avatar={profile?.photo_url} email={profile?.email} fullName={fullName} />
         </>
       )}
     </>
