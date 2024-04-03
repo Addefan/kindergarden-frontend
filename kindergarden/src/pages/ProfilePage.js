@@ -4,13 +4,14 @@ import { MainWrapper } from "@/components/shared/main_wrapper/styled.js";
 import LogoutButton from "@/components/UI/buttons/LogoutButton/LogoutButton.jsx";
 
 import { MainContent } from "@/components/shared/main_content/styled.js";
-import EmployeeProfileWrapper from "./components/EmployeeProfileWrapper";
+import EmployeeProfileWrapper from "@/components/profile/EmployeeProfileWrapper";
 import ParentProfileWrapper from "./components/ParentProfileWrapper";
 import SuperadminProfileWrapper from "./components/SuperadminProfileWrapper";
+import { useContext } from "react";
+import AuthContext from "@/contexts/AuthContext.jsx";
 
 const ProfilePage = () => {
-  // TODO роль из локал стораджа должна доставаться только в одном месте в проект. Дальше во всех местах роль надо брать из этого места
-  const role = localStorage.getItem("role");
+  const { role } = useContext(AuthContext);
 
   const renderProfile = () => {
     switch (role) {
