@@ -5,6 +5,9 @@ import {
   usePrimaryDiagnostics,
   usePrimaryDiagnosticsSpecialistAvailableTimes,
 } from "../../../../hooks/state/primaryDiagnostics";
+import { Link } from "../../../../routes";
+import { CONSULTATIONS } from "../../../../config/routes";
+import { MyBtnActive } from "../styled";
 
 const PrimaryDiagnosticsRequests = ({ specialistId }) => {
   const { fetchDataAvailableTimes, isLoadingAvailableTimesIsLoading, dataAvailableTimes } =
@@ -23,6 +26,9 @@ const PrimaryDiagnosticsRequests = ({ specialistId }) => {
         <Loader />
       ) : (
         <div>
+          <Link passHref route={CONSULTATIONS.name}>
+            <MyBtnActive type="button">Календарь консультаций и диагностик</MyBtnActive>
+          </Link>
           {dataPrimaryDiagnostics.map((diagnostic) => (
             <div>
               <DiagnosticInfo
