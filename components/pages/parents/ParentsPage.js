@@ -39,7 +39,7 @@ const ParentsPage = () => {
             {isDataLoading && <Loader />}
             {!isDataLoading && (
               <>
-                <UserInfoCard roleName="Родитель" avatar="/image/img.png" fullName={getFullName(currentParent)} />
+                <UserInfoCard roleName="Родитель" avatar={profile?.photo_url} fullName={getFullName(currentParent)} />
                 <LogoutButton />
                 <h2 className="mt-3">Анкеты дети</h2>
                 {profile?.child_set?.map((child) => (
