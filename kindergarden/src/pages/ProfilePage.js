@@ -4,7 +4,7 @@ import { MainWrapper } from "@/components/shared/main_wrapper/styled.js";
 import LogoutButton from "@/components/UI/buttons/LogoutButton/LogoutButton.jsx";
 
 import { MainContent } from "@/components/shared/main_content/styled.js";
-import EmployeeProfileWrapper from "@/components/profile/EmployeeProfileWrapper";
+import EmployeeProfileWrapper from "@/components/profile/employee_profile_wrapper/EmployeeProfileWrapper.jsx";
 import ParentProfileWrapper from "./components/ParentProfileWrapper";
 import SuperadminProfileWrapper from "./components/SuperadminProfileWrapper";
 import { useContext } from "react";

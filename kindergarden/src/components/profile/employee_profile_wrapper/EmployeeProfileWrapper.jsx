@@ -3,9 +3,9 @@ import { useEffect } from "react";
 import { useSpecialist } from "@/hooks/state/specialist.js";
 
 import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
-import EmployeesInfo from "components/pages/employees/components/EmployeesInfo";
-import { EmployeeInfo } from "components/pages/employees";
+import EmployeesInfo from "@/components/profile/employees_info/EmployeesInfo.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
+import { getEmployeesInfo } from "@/services/employees_info.js";
 
 const EmployeeProfileWrapper = ({ role }) => {
   const { fetchSpecialist, isSpecialistLoading, specialist } = useSpecialist();
@@ -33,7 +33,7 @@ const EmployeeProfileWrapper = ({ role }) => {
         avatar="/image/img.png"
         fullName={fullName}
       />
-      <EmployeesInfo specialist={specialist} data={EmployeeInfo(specialist)} />
+      <EmployeesInfo specialist={specialist} data={getEmployeesInfo(specialist)} />
     </>;
 };
 
