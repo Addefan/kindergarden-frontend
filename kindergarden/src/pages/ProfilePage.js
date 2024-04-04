@@ -6,7 +6,7 @@ import LogoutButton from "@/components/UI/buttons/LogoutButton/LogoutButton.jsx"
 import { MainContent } from "@/components/shared/main_content/styled.js";
 import EmployeeProfileWrapper from "@/components/profile/employee_profile_wrapper/EmployeeProfileWrapper.jsx";
 import ParentProfileWrapper from "./components/ParentProfileWrapper";
-import SuperadminProfileWrapper from "./components/SuperadminProfileWrapper";
+import SuperadminProfileWrapper from "@/components/profile/superadmin_profile_wrapper/SuperadminProfileWrapper.jsx";
 import { useContext } from "react";
 import AuthContext from "@/contexts/AuthContext.jsx";
 
