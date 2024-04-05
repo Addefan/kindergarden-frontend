@@ -1,5 +1,3 @@
-import withAuthSecurity from "hocs/withAuthSecurity";
-
 import { MainWrapper } from "@/components/shared/main_wrapper/styled.js";
 import LogoutButton from "@/components/UI/buttons/LogoutButton/LogoutButton.jsx";
 
@@ -43,4 +41,5 @@ const ProfilePage = () => {
   );
 };
 
-export default withAuthSecurity(ProfilePage);
+// export default withAuthSecurity(ProfilePage);
+export default ProfilePage;

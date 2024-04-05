@@ -16,7 +16,7 @@ const UserInfoCard = ({ avatar, fullName, roleName, email }) => (
       <StyledImage alt="Avatar" src={avatar || defaultPhotoSrc} />
     </StyledImageWrapper>
     <InfoWrapper>
-      <KidName>{fullName || "Иванов Никита Николаевич"}</KidName>
+      <KidName>{fullName}</KidName>
       <KidDate>{roleName}</KidDate>
       {email && <KidDate>{email}</KidDate>}
     </InfoWrapper>

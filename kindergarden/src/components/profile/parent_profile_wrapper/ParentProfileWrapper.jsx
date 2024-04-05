@@ -4,7 +4,6 @@ import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 
 const ParentProfileWrapper = () => {
-  const userId = localStorage.getItem("user_id");
   const { profile, isProfileLoading } = useContext(AuthContext);
 
   const fullName = profile?.patronymic
