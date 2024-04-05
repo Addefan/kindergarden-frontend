@@ -14,3 +14,16 @@ export const useLogin = () => {
 
   return { loginOnBackend, isLoginLoading, loginError, userData };
 };
+
+export const useLogout = () => {
+  const {
+    fetchData: logoutOnBackend,
+    isLoading: isLogoutLoading,
+    error: logoutError,
+  } = useApiRequest({
+    method: "post",
+    url: `${apiUrl}/auth/logout/`,
+  });
+
+  return { logoutOnBackend, isLogoutLoading, logoutError };
+};

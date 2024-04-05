@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import { clearToken, getToken } from "@/services/localData.js";
-import { useLogin } from "@/hooks/action/auth.js";
+import { useLogin, useLogout } from "@/hooks/action/auth.js";
 import { useProfile } from "@/hooks/state/profile.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 
@@ -13,6 +13,7 @@ export const AuthContextProvider = ({ children }) => {
 
   const { loginOnBackend, isLoginLoading, loginError } = useLogin();
   const { fetchProfile, isProfileLoading, profileError } = useProfile();
+  const { logoutOnBackend, isLogoutLoading, logoutError} = useLogout();
 
   const login = async ({ email, password }) => {
     const userData = await loginOnBackend({ email, password });
@@ -40,11 +41,13 @@ export const AuthContextProvider = ({ children }) => {
     setProfile(profileData);
   };
 
-  const logout = () => {
+  const logout = async () => {
+    await logoutOnBackend({})
     setToken(null);
     setRole(null);
     setProfile(null);
     clearToken();
+  //   TODO: redirect to login
   };
 
   useEffect(() => {
@@ -55,12 +58,15 @@ export const AuthContextProvider = ({ children }) => {
     token,
     role,
     profile,
-    logout,
     invalidTokenHandler,
 
     login,
     isLoginLoading,
     loginError,
+
+    logout,
+    isLogoutLoading,
+    logoutError,
 
     getProfile,
     isProfileLoading,

@@ -1,7 +1,9 @@
 import './App.css'
 
 function App() {
-  return <></>
+  return <>
+  {/*  TODO: add header */}
+  </>
 }
 
 export default App
