@@ -36,7 +36,7 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const getProfile = async () => {
-    const profileData = await fetchProfile({});
+    const profileData = await fetchProfile({}, undefined, { headers: { Authorization: `Token ${token}` } });
     setRole(profileData.role);
     setProfile(profileData);
   };

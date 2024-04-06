@@ -9,10 +9,4 @@ const api = axios.create({
   },
 });
 
-api.interceptors.request.use((config) => {
-  const token = typeof window !== "undefined" ? window.localStorage.getItem("accessToken") : "";
-  config.headers.Authorization = `Token ${token}`;
-  return config;
-});
-
 export default api;
