@@ -1,5 +1,5 @@
-import LineInfoCard from "@/components/shared/info_card/line_info_card/LineInfoCard.js";
-import BlockInfoCard from "@/components/shared/info_card/block_info_card/BlockInfoCard.js";
+import LineInfoCard from "@/components/shared/info_card/line_info_card/LineInfoCard.jsx";
+import BlockInfoCard from "@/components/shared/info_card/block_info_card/BlockInfoCard.jsx";
 
 const EmployeesInfo = ({ data }) => (
   <>

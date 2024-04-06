@@ -5,19 +5,18 @@ import { useSpecialist } from "@/hooks/state/specialist.js";
 import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
 import EmployeesInfo from "@/components/profile/employees_info/EmployeesInfo.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
-import { getEmployeesInfo } from "@/services/employees_info.js";
+import { getEmployeesInfo } from "@/services/employeesInfo.js";
+import { getFullName } from "@/services/getFullName.js";
 
 const EmployeeProfileWrapper = ({ role }) => {
   const { fetchSpecialist, isSpecialistLoading, specialist } = useSpecialist();
   const { user } = specialist;
-  const fullName = user?.patronymic
-    ? `${user?.last_name} ${user?.first_name} ${user?.patronymic}`
-    : `${user?.first_name} ${user?.last_name}`;
+  const fullName = getFullName(user || {});
   // TODO: redirect to profile edit
   // if (specialistError) Router.push(PROFILE_EDIT.pattern);
 
   useEffect(() => {
-    fetchSpecialist();
+    fetchSpecialist({});
   }, []);
 
   return isSpecialistLoading ?
