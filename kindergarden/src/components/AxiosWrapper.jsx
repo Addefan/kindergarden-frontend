@@ -1,9 +1,11 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import AuthContext from "@/contexts/AuthContext.jsx";
 import api from "@/services/axios.config.js";
+import Loader from "@/components/UI/loader/Loader.jsx";
 
 const AxiosWrapper = ({ children }) => {
   const { token, invalidTokenHandler } = useContext(AuthContext);
+  const [isAxiosReady, setIsAxiosReady] = useState(false);
 
   useEffect(() => {
     const requestInterceptor = api.interceptors.request.use(
@@ -19,6 +21,8 @@ const AxiosWrapper = ({ children }) => {
       return error;
     })
 
+    setIsAxiosReady(true);
+
     return () => {
       api.interceptors.request.eject(requestInterceptor);
       api.interceptors.response.eject(responseInterceptor);
@@ -26,7 +30,9 @@ const AxiosWrapper = ({ children }) => {
 
   }, []);
 
-  return children;
+  return isAxiosReady ?
+    children :
+    <Loader />;
 };
 
 export default AxiosWrapper;
