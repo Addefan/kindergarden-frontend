@@ -5,9 +5,9 @@ const EmployeesInfo = ({ data }) => (
   <>
     {data.map(({ values, title, type }) =>
       type === "block" ? (
-        <BlockInfoCard canEdit={false} title={title} data={values} />
+        <BlockInfoCard key={title} canEdit={false} title={title} data={values} />
       ) : (
-        <LineInfoCard isNotEdit title={title} data={values} />
+        <LineInfoCard key={title} isNotEdit title={title} data={values} />
       )
     )}
   </>

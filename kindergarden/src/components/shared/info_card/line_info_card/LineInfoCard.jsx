@@ -10,13 +10,12 @@ const LineInfoCard = ({ data, title, state = {}, setState = () => {}, isNotEdit,
     <>
       <Title> {title} </Title>
       {!isNotEdit && <EditLink onClick={setIsEditState} />}
-      {data.map(({ name, initialValue, key }) => (
-        <Text key={key}>
+      {data.map(({ name, initialValue }) => (
+        <Text key={name}>
           <SubTitle> {name}: </SubTitle>
           {initialValue ? (
             <EditValue
               action={action}
-              valueKey={key}
               state={state}
               setState={setState}
               initialValue={initialValue}

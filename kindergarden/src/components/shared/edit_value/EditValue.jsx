@@ -8,14 +8,15 @@ const EditValue = ({ initialValue, isEdit, isTextArea, setState, state, valueKey
     setValue(value);
   };
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(async () => {
-    if (initialValue !== currentValue) {
-      if (valueKey) {
-        setState({ ...state, [valueKey]: currentValue });
-        await action({ ...state, [valueKey]: currentValue });
+  useEffect(() => {
+    (async () => {
+      if (initialValue !== currentValue) {
+        if (valueKey) {
+          setState({ ...state, [valueKey]: currentValue });
+          await action({ ...state, [valueKey]: currentValue });
+        }
       }
-    }
+    })();
   }, [action, currentValue, initialValue, isEdit, setState, state, valueKey]);
 
   return isEdit ? (
