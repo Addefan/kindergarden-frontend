@@ -10,10 +10,6 @@ export const useSpecialist = () => {
   } = useApiRequest({
     method: "get",
     url: `${apiUrl}/profile/specialist/`,
-    modifyData: data => ({
-      ...data?.data,
-      parent: data?.data,
-    }),
   });
 
   return { fetchSpecialist, isSpecialistLoading, specialistError, specialist };
