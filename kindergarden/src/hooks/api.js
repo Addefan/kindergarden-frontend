@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from "@/services/axios.config";
+import api from "@/services/axios.config.js";
 
 export const useApiRequest = ({ method, url = null, modifyData = (data) => data, requestOptions = {} }) => {
   const [data, setData] = useState([]);
@@ -21,8 +21,9 @@ export const useApiRequest = ({ method, url = null, modifyData = (data) => data,
       setData(result);
     } catch (e) {
       setError(e.response.data.detail || e.message);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
     return result;
   };
 
