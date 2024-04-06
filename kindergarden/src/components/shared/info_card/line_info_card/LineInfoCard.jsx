@@ -1,7 +1,7 @@
 import { useState } from "react";
 import EditLink from "@/components/shared/edit_link/EditLink.jsx";
 import EditValue from "@/components/shared/edit_value/EditValue.jsx";
-import { SubTitle, Text, Title, StyledButton } from "@/components/shared/info_card/line_info_card/styled.js";
+import { StyledButton, SubTitle, Text, Title } from "@/components/shared/info_card/line_info_card/styled.js";
 
 const LineInfoCard = ({ data, title, state = {}, setState = () => {}, isNotEdit, action }) => {
   const [isEditState, setIsEditState] = useState(false);

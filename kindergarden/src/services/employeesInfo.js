@@ -100,11 +100,11 @@ export const getEmployeesInfo = (specialist) =>
           name: "Научно-педагогический стаж стаж",
           initialValue: specialist.science_exp_date_from
             ? `с ${specialist.science_exp_date_from} (${plural(
-              specialist.science_exp_years_count,
-              "%d год",
-              "%d года",
-              "%d лет"
-            )})`
+                specialist.science_exp_years_count,
+                "%d год",
+                "%d года",
+                "%d лет"
+              )})`
             : "Нет данных",
         },
         {
