@@ -1,5 +1,3 @@
-import React from "react";
-
 import { StyledSpinner } from "@/components/UI/spinner/styled";
 
 const Spinner = ({ customStyles }) => (
