@@ -30,7 +30,7 @@ export const AuthContextProvider = ({ children }) => {
 
   const invalidTokenHandler = (status) => {
     if (status === 401) {
-      logout();
+      clearAuthData();
       // TODO: Router.push(LOGIN.pattern);
     }
   };
@@ -41,12 +41,16 @@ export const AuthContextProvider = ({ children }) => {
     setProfile(profileData);
   };
 
-  const logout = async () => {
-    await logoutOnBackend({})
+  const clearAuthData = () => {
     setToken(null);
     setRole(null);
     setProfile(null);
     clearToken();
+  };
+
+  const logout = async () => {
+    await logoutOnBackend({});
+    clearAuthData();
   //   TODO: redirect to login
   };
 
