@@ -4,7 +4,7 @@ import { StyledInput, StyledTextarea } from "@/components/shared/edit_value/styl
 const EditValue = ({ initialValue, isEdit, isTextArea, setState, state, valueKey, action }) => {
   const [currentValue, setValue] = useState(initialValue);
   const handleChange = (event) => {
-    const { value } = event?.target;
+    const { value } = event?.target || {};
     setValue(value);
   };
 

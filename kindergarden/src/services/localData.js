@@ -7,5 +7,5 @@ export function getToken() {
 }
 
 export function clearToken() {
-  localStorage.setItem("token", null);
+  localStorage.removeItem("token");
 }
