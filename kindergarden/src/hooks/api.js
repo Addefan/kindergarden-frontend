@@ -24,3 +24,10 @@ export const useLoaderAndErrors = (request) => {
     errors,
   ];
 };
+
+export const useModifyResponse = (request, modify) => {
+  return async function (...args) {
+    const response = await request(...args);
+    return modify(response);
+  };
+};
