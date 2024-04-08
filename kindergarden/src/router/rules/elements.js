@@ -1,0 +1,17 @@
+export const showVbmappButton = "show:vbmapp:button";
+export const showAnalyticsButton = "show:analytic:button";
+export const showAdministrationButton = "show:administration:button";
+export const showParentVisitingButton = "show:visiting:button";
+export const showKidsPage = "show:kids:page";
+export const showKidsResultsPage = "show:kidsresults:page";
+export const showCoursesButton = "show:groups:button";
+export const showLessonHistoryButton = "show:history:button";
+export const showScheduleButton = "show:schedule:button";
+export const showExploreDataButton = "show:showexploredata:button";
+export const showConsultationsButton = "show:showconsultations:button";
+export const showPrimaryDiagnosticsButton = "show:showprimarydiagnostics:button";
+export const showManagementButton = "show:management:button";
+export const showEmailButton = "show:email:button";
+export const showDeleteAndUpdateMenuButtons = "show:deleteandupdatemenu:button";
+export const clickMenuSlot = "click:menu:slot";
+export const showMenusButton = "show:menus:button";
