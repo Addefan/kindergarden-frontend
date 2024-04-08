@@ -1,30 +1,33 @@
 import { useState } from "react";
-import api from "@/services/axios.config";
 
-export const useApiRequest = ({ method, url = null, modifyData = (data) => data, requestOptions = {} }) => {
-  const [data, setData] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+export const useLoaderAndErrors = (request) => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [errors, setErrors] = useState(null);
 
-  const fetchData = async (requestData, requestUrl = url, options = requestOptions) => {
-    const requestConfig = { method, url: requestUrl, ...options };
-    const dataParam = method === "get" ? "params" : "data";
-    requestConfig[dataParam] = requestData;
+  return [
+    async function (...args) {
+      let response;
 
-    let result = null;
-    setError(null);
-    setIsLoading(true);
+      setIsLoading(true);
+      setErrors(null);
 
-    try {
-      const response = await api.request(requestConfig);
-      result = modifyData(response?.data);
-      setData(result);
-    } catch (e) {
-      setError(e.response.data.detail || e.message);
-    }
-    setIsLoading(false);
-    return result;
+      try {
+        response = await request(...args);
+      } catch (e) {
+        setErrors(e.response.data || e.message);
+      } finally {
+        setIsLoading(false);
+      }
+      return response;
+    },
+    isLoading,
+    errors,
+  ];
+};
+
+export const useModifyResponse = (request, modify) => {
+  return async function (...args) {
+    const response = await request(...args);
+    return modify(response);
   };
-
-  return { fetchData, isLoading, data, error };
 };

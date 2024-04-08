@@ -10,14 +10,14 @@ const spinnerFade = keyframes`
 `;
 
 export const StyledSpinner = styled.div(
-  ({ customStyles, theme: { colors } }) => css`
+  ({ $customStyles, theme: { colors } }) => css`
     font-size: 4.5rem;
     position: relative;
     display: inline-block;
     width: 1.2em;
     height: 1.2em;
 
-    ${customStyles && customStyles()}
+    ${$customStyles && $customStyles()}
 
     div {
       position: absolute;

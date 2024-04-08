@@ -1,8 +1,9 @@
 import { createContext, useEffect, useState } from "react";
 import { clearToken, getToken } from "@/services/localData.js";
-import { useLogin, useLogout } from "@/hooks/action/auth.js";
-import { useProfile } from "@/hooks/state/profile.js";
+import { loginApi, logoutApi } from "@/api/action/auth.js";
+import { getProfileApi } from "@/api/state/profile.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
+import { useLoaderAndErrors } from "@/hooks/api.js";
 
 const AuthContext = createContext({});
 
@@ -11,9 +12,9 @@ export const AuthContextProvider = ({ children }) => {
   const [role, setRole] = useState(null);
   const [profile, setProfile] = useState(null);
 
-  const { loginOnBackend, isLoginLoading, loginError } = useLogin();
-  const { fetchProfile, isProfileLoading, profileError } = useProfile();
-  const { logoutOnBackend, isLogoutLoading, logoutError} = useLogout();
+  const [loginOnBackend, isLoginLoading, loginErrors] = useLoaderAndErrors(loginApi);
+  const [fetchProfile, isProfileLoading, profileErrors] = useLoaderAndErrors(getProfileApi);
+  const [logoutOnBackend, isLogoutLoading, logoutErrors] = useLoaderAndErrors(logoutApi);
 
   const login = async ({ email, password }) => {
     const userData = await loginOnBackend({ email, password });
@@ -30,24 +31,28 @@ export const AuthContextProvider = ({ children }) => {
 
   const invalidTokenHandler = (status) => {
     if (status === 401) {
-      logout();
+      clearAuthData();
       // TODO: Router.push(LOGIN.pattern);
     }
   };
 
   const getProfile = async () => {
-    const profileData = await fetchProfile({});
+    const profileData = await fetchProfile(token);
     setRole(profileData.role);
     setProfile(profileData);
   };
 
-  const logout = async () => {
-    await logoutOnBackend({})
+  const clearAuthData = () => {
     setToken(null);
     setRole(null);
     setProfile(null);
     clearToken();
-  //   TODO: redirect to login
+  };
+
+  const logout = async () => {
+    await logoutOnBackend({});
+    clearAuthData();
+    //   TODO: redirect to login
   };
 
   useEffect(() => {
@@ -62,20 +67,20 @@ export const AuthContextProvider = ({ children }) => {
 
     login,
     isLoginLoading,
-    loginError,
+    loginErrors,
 
     logout,
     isLogoutLoading,
-    logoutError,
+    logoutErrors,
 
     getProfile,
     isProfileLoading,
-    profileError,
+    profileErrors,
   };
 
   return isProfileLoading ?
     <Loader /> :
-    <AuthContext.Provider value={contextValue}>{ children }</AuthContext.Provider>
-}
+    <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>;
+};
 
-export default AuthContext
+export default AuthContext;

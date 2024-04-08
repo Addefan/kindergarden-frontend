@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 
 import { Logout } from "@/components/UI/buttons/LogoutButton/styled.js";
 import AuthContext from "@/contexts/AuthContext.jsx";

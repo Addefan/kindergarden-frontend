@@ -4,18 +4,19 @@ import { StyledInput, StyledTextarea } from "@/components/shared/edit_value/styl
 const EditValue = ({ initialValue, isEdit, isTextArea, setState, state, valueKey, action }) => {
   const [currentValue, setValue] = useState(initialValue);
   const handleChange = (event) => {
-    const { value } = event?.target;
+    const { value } = event?.target || {};
     setValue(value);
   };
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(async () => {
-    if (initialValue !== currentValue) {
-      if (valueKey) {
-        setState({ ...state, [valueKey]: currentValue });
-        await action({ ...state, [valueKey]: currentValue });
+  useEffect(() => {
+    (async () => {
+      if (initialValue !== currentValue) {
+        if (valueKey) {
+          setState({ ...state, [valueKey]: currentValue });
+          await action({ ...state, [valueKey]: currentValue });
+        }
       }
-    }
+    })();
   }, [action, currentValue, initialValue, isEdit, setState, state, valueKey]);
 
   return isEdit ? (

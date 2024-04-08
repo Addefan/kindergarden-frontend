@@ -2,13 +2,12 @@ import { useContext } from "react";
 import AuthContext from "@/contexts/AuthContext.jsx";
 import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
+import { getFullName } from "@/services/getFullName.js";
 
 const ParentProfileWrapper = () => {
   const { profile, isProfileLoading } = useContext(AuthContext);
 
-  const fullName = profile?.patronymic
-    ? `${profile?.last_name} ${profile?.first_name} ${profile?.patronymic}`
-    : `${profile?.first_name} ${profile?.last_name}`;
+  const fullName = getFullName(profile || {});
 
   return isProfileLoading ?
     <Loader /> :
