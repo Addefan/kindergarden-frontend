@@ -1,7 +1,7 @@
 import ProfilePage from "@/pages/ProfilePage.jsx";
 
 // eslint-disable-next-line no-undef
-module.exports  = {
+export const routes  = {
 //   HOME: { name: "home", path: "/", component: "index" },
 //   MAIN: { name: "main", path: "/main", component: "main" },
 //   LOGIN: { name: "login", path: "/auth/login", component: "auth/login" },
