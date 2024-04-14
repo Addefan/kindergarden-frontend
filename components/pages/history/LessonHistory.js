@@ -125,20 +125,30 @@ const LessonHistory = () => {
   const handleExport = useCallback((start_date) => {
     const start = moment(start_date).format("YYYY-MM-01");
     const end = moment(start_date).endOf("month").format("YYYY-MM-DD");
-    const url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
+    const fields = buttonDictRef.current
+      .filter((item) => item.value)
+      .sort((prev, curr) => prev.order - curr.order)
+      .map((item) => item.name);
+    const url = `${apiUrl}/profile/specialist/timetable/export`;
 
-    axios.get(url, { responseType: "blob", headers: { Authorization: `Token ${getToken()}` } }).then((response) => {
-      const href = URL.createObjectURL(response.data);
+    axios
+      .get(url, {
+        responseType: "blob",
+        headers: { Authorization: `Token ${getToken()}` },
+        params: { start_date: start, end_date: end, fields: fields.join(",") },
+      })
+      .then((response) => {
+        const href = URL.createObjectURL(response.data);
 
-      const link = document.createElement("a");
-      link.href = href;
-      link.setAttribute("download", `export_${start}.xlsx`);
-      document.body.appendChild(link);
-      link.click();
+        const link = document.createElement("a");
+        link.href = href;
+        link.setAttribute("download", `export_${start}.xlsx`);
+        document.body.appendChild(link);
+        link.click();
 
-      document.body.removeChild(link);
-      URL.revokeObjectURL(href);
-    });
+        document.body.removeChild(link);
+        URL.revokeObjectURL(href);
+      });
   });
 
   const onDeleteElement = () => {
