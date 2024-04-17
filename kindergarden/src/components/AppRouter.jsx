@@ -6,7 +6,7 @@ const AppRouter = () => {
   return (
     <Routes>
       {Object.entries(routes).map(([name, route]) =>
-        <Route key={name} path={route.path} element={route.component} exact={route.exact}></Route>)}
+        <Route key={name} path={route.path} element={route.component}></Route>)}
     </Routes>
   );
 };

@@ -22,6 +22,7 @@ import // VBMAPP,
 // MAIN,
 // CONSULTATIONS,
 // PRIMARY_DIAGNOSTICS,
+// from
 "@/router/index.jsx";
 import * as pages from "@/router/index.jsx";
 
