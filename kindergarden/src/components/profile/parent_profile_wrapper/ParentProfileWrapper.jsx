@@ -1,29 +1,16 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import AuthContext from "@/contexts/AuthContext.jsx";
 import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { getFullName } from "@/services/getFullName.js";
-import { useLoaderAndErrors } from "@/hooks/api.js";
-import { getParentApi } from "@/api/state/parent.js";
 import LogoutButton from "@/components/UI/buttons/LogoutButton/LogoutButton.jsx";
 
 const ParentProfileWrapper = () => {
-  const [parent, setParent] = useState(null);
   const { profile, isProfileLoading } = useContext(AuthContext);
-  const [getParent, isParentLoading, parentErrors] = useLoaderAndErrors(getParentApi);
 
   const fullName = getFullName(profile || {});
-  const isLoading = isProfileLoading || isParentLoading;
 
-
-  useEffect(() => {
-    (async () => {
-      const data = await getParent();
-      setParent(data);
-    })();
-  }, []);
-
-  return isLoading ?
+  return isProfileLoading ?
     <Loader /> :
     <>
       <UserInfoCard roleName="Родитель" avatar="/image/img.png" email={profile?.email}  fullName={fullName} />

@@ -27,14 +27,12 @@ const ProfilePage = () => {
   };
 
   return (
-    <>
-      <MainWrapper>
-        <MainContent>
-          <LogoutButton />
-          {renderProfile()}
-        </MainContent>
-      </MainWrapper>
-    </>
+    <MainWrapper>
+      <MainContent>
+        <LogoutButton />
+        {renderProfile()}
+      </MainContent>
+    </MainWrapper>
   );
 };
 
