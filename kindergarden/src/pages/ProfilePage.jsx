@@ -7,6 +7,7 @@ import SuperadminProfileWrapper from "@/components/profile/superadmin_profile_wr
 import { useContext } from "react";
 import AuthContext from "@/contexts/AuthContext.jsx";
 import ParentProfileWrapper from "@/components/profile/parent_profile_wrapper/ParentProfileWrapper.jsx";
+import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
 
 const ProfilePage = () => {
   const { role } = useContext(AuthContext);
@@ -41,5 +42,4 @@ const ProfilePage = () => {
   );
 };
 
-// export default withAuthSecurity(ProfilePage);
-export default ProfilePage;
+export default withAuthSecurity(ProfilePage);

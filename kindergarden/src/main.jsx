@@ -9,16 +9,19 @@ import BootstrapProvider from "@bootstrap-styled/provider";
 import GlobalStyle from "@/assets/globalStyles.js";
 import theme from "@/assets/theme.js";
 import customTheme from "@/assets/bootstrapTheme.js";
+import { BrowserRouter } from "react-router-dom";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BootstrapProvider theme={customTheme}>
     <ThemeProvider theme={theme}>
       <AuthContextProvider>
         <AxiosWrapper>
-          <GlobalStyle />
-          <App />
+          <BrowserRouter>
+            <GlobalStyle />
+            <App />
+          </BrowserRouter>
         </AxiosWrapper>
       </AuthContextProvider>
     </ThemeProvider>
-  </BootstrapProvider>
+  </BootstrapProvider>,
 );
