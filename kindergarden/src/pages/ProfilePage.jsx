@@ -15,11 +15,7 @@ const ProfilePage = () => {
   const renderProfile = () => {
     switch (role) {
       case "parent": {
-        return (
-          <MainContent>
-            <ParentProfileWrapper />
-          </MainContent>
-        );
+        return <ParentProfileWrapper />;
       }
       case "superuser": {
         return <SuperadminProfileWrapper />;
