@@ -3,8 +3,6 @@ import AuthContext from "@/contexts/AuthContext.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { ChildInfoContainer } from "@/components/parent_kids/styled.js";
 import VisitCalendar from "@/components/parent_kids/VisitCalendar.jsx";
-import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
-import withRoutesRules from "@/hocs/withRoutesRules.jsx";
 
 const KidsAttendance = () => {
   const { profile, isProfileLoading } = useContext(AuthContext);
@@ -54,4 +52,4 @@ const KidsAttendance = () => {
     </>;
 };
 
-export default withRoutesRules(withAuthSecurity(KidsAttendance));
+export default KidsAttendance;

@@ -6,11 +6,12 @@ import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getEventsApi } from "@/api/state/courses.js";
 import { getChildGroupVisits } from "@/api/state/groups.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
+import dayGridPlugin from "@fullcalendar/daygrid"
 
 const VisitCalendar = ({ child, group }) => {
-  const [visits, setVisits] = useState(null);
-  const [tasks, setTasks] = useState(null);
-  const [courseEvents, setCourseEvents] = useState(null);
+  const [visits, setVisits] = useState({  });
+  const [tasks, setTasks] = useState([]);
+  const [courseEvents, setCourseEvents] = useState([]);
   const [currentDate, setCurrentDate] = useState(moment().format("YYYY-MM-DD"));
 
   // TODO в один объект
