@@ -3,8 +3,8 @@ import { useProfile } from "hooks/state/profile";
 
 import UserInfoCard from "components/shared/moleculs/UserInfoCard";
 import Loader from "components/shared/atoms/Loader";
+import RedirectForm from "components/shared/moleculs/RedirectForm/RedirectForm";
 import { EditButton } from "../EmployeeProfileWrapper/styled";
-import { Link } from "../../../../../routes";
 import { apiHost } from "../../../../../hooks/utils";
 
 const SuperadminProfileWrapper = ({ role }) => {
@@ -19,9 +19,12 @@ const SuperadminProfileWrapper = ({ role }) => {
 
       {!isLoading && (
         <>
-          <Link href={`${apiHost}/admin/users/baseuser/${profile.id}/change/`}>
-            <EditButton type="submit"> Редактировать </EditButton>
-          </Link>
+          <RedirectForm
+            method="post"
+            redirectURL={`${apiHost}/admin/autologin/`}
+            Button={<EditButton style={{ top: "-2.7rem", marginLeft: "6rem" }}> Редактировать </EditButton>}
+            next={`/admin/users/baseuser/${profile.id}/change/`}
+          />
           <UserInfoCard
             email={profile?.email}
             roleName={role === "specialist" ? "Специалист" : "Администратор"}
