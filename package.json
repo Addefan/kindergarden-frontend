@@ -40,6 +40,7 @@
     "react-bootstrap": "^2.0.0",
     "react-bootstrap-typeahead": "^6.1.2",
     "react-chartjs-2": "^3.3.0",
+    "react-cookie": "^7.1.4",
     "react-datepicker": "^4.6.0",
     "react-dom": "^17.0.1",
     "react-multi-date-picker": "^4.4.1",

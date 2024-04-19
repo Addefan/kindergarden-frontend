@@ -58,6 +58,7 @@ export const Header = () => {
                     method="post"
                     redirectURL={`${apiHost}/admin/autologin/`}
                     Button={<HeaderButton className="nav-link">Управление</HeaderButton>}
+                    next="/admin"
                   />
                 </li>
               )}
