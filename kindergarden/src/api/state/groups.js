@@ -9,7 +9,6 @@ export const getChildGroupVisits = async (childId, year, month) => {
       date__month: month,
     },
   });
-  console.log(response);
   return {
     groupVisits: response.data.results,
     holidays: response.data.holidays,

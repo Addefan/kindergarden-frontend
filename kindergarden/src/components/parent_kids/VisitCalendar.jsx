@@ -9,7 +9,7 @@ import Loader from "@/components/UI/loader/Loader.jsx";
 import dayGridPlugin from "@fullcalendar/daygrid"
 
 const VisitCalendar = ({ child, group }) => {
-  const [visits, setVisits] = useState({  });
+  const [visits, setVisits] = useState({});
   const [tasks, setTasks] = useState([]);
   const [courseEvents, setCourseEvents] = useState([]);
   const [currentDate, setCurrentDate] = useState(moment().format("YYYY-MM-DD"));

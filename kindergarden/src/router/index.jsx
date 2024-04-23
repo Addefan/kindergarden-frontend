@@ -1,7 +1,5 @@
-import ProfilePage from "@/pages/ProfilePage.jsx";
+import { lazy } from "react";
 
-// eslint-disable-next-line no-undef
-export const routes  = {
 //   HOME: { name: "home", path: "/", component: "index" },
 //   MAIN: { name: "main", path: "/main", component: "main" },
 //   LOGIN: { name: "login", path: "/auth/login", component: "auth/login" },
@@ -11,12 +9,14 @@ export const routes  = {
 //   EMPLOYEES_DASHBOARD: { name: "employees_dashboard", path: "/employees/dashboard", component: "employees/dashboard" },
 // // EMPLOYEES_PROFILE: { name: 'employees_profile', path: '/employees/:id', component: 'employees/[id]'},
 //   PARENT_PROFILE: { name: "parent", path: "/parent/:name", component: "parent/name" },
-//   PARENTS_KIDS: { name: "parents_kids", path: "/parents/kids", component: "parents/kids" },
+const ParentsKidsPage = lazy(() => import("@/pages/ParentsKidsPage.jsx"));
+export const PARENTS_KIDS = { name: "parents_kids", path: "/parents/kids", component: <ParentsKidsPage /> };
 //   PARENTS_RESULTS: { name: "parents_results", path: "/parents/results", component: "parents/results" },
 //   PARENTS_PAGE: { name: "parents", path: "/parents", component: "/parents" },
 //   VBMAPP: { name: "vbmapp", path: "/kid/:id/vbmapp", component: "kid/[id]/vbmapp" },
 //   GROUPS: { name: "groups", path: "/groups", component: "groups" },
-  PROFILE: { name: "profile", path: "/profile", component: <ProfilePage /> },
+const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
+export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> }
   // PROFILE_EDIT: { name: "editProfile", path: "/profile/edit", component: "profile/edit" },
   // PROFILE_PARENT: { name: "profile_parent", path: "/profile/:name", component: "parent/name" },
   // SHOW_HOMEWORK: { name: "show_homework", path: "/groups/homework", component: "groups/homework" },
@@ -51,4 +51,3 @@ export const routes  = {
   // PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", path: "/primaryDiagnostics", component: "primaryDiagnostics" },
   // EVENTS: { name: "events", path: "/events", component: "events" },
   // MENUS: { name: "menus", path: "/menus", component: "menus" },
-}
