@@ -54,6 +54,7 @@ const AnalyticsPage = () => {
         <Loader />
       ) : (
         <ChartsWrapper>
+          <h2 className="fw-bold">Отчет по дням</h2>
           <Title>
             Количество детей в детском саду: {isChildrenCountLoading ? <Loader /> : childrenCountData.children_count}
           </Title>
