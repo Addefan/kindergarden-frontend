@@ -8,11 +8,11 @@ import { lazy } from "react";
 //   KIDS_GROUPS: { name: "kids_groups", path: "/kids/groups", component: "kids/groups" },
 //   EMPLOYEES_DASHBOARD: { name: "employees_dashboard", path: "/employees/dashboard", component: "employees/dashboard" },
 // // EMPLOYEES_PROFILE: { name: 'employees_profile', path: '/employees/:id', component: 'employees/[id]'},
-//   PARENT_PROFILE: { name: "parent", path: "/parent/:name", component: "parent/name" },
 const ParentsKidsPage = lazy(() => import("@/pages/ParentsKidsPage.jsx"));
 export const PARENTS_KIDS = { name: "parents_kids", path: "/parents/kids", component: <ParentsKidsPage /> };
-//   PARENTS_RESULTS: { name: "parents_results", path: "/parents/results", component: "parents/results" },
-//   PARENTS_PAGE: { name: "parents", path: "/parents", component: "/parents" },
+
+const ParentsResultsPage = lazy(() => import("@/pages/ParentsResultsPage.jsx"));
+export const PARENTS_RESULTS = { name: "parents_results", path: "/parents/results", component: <ParentsResultsPage /> };
 //   VBMAPP: { name: "vbmapp", path: "/kid/:id/vbmapp", component: "kid/[id]/vbmapp" },
 //   GROUPS: { name: "groups", path: "/groups", component: "groups" },
 const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
