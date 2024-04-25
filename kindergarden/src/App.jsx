@@ -4,7 +4,7 @@ import AppRouter from "@/components/AppRouter.jsx";
 function App() {
   return <>
     {/*  TODO: add header */}
-    <AppRouter></AppRouter>
+    <AppRouter />
   </>;
 }
 

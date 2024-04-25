@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { routes } from "@/router/index.jsx";
+import * as routes from "@/router/index.jsx";
 
 
 const AppRouter = () => {
