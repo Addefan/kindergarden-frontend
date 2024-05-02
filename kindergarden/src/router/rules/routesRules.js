@@ -27,6 +27,8 @@ import * as pages from "@/router/index.jsx";
 // const defaultPage = DASHBOARD.pattern;
 
 const getVisitRuleFromPattern = (pagePath) => {
+  console.log(pagePath);
+  console.log(Object.values(pages).find(({ path }) => pagePath === path));
   const pageName = Object.values(pages).find(({ path }) => pagePath === path).name;
   return pageName ? `${pageName}-page:visit` : "";
 };

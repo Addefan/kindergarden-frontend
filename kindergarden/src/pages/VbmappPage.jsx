@@ -1,5 +1,5 @@
-import withAuthSecurity from "hocs/withAuthSecurity";
-import withRoutesRules from "hocs/withRoutesRules";
+import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
+import withRoutesRules from "@/hocs/withRoutesRules.jsx";
 
 
 import { MainWrapper } from "@/components/shared/main_wrapper/styled.js";

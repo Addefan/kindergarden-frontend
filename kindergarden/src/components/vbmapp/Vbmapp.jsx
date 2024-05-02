@@ -1,20 +1,18 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import theme from "@/assets/theme.js";
 import moment from "moment";
 
-import { useCreateVbmappInfo, useSaveColor, useSaveVbmappData } from "hooks/action/vbmapp";
-import { useVbMappChild, useVbMappData } from "hooks/state/vbmapp";
+import LevelSwitcher from "@/components/vbmapp/level_switcher/LevelSwitcher.jsx";
+import VbmappTable from "@/components/vbmapp/vbmapp_table/VbmappTable.jsx";
+import ResultTables from "@/components/vbmapp/result_tables/ResultTables.jsx";
+import { StartEndButton } from "@/components/vbmapp/styled.js";
 
-
-import LevelSwitcher from "../components/LevelSwitcher";
-import VbMappTable from "../components/VbMappTable/VbMappTable";
-import ResultTables from "../components/ResultTables/ResultTables";
-import { StartEndButton } from "../components/LeftUserInfo/styled";
-import { isObjectEmpty } from "../../../../utils/objects";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import levelTableConfig from "@/utils/levelTableConfig.js";
 import { getVbmappChildApi, getVbmappDataApi } from "@/api/state/vbmapp.js";
 import { useLoaderAndErrors } from "@/hooks/api.js";
+import { createVbmappInfoApi, saveColorApi, saveVbmappDataApi } from "@/api/action/vbmapp.js";
+import { isObjectEmpty } from "@/services/objects.js";
 
 const Vbmapp = ({ id }) => {
   const [data, setData] = useState(levelTableConfig);
@@ -25,10 +23,10 @@ const Vbmapp = ({ id }) => {
   const [activeLevel, setActiveLevel] = useState(1);
   const [loading, setLoading] = useState(false);
   const [isStarted, setIsStarted] = useState(false);
-  const [currentVbMapp, setCurrentVbMapp] = useState(null);
+  const [currentVbmapp, setCurrentVbmapp] = useState(null);
 
   const [child, setChild] = useState({});
-  const [getVbmappChild, isVbmappChildLoading] = useLoaderAndErrors(getVbmappChildApi);
+  const [getVbmappChild] = useLoaderAndErrors(getVbmappChildApi);
   useEffect(() => {
     if (!id) {
       return;
@@ -48,8 +46,8 @@ const Vbmapp = ({ id }) => {
     }
     (async () => {
       const [data, infoData] = await getVbmappData({ child_id: id, id: currentDate });
-      setVbmappData(data);
-      setVbmapps(infoData);
+      setVbmappData(infoData);
+      setVbmapps(data);
     })();
   }, []);
 
@@ -61,12 +59,12 @@ const Vbmapp = ({ id }) => {
 
   const onSubmit = (i) => {
     setIsStarted(!isStarted);
-    setCurrentVbMapp(i);
+    setCurrentVbmapp(i);
   };
 
-  const { createVbMappInfo } = useCreateVbmappInfo({ onSubmit });
-  const { saveVbmappData } = useSaveVbmappData({ onSubmit });
-  const { saveColor } = useSaveColor();
+  const [ createVbmappInfo ] = useLoaderAndErrors(createVbmappInfoApi);
+  const [ saveVbmappData ] = useLoaderAndErrors(saveVbmappDataApi);
+  const [ saveColor ] = useLoaderAndErrors(saveColorApi);
 
   useEffect(() => {
     setLoading(true);
@@ -77,6 +75,7 @@ const Vbmapp = ({ id }) => {
     if (!isObjectEmpty(vbmappData) && !isObjectEmpty(vbmapps)) {
       let newData = {};
       Object.keys(vbmappData).forEach((levelItem) => {
+        console.log();
         newData = {
           ...newData,
           [levelItem]: vbmappData[levelItem].reverse().map((item) => ({
@@ -89,9 +88,10 @@ const Vbmapp = ({ id }) => {
     }
   }, [vbmappData, vbmapps]);
 
-  const onSubmitAnswer = () => {
-    saveVbmappData({ data, vbmapp: currentVbMapp?.id });
-    saveColor({ color, vbmapp: currentVbMapp });
+  const onSubmitAnswer = async () => {
+    await saveVbmappData({ data, vbmapp: currentVbmapp?.id });
+    onSubmit(null);
+    await saveColor({ color, vbmapp: currentVbmapp });
   };
 
   return (
@@ -101,7 +101,7 @@ const Vbmapp = ({ id }) => {
       ) : loading || isVbmappDataLoading ? (
         <Loader />
       ) : (
-        <VbMappTable
+        <VbmappTable
           vbmappData={dataWithColors[`level${activeLevel + 1}`]}
           data={data}
           setData={setData}
@@ -114,9 +114,10 @@ const Vbmapp = ({ id }) => {
       )}
       {!isStarted && activeLevel !== "res" ? (
         <StartEndButton
-          onClick={() =>
-            createVbMappInfo({ child_id: id, color: "#965EBC", age: moment().diff(child?.birthdate, "years") })
-          }
+          onClick={async () => {
+            const vbmapp = await createVbmappInfo({ child_id: id, color: "#965EBC", age: moment().diff(child?.birthdate, "years") })
+            onSubmit(vbmapp);
+          }}
           type="submit"
         >
           Начать тестирование
