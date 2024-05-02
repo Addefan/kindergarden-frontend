@@ -25,7 +25,7 @@ const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, i
     <Wrapper>
       <ButtonGroup aria-label="Basic example">
         {levelButtons.map(({ name, label }) => (
-          <LevelButton onClick={() => setActiveLevel(name)} isActive={activeLevel === name}>
+          <LevelButton onClick={() => setActiveLevel(name)} key={name} $isActive={activeLevel === name}>
             {label}
           </LevelButton>
         ))}

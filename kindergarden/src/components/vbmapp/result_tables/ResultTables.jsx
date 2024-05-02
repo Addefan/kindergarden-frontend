@@ -15,6 +15,7 @@ import {
 import { apiUrl } from "@/services/consts.js";
 import api from "@/services/axios.config.js";
 import { DeleteVBmappButton } from "@/components/vbmapp/styled.js";
+import { Fragment } from "react";
 
 const colorsName = {
   "#965EBC": "Фиолетовый",
@@ -53,12 +54,12 @@ const ResultTables = ({ child, vbmapps }) => {
           <TableRow>
             <HeaderItem>Возраст на момент тестирования</HeaderItem>
             {Object.keys(vbmapps).map((item, i) => (
-              <>
+              <Fragment key={item}>
                 <SmallHeaderItem>{i + 1}</SmallHeaderItem>
                 <TableData>
                   {vbmapps[item]?.child_age} {vbmapps[item]?.child_age >= 5 ? "лет" : "года"}
                 </TableData>
-              </>
+              </Fragment>
             ))}
           </TableRow>
         </Table>
@@ -83,7 +84,7 @@ const ResultTables = ({ child, vbmapps }) => {
               : `${teacher.last_name} ${teacher.first_name[0]}. `;
 
             return (
-              <TableRow>
+              <TableRow key={item}>
                 <HeaderItem>{i + 1} тест</HeaderItem>
                 <TableData>{vbmapps[item].points}</TableData>
                 <TableData>{moment(vbmapps[item]?.test_date).format("DD.MM.YYYY")}</TableData>

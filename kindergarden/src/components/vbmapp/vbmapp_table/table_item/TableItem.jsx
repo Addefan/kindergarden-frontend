@@ -52,7 +52,7 @@ const TableItem = ({
             X
           </Dropdown.Item>
           {[theme.colors.color1, theme.colors.color2, theme.colors.color3, theme.colors.color4].map((themeColor) => (
-            <Dropdown.Item onClick={() => handleTableItemClick(themeColor)} style={menuItemStyle(themeColor)} />
+            <Dropdown.Item key={themeColor} onClick={() => handleTableItemClick(themeColor)} style={menuItemStyle(themeColor)} />
           ))}
         </Dropdown.Menu>
       </Dropdown>

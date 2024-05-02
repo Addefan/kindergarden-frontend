@@ -18,10 +18,10 @@ export const Wrapper = styled.div(
 );
 
 export const LevelButton = styled.button(
-  ({ theme: { colors }, isActive }) => css`
+  ({ theme: { colors }, $isActive }) => css`
     height: 5rem;
     width: 10rem;
-    background: ${isActive ? colors.blue : colors.darkBlue};
+    background: ${$isActive ? colors.blue : colors.darkBlue};
     border: 1px solid ${colors.blue};
     color: ${colors.white};
     font-weight: bold;

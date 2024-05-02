@@ -11,12 +11,12 @@ const VbmappTable = ({ level, data, setData, levelNumber, color, setColor, vbmap
       <ColumnItem> </ColumnItem>
       {level.id === 4
         ? [3, 2, 1].map((i) =>
-            count.map((item) => <ColumnItem> {item === " " ? " " : `${(i - 1) * 5 + item}-M`} </ColumnItem>)
+            count.map((item, index) => <ColumnItem key={index}> {item === " " ? " " : `${(i - 1) * 5 + item}-M`} </ColumnItem>)
           )
-        : count.map((item) => <ColumnItem> {item === " " ? " " : `${(level.id - 1) * 5 + item}-M`} </ColumnItem>)}
+        : count.map((item, index) => <ColumnItem key={index}> {item === " " ? " " : `${(level.id - 1) * 5 + item}-M`} </ColumnItem>)}
     </Column>
     {Object.keys(level.columns).map((item) => (
-      <Column>
+      <Column key={item}>
         <ColumnItem> {level.columns[item].name} </ColumnItem>
         {level.columns[item].value.split("").map((val, i) => {
           let currentColor;
