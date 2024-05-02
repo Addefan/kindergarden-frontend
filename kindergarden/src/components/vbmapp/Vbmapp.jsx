@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import theme from "@/assets/theme.js";
 import moment from "moment";
 
-import LevelSwitcher from "@/components/vbmapp/level_switcher/LevelSwitcher.jsx";
 import VbmappTable from "@/components/vbmapp/vbmapp_table/VbmappTable.jsx";
 import ResultTables from "@/components/vbmapp/result_tables/ResultTables.jsx";
 import { StartEndButton } from "@/components/vbmapp/styled.js";
@@ -14,15 +13,12 @@ import { useLoaderAndErrors } from "@/hooks/api.js";
 import { createVbmappInfoApi, saveColorApi, saveVbmappDataApi } from "@/api/action/vbmapp.js";
 import { isObjectEmpty } from "@/services/objects.js";
 
-const Vbmapp = ({ id }) => {
+const Vbmapp = ({ id , isStarted, setIsStarted, currentDate, optionState, setOptionState, activeLevel }) => {
   const [data, setData] = useState(levelTableConfig);
   const [color, setColor] = useState(theme.colors.color1);
   const [dataWithColors, setDataWithColors] = useState([]);
-  const [currentDate, setCurrentDate] = useState(null);
 
-  const [activeLevel, setActiveLevel] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [isStarted, setIsStarted] = useState(false);
   const [currentVbmapp, setCurrentVbmapp] = useState(null);
 
   const [child, setChild] = useState({});
@@ -51,8 +47,6 @@ const Vbmapp = ({ id }) => {
     })();
   }, []);
 
-  const [optionState, setOptionState] = useState({});
-
   useEffect(() => {
     if (Object.values(vbmapps).length > 1) setOptionState(vbmapps);
   }, [vbmapps]);
@@ -75,7 +69,6 @@ const Vbmapp = ({ id }) => {
     if (!isObjectEmpty(vbmappData) && !isObjectEmpty(vbmapps)) {
       let newData = {};
       Object.keys(vbmappData).forEach((levelItem) => {
-        console.log();
         newData = {
           ...newData,
           [levelItem]: vbmappData[levelItem].reverse().map((item) => ({
@@ -129,13 +122,6 @@ const Vbmapp = ({ id }) => {
           </StartEndButton>
         )
       )}
-      <LevelSwitcher
-        isStarted={isStarted}
-        setCurrentDate={setCurrentDate}
-        vbmapps={optionState}
-        activeLevel={activeLevel}
-        setActiveLevel={setActiveLevel}
-      />
     </>
   );
 };
