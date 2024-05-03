@@ -4,7 +4,7 @@ import moment from "moment";
 import { getTasksApi } from "@/api/state/homework.js";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getEventsApi } from "@/api/state/courses.js";
-import { getChildGroupVisits } from "@/api/state/groups.js";
+import { getChildGroupVisitsApi } from "@/api/state/groups.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import dayGridPlugin from "@fullcalendar/daygrid"
 
@@ -19,7 +19,7 @@ const VisitCalendar = ({ child, group }) => {
   const startDate = useMemo(() => moment(currentDate).startOf("month").format("YYYY-MM-DD"), [currentDate]);
   const finishDate = useMemo(() => moment(currentDate).endOf("month").format("YYYY-MM-DD"), [currentDate]);
 
-  const [fetchVisits, isVisitsLoading] = useLoaderAndErrors(getChildGroupVisits);
+  const [fetchVisits, isVisitsLoading] = useLoaderAndErrors(getChildGroupVisitsApi);
   const [fetchTasks, isTasksLoading] = useLoaderAndErrors(getTasksApi);
   const [fetchEvents, courseEventsIsLoading] = useLoaderAndErrors(getEventsApi);
 
