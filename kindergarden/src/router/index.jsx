@@ -13,7 +13,10 @@ export const PARENTS_KIDS = { name: "parents_kids", path: "/parents/kids", compo
 
 const ParentsResultsPage = lazy(() => import("@/pages/ParentsResultsPage.jsx"));
 export const PARENTS_RESULTS = { name: "parents_results", path: "/parents/results", component: <ParentsResultsPage /> };
-//   VBMAPP: { name: "vbmapp", path: "/kid/:id/vbmapp", component: "kid/[id]/vbmapp" },
+
+const VbmappPage = lazy(() => import("@/pages/VbmappPage.jsx"));
+export const VBMAPP = { name: "vbmapp", path: "/kid/:id/vbmapp", component: <VbmappPage /> };
+
 //   GROUPS: { name: "groups", path: "/groups", component: "groups" },
 const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
 export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> }

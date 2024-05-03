@@ -1,5 +1,5 @@
 import {
-  // VBMAPP,
+  VBMAPP,
   // DASHBOARD,
   PARENTS_KIDS,
   PARENTS_RESULTS,
@@ -32,7 +32,7 @@ const getVisitRuleFromPattern = (pagePath) => {
 };
 
 const [
-  // VISIT_VBMAPP,
+  VISIT_VBMAPP,
   VISIT_PARENTS_KIDS,
   VISIT_PARENTS_RESULTS,
   // VISIT_GROUPS,
@@ -54,7 +54,7 @@ const [
   // VISIT_CONSULTATIONS,
   // VISIT_PRIMARY_DIAGNOSTICS,
 ] = [
-  // VBMAPP,
+  VBMAPP,
   PARENTS_KIDS,
   PARENTS_RESULTS,
   // GROUPS,
@@ -78,7 +78,7 @@ const [
 ].map(({ path }) => getVisitRuleFromPattern(path));
 
 const employeeVisitRules = [
-  // VISIT_VBMAPP,
+  VISIT_VBMAPP,
   // VISIT_GROUPS,
   // VISIT_SHOW_HOMEWORK,
   // VISIT_EDIT_HOMEWORK,
@@ -107,7 +107,7 @@ const parentVisitRules = [
 
 const superUserVisitRules = [
   // VISIT_GROUPS,
-  // VISIT_VBMAPP,
+  VISIT_VBMAPP,
   VISIT_DIAGNOSTICS,
   // VISIT_TESTRESULT,
   // VISIT_SHOW_SCHEDULE,

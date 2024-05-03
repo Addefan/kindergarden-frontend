@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Loader from "@/components/UI/loader/Loader.jsx";
-import DiagnosticsQuestionsTable from "./DiagnosticsQuestionsTable.jsx";
+import DiagnosticsQuestionsTable from "@/components/diagnostics/DiagnosticsQuestionsTable.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getSessionsWithQuestionsApi } from "@/api/state/sessions.js";
 import { getConclusionsApi } from "@/api/state/conclusions.js";

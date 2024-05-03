@@ -1,9 +1,9 @@
 import { Table } from "react-bootstrap";
 import { getFullName } from "@/services/getFullName.js";
-import PassTestLink from "./PassTestLink.jsx";
-import ChildLink from "./ChildLink.jsx";
-import VbmappConclusion from "./VbmappConclusion.jsx";
-import MainDiagnosticsConclusion from "./MainDiagnosticsConclusion.jsx";
+import PassTestLink from "@/components/diagnostics/PassTestLink.jsx";
+import ChildLink from "@/components/diagnostics/ChildLink.jsx";
+import VbmappConclusion from "@/components/diagnostics/VbmappConclusion.jsx";
+import MainDiagnosticsConclusion from "@/components/diagnostics/MainDiagnosticsConclusion.jsx";
 
 const DiagnosticsQuestionsTable = ({ sessions, childrenList, conclusions, diagnosticHash = "" }) => {
   const missedChildren = [...childrenList];

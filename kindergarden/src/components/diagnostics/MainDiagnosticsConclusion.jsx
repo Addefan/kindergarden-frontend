@@ -1,5 +1,5 @@
 import { isObjectsEqual } from "@/services/objects.js";
-import PassTestLink from "./PassTestLink.jsx";
+import PassTestLink from "@/components/diagnostics/PassTestLink.jsx";
 
 const MainDiagnosticsConclusion = ({ conclusions, missedChildren, childrenList, diagnosticHash }) => (
   <tr>

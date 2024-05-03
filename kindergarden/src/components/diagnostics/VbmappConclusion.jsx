@@ -1,6 +1,6 @@
 import { isObjectsEqual } from "@/services/objects.js";
-import PassTestLink from "./PassTestLink.jsx";
-import { levelKeyMap } from "./utils.js";
+import PassTestLink from "@/components/diagnostics/PassTestLink.jsx";
+import { levelKeyMap } from "@/components/diagnostics/utils.js";
 
 const VbmappConclusion = ({ conclusions, missedChildren, childrenList, diagnosticHash }) => (
   <>

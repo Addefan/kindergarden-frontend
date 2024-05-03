@@ -1,5 +1,5 @@
 import Loader from "@/components/UI/loader/Loader.jsx";
-import DiagnosticsQuestionsTable from "./DiagnosticsQuestionsTable.jsx";
+import DiagnosticsQuestionsTable from "@/components/diagnostics/DiagnosticsQuestionsTable.jsx";
 import { useEffect, useState } from "react";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getSessionsWithQuestionsApi } from "@/api/state/sessions.js";

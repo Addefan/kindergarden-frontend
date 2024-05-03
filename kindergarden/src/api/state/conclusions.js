@@ -1,5 +1,5 @@
 import api from "@/services/axios.config.js";
-import { apiUrlTestingSystem } from "../../../../hooks/utils.js";
+import { apiUrlTestingSystem } from "@/services/consts.js";
 
 export const getConclusionsApi = async ({ diagnosticId, groupId = "", childId = "" }) => {
   const response = await api.get(`${apiUrlTestingSystem}/conclusions/${diagnosticId}`, {

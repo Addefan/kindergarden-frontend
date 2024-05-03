@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+// TODO add kid page
 import { KID } from "../../../../config/routes.js";
-import { BlueLink } from "./styled.js";
+import { BlueLink } from "@/components/diagnostics/styled.js";
 
 const ChildLink = ({ childId, fullName }) => (
   <td>
