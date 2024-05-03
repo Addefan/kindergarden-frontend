@@ -3,7 +3,7 @@ import { checkDateYearAndMonthEqual, dateToMonthAndYearString, getMonthsByRange 
 import { PrintArea, SelectContainer } from "@/components/groups/styled.js";
 import ChildrenSearch from "@/components/shared/children_search/ChildrenSearch.jsx";
 import { Calendar, PrinterFill } from "@styled-icons/bootstrap";
-// import Table from "../../../../components/pages/groups/Table.js";
+import Table from "@/components/groups/Table.jsx";
 import { useSearchParams } from "react-router-dom";
 import { getGroupsApi } from "@/api/state/groups.js";
 import { useLoaderAndErrors } from "@/hooks/api.js";
