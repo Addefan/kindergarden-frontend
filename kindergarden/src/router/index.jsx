@@ -13,41 +13,44 @@ export const PARENTS_KIDS = { name: "parents_kids", path: "/parents/kids", compo
 
 const ParentsResultsPage = lazy(() => import("@/pages/ParentsResultsPage.jsx"));
 export const PARENTS_RESULTS = { name: "parents_results", path: "/parents/results", component: <ParentsResultsPage /> };
-//   VBMAPP: { name: "vbmapp", path: "/kid/:id/vbmapp", component: "kid/[id]/vbmapp" },
+
+const VbmappPage = lazy(() => import("@/pages/VbmappPage.jsx"));
+export const VBMAPP = { name: "vbmapp", path: "/kid/:id/vbmapp", component: <VbmappPage /> };
+
 //   GROUPS: { name: "groups", path: "/groups", component: "groups" },
 const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
-export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> }
-  // PROFILE_EDIT: { name: "editProfile", path: "/profile/edit", component: "profile/edit" },
-  // PROFILE_PARENT: { name: "profile_parent", path: "/profile/:name", component: "parent/name" },
-  // SHOW_HOMEWORK: { name: "show_homework", path: "/groups/homework", component: "groups/homework" },
-  // EDIT_HOMEWORK: { name: "edit_homework", path: "/groups/homework/edit", component: "groups/homework/edit" },
-  // PARENT_HOMEWORK: {
-  //   name: "parent_homework",
-  //   path: "/parents/kids/homework/:id",
-  //   component: "parents/kids/homework/[id]",
-  // },
-  // PARENTS_EDIT: { name: "parents_edit", path: "/parents/edit", component: "parents/edit" },
-  // CHILD_PROFILE: { name: "child_profile", path: "/parents/child", component: "parents/child" },
-  // COURSES: { name: "courses", path: "/courses", component: "courses" },
-  // SHOW_COURSE_HOMEWORK: { name: "show_course_homework", path: "/courses/homework", component: "courses/homework" },
-  // EDIT_COURSE_HOMEWORK: {
-  //   name: "edit_course_homework",
-  //   path: "/courses/homework/edit",
-  //   component: "courses/homework/edit",
-  // },
-  // DIAGNOSTICS: { name: "diagnostics", path: "/diagnostics", component: "diagnostics" },
-  // TESTRESULT: { name: "testresult", path: "/kid/:id/testresult", component: "kid/[id]/testresult" },
-  // LESSON_HISTORY: { name: "history", path: "/history", component: "history" },
-  // SHOW_SCHEDULE: { name: "show_schedule", path: "/schedule", component: "schedule" },
-  // EDIT_LESSON: { name: "edit_lesson", path: "/schedule/lesson/edit", component: "schedule/lesson/edit" },
-  // SHOW_LESSON: { name: "show_lesson", path: "/schedule/lesson/:id", component: "schedule/lesson/[id]" },
-  // EDIT_LESSONS_HOMEWORK: {
-  //   name: "edit_lessons_homework",
-  //   path: "/schedule/lesson/homework/:id",
-  //   component: "schedule/lesson/homework/[id]",
-  // },
-  // ANALYTICS: { name: "analytics", path: "/analytics", component: "analytics" },
-  // CONSULTATIONS: { name: "consultations", path: "/consultations", component: "consultations" },
-  // PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", path: "/primaryDiagnostics", component: "primaryDiagnostics" },
-  // EVENTS: { name: "events", path: "/events", component: "events" },
-  // MENUS: { name: "menus", path: "/menus", component: "menus" },
+export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> };
+// PROFILE_EDIT: { name: "editProfile", path: "/profile/edit", component: "profile/edit" },
+// PROFILE_PARENT: { name: "profile_parent", path: "/profile/:name", component: "parent/name" },
+// SHOW_HOMEWORK: { name: "show_homework", path: "/groups/homework", component: "groups/homework" },
+// EDIT_HOMEWORK: { name: "edit_homework", path: "/groups/homework/edit", component: "groups/homework/edit" },
+// PARENT_HOMEWORK: {
+//   name: "parent_homework",
+//   path: "/parents/kids/homework/:id",
+//   component: "parents/kids/homework/[id]",
+// },
+// PARENTS_EDIT: { name: "parents_edit", path: "/parents/edit", component: "parents/edit" },
+// CHILD_PROFILE: { name: "child_profile", path: "/parents/child", component: "parents/child" },
+// COURSES: { name: "courses", path: "/courses", component: "courses" },
+// SHOW_COURSE_HOMEWORK: { name: "show_course_homework", path: "/courses/homework", component: "courses/homework" },
+// EDIT_COURSE_HOMEWORK: {
+//   name: "edit_course_homework",
+//   path: "/courses/homework/edit",
+//   component: "courses/homework/edit",
+// },
+// DIAGNOSTICS: { name: "diagnostics", path: "/diagnostics", component: "diagnostics" },
+// TESTRESULT: { name: "testresult", path: "/kid/:id/testresult", component: "kid/[id]/testresult" },
+// LESSON_HISTORY: { name: "history", path: "/history", component: "history" },
+// SHOW_SCHEDULE: { name: "show_schedule", path: "/schedule", component: "schedule" },
+// EDIT_LESSON: { name: "edit_lesson", path: "/schedule/lesson/edit", component: "schedule/lesson/edit" },
+// SHOW_LESSON: { name: "show_lesson", path: "/schedule/lesson/:id", component: "schedule/lesson/[id]" },
+// EDIT_LESSONS_HOMEWORK: {
+//   name: "edit_lessons_homework",
+//   path: "/schedule/lesson/homework/:id",
+//   component: "schedule/lesson/homework/[id]",
+// },
+// ANALYTICS: { name: "analytics", path: "/analytics", component: "analytics" },
+// CONSULTATIONS: { name: "consultations", path: "/consultations", component: "consultations" },
+// PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", path: "/primaryDiagnostics", component: "primaryDiagnostics" },
+// EVENTS: { name: "events", path: "/events", component: "events" },
+// MENUS: { name: "menus", path: "/menus", component: "menus" },
