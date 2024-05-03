@@ -1,11 +1,21 @@
-import React from "react";
+import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
+import withRoutesRules from "@/hocs/withRoutesRules.jsx";
+import GroupsContextProvider from "@/contexts/GroupsContext.jsx";
+import NotifierProvider from "@/contexts/NotifierContext.jsx";
+import { MainWrapper } from "@/components/shared/main_wrapper/styled.js";
+import Notifier from "@/components/shared/notifier/Notifier.jsx";
 
 const GroupsPage = () => {
   return (
-    <div>
-      
-    </div>
+    <GroupsContextProvider>
+      <NotifierProvider>
+        <MainWrapper>
+          <Groups />
+        </MainWrapper>
+        <Notifier />
+      </NotifierProvider>
+    </GroupsContextProvider>
   );
 };
 
-export default GroupsPage;
+export default withRoutesRules(withAuthSecurity(GroupsPage));
