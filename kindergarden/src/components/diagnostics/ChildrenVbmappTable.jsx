@@ -12,7 +12,6 @@ const ChildrenDiagnosticTable = ({ group }) => {
   useEffect(() => {
     (async () => {
       const data = await getVbmappDetails({ groupId: group.id });
-      console.log("DATA", data);
       setSessions(data.sessions);
       setConclusions(data.conclusions);
     })();

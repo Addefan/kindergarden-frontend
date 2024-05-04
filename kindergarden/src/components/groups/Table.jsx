@@ -68,11 +68,11 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
             <th>№</th>
             <th>Фамилия, имя ребенка</th>
             {/*TODO:*/}
-            {/*{Array.from({ length: daysCount }, (_, index) => (*/}
-            {/*  <Link route={SHOW_HOMEWORK.name} params={{ group: defaultGroup, date: getDate(index + 1) }}>*/}
-            {/*    <LinkTh>{index + 1}</LinkTh>*/}
-            {/*  </Link>*/}
-            {/*))}*/}
+            {Array.from({ length: daysCount }, (_, index) => (
+              // <Link route={SHOW_HOMEWORK.name} params={{ group: defaultGroup, date: getDate(index + 1) }}>
+                <LinkTh key={index}>{index + 1}</LinkTh>
+              // </Link>
+            ))}
             <th style={{ writingMode: "vertical-rl" }}>Пропуск</th>
             <th style={{ writingMode: "vertical-rl" }}>По болезни</th>
             <th style={{ writingMode: "vertical-rl" }}>Посещение</th>
@@ -81,14 +81,14 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
 
           <tbody>
           {groupVisits.map((child, index) => (
-            <tr>
+            <tr key={child.id}>
               <td>{index + 1}</td>
               <td className="table-name">
                 {/*TODO:*/}
                 {/*<Link route={KID.name} passHref params={{ id: child.id }} target="_blank">*/}
-                {/*  <a style={{ color: "rgb(17, 85, 144)" }}>*/}
-                {/*    {child.first_name} {child.last_name}*/}
-                {/*  </a>*/}
+                  <a style={{ color: "rgb(17, 85, 144)" }}>
+                    {child.first_name} {child.last_name}
+                  </a>
                 {/*</Link>*/}
               </td>
               {Array.from({ length: daysCount }, (_, day) => {
@@ -100,6 +100,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
 
                 return (
                   <Cell
+                    key={day}
                     childId={child.id}
                     groupId={data.id}
                     date={cellDate}

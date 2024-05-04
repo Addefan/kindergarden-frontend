@@ -28,21 +28,21 @@ const VisitCalendar = ({ child, group }) => {
       const data = await fetchVisits(child.id, formatDate.getFullYear(), formatDate.getMonth() + 1);
       setVisits(data);
     })();
-  }, []);
+  }, [child.id, formatDate.getFullYear(), formatDate.getMonth() + 1]);
 
   useEffect(() => {
     (async () => {
       const data = await fetchTasks({ group: group.id, year: formatDate.getFullYear(), month: formatDate.getMonth() + 1 });
       setTasks(data);
     })();
-  }, []);
+  }, [group.id, formatDate.getFullYear(), formatDate.getMonth() + 1]);
 
   useEffect(() => {
     (async () => {
       const data = await fetchEvents(child.id, startDate, finishDate);
       setCourseEvents(data);
     })();
-  }, []);
+  }, [child.id, startDate, finishDate]);
 
   const getEvents = () => {
     let groups = [];

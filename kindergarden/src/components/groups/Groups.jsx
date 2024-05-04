@@ -86,7 +86,6 @@ const Groups = () => {
 
   const handleChangeSearch = (event) => {
     if (event.target.value) {
-      // Router.pushRoute(GROUPS.name); ??????????????????????????
       setSelectedGroup(selectedGroup);
       setSearchChild(event.target.value);
     } else {
