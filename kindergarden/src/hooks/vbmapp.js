@@ -18,23 +18,29 @@ export const useVbmappAndMainDiagnosticsSessions = ({ child = {}, group = {}, ma
   const isLoading = isSessionsLoading || isVbmappSessionsLoading;
 
   useEffect(() => {
-    if (isLoading) {
-      return;
-    }
+    (async () => {
+      const vbmappSessions = await fetchVbmappSessions({
+        childId: child.id,
+        groupId: group.id,
+      });
+      setVbmappSessions(vbmappSessions);
+    })();
+  }, [child.id, group.id]);
 
+  useEffect(() => {
     (async () => {
       const diagnosticsSessions = await fetchDiagnosticsSessions({
         childId: child.id,
         groupId: group.id,
       });
-      const vbmappSessions = await fetchVbmappSessions({
-        childId: child.id,
-        groupId: group.id,
-      });
-
       setDiagnosticsSessions(diagnosticsSessions);
-      setVbmappSessions(vbmappSessions);
     })();
+  }, [child.id, group.id]);
+
+  useEffect(() => {
+    if (isLoading) {
+      return;
+    }
 
     const modifiedSessions = diagnosticsSessions.map((session) => {
       const currentVbmappSession = vbmappSessions.find(

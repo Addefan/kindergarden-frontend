@@ -17,7 +17,9 @@ export const PARENTS_RESULTS = { name: "parents_results", path: "/parents/result
 const VbmappPage = lazy(() => import("@/pages/VbmappPage.jsx"));
 export const VBMAPP = { name: "vbmapp", path: "/kid/:id/vbmapp", component: <VbmappPage /> };
 
-//   GROUPS: { name: "groups", path: "/groups", component: "groups" },
+const GroupsPage = lazy(() => import("@/pages/GroupsPage.jsx"));
+export const GROUPS = { name: "groups", path: "/groups", component: <GroupsPage /> }
+
 const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
 export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> }
   // PROFILE_EDIT: { name: "editProfile", path: "/profile/edit", component: "profile/edit" },

@@ -1,4 +1,5 @@
 import moment from "moment";
+import { capitalize } from "../../../utils/strings.js";
 
 export const getCurrentPeriodMonth = () => {
   // TODO убрать отсюда и всегда испоьзовать с бекенда
@@ -16,4 +17,30 @@ export const getCurrentPeriodMonth = () => {
   });
 
   return +periodMonth;
+};
+
+export const dateToMonthAndYearString = (date) =>
+  capitalize(date.toLocaleDateString("ru", { month: "long", year: "numeric" }));
+
+export const getMonthsByRange = (startDate, endDate) => {
+  const start = new Date(new Date(startDate).setDate(1));
+  const end = new Date(endDate).setDate(1);
+  const months = [new Date(start)];
+
+  while (start < end) {
+    start.setMonth(start.getMonth() + 1);
+    months.push(new Date(start));
+  }
+
+  return months;
+};
+
+export const checkDateYearAndMonthEqual = (date1, date2) => {
+  date1 = new Date(date1);
+  date2 = new Date(date2);
+
+  if (Number.isNaN(date1) || Number.isNaN(date2) || !date1 || !date2) {
+    return false;
+  }
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth();
 };

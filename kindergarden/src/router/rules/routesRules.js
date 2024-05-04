@@ -3,7 +3,7 @@ import {
   // DASHBOARD,
   PARENTS_KIDS,
   PARENTS_RESULTS,
-  // GROUPS,
+  GROUPS,
   // SHOW_HOMEWORK,
   // EDIT_HOMEWORK,
   // COURSES,
@@ -34,7 +34,7 @@ const [
   VISIT_VBMAPP,
   VISIT_PARENTS_KIDS,
   VISIT_PARENTS_RESULTS,
-  // VISIT_GROUPS,
+  VISIT_GROUPS,
   // VISIT_SHOW_HOMEWORK,
   // VISIT_EDIT_HOMEWORK,
   // VISIT_COURSES,
@@ -55,7 +55,7 @@ const [
   VBMAPP,
   PARENTS_KIDS,
   PARENTS_RESULTS,
-  // GROUPS,
+  GROUPS,
   // SHOW_HOMEWORK,
   // EDIT_HOMEWORK,
   // COURSES,
@@ -76,7 +76,7 @@ const [
 
 const employeeVisitRules = [
   VISIT_VBMAPP,
-  // VISIT_GROUPS,
+  VISIT_GROUPS,
   // VISIT_SHOW_HOMEWORK,
   // VISIT_EDIT_HOMEWORK,
   // VISIT_COURSES,
@@ -102,7 +102,7 @@ const parentVisitRules = [
 ];
 
 const superUserVisitRules = [
-  // VISIT_GROUPS,
+  VISIT_GROUPS,
   VISIT_VBMAPP,
   VISIT_DIAGNOSTICS,
   // VISIT_SHOW_SCHEDULE,

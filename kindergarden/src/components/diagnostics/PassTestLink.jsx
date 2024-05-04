@@ -10,10 +10,7 @@ const PassTestLink = ({ isVbmapp, diagnosticHash, childId, tdAttrs = {} }) => (
         {isVbmapp ? (
           <Link
             to={{
-              pathname: VBMAPP.path,
-              search: {
-                id: childId,
-              },
+              pathname: VBMAPP.path.replace(":id", childId),
             }}
           >
             Пройти
