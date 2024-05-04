@@ -7,6 +7,10 @@ import { lazy } from "react";
 //   KID: { name: "kid", path: "/kid/:id", component: "kid/[id]/index" },
 //   KIDS_GROUPS: { name: "kids_groups", path: "/kids/groups", component: "kids/groups" },
 //   EMPLOYEES_DASHBOARD: { name: "employees_dashboard", path: "/employees/dashboard", component: "employees/dashboard" },
+const EmployessDashboard = lazy(() => import("@/pages/EmployessDashboardPage.jsx"));
+export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployessDashboard /> };
+
+
 // // EMPLOYEES_PROFILE: { name: 'employees_profile', path: '/employees/:id', component: 'employees/[id]'},
 const ParentsKidsPage = lazy(() => import("@/pages/ParentsKidsPage.jsx"));
 export const PARENTS_KIDS = { name: "parents_kids", path: "/parents/kids", component: <ParentsKidsPage /> };
