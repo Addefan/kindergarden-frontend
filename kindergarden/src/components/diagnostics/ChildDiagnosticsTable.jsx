@@ -8,9 +8,8 @@ import ChildLink from "@/components/diagnostics/ChildLink.jsx";
 const ChildDiagnosticsTable = ({ child, diagnostics: mainDiagnostics }) => {
   const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({ child, mainDiagnostics });
 
-  return isLoading ? (
-    <Loader />
-  ) : (
+  return isLoading ?
+    <Loader /> :
     <Table striped bordered hover>
       <thead>
         <tr>
@@ -40,7 +39,6 @@ const ChildDiagnosticsTable = ({ child, diagnostics: mainDiagnostics }) => {
         </tr>
       </tbody>
     </Table>
-  );
 };
 
 export default ChildDiagnosticsTable;

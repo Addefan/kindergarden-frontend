@@ -9,9 +9,8 @@ const ChildrenDiagnosticsMatrixTable = ({ group, diagnostics: mainDiagnostics })
   const missedChildren = [...group.child_set];
   const [diagnostics, sessions, isLoading] = useVbmappAndMainDiagnosticsSessions({ group, mainDiagnostics });
 
-  return isLoading ? (
-    <Loader />
-  ) : (
+  return isLoading ?
+    <Loader /> :
     <div className="overflow-auto">
       <Table striped bordered hover>
         <thead>
@@ -68,7 +67,6 @@ const ChildrenDiagnosticsMatrixTable = ({ group, diagnostics: mainDiagnostics })
         </tbody>
       </Table>
     </div>
-  );
 };
 
 export default ChildrenDiagnosticsMatrixTable;

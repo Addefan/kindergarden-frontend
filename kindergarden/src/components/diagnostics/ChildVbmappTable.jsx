@@ -5,24 +5,21 @@ import { getVbmappDetailsApi } from "@/api/state/vbmapp.js";
 import { useEffect, useState } from "react";
 
 const ChildVbmappTable = ({ child }) => {
-  // const { data, isLoading: isSessionsLoading } = useVbmappDetails({ childId: child.id });
-  const [fetchVbDetails, isSessionsLoading] = useLoaderAndErrors(getVbmappDetailsApi);
+  const [getVbmappDetails, isSessionsLoading] = useLoaderAndErrors(getVbmappDetailsApi);
   const [sessions, setSessions] = useState([]);
   const [conclusions, setConclusions] = useState([]);
 
   useEffect(() => {
     (async () => {
-      const data = await fetchVbDetails({ childId: child.id });
+      const data = await getVbmappDetails({ childId: child.id });
       setSessions(data.sessions);
       setConclusions(data.conclusions);
     })();
-  }, []);
+  }, [child.id]);
 
-  return isSessionsLoading ? (
-    <Loader />
-  ) : (
+  return isSessionsLoading ?
+    <Loader /> :
     <DiagnosticsQuestionsTable sessions={sessions} childrenList={[child]} conclusions={conclusions} />
-  );
 };
 
 export default ChildVbmappTable;
