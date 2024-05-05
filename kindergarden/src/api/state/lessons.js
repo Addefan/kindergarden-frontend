@@ -10,3 +10,13 @@ export const getLessonsApi = async () => {
   const response = await api.get(`${apiUrl}/lesson/`);
   return { lessons: response.data };
 };
+
+export const getLessonApi = async ({ id }) => {
+  const response = await api.get(`${apiUrl}/lesson/${id}/`);
+  return response.data;
+};
+
+export const getEducationalAreasApi = async () => {
+  const response = await api.get(`${apiUrl}/educationalArea/`);
+  return response.data;
+};

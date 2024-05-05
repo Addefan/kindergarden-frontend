@@ -4,15 +4,20 @@ import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 // TODO refactor
 // import { Router } from "routes";
-// import { EDIT_LESSON, SHOW_LESSON } from "config/routes";
+import {
+// SHOW_LESSON
+EDIT_LESSON,
+ } from "@/router/index.jsx";
 import { EditButton, CalendarStyle } from "@/components/schedule/styled.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import SpecialistsLessonsCheckButton from "@/components/schedule/SpecialistsLessonsCheckButton.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getAllLessonsApi } from "@/api/state/lessons.js";
 import AuthContext from "@/contexts/AuthContext.jsx";
+import { createSearchParams, useNavigate } from "react-router-dom";
 
 const Schedule = () => {
+  const navigate = useNavigate();
   const [showLessons, setShowLessons] = useState([]);
   const [allLessons, setAllLessons] = useState([]);
   const { role } = useContext(AuthContext);
@@ -53,7 +58,10 @@ const Schedule = () => {
   };
 
   const onNewLessonClick = () => {
-    // Router.pushRoute(EDIT_LESSON.name, { id: 0 });
+    navigate({
+      pathname: EDIT_LESSON.path,
+      search: `?${createSearchParams({id: 0})}`
+    });
   };
 
   return (
@@ -67,7 +75,7 @@ const Schedule = () => {
                   Добавить занятие
                 </EditButton>
                 {role === "specialist" && (
-                  <SpecialistsLessonsCheckButton allLessons={showLessons} setShowLessons={setShowLessons} />
+                  <SpecialistsLessonsCheckButton allLessons={allLessons} setShowLessons={setShowLessons} />
                 )}
               </div>
             )}
