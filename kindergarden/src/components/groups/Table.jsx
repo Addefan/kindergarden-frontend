@@ -9,6 +9,8 @@ import { getGroupVisitsApi } from "@/api/state/groups.js";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import Cell from "@/components/groups/Cell.jsx";
 import CountCell from "@/components/groups/CountCell.jsx";
+import { KID } from "@/router/index.jsx";
+import { Link } from "react-router-dom";
 
 const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
   const { visits, setVisits } = useContext(GroupsContext);
@@ -37,7 +39,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
       groupVisits?.map((visit) => ({
         childId: visit.id,
         visits: visit.group_visits,
-      }))
+      })),
     );
   }, [isGroupVisitsLoading]);
 
@@ -70,7 +72,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
             {/*TODO:*/}
             {Array.from({ length: daysCount }, (_, index) => (
               // <Link route={SHOW_HOMEWORK.name} params={{ group: defaultGroup, date: getDate(index + 1) }}>
-                <LinkTh key={index}>{index + 1}</LinkTh>
+              <LinkTh key={index}>{index + 1}</LinkTh>
               // </Link>
             ))}
             <th style={{ writingMode: "vertical-rl" }}>Пропуск</th>
@@ -85,11 +87,11 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
               <td>{index + 1}</td>
               <td className="table-name">
                 {/*TODO:*/}
-                {/*<Link route={KID.name} passHref params={{ id: child.id }} target="_blank">*/}
+                <Link to={KID.path.replace(":id", id)}>
                   <a style={{ color: "rgb(17, 85, 144)" }}>
                     {child.first_name} {child.last_name}
                   </a>
-                {/*</Link>*/}
+                </Link>
               </td>
               {Array.from({ length: daysCount }, (_, day) => {
                 const newDate = new Date(date.getFullYear(), date.getMonth(), day + 1);
@@ -118,7 +120,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
           </tbody>
         </>
       )}
-    </table>
+    </table>;
 };
 
 export default Table;
