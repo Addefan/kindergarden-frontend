@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 export const useLoaderAndErrors = (request) => {
-  // TODO: set initial false and repair existing components from fail before sent request
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState(null);
 
