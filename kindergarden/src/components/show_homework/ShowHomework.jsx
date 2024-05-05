@@ -7,6 +7,8 @@ import { getGroupsApi } from "@/api/state/groups.js";
 import { GROUPS } from "@/router/index.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import Breadcrumbs from "@/components/shared/breadcrumbs/Breadcrumbs.jsx";
+import Task from "@/components/show_homework/task/Task.jsx";
+import EmptyTask from "@/components/show_homework/empty_task/EmptyTask.jsx";
 
 const ShowHomework = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -36,7 +38,7 @@ const ShowHomework = () => {
   const breadcrumbs = [
     {
       name: "Назад к списку группы",
-      url: GROUPS.name,
+      url: GROUPS.path,
       query: { group },
     },
   ];
@@ -67,10 +69,10 @@ const ShowHomework = () => {
         </div>
       </div>
       {(isGroupsLoading || isTaskLoading) && <Loader />}
-      {/*{!!tasks.length &&*/}
-      {/*!isTaskLoading &&*/}
-      {/*tasks.map((item) => <Task query={query} task={item} selectedGroup={selectedGroup} />)}*/}
-      {/*{selectedGroup && !isTaskLoading && !tasks.length && <EmptyTaskPage query={query} />}*/}
+      {!!tasks.length &&
+      !isTaskLoading &&
+      tasks.map((item) => <Task key={item.id} searchParams={searchParams} task={item} selectedGroup={selectedGroup} />)}
+      {selectedGroup && !isTaskLoading && !tasks.length && <EmptyTask searchParams={searchParams} />}
     </>
   );
 };
