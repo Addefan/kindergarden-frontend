@@ -16,26 +16,28 @@ const ChildrenDiagnosticTable = ({ group, diagnostic }) => {
   useEffect(() => {
     (async () => {
       const sessions = await fetchSessions({ groupId: group.id, diagnosticId: diagnostic.id });
+      setSessions(sessions);
+    })();
+  }, [group.id, diagnostic.id]);
+
+  useEffect(() => {
+    (async () => {
       const conclusions = await fetchConclusions({
         groupId: group.id,
         diagnosticId: diagnostic.id,
       });
-
       setConclusions(conclusions);
-      setSessions(sessions);
     })();
-  }, []);
+  }, [group.id, diagnostic.id]);
 
-  return isSessionsLoading || isConclusionsLoading ? (
-    <Loader />
-  ) : (
+  return isSessionsLoading || isConclusionsLoading ?
+    <Loader /> :
     <DiagnosticsQuestionsTable
       sessions={sessions}
       childrenList={group.child_set}
       diagnosticHash={diagnostic.hash}
       conclusions={conclusions}
     />
-  );
 };
 
 export default ChildrenDiagnosticTable;

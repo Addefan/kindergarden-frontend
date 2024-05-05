@@ -14,27 +14,29 @@ const ChildDiagnosticTable = ({ child, diagnostic }) => {
 
   useEffect(() => {
     (async () => {
-      const sessions = await fetchSessions({ childId: child.id, diagnosticId: diagnostic.id });
       const conclusions = await fetchConclusions({
         childId: child.id,
         diagnosticId: diagnostic.id,
       });
-
       setConclusions(conclusions);
+    })();
+  }, [child.id, diagnostic.id]);
+
+  useEffect(() => {
+    (async () => {
+      const sessions = await fetchSessions({ childId: child.id, diagnosticId: diagnostic.id });
       setSessions(sessions);
     })();
-  }, []);
+  }, [child.id, diagnostic.id]);
 
-  return isSessionsLoading || isConclusionsLoading ? (
-    <Loader />
-  ) : (
+  return isSessionsLoading || isConclusionsLoading ?
+    <Loader /> :
     <DiagnosticsQuestionsTable
       sessions={sessions}
       childrenList={[child]}
       diagnosticHash={diagnostic.hash}
       conclusions={conclusions}
     />
-  );
 };
 
 export default ChildDiagnosticTable;

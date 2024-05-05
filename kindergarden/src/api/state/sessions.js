@@ -1,8 +1,14 @@
 import { apiUrlTestingSystem } from "@/services/consts.js";
 import api from "@/services/axios.config.js";
 
-export const getSessionsApi = async () => {
-  const response = await api.get(`${apiUrlTestingSystem}/sessions/`);
+export const getSessionsApi = async ({ groupId = "", childId = "", diagnosticId = "" }) => {
+  const response = await api.get(`${apiUrlTestingSystem}/sessions/`, {
+    params: {
+      group: groupId,
+      child: childId,
+      diagnostics: diagnosticId,
+    },
+  });
   return response.data;
 };
 
