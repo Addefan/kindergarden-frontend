@@ -43,7 +43,8 @@ export const PROFILE = { name: "profile", path: "/profile", component: <ProfileP
 const DiagnosticsPage = lazy(() => import("@/pages/DiagnosticsPage.jsx"));
 export const DIAGNOSTICS = { name: "diagnostics", path: "/diagnostics", component: <DiagnosticsPage /> }
   // LESSON_HISTORY: { name: "history", path: "/history", component: "history" },
-  // SHOW_SCHEDULE: { name: "show_schedule", path: "/schedule", component: "schedule" },
+const SchedulePage = lazy(() => import("@/pages/SchedulePage.jsx"));
+export const SHOW_SCHEDULE = { name: "show_schedule", path: "/schedule", component: <SchedulePage /> };
   // EDIT_LESSON: { name: "edit_lesson", path: "/schedule/lesson/edit", component: "schedule/lesson/edit" },
   // SHOW_LESSON: { name: "show_lesson", path: "/schedule/lesson/:id", component: "schedule/lesson/[id]" },
   // EDIT_LESSONS_HOMEWORK: {
