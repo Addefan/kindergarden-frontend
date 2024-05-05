@@ -22,13 +22,14 @@ const VbmappPage = lazy(() => import("@/pages/VbmappPage.jsx"));
 export const VBMAPP = { name: "vbmapp", path: "/kid/:id/vbmapp", component: <VbmappPage /> };
 
 const GroupsPage = lazy(() => import("@/pages/GroupsPage.jsx"));
-export const GROUPS = { name: "groups", path: "/groups", component: <GroupsPage /> }
+export const GROUPS = { name: "groups", path: "/groups", component: <GroupsPage /> };
 
 const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
-export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> }
+export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> };
   // PROFILE_EDIT: { name: "editProfile", path: "/profile/edit", component: "profile/edit" },
   // PROFILE_PARENT: { name: "profile_parent", path: "/profile/:name", component: "parent/name" },
-  // SHOW_HOMEWORK: { name: "show_homework", path: "/groups/homework", component: "groups/homework" },
+const ShowHomeworkPage = lazy(() => import("@/pages/ShowHomeworkPage.jsx"));
+export const SHOW_HOMEWORK = { name: "show_homework", path: "/groups/homework", component: <ShowHomeworkPage /> };
   // EDIT_HOMEWORK: { name: "edit_homework", path: "/groups/homework/edit", component: "groups/homework/edit" },
   // PARENT_HOMEWORK: {
   //   name: "parent_homework",
@@ -45,7 +46,7 @@ export const PROFILE = { name: "profile", path: "/profile", component: <ProfileP
   //   component: "courses/homework/edit",
   // },
 const DiagnosticsPage = lazy(() => import("@/pages/DiagnosticsPage.jsx"));
-export const DIAGNOSTICS = { name: "diagnostics", path: "/diagnostics", component: <DiagnosticsPage /> }
+export const DIAGNOSTICS = { name: "diagnostics", path: "/diagnostics", component: <DiagnosticsPage /> };
   // LESSON_HISTORY: { name: "history", path: "/history", component: "history" },
 const SchedulePage = lazy(() => import("@/pages/SchedulePage.jsx"));
 export const SHOW_SCHEDULE = { name: "show_schedule", path: "/schedule", component: <SchedulePage /> };

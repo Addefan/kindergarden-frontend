@@ -5,3 +5,8 @@ export const getTasksApi = async ({ group, year, month }) => {
   const response = await api.get(`${apiUrl}/groupTasks/`, { params: { group, date__year: year, date__month: month } });
   return response.data.results;
 };
+
+export const getTaskApi = async ({ date, group }) => {
+  const response = await api.get(`${apiUrl}/groupTasks/`, { params: { group, date } });
+  return response.data.results;
+};
