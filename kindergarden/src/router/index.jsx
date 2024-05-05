@@ -5,8 +5,13 @@ import { lazy } from "react";
 //   LOGIN: { name: "login", path: "/auth/login", component: "auth/login" },
 //   DASHBOARD: { name: "dashboard", path: "/dashboard", component: "Dashboard" },
 //   KID: { name: "kid", path: "/kid/:id", component: "kid/[id]/index" },
-//   KIDS_GROUPS: { name: "kids_groups", path: "/kids/groups", component: "kids/groups" },
-//   EMPLOYEES_DASHBOARD: { name: "employees_dashboard", path: "/employees/dashboard", component: "employees/dashboard" },
+const Kid = lazy(() => import("@/pages/KidPage.jsx"));
+export const KID = { name: "kid", path: "/kid/:id", component: <Kid /> };
+
+// TODO: it may not be used - need to check
+const KidsGroups = lazy(() => import("@/pages/KidsGroupsPage.jsx"));
+export const KIDS_GROUPS = { name: "kids_groups", path: "/kids/groups", component: <KidsGroups /> };
+
 const EmployessDashboard = lazy(() => import("@/pages/EmployessDashboardPage.jsx"));
 export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployessDashboard /> };
 

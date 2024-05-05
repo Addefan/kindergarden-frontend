@@ -15,3 +15,19 @@ export const getChildrenApi = async () => {
   const response = await api.get(`${apiUrl}/children/`);
   return response.data;
 };
+
+export const getChildApi = async ({ id }) => {
+  const [result, application] = await Promise.all([
+    api.get(`${apiUrl}/children/${id}/`),
+    api.get(`${apiUrl}/children/application/`, { params: { child: id } }),
+  ]);
+  return {
+    ...result?.data,
+    parent: result?.data?.user?.parent_set,
+    application: application?.data?.results,
+    attended: result?.data?.group_visits,
+    notAttended: result?.data?.group_truancies,
+    individualAttended: result?.data?.individual_visits,
+    individualNotAttended: result?.data?.individual_truancies,
+  };
+};
