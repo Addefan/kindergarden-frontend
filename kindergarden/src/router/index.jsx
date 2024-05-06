@@ -52,7 +52,8 @@ const SchedulePage = lazy(() => import("@/pages/SchedulePage.jsx"));
 export const SHOW_SCHEDULE = { name: "show_schedule", path: "/schedule", component: <SchedulePage /> };
 const EditLessonPage = lazy(() => import("@/pages/EditLessonPage.jsx"));
 export const EDIT_LESSON= { name: "edit_lesson", path: "/schedule/lesson/edit/", component: <EditLessonPage /> };
-  // SHOW_LESSON: { name: "show_lesson", path: "/schedule/lesson/:id", component: "schedule/lesson/[id]" },
+const ShowLessonPage = lazy(() => import("@/pages/LessonPage.jsx"));
+export const SHOW_LESSON = { name: "show_lesson", path: "/schedule/lesson/:id", component: <ShowLessonPage /> };
   // EDIT_LESSONS_HOMEWORK: {
   //   name: "edit_lessons_homework",
   //   path: "/schedule/lesson/homework/:id",

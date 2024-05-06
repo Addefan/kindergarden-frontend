@@ -1,6 +1,6 @@
-import Breadcrumbs from "@/components/UI/breadcrumbs/Breadcrumbs.jsx";
+import Breadcrumbs from "@/components/shared/breadcrumbs/Breadcrumbs.jsx";
 
-import { SHOW_SCHEDULE } from "@/router/index.jsx";
+import { SHOW_LESSON, SHOW_SCHEDULE } from "@/router/index.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import LessonForm from "@/components/edit_lesson/LessonForm.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
@@ -40,8 +40,7 @@ const EditLesson = ({ query }) => {
       ? [
           {
             name: "Назад к занятию",
-            // url: SHOW_LESSON.name,
-            url: "http://localhost",
+            url: SHOW_LESSON.path,
             params: { id },
           },
         ]

@@ -2,10 +2,8 @@ import { useContext, useEffect, useState } from "react";
 import moment from "moment";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
-// TODO refactor
-// import { Router } from "routes";
 import {
-// SHOW_LESSON
+SHOW_LESSON,
 EDIT_LESSON,
  } from "@/router/index.jsx";
 import { EditButton, CalendarStyle } from "@/components/schedule/styled.js";
@@ -52,9 +50,9 @@ const Schedule = () => {
   const events = [...getEvents()];
 
   const onEventClick = (event) => {
-    // if (event.event.id) {
-    //   Router.pushRoute(SHOW_LESSON.name, { id: event.event.id });
-    // }
+    if (event.event.id) {
+      navigate(SHOW_LESSON.path.replace(":id", event.event.id));
+    }
   };
 
   const onNewLessonClick = () => {

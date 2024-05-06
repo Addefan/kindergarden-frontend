@@ -20,3 +20,8 @@ export const getEducationalAreasApi = async () => {
   const response = await api.get(`${apiUrl}/educationalArea/`);
   return response.data;
 };
+
+export const getOODApi = async ({ lessonId }) => {
+  const response = await api.get(`${apiUrl}/lesson/${lessonId}/educational_activities/`);
+  return response.data;
+};

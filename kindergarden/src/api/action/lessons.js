@@ -18,3 +18,12 @@ export const createLessonApi = async (lessonData) => {
   const response = await api.post(`${apiUrl}/lesson/`, jsonData);
   return response.data;
 };
+
+export const deleteLessonApi = async ({ id }) => {
+  const response = await api.delete(`${apiUrl}/lesson/${id}/`);
+  return response.data;
+};
+
+export const createOODApi = async ({ lessonId, areaData }) => {
+  return await api.post(`${apiUrl}/lesson/${lessonId}/educational_activities/`, [areaData]);
+};
