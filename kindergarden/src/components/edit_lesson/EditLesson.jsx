@@ -1,4 +1,4 @@
-import Breadcrumbs from "@/components/UI/breadcrumbs/Breadcrumbs.jsx";
+import Breadcrumbs from "@/components/shared/breadcrumbs/Breadcrumbs.jsx";
 
 import { SHOW_SCHEDULE } from "@/router/index.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
