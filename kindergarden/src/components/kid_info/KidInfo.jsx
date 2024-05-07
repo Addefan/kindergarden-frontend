@@ -6,6 +6,7 @@ import Loader from "@/components/UI/loader/Loader.jsx";
 import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
 import { Wrapper } from "@/components/kid_info/styled.js";
 import LeftUserInfo from "@/components/kid_info/LeftUserInfo/LeftUserInfo.jsx";
+import RightUserInfo from "@/components/kid_info/RightUserInfo/RightUserInfo.jsx";
 // import RightUserInfo from "@/components/kid_info/RightUserInfo/RightUserInfo.jsx";
 
 const KidInfo = ({ query: id }) => {
@@ -15,7 +16,6 @@ const KidInfo = ({ query: id }) => {
 
   const { last_name, first_name, patronymic, birthdate } = child;
   const fullName = patronymic ? `${last_name} ${first_name} ${patronymic}` : `${first_name} ${last_name}`;
-
   useEffect(() => {
     (async () => {
       const data = await getChild({id: id});
@@ -29,7 +29,7 @@ const KidInfo = ({ query: id }) => {
         <UserInfoCard fullName={fullName} birthdate={birthdate} />
         <Wrapper>
           <LeftUserInfo child={child} />
-          {/*<RightUserInfo child={child} userId={user.profile.id} />*/}
+          <RightUserInfo child={child} userId={user.id} />
         </Wrapper>
       </>
     )

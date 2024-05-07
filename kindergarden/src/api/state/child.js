@@ -31,3 +31,8 @@ export const getChildApi = async ({ id }) => {
     individualNotAttended: result?.data?.individual_truancies,
   };
 };
+
+export const getTestingsApi = async ({ id }) => {
+  const response = await api.get(`${apiUrlTestingSystem}/tests/?child_id=${id}`);
+  return response.data;
+};
