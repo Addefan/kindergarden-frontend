@@ -7,6 +7,8 @@ import { getTaskApi } from "@/api/state/homework.js";
 import { GROUPS, SHOW_HOMEWORK } from "@/router/index.jsx";
 import Breadcrumbs from "@/components/shared/breadcrumbs/Breadcrumbs.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
+import { createTaskApi, updateTaskApi } from "@/api/action/homework.js";
+import TaskForm from "@/components/edit_homework/task_form/TaskForm.jsx";
 
 const EditHomework = () => {
   const navigate = useNavigate();
@@ -45,10 +47,10 @@ const EditHomework = () => {
     navigate({ pathname: SHOW_HOMEWORK.path, search: `?${createSearchParams({ group, date })}` });
   };
 
-  // const [action] =
-  //   tasks?.length > 0
-  //     ? useUpdateTask({ onSubmit, group, date, id: tasks[0]?.id })
-  //     : useCreateTask({ onSubmit, group, date });
+  const [action,, errors] =
+    tasks?.length > 0
+      ? useLoaderAndErrors(updateTaskApi)
+      : useLoaderAndErrors(createTaskApi);
 
   useEffect(() => {
     setSelectedGroup(groups.find((item) => item.id === +group));
@@ -65,7 +67,12 @@ const EditHomework = () => {
           <Input defaultValue={date} type="date" />
         </div>
       </div>
-    {/*{!isGroupsLoading && !isTaskLoading ? <TaskForm task={tasks[0]} submit={action} /> : <Loader />}*/}
+    {!isGroupsLoading && !isTaskLoading ? <TaskForm task={tasks[0]} submit={async (taskData) => {
+      await action({ group, date, id: tasks[0]?.id, taskData });
+      if (!errors) {
+        onSubmit();
+      }
+    }} /> : <Loader />}
   </>
   );
 };
