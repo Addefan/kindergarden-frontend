@@ -10,3 +10,8 @@ export const getTaskApi = async ({ date, group }) => {
   const response = await api.get(`${apiUrl}/groupTasks/`, { params: { group, date } });
   return response.data.results;
 };
+
+export const getHomeworksApi = async () => {
+  const response = await api.get(`${apiUrl}/homeWork/`);
+  return { homeworks: response.data };
+};
