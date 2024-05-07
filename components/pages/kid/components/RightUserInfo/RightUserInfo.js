@@ -201,7 +201,6 @@ const RightUserInfo = ({ child, userId }) => {
       },
     },
   };
-
   const listTestings = data.map((testing, index) =>
     testing.is_main ? (
       <VbmappLink>

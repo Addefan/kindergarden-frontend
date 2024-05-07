@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { generatePath, Link } from "react-router-dom";
 import { VBMAPP } from "@/router/index.jsx";
 import { apiHostTestingSystem } from "@/services/consts.js";
 
@@ -10,7 +10,7 @@ const PassTestLink = ({ isVbmapp, diagnosticHash, childId, tdAttrs = {} }) => (
         {isVbmapp ? (
           <Link
             to={{
-              pathname: VBMAPP.path.replace(":id", childId),
+              pathname: generatePath(VBMAPP.path, { id: childId }),
             }}
           >
             Пройти
