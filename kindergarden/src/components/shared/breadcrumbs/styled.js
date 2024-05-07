@@ -4,7 +4,7 @@ export const BreadcrumbsNav = styled.nav`
   margin: 0 0 1.5rem;
 `;
 
-export const BreadcrumbLink = styled.span(
+export const BreadcrumbLink = styled.a(
   ({ theme: { colors } }) => css`
     color: ${colors.gray};
     text-decoration: none;
