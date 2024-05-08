@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Title } from "@/components/child_profile/styled.js";
 import clsx from "clsx";
 import isEmpty from "lodash/isEmpty.js";
@@ -7,6 +7,10 @@ import { createSearchParams, Link, useSearchParams } from "react-router-dom";
 import { CHILD_PROFILE } from "@/router/index.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getChildByIdApi, getAnamnesisApi, getCertificateApi } from "@/api/state/child.js";
+import ChildForm from "@/components/child_profile/ChildForm.jsx";
+import CertificateForm from "@/components/child_profile/certificate_form/CertificateForm.jsx";
+import AnamnesisForm from "@/components/child_profile/anamnesis_form/AnamnesisForm.jsx";
+import ScanForm from "@/components/child_profile/scan_form/ScanForm.jsx";
 
 const childTabs = {
   INFO: "info",
