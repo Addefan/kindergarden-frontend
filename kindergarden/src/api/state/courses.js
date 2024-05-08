@@ -11,3 +11,8 @@ export const getEventsApi = async (childId, start, finish) => {
   });
   return response.data.results;
 };
+
+export const getCoursesApi = async () => {
+  const response = await api.get(`${apiUrl}/courses/`);
+  return response.data.results;
+};
