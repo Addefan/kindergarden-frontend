@@ -47,7 +47,10 @@ export const PARENTS_EDIT = { name: "parents_edit", path: "/parents/edit", compo
 
 const ChildProfilePage = lazy(() => import("@/pages/ChildProfilePage.jsx"));
 export const CHILD_PROFILE = { name: "child_profile", path: "/parents/child", component: <ChildProfilePage /> };
-  // COURSES: { name: "courses", path: "/courses", component: "courses" },
+
+const CoursesPage = lazy(() => import("@/pages/CoursesPage.jsx"));
+export const COURSES = { name: "courses", path: "/courses", component: <CoursesPage /> };
+
 const ShowCourseHomeworkPage = lazy(() => import("@/pages/ShowCourseHomeworkPage.jsx"));
 export const SHOW_COURSE_HOMEWORK = { name: "show_course_homework", path: "/courses/homework", component: <ShowCourseHomeworkPage /> };
 

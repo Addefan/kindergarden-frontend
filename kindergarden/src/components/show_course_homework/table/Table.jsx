@@ -32,7 +32,7 @@ const Table = ({ attenders, searchChild, marks }) => {
         </thead>
 
         <tbody>
-        {filterChildren.map(({ id, first_name, last_name }, index) => {
+        {filterChildren?.map(({ id, first_name, last_name }, index) => {
           const mark = marks.find(({ child }) => child === id);
 
           return (
