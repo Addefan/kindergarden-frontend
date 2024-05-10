@@ -30,7 +30,7 @@ const fieldsMap = {
   last_name: "Фамилия",
   patronymic: "Отчество",
   address_official: "Адрес места регистрации",
-  address_real: "Адрес фактического места пребывания:",
+  address_real: "Адрес фактического места пребывания",
 };
 
 const uselessFields = ["first_name", "last_name", "patronymic", "address_official", "address_real"];
@@ -58,7 +58,7 @@ const ChildForm = ({ child }) => {
           {Object.keys(child).map(
             (item) =>
               uselessFields.includes(item) && (
-                <Form.Group className="mb-3">
+                <Form.Group key={item} className="mb-3">
                   <Form.Label>{fieldsMap[item]}</Form.Label>
                   <Form.Control
                     type="text"
@@ -73,7 +73,7 @@ const ChildForm = ({ child }) => {
               )
           )}
           <Form.Group className="mb-3">
-            <Form.Label>День Рождения</Form.Label>
+            <Form.Label>Дата рождения</Form.Label>
             <Form.Control
               type="date"
               name="birthdate"

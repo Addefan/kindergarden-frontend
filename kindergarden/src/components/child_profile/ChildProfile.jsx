@@ -38,7 +38,7 @@ const ChildProfile = () => {
   useEffect(() => {
     (async () => {
       const response = await getAnamnesis({ id });
-      setAnamnesis(response);
+      setAnamnesis(response || anamnesis);
     })();
   }, [id]);
 
@@ -48,7 +48,7 @@ const ChildProfile = () => {
   useEffect(() => {
     (async () => {
       const response = await getCertificate({ id });
-      setCertificate(response);
+      setCertificate(response || certificate);
     })();
   }, [id]);
 
@@ -72,6 +72,10 @@ const ChildProfile = () => {
   };
 
   useEffect(() => {
+    if (!child.id) {
+      return;
+    }
+
     setSearchParams({
       id: child.id,
       view: childTabs.INFO,

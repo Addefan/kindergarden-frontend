@@ -6,6 +6,7 @@ import * as Yup from "yup";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { updateAnamnesisApi, updateAnamnesisScanApi } from "@/api/action/child.js";
 import { NotifierContext } from "@/contexts/NotifierContext.jsx";
+import Loader from "@/components/UI/loader/Loader.jsx";
 
 const validationSchema = Yup.object().shape({
   text: Yup.string().required("Это обязательное поле"),
