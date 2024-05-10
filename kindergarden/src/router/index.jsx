@@ -61,11 +61,11 @@ const EditLessonPage = lazy(() => import("@/pages/EditLessonPage.jsx"));
 export const EDIT_LESSON= { name: "edit_lesson", path: "/schedule/lesson/edit/", component: <EditLessonPage /> };
 const ShowLessonPage = lazy(() => import("@/pages/LessonPage.jsx"));
 export const SHOW_LESSON = { name: "show_lesson", path: "/schedule/lesson/:id", component: <ShowLessonPage /> };
-const EditHomeworkPage = lazy(() => import("@/pages/EditLessonHomeworkPage.jsx"));
+const EditLessonHomeworkPage = lazy(() => import("@/pages/EditLessonHomeworkPage.jsx"));
 export const EDIT_LESSONS_HOMEWORK = {
     name: "edit_lessons_homework",
     path: "/schedule/lesson/homework/:id",
-    component: <EditHomeworkPage />,
+    component: <EditLessonHomeworkPage />,
   };
   // ANALYTICS: { name: "analytics", path: "/analytics", component: "analytics" },
   // CONSULTATIONS: { name: "consultations", path: "/consultations", component: "consultations" },
