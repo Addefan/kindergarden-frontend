@@ -4,7 +4,6 @@ import { lazy } from "react";
 //   MAIN: { name: "main", path: "/main", component: "main" },
 //   LOGIN: { name: "login", path: "/auth/login", component: "auth/login" },
 //   DASHBOARD: { name: "dashboard", path: "/dashboard", component: "Dashboard" },
-//   KID: { name: "kid", path: "/kid/:id", component: "kid/[id]/index" },
 const Kid = lazy(() => import("@/pages/KidPage.jsx"));
 export const KID = { name: "kid", path: "/kid/:id", component: <Kid /> };
 
@@ -31,8 +30,10 @@ export const GROUPS = { name: "groups", path: "/groups", component: <GroupsPage 
 
 const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
 export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> };
-  // PROFILE_EDIT: { name: "editProfile", path: "/profile/edit", component: "profile/edit" },
-  // PROFILE_PARENT: { name: "profile_parent", path: "/profile/:name", component: "parent/name" },
+
+const EditProfilePage = lazy(()=> import("@/pages/EditProfilePage.jsx"))
+export const PROFILE_EDIT = {name: "editProfile", path: "/profile/edit", component: <EditProfilePage/> }
+
 const ShowHomeworkPage = lazy(() => import("@/pages/ShowHomeworkPage.jsx"));
 export const SHOW_HOMEWORK = { name: "show_homework", path: "/groups/homework", component: <ShowHomeworkPage /> };
 
