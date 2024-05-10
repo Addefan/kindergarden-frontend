@@ -13,7 +13,12 @@ export const getTaskApi = async ({ date, group }) => {
 
 export const getHomeworksApi = async () => {
   const response = await api.get(`${apiUrl}/homeWork/`);
-  return { homeworks: response.data };
+  return response.data;
+};
+
+export const getHomeworkApi = async ({ id }) => {
+  const response = await api.get(`${apiUrl}/homeWork/${id}`);
+  return { homework: response.data };
 };
 
 export const getTaskByIdApi = async ({ id }) => {

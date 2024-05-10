@@ -1,7 +1,5 @@
-
 import { EDIT_LESSON,
-  // TODO refactor
-  // EDIT_LESSONS_HOMEWORK,
+  EDIT_LESSONS_HOMEWORK,
   SHOW_SCHEDULE } from "@/router/index.jsx";
 import Alert from "react-bootstrap/Alert";
 import { SubTitle, Text, EditButton, MainText } from "@/components/lesson/styled.js";
@@ -102,10 +100,8 @@ const LessonComponent = ({ lesson, homework, role, OOD }) => {
           </Link>
           <Link to={
             {
-              pathname: "http://localhost"
-              // EDIT_LESSONS_HOMEWORK.path
-              ,
-              search: `?${createSearchParams({ id: homeworkId, lessonId })}`
+              pathname: EDIT_LESSONS_HOMEWORK.path.replace(":id", homeworkId),
+              search: `?${createSearchParams({ lessonId })}`
             }
           }>
             <EditButton type="button">Изменить ДЗ</EditButton>

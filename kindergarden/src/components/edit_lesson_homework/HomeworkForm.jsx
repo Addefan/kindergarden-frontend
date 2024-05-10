@@ -1,7 +1,8 @@
 import * as Yup from "yup";
 import { Formik } from "formik";
 import { Form } from "react-bootstrap";
-import { StyledButton } from "@/components/edit_homework/task_form/styled.js";
+// TODO move to shared
+import { StyledButton } from "@/components/edit_lesson/styled.js";
 
 const validationSchema = Yup.object().shape({
   title: Yup.string().required("Это обязательное поле"),

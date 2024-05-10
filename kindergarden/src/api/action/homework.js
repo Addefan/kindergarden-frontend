@@ -60,6 +60,17 @@ export const createMarkApi = async ({ childId, taskId, markData }) => {
   return response.data;
 };
 
+export const createHomeworkApi = async ({ lessonId, homeworkData }) => {
+  return await api.post(`${apiUrl}/homeWork/`, {
+    ...homeworkData,
+    lesson: lessonId,
+  });
+};
+
+export const updateHomeworkApi = async ({ id, lessonId, homeworkData }) => {
+  return await api.put(`${apiUrl}/homeWork/${id}/`, { ...homeworkData, lesson: lessonId });
+};
+
 export const updateCourseTaskApi = async ({ date, course, id, taskData }) => {
   const filesIds = taskData.taskfile_set.map(({ id: fileId }) => fileId);
   let taskfile_set = [];
