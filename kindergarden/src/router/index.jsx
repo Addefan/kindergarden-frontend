@@ -5,16 +5,15 @@ import { lazy } from "react";
 //   LOGIN: { name: "login", path: "/auth/login", component: "auth/login" },
 //   DASHBOARD: { name: "dashboard", path: "/dashboard", component: "Dashboard" },
 //   KID: { name: "kid", path: "/kid/:id", component: "kid/[id]/index" },
-const Kid = lazy(() => import("@/pages/KidPage.jsx"));
-export const KID = { name: "kid", path: "/kid/:id", component: <Kid /> };
+const KidPage = lazy(() => import("@/pages/KidPage.jsx"));
+export const KID = { name: "kid", path: "/kid/:id", component: <KidPage /> };
 
 // TODO: it may not be used - need to check
-const KidsGroups = lazy(() => import("@/pages/KidsGroupsPage.jsx"));
-export const KIDS_GROUPS = { name: "kids_groups", path: "/kids/groups", component: <KidsGroups /> };
+const KidsGroupsPage = lazy(() => import("@/pages/KidsGroupsPage.jsx"));
+export const KIDS_GROUPS = { name: "kids_groups", path: "/kids/groups", component: <KidsGroupsPage /> };
 
-const EmployessDashboard = lazy(() => import("@/pages/EmployessDashboardPage.jsx"));
-export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployessDashboard /> };
-
+const EmployeesDashboardPage = lazy(() => import("@/pages/EmployeesDashboardPage.jsx"));
+export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployeesDashboardPage /> };
 
 // // EMPLOYEES_PROFILE: { name: 'employees_profile', path: '/employees/:id', component: 'employees/[id]'},
 const ParentsKidsPage = lazy(() => import("@/pages/ParentsKidsPage.jsx"));
@@ -59,19 +58,25 @@ export const EDIT_COURSE_HOMEWORK = { name: "edit_course_homework", path: "/cour
 
 const DiagnosticsPage = lazy(() => import("@/pages/DiagnosticsPage.jsx"));
 export const DIAGNOSTICS = { name: "diagnostics", path: "/diagnostics", component: <DiagnosticsPage /> };
-  // LESSON_HISTORY: { name: "history", path: "/history", component: "history" },
+
+const LessonHistoryPage = lazy(() => import("@/pages/LessonHistoryPage.jsx"));
+export const LESSON_HISTORY = { name: "history", path: "/history", component: <LessonHistoryPage /> };
+
 const SchedulePage = lazy(() => import("@/pages/SchedulePage.jsx"));
 export const SHOW_SCHEDULE = { name: "show_schedule", path: "/schedule", component: <SchedulePage /> };
+
 const EditLessonPage = lazy(() => import("@/pages/EditLessonPage.jsx"));
 export const EDIT_LESSON= { name: "edit_lesson", path: "/schedule/lesson/edit/", component: <EditLessonPage /> };
+
 const ShowLessonPage = lazy(() => import("@/pages/LessonPage.jsx"));
 export const SHOW_LESSON = { name: "show_lesson", path: "/schedule/lesson/:id", component: <ShowLessonPage /> };
+
 const EditLessonHomeworkPage = lazy(() => import("@/pages/EditLessonHomeworkPage.jsx"));
 export const EDIT_LESSONS_HOMEWORK = {
     name: "edit_lessons_homework",
     path: "/schedule/lesson/homework/:id",
     component: <EditLessonHomeworkPage />,
-  };
+};
   // ANALYTICS: { name: "analytics", path: "/analytics", component: "analytics" },
   // CONSULTATIONS: { name: "consultations", path: "/consultations", component: "consultations" },
   // PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", path: "/primaryDiagnostics", component: "primaryDiagnostics" },
