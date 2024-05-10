@@ -4,8 +4,11 @@ import { lazy } from "react";
 //   MAIN: { name: "main", path: "/main", component: "main" },
 //   LOGIN: { name: "login", path: "/auth/login", component: "auth/login" },
 //   DASHBOARD: { name: "dashboard", path: "/dashboard", component: "Dashboard" },
-const Kid = lazy(() => import("@/pages/KidPage.jsx"));
-export const KID = { name: "kid", path: "/kid/:id", component: <Kid /> };
+const DashboardPage = lazy(() => import("@/pages/DashboardPage.jsx"))
+export const DASHBOARD = { name: "dashboard", path: "/dashboard", component: <DashboardPage/> }
+
+const KidPage = lazy(() => import("@/pages/KidPage.jsx"));
+export const KID = { name: "kid", path: "/kid/:id", component: <KidPage /> };
 
 // TODO: it may not be used - need to check
 const KidsGroups = lazy(() => import("@/pages/KidsGroupsPage.jsx"));

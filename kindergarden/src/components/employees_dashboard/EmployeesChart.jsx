@@ -1,6 +1,6 @@
-import { Wrapper } from "@/components/dashboard/styled.js";
+import { Wrapper } from "@/components/employees_dashboard/styled.js";
 import PieChart from "@/components/UI/pie_chart/PieChart.jsx";
-import KidsVisitingChart from "@/components/dashboard/KidsVisitingChart.jsx";
+import KidsVisitingChart from "@/components/employees_dashboard/KidsVisitingChart.jsx";
 import {
   AgeLevel,
   CategoryLevel,
