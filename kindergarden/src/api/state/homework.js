@@ -20,3 +20,8 @@ export const getHomeworkApi = async ({ id }) => {
   const response = await api.get(`${apiUrl}/homeWork/${id}`);
   return { homework: response.data };
 };
+
+export const getTaskByIdApi = async ({ id }) => {
+  const response = await api.get(`${apiUrl}/groupTasks/${id}`);
+  return response.data;
+};

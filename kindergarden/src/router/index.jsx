@@ -38,12 +38,12 @@ export const SHOW_HOMEWORK = { name: "show_homework", path: "/groups/homework", 
 
 const EditHomeworkPage = lazy(() => import("@/pages/EditHomeworkPage.jsx"));
 export const EDIT_HOMEWORK = { name: "edit_homework", path: "/groups/homework/edit", component: <EditHomeworkPage /> };
-  // PARENT_HOMEWORK: {
-  //   name: "parent_homework",
-  //   path: "/parents/kids/homework/:id",
-  //   component: "parents/kids/homework/[id]",
-  // },
-  // PARENTS_EDIT: { name: "parents_edit", path: "/parents/edit", component: "parents/edit" },
+
+const ParentHomeworkPage = lazy(() => import("@/pages/ParentHomeworkPage.jsx"));
+export const PARENT_HOMEWORK = { name: "parent_homework", path: "/parents/kids/homework/:id", component: <ParentHomeworkPage /> };
+
+const ParentsEditPage = lazy(() => import("@/pages/ParentsEditPage.jsx"));
+export const PARENTS_EDIT = { name: "parents_edit", path: "/parents/edit", component: <ParentsEditPage /> };
   // CHILD_PROFILE: { name: "child_profile", path: "/parents/child", component: "parents/child" },
   // COURSES: { name: "courses", path: "/courses", component: "courses" },
   // SHOW_COURSE_HOMEWORK: { name: "show_course_homework", path: "/courses/homework", component: "courses/homework" },

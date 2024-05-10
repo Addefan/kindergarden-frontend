@@ -55,6 +55,11 @@ export const createTaskApi = async ({ date, group, taskData }) => {
   return response.data;
 };
 
+export const createMarkApi = async ({ childId, taskId, markData }) => {
+  const response = api.post(`${apiUrl}/groupTasks/${taskId}/setMark/`, { ...markData, child: +childId, task: taskId });
+  return response.data;
+};
+
 export const createHomeworkApi = async ({ lessonId, homeworkData }) => {
   return await api.post(`${apiUrl}/homeWork/`, {
     ...homeworkData,
