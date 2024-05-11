@@ -11,12 +11,11 @@ const KidPage = lazy(() => import("@/pages/KidPage.jsx"));
 export const KID = { name: "kid", path: "/kid/:id", component: <KidPage /> };
 
 // TODO: it may not be used - need to check
-const KidsGroups = lazy(() => import("@/pages/KidsGroupsPage.jsx"));
-export const KIDS_GROUPS = { name: "kids_groups", path: "/kids/groups", component: <KidsGroups /> };
+const KidsGroupsPage = lazy(() => import("@/pages/KidsGroupsPage.jsx"));
+export const KIDS_GROUPS = { name: "kids_groups", path: "/kids/groups", component: <KidsGroupsPage /> };
 
-const EmployessDashboard = lazy(() => import("@/pages/EmployessDashboardPage.jsx"));
-export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployessDashboard /> };
-
+const EmployeesDashboardPage = lazy(() => import("@/pages/EmployeesDashboardPage.jsx"));
+export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployeesDashboardPage /> };
 
 // // EMPLOYEES_PROFILE: { name: 'employees_profile', path: '/employees/:id', component: 'employees/[id]'},
 const ParentsKidsPage = lazy(() => import("@/pages/ParentsKidsPage.jsx"));
@@ -48,28 +47,40 @@ export const PARENT_HOMEWORK = { name: "parent_homework", path: "/parents/kids/h
 
 const ParentsEditPage = lazy(() => import("@/pages/ParentsEditPage.jsx"));
 export const PARENTS_EDIT = { name: "parents_edit", path: "/parents/edit", component: <ParentsEditPage /> };
-  // CHILD_PROFILE: { name: "child_profile", path: "/parents/child", component: "parents/child" },
-  // COURSES: { name: "courses", path: "/courses", component: "courses" },
-  // SHOW_COURSE_HOMEWORK: { name: "show_course_homework", path: "/courses/homework", component: "courses/homework" },
-  // EDIT_COURSE_HOMEWORK: {
-  //   name: "edit_course_homework",
-  //   path: "/courses/homework/edit",
-  //   component: "courses/homework/edit",
-  // },
+
+const ChildProfilePage = lazy(() => import("@/pages/ChildProfilePage.jsx"));
+export const CHILD_PROFILE = { name: "child_profile", path: "/parents/child", component: <ChildProfilePage /> };
+
+const CoursesPage = lazy(() => import("@/pages/CoursesPage.jsx"));
+export const COURSES = { name: "courses", path: "/courses", component: <CoursesPage /> };
+
+const ShowCourseHomeworkPage = lazy(() => import("@/pages/ShowCourseHomeworkPage.jsx"));
+export const SHOW_COURSE_HOMEWORK = { name: "show_course_homework", path: "/courses/homework", component: <ShowCourseHomeworkPage /> };
+
+const EditCourseHomeworkPage = lazy(() => import("@/pages/EditCourseHomeworkPage.jsx"));
+export const EDIT_COURSE_HOMEWORK = { name: "edit_course_homework", path: "/courses/homework/edit", component: <EditCourseHomeworkPage /> };
+
 const DiagnosticsPage = lazy(() => import("@/pages/DiagnosticsPage.jsx"));
 export const DIAGNOSTICS = { name: "diagnostics", path: "/diagnostics", component: <DiagnosticsPage /> };
-  // LESSON_HISTORY: { name: "history", path: "/history", component: "history" },
+
+const LessonHistoryPage = lazy(() => import("@/pages/LessonHistoryPage.jsx"));
+export const LESSON_HISTORY = { name: "history", path: "/history", component: <LessonHistoryPage /> };
+
 const SchedulePage = lazy(() => import("@/pages/SchedulePage.jsx"));
 export const SHOW_SCHEDULE = { name: "show_schedule", path: "/schedule", component: <SchedulePage /> };
+
 const EditLessonPage = lazy(() => import("@/pages/EditLessonPage.jsx"));
 export const EDIT_LESSON= { name: "edit_lesson", path: "/schedule/lesson/edit/", component: <EditLessonPage /> };
+
 const ShowLessonPage = lazy(() => import("@/pages/LessonPage.jsx"));
 export const SHOW_LESSON = { name: "show_lesson", path: "/schedule/lesson/:id", component: <ShowLessonPage /> };
-  // EDIT_LESSONS_HOMEWORK: {
-  //   name: "edit_lessons_homework",
-  //   path: "/schedule/lesson/homework/:id",
-  //   component: "schedule/lesson/homework/[id]",
-  // },
+
+const EditLessonHomeworkPage = lazy(() => import("@/pages/EditLessonHomeworkPage.jsx"));
+export const EDIT_LESSONS_HOMEWORK = {
+    name: "edit_lessons_homework",
+    path: "/schedule/lesson/homework/:id",
+    component: <EditLessonHomeworkPage />,
+};
   // ANALYTICS: { name: "analytics", path: "/analytics", component: "analytics" },
   // CONSULTATIONS: { name: "consultations", path: "/consultations", component: "consultations" },
   // PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", path: "/primaryDiagnostics", component: "primaryDiagnostics" },

@@ -87,7 +87,7 @@ const Table = ({ data, selectedMonth, searchChild, defaultGroup }) => {
               <td>{index + 1}</td>
               <td className="table-name">
                 {/*TODO:*/}
-                <Link to={KID.path.replace(":id", id)}>
+                <Link to={KID.path.replace(":id", child.id)}>
                   <a style={{ color: "rgb(17, 85, 144)" }}>
                     {child.first_name} {child.last_name}
                   </a>

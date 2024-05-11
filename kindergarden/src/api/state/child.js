@@ -36,3 +36,18 @@ export const getTestingsApi = async ({ id }) => {
   const response = await api.get(`${apiUrlTestingSystem}/tests/?child_id=${id}`);
   return response.data;
 };
+
+export const getChildByIdApi = async ({ id }) => {
+  const response = await api.get(`${apiUrl}/children/${id}/`);
+  return response.data;
+};
+
+export const getAnamnesisApi = async ({ id }) => {
+  const response = await api.get(`${apiUrl}/children/${id}/anamnesis/`);
+  return response.data;
+};
+
+export const getCertificateApi = async ({ id }) => {
+  const response = await api.get(`${apiUrl}/children/${id}/birthCertificate/`);
+  return response.data;
+};
