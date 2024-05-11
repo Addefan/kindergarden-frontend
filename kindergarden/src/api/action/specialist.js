@@ -4,7 +4,7 @@ import { apiUrl } from "@/services/consts.js";
 export const createSpecialistApi = async ({ hasData, data }) => {
   let response;
   if (hasData) {
-    response = await api.put(`${apiUrl}/profile/specialist/`, data);
+    response = await api.patch(`${apiUrl}/profile/specialist/`, data);
   } else {
     response = await api.post(`${apiUrl}/profile/specialist/`, data);
   }

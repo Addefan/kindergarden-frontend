@@ -23,16 +23,13 @@ const validationSchema = Yup.object().shape({
 // TODO разбить компонент
 const CreateEmployeeData = ({ specialist, hasData }) => {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  // const [createEmployeeData] = useCreateEmployeeData({ onSubmit: () => navigate(PROFILE.path), isEdit: hasData });
-  // const [addEditCertificationAPI, deleteCertificationAPI] = useManipulationCertification(specialist.id, setLoading);
 
   const [createSpecialist] = useLoaderAndErrors(createSpecialistApi);
-  const [addEditCert] = useLoaderAndErrors(addEditCertificationApi);
-  const [deleteCert] = useLoaderAndErrors(deleteCertificationApi);
+  const [addEditCert, addEditCertLoading] = useLoaderAndErrors(addEditCertificationApi);
+  const [deleteCert, deleteCertLoading] = useLoaderAndErrors(deleteCertificationApi);
 
   const onSubmit = async (values) => {
-    await createSpecialist(hasData, values).then(
+    await createSpecialist({ hasData: hasData, data: values }).then(
       setTimeout(async () => {
         navigate(PROFILE.path)
       }, 500)
@@ -110,7 +107,8 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
       const certificationValues = values.pedagogical_certifications.filter((obj) => obj.id !== certification.id);
       setValues({ ...values, pedagogical_certifications: [...certificationValues] });
     } else {
-      await deleteCert(certification, values, setValues);
+      const data = await deleteCert({certificationData: certification, values: values, setValues: setValues, specialistId: specialist.id});
+      console.log(data);
     }
   };
 
@@ -728,7 +726,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 <div className="error-message">{errors.current_organization_exp_years_count}</div>
               ) : null}
             </Form.Group>
-            {loading ? (
+            {(addEditCertLoading || deleteCertLoading) ? (
               <div style={{ marginBottom: "10px" }}>
                 <Spinner customStyles={customSpinnerStyles} />
               </div>
@@ -756,7 +754,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                               <option value="Первая категория">Первая категория</option>
                               <option value="Высшая категория">Высшая категория</option>
                               <option value="Соответствие занимаемой должности">
-                                Соответствие занимаемой должностиf
+                                Соответствие занимаемой должности
                               </option>
                             </Form.Select>
                             {touched.all_pedagogical_certification &&
@@ -822,14 +820,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                                         values.pedagogical_certifications[index].year
                                       )
                                     }
-                                    onClick={async () =>
-                                      await addEditCert(
-                                        values.pedagogical_certifications[index],
-                                        values,
-                                        setValues,
-                                        specialist.id,
-                                      )
-                                    }
+                                    onClick={async () => await addEditCert({certificationData: values.pedagogical_certifications[index],values: values, setValues: setValues, index: index, specialistId: specialist.id})}
                                   >
                                     Добавить
                                   </Button>
@@ -846,11 +837,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                                     }
                                     onClick={async () =>
                                       await addEditCert(
-                                        values.pedagogical_certifications[index],
-                                        values,
-                                        setValues,
-                                        specialist.id,
-                                        true,
+                                        {certificationData: values.pedagogical_certifications[index], values: values, setValues: setValues, index: index, specialistId: specialist.id, edit: true}
                                       )
                                     }
                                   >

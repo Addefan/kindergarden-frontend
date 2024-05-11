@@ -4,7 +4,7 @@ import { apiUrl } from "@/services/consts.js";
 export const addEditCertificationApi = async ({ certificationData, values, setValues, specialistId, edit = false }) => {
   const urlCertification = `${apiUrl}/pedagogical_certifications/`;
   let response; // Declare response variable outside the conditional blocks
-  if (!edit) {
+  if (edit) {
     response = await api.put(`${urlCertification}${certificationData.id}/`, {
       ...certificationData,
       specialist: specialistId,
