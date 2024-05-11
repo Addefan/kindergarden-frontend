@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { clearToken, getToken } from "@/services/localData.js";
+import { clearToken, getToken, storeToken } from "@/services/localData.js";
 import { loginApi, logoutApi } from "@/api/action/auth.js";
 import { getProfileApi } from "@/api/state/profile.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
@@ -16,9 +16,14 @@ export const AuthContextProvider = ({ children }) => {
   const [fetchProfile, isProfileLoading, profileErrors] = useLoaderAndErrors(getProfileApi);
   const [logoutOnBackend, isLogoutLoading, logoutErrors] = useLoaderAndErrors(logoutApi);
 
+  const saveToken = (token) => {
+    setToken(token);
+    storeToken(token);
+  };
+
   const login = async ({ email, password }) => {
     const userData = await loginOnBackend({ email, password });
-    setToken(userData.token);
+    saveToken(userData.token);
     setRole(userData.role);
     setProfile({
       id: userData.user_id,
@@ -57,13 +62,15 @@ export const AuthContextProvider = ({ children }) => {
 
   useEffect(() => {
     getProfile();
-  }, []);
+  }, [token]);
 
   const contextValue = {
     token,
+    saveToken,
+    invalidTokenHandler,
+
     role,
     profile,
-    invalidTokenHandler,
 
     login,
     isLoginLoading,
