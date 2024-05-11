@@ -18,7 +18,7 @@ export const CategoryLevel = {
 
 export const EducationLevel = {
   title: "Распределение по уровню образования",
-  labels: ["Высшее", "Среднее профисианальное", ""],
+  labels: ["Высшее", "Среднее профессиональное", ""],
   values: [23, 12, 3],
 };
 
