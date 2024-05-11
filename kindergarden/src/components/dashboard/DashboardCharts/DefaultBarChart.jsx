@@ -1,6 +1,8 @@
 import { Bar } from "react-chartjs-2";
 import { BarChartWrapper, Title } from "@/components/dashboard/DashboardCharts/styled.js";
+import { Chart, registerables} from 'chart.js';
 
+Chart.register(...registerables);
 const DefaultBarChart = ({ title, labels, datasets }) => (
   <div>
     <Title>{title}</Title>

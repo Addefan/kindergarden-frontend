@@ -6,7 +6,7 @@ const DashboardPage = () => {
   return (
     <>
       <MainWrapper>
-        <DashboardContent data={data} groups={groups} />
+        <DashboardContent />
       </MainWrapper>
     </>
   );

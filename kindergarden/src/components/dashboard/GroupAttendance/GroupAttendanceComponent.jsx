@@ -7,10 +7,12 @@ import { GroupAttendancePieChart } from "@/components/dashboard/DashboardCharts/
 import { GroupAttendanceFilterPanel } from "@/components/dashboard/GroupAttendance/GroupAttendanceFilterPanel.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getAttendanceApi } from "@/api/state/attendence.js";
+import { apiUrl } from "@/services/consts.js";
 
 export const GroupAttendanceComponent = ({ groups }) => {
+  const groupAttendanceUrl = `${apiUrl}/attendance`
   const [groupAttendanceData, setGroupAttendanceData] = useState([]);
-  const { fetchGroupAttendanceData, isGroupAttendanceLoading } = useLoaderAndErrors(getAttendanceApi);
+  const [fetchGroupAttendanceData, isGroupAttendanceLoading ] = useLoaderAndErrors(getAttendanceApi);
   useEffect(() => {
 
     (async () => {

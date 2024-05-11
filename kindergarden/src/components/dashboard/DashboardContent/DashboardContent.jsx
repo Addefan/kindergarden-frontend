@@ -19,7 +19,7 @@ const DashboardContent = () => {
   }, []);
 
   const [dashboardData, setDashboardData] = useState([]);
-  const { fetchDashboardData, isDashboardDataLoading } = useLoaderAndErrors(getDashboardDataApi);
+  const [fetchDashboardData, isDashboardDataLoading ] = useLoaderAndErrors(getDashboardDataApi);
   useEffect(() => {
 
     (async () => {
