@@ -4,6 +4,8 @@ import { loginApi, logoutApi } from "@/api/action/auth.js";
 import { getProfileApi } from "@/api/state/profile.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
+import { useNavigate } from "react-router-dom";
+import { HOME } from "@/router/index.jsx";
 
 const AuthContext = createContext({});
 
@@ -30,8 +32,15 @@ export const AuthContextProvider = ({ children }) => {
       firstName: userData.first_name,
       lastName: userData.last_name,
     });
-    await getProfile();
-    // TODO: redirect logic
+
+    const navigate = useNavigate()
+    const redirectPage = new URLSearchParams(window.location.search).get("next");
+    if (redirectPage) {
+      navigate(redirectPage)
+    }
+    else {
+      navigate(HOME.path)
+    }
   };
 
   const invalidTokenHandler = (status) => {
