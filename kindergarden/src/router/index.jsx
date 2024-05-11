@@ -3,18 +3,18 @@ import { lazy } from "react";
 //   HOME: { name: "home", path: "/", component: "index" },
 //   MAIN: { name: "main", path: "/main", component: "main" },
 //   LOGIN: { name: "login", path: "/auth/login", component: "auth/login" },
-//   DASHBOARD: { name: "dashboard", path: "/dashboard", component: "Dashboard" },
-//   KID: { name: "kid", path: "/kid/:id", component: "kid/[id]/index" },
-const Kid = lazy(() => import("@/pages/KidPage.jsx"));
-export const KID = { name: "kid", path: "/kid/:id", component: <Kid /> };
+const DashboardPage = lazy(() => import("@/pages/DashboardPage.jsx"))
+export const DASHBOARD = { name: "dashboard", path: "/dashboard", component: <DashboardPage/> }
+
+const KidPage = lazy(() => import("@/pages/KidPage.jsx"));
+export const KID = { name: "kid", path: "/kid/:id", component: <KidPage /> };
 
 // TODO: it may not be used - need to check
-const KidsGroups = lazy(() => import("@/pages/KidsGroupsPage.jsx"));
-export const KIDS_GROUPS = { name: "kids_groups", path: "/kids/groups", component: <KidsGroups /> };
+const KidsGroupsPage = lazy(() => import("@/pages/KidsGroupsPage.jsx"));
+export const KIDS_GROUPS = { name: "kids_groups", path: "/kids/groups", component: <KidsGroupsPage /> };
 
-const EmployessDashboard = lazy(() => import("@/pages/EmployessDashboardPage.jsx"));
-export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployessDashboard /> };
-
+const EmployeesDashboardPage = lazy(() => import("@/pages/EmployeesDashboardPage.jsx"));
+export const EMPLOYEES_DASHBOARD = { name: "employees_dashboard", path: "/employees/dashboard", component: <EmployeesDashboardPage /> };
 
 // // EMPLOYEES_PROFILE: { name: 'employees_profile', path: '/employees/:id', component: 'employees/[id]'},
 const ParentsKidsPage = lazy(() => import("@/pages/ParentsKidsPage.jsx"));
@@ -31,8 +31,10 @@ export const GROUPS = { name: "groups", path: "/groups", component: <GroupsPage 
 
 const ProfilePage = lazy(() => import("@/pages/ProfilePage.jsx"));
 export const PROFILE = { name: "profile", path: "/profile", component: <ProfilePage /> };
-  // PROFILE_EDIT: { name: "editProfile", path: "/profile/edit", component: "profile/edit" },
-  // PROFILE_PARENT: { name: "profile_parent", path: "/profile/:name", component: "parent/name" },
+
+const EditProfilePage = lazy(()=> import("@/pages/EditProfilePage.jsx"))
+export const PROFILE_EDIT = {name: "editProfile", path: "/profile/edit", component: <EditProfilePage/> }
+
 const ShowHomeworkPage = lazy(() => import("@/pages/ShowHomeworkPage.jsx"));
 export const SHOW_HOMEWORK = { name: "show_homework", path: "/groups/homework", component: <ShowHomeworkPage /> };
 
@@ -47,7 +49,10 @@ export const PARENTS_EDIT = { name: "parents_edit", path: "/parents/edit", compo
 
 const ChildProfilePage = lazy(() => import("@/pages/ChildProfilePage.jsx"));
 export const CHILD_PROFILE = { name: "child_profile", path: "/parents/child", component: <ChildProfilePage /> };
-  // COURSES: { name: "courses", path: "/courses", component: "courses" },
+
+const CoursesPage = lazy(() => import("@/pages/CoursesPage.jsx"));
+export const COURSES = { name: "courses", path: "/courses", component: <CoursesPage /> };
+
 const ShowCourseHomeworkPage = lazy(() => import("@/pages/ShowCourseHomeworkPage.jsx"));
 export const SHOW_COURSE_HOMEWORK = { name: "show_course_homework", path: "/courses/homework", component: <ShowCourseHomeworkPage /> };
 
@@ -56,13 +61,19 @@ export const EDIT_COURSE_HOMEWORK = { name: "edit_course_homework", path: "/cour
 
 const DiagnosticsPage = lazy(() => import("@/pages/DiagnosticsPage.jsx"));
 export const DIAGNOSTICS = { name: "diagnostics", path: "/diagnostics", component: <DiagnosticsPage /> };
-  // LESSON_HISTORY: { name: "history", path: "/history", component: "history" },
+
+const LessonHistoryPage = lazy(() => import("@/pages/LessonHistoryPage.jsx"));
+export const LESSON_HISTORY = { name: "history", path: "/history", component: <LessonHistoryPage /> };
+
 const SchedulePage = lazy(() => import("@/pages/SchedulePage.jsx"));
 export const SHOW_SCHEDULE = { name: "show_schedule", path: "/schedule", component: <SchedulePage /> };
+
 const EditLessonPage = lazy(() => import("@/pages/EditLessonPage.jsx"));
 export const EDIT_LESSON= { name: "edit_lesson", path: "/schedule/lesson/edit/", component: <EditLessonPage /> };
+
 const ShowLessonPage = lazy(() => import("@/pages/LessonPage.jsx"));
 export const SHOW_LESSON = { name: "show_lesson", path: "/schedule/lesson/:id", component: <ShowLessonPage /> };
+
 const EditLessonHomeworkPage = lazy(() => import("@/pages/EditLessonHomeworkPage.jsx"));
 export const EDIT_LESSONS_HOMEWORK = {
     name: "edit_lessons_homework",

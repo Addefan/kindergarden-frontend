@@ -2,11 +2,12 @@ import moment from "moment/moment";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useLoaderAndErrors } from "@/hooks/api.js";
-import { getCourseEventsByCourseIdApi, getCoursesApi, getCourseTaskApi } from "@/api/state/homework.js";
 import Breadcrumbs from "@/components/shared/breadcrumbs/Breadcrumbs.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import EmptyTask from "@/components/show_course_homework/empty_task/EmptyTask.jsx";
 import Task from "@/components/show_course_homework/task/Task.jsx";
+import { getCourseEventsByCourseIdApi, getCoursesApi, getCourseTaskApi } from "@/api/state/courses.js";
+import { COURSES } from "@/router/index.jsx";
 
 const ShowCourseHomework = () => {
   const [searchParams] = useSearchParams();
@@ -47,8 +48,7 @@ const ShowCourseHomework = () => {
   const breadcrumbs = [
     {
       name: "Назад к списку курсов",
-      // TODO: COURSES
-      // url: COURSES.path,
+      url: COURSES.path,
     },
   ];
 
@@ -60,7 +60,7 @@ const ShowCourseHomework = () => {
   return (
     <>
       <div className="d-flex flex-row align-items-baseline">
-        {/*<Breadcrumbs links={breadcrumbs} />*/}
+        <Breadcrumbs links={breadcrumbs} />
         {selectedCourse && (
           <div style={{ maxWidth: "35rem" }} className="input-group me-2" role="group" aria-label="First group">
             <label className="input-group-text btn-group-header" htmlFor="group">
