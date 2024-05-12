@@ -19,7 +19,7 @@ import {
   // EVENTS,
   // MAIN,
   CONSULTATIONS,
-  // PRIMARY_DIAGNOSTICS,
+  PRIMARY_DIAGNOSTICS,
 } from "@/router/index.jsx";
 import * as pages from "@/router/index.jsx";
 
@@ -50,7 +50,7 @@ const [
   // VISIT_EVENTS,
   // VISIT_MAIN,
   VISIT_CONSULTATIONS,
-  // VISIT_PRIMARY_DIAGNOSTICS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ] = [
   VBMAPP,
   PARENTS_KIDS,
@@ -71,7 +71,7 @@ const [
   // EVENTS,
   // MAIN,
   CONSULTATIONS,
-  // PRIMARY_DIAGNOSTICS,
+  PRIMARY_DIAGNOSTICS,
 ].map(({ path }) => getVisitRuleFromPattern(path));
 
 const employeeVisitRules = [
@@ -91,7 +91,7 @@ const employeeVisitRules = [
   // VISIT_EVENTS,
   // VISIT_MAIN,
   VISIT_CONSULTATIONS,
-  // VISIT_PRIMARY_DIAGNOSTICS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ];
 
 const parentVisitRules = [VISIT_PARENTS_KIDS, VISIT_PARENTS_RESULTS, VISIT_SHOW_SCHEDULE, VISIT_SHOW_LESSONS];
@@ -108,7 +108,7 @@ const superUserVisitRules = [
   // VISIT_EVENTS,
   // VISIT_MAIN,
   VISIT_CONSULTATIONS,
-  // VISIT_PRIMARY_DIAGNOSTICS,
+  VISIT_PRIMARY_DIAGNOSTICS,
 ];
 
 export {

@@ -8,8 +8,7 @@ import EventsFilter from "@/components/consultations/EventsFilter.jsx";
 import EditEventModal from "@/components/consultations/EditEventModal.jsx";
 import theme from "@/assets/theme.js";
 import { PARENT, EMPLOYEE } from "@/router/rules/rolesMap.js";
-// TODO: refactor
-// import { PRIMARY_DIAGNOSTICS } from "../../../config/routes";
+import { PRIMARY_DIAGNOSTICS } from "@/router/index.jsx";
 import InfoModal from "@/components/shared/info_modal/InfoModal.jsx";
 import AuthContext from "@/contexts/AuthContext.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
@@ -73,8 +72,7 @@ const ConsultationsDiagnostics = () => {
           {role !== PARENT && (
             <div className="d-flex flex-column">
               <div className="d-flex flex-row align-items-center mb-3">
-                // TODO: edit link
-                <Link to={"http://localhost"}>
+                <Link to={PRIMARY_DIAGNOSTICS.path}>
                   <EditButton type="button">Заявки на диагностику</EditButton>
                 </Link>
                 <EventsFilter filter={filter} setFilter={setFilter} />
