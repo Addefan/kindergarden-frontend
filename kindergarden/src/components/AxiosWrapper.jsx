@@ -28,7 +28,7 @@ const AxiosWrapper = ({ children }) => {
       api.interceptors.response.eject(responseInterceptor);
     }
 
-  }, []);
+  }, [token]);
 
   return isAxiosReady ?
     children :

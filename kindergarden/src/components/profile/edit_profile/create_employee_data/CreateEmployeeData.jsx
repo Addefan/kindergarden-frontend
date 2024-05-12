@@ -108,7 +108,6 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
       setValues({ ...values, pedagogical_certifications: [...certificationValues] });
     } else {
       const data = await deleteCert({certificationData: certification, values: values, setValues: setValues, specialistId: specialist.id});
-      console.log(data);
     }
   };
 

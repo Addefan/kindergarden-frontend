@@ -1,9 +1,11 @@
 import { createContext, useEffect, useState } from "react";
-import { clearToken, getToken } from "@/services/localData.js";
+import { clearToken, getToken, storeToken } from "@/services/localData.js";
 import { loginApi, logoutApi } from "@/api/action/auth.js";
 import { getProfileApi } from "@/api/state/profile.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
+import { useNavigate } from "react-router-dom";
+import { HOME } from "@/router/index.jsx";
 
 const AuthContext = createContext({});
 
@@ -16,17 +18,29 @@ export const AuthContextProvider = ({ children }) => {
   const [fetchProfile, isProfileLoading, profileErrors] = useLoaderAndErrors(getProfileApi);
   const [logoutOnBackend, isLogoutLoading, logoutErrors] = useLoaderAndErrors(logoutApi);
 
+  const saveToken = (token) => {
+    setToken(token);
+    storeToken(token);
+  };
+
   const login = async ({ email, password }) => {
     const userData = await loginOnBackend({ email, password });
-    setToken(userData.token);
+    saveToken(userData.token);
     setRole(userData.role);
     setProfile({
       id: userData.user_id,
       firstName: userData.first_name,
       lastName: userData.last_name,
     });
-    await getProfile();
-    // TODO: redirect logic
+
+    const navigate = useNavigate()
+    const redirectPage = new URLSearchParams(window.location.search).get("next");
+    if (redirectPage) {
+      navigate(redirectPage)
+    }
+    else {
+      navigate(HOME.path)
+    }
   };
 
   const invalidTokenHandler = (status) => {
@@ -57,13 +71,15 @@ export const AuthContextProvider = ({ children }) => {
 
   useEffect(() => {
     getProfile();
-  }, []);
+  }, [token]);
 
   const contextValue = {
     token,
+    saveToken,
+    invalidTokenHandler,
+
     role,
     profile,
-    invalidTokenHandler,
 
     login,
     isLoginLoading,
