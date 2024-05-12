@@ -80,9 +80,12 @@ export const EDIT_LESSONS_HOMEWORK = {
     path: "/schedule/lesson/homework/:id",
     component: <EditLessonHomeworkPage />,
   };
+
 const AnalyticsPage = lazy(() => import("@/pages/AnalyticsPage.jsx"));
 export const ANALYTICS = { name: "analytics", path: "/analytics", component: <AnalyticsPage /> };
-  // CONSULTATIONS: { name: "consultations", path: "/consultations", component: "consultations" },
+
+const ConsultationsDiagnosticsPage = lazy(() => import("@/pages/ConsultationsDiagnosticsPage.jsx"));
+export const CONSULTATIONS = { name: "consultations", path: "/consultations", component: <ConsultationsDiagnosticsPage /> };
   // PRIMARY_DIAGNOSTICS: { name: "primaryDiagnostics", path: "/primaryDiagnostics", component: "primaryDiagnostics" },
   // EVENTS: { name: "events", path: "/events", component: "events" },
   // MENUS: { name: "menus", path: "/menus", component: "menus" },
