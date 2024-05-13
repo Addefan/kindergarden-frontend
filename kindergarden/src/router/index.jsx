@@ -109,5 +109,7 @@ export const CONSULTATIONS = { name: "consultations", path: "/consultations", co
 
 const PrimaryDiagnosticsPage = lazy(() => import("@/pages/PrimaryDiagnosticsPage.jsx"));
 export const PRIMARY_DIAGNOSTICS = { name: "primaryDiagnostics", path: "/primaryDiagnostics", component: <PrimaryDiagnosticsPage /> };
-  // EVENTS: { name: "events", path: "/events", component: "events" },
+
+const EventsPage = lazy(() => import("@/pages/EventsPage.jsx"));
+export const EVENTS = { name: "events", path: "/events", component: <EventsPage /> };
   // MENUS: { name: "menus", path: "/menus", component: "menus" },
