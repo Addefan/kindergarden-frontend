@@ -1,4 +1,4 @@
-import { useEffect, useContext } from "react";
+import { useContext, useEffect } from "react";
 import Loader from "@/components/UI/loader/Loader";
 import AuthContext from "@/contexts/AuthContext.jsx";
 import { useSearchParams } from "react-router-dom";
@@ -9,12 +9,12 @@ const withOAuthFinish = (Page) => (props) => {
   const { saveToken, profile, profileErrors } = useContext(AuthContext);
 
   useEffect(() => {
-    if (token){
+    if (token) {
       saveToken(token);
     }
   }, []);
 
-  return profile || (!profile && profileErrors)  ?  <Page {...props} /> : <Loader />;
+  return profile || (!profile && profileErrors) ? <Page {...props} /> : <Loader />;
 };
 
 export default withOAuthFinish;

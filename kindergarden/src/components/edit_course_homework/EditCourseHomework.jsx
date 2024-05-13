@@ -63,7 +63,8 @@ const EditCourseHomework = () => {
           </label>
         </div>
       </div>
-      {!isCoursesLoading && !isTaskLoading ? (
+      {isCoursesLoading || isTaskLoading ?
+        <Loader /> :
         <TaskForm
           task={tasks[0]}
           submit={async (taskData) => {
@@ -73,9 +74,7 @@ const EditCourseHomework = () => {
             }
           }}
         />
-      ) : (
-        <Loader />
-      )}
+      }
     </>
   );
 };

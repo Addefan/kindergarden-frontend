@@ -13,7 +13,7 @@ const ConsultationsDiagnosticsPage = () => {
       </MainWrapper>
       <Notifier />
     </NotifierProvider>
-  )
+  );
 };
 
 export default withRoutesRules(withAuthSecurity(ConsultationsDiagnosticsPage));

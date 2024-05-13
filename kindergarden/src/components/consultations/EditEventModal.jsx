@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { useConsultationDiagnosticInfo } from "@/hooks/consultations.js";
+import { useConsultationDiagnosticEdit, useConsultationDiagnosticInfo } from "@/hooks/consultations.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import EditForm from "@/components/consultations/EditForm.jsx";
-import { useConsultationDiagnosticEdit } from "@/hooks/consultations.js";
 
 const EditEventModal = ({ calendarEvent, closeModalForm }) => {
   const [isLoading, setIsLoading] = useState(true);

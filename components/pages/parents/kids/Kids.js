@@ -12,7 +12,7 @@ import { MainContent } from "components/pages/kid/components/LeftUserInfo/styled
 // import Modal from 'react-bootstrap/Modal';
 import VisitCalendar from "./VisitCalendar";
 import { ChildInfoContainer } from "./styled";
-// import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
+// import {VbmappLink} from "../../kid/components/right_user_info/styled";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 

@@ -26,13 +26,12 @@ const EditLesson = ({ query }) => {
 
   useEffect(() => {
     (async () => {
-      const data = await Promise.all([fetchLesson({ id }),
-      fetchGroups(), fetchChildren(), fetchEducationalAreas()]);
+      const data = await Promise.all([fetchLesson({ id }), fetchGroups(), fetchChildren(), fetchEducationalAreas()]);
       setLesson(data[0]);
       setGroups(data[1]);
       setChildrenList(data[2]);
       setEducationalAreas(data[3]);
-    })()
+    })();
   }, []);
 
   const breadcrumbs =
@@ -56,25 +55,24 @@ const EditLesson = ({ query }) => {
   };
 
   const [action, isLessonLoading, errors] =
-    +id !== 0 ? useUpdateLesson({onSubmit, id}) : useCreateLesson({ onSubmit });
+    +id !== 0 ? useUpdateLesson({ onSubmit, id }) : useCreateLesson({ onSubmit });
   return (
     <>
-          <div className="d-flex flex-row align-items-baseline">
-            <Breadcrumbs links={breadcrumbs} />
-          </div>
-          {!isGroupsLoading && !isLoading && !isChildrenLoading && !isAreasLoading ? (
-            <LessonForm
-              lesson={+id !== 0 ? lesson : null}
-              submit={action}
-              isLessonLoading={isLessonLoading}
-              errors={errors}
-              groups={groups}
-              childrenList={childrenList}
-              educationalAreas={educationalAreas}
-            />
-          ) : (
-            <Loader />
-          )}
+      <div className="d-flex flex-row align-items-baseline">
+        <Breadcrumbs links={breadcrumbs} />
+      </div>
+      {isGroupsLoading || isLoading || isChildrenLoading || isAreasLoading ?
+        <Loader /> :
+        <LessonForm
+          lesson={+id !== 0 ? lesson : null}
+          submit={action}
+          isLessonLoading={isLessonLoading}
+          errors={errors}
+          groups={groups}
+          childrenList={childrenList}
+          educationalAreas={educationalAreas}
+        />
+      }
     </>
   );
 };

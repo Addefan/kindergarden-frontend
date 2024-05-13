@@ -21,7 +21,7 @@ import { ModalContent } from "../../kid/components/Modal/styled";
 import { useRadarChartData, useRadarChartVbmappData } from "../../../../hooks/state/child";
 import { getCurrentPeriodMonth } from "../../../../utils/date";
 import { useDiagnostics } from "../../../../hooks/state/diagnostics";
-// import {VbmappLink} from "../../kid/components/RightUserInfo/styled";
+// import {VbmappLink} from "../../kid/components/right_user_info/styled";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 

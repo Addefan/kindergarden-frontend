@@ -1,5 +1,5 @@
 import { Vega } from "react-vega";
-import { spec, ChartWrapper } from "@/components/employees_dashboard/styled.js";
+import { ChartWrapper, spec } from "@/components/employees_dashboard/styled.js";
 
 const KidsVisitingChart = ({ data, title }) => (
   <ChartWrapper>

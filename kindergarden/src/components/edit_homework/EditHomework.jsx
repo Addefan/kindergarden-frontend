@@ -32,7 +32,7 @@ const EditHomework = () => {
     (async () => {
       const data = await getTask({ group, date });
       setTasks(data);
-    })()
+    })();
   }, [group, date]);
 
   const breadcrumbs = [
@@ -67,13 +67,19 @@ const EditHomework = () => {
           <Input defaultValue={date} type="date" />
         </div>
       </div>
-    {!isGroupsLoading && !isTaskLoading ? <TaskForm task={tasks[0]} submit={async (taskData) => {
-      await action({ group, date, id: tasks[0]?.id, taskData });
-      if (!errors) {
-        onSubmit();
+      {isGroupsLoading || isTaskLoading ?
+        <Loader /> :
+        <TaskForm
+          task={tasks[0]}
+          submit={async (taskData) => {
+            await action({ group, date, id: tasks[0]?.id, taskData });
+            if (!errors) {
+              onSubmit();
+            }
+          }}
+        />
       }
-    }} /> : <Loader />}
-  </>
+    </>
   );
 };
 

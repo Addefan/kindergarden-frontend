@@ -1,6 +1,6 @@
 import { LeftColumn, Title } from "@/components/kid_info/styled.js";
-import VisitGardenChart from "@/components/kid_info/LeftUserInfo/dashboard/VisitGardenChart.jsx";
-import Parent from "@/components/kid_info/LeftUserInfo/Parent.jsx";
+import VisitGardenChart from "@/components/kid_info/left_user_info/dashboard/VisitGardenChart.jsx";
+import Parent from "@/components/kid_info/left_user_info/Parent.jsx";
 
 const LeftUserInfo = ({ child }) => {
   const { attended, notAttended, individualAttended, individualNotAttended, parent } = child;

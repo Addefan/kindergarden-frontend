@@ -3,9 +3,7 @@ import withRoutesRules from "@/hocs/withRoutesRules.jsx";
 import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
 
 const AnalyticsPage = () => {
-  return (
-    <Analytics />
-  )
-}
+  return <Analytics />;
+};
 
 export default withRoutesRules(withAuthSecurity(AnalyticsPage));

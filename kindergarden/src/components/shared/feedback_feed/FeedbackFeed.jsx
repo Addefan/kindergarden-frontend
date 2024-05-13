@@ -53,7 +53,6 @@ const FeedbackFeed = ({ childId }) => {
               </a>
             </li>
             {Array.from({ length: pageCount }, (_, i) => i + 1).map((i) => (
-              // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
               <li onClick={() => setCurrentPage(i)} className="page-item">
                 <div className="page-link">{i}</div>
               </li>
@@ -65,7 +64,7 @@ const FeedbackFeed = ({ childId }) => {
             </li>
           </ul>
         </nav>
-      </>
+      </>;
 };
 
 export default FeedbackFeed;

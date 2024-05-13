@@ -13,7 +13,7 @@ import { useLoaderAndErrors } from "@/hooks/api.js";
 import { createVbmappInfoApi, saveColorApi, saveVbmappDataApi } from "@/api/action/vbmapp.js";
 import { isObjectEmpty } from "@/services/objects.js";
 
-const Vbmapp = ({ id , isStarted, setIsStarted, currentDate, optionState, setOptionState, activeLevel }) => {
+const Vbmapp = ({ id, isStarted, setIsStarted, currentDate, optionState, setOptionState, activeLevel }) => {
   const [data, setData] = useState(levelTableConfig);
   const [color, setColor] = useState(theme.colors.color1);
   const [dataWithColors, setDataWithColors] = useState([]);
@@ -56,9 +56,9 @@ const Vbmapp = ({ id , isStarted, setIsStarted, currentDate, optionState, setOpt
     setCurrentVbmapp(i);
   };
 
-  const [ createVbmappInfo ] = useLoaderAndErrors(createVbmappInfoApi);
-  const [ saveVbmappData ] = useLoaderAndErrors(saveVbmappDataApi);
-  const [ saveColor ] = useLoaderAndErrors(saveColorApi);
+  const [createVbmappInfo] = useLoaderAndErrors(createVbmappInfoApi);
+  const [saveVbmappData] = useLoaderAndErrors(saveVbmappDataApi);
+  const [saveColor] = useLoaderAndErrors(saveColorApi);
 
   useEffect(() => {
     setLoading(true);
@@ -108,7 +108,11 @@ const Vbmapp = ({ id , isStarted, setIsStarted, currentDate, optionState, setOpt
       {!isStarted && activeLevel !== "res" ? (
         <StartEndButton
           onClick={async () => {
-            const vbmapp = await createVbmappInfo({ child_id: id, color: "#965EBC", age: moment().diff(child?.birthdate, "years") })
+            const vbmapp = await createVbmappInfo({
+              child_id: id,
+              color: "#965EBC",
+              age: moment().diff(child?.birthdate, "years"),
+            });
             onSubmit(vbmapp);
           }}
           type="submit"

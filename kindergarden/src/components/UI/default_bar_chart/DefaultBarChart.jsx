@@ -1,4 +1,3 @@
-import React from "react";
 import { Bar } from "react-chartjs-2";
 import { BarChartWrapper, Title } from "@/components/UI/default_bar_chart/styled.js";
 

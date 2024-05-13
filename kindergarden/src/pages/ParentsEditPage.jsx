@@ -10,7 +10,7 @@ const ParentsEditPage = () => {
         <ParentsEdit />
       </div>
     </NotifierProvider>
-);
+  );
 };
 
 export default ParentsEditPage;

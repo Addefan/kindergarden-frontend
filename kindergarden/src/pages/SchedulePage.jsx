@@ -10,11 +10,11 @@ const SchedulePage = () => {
   return (
     <NotifierProvider>
       <MainWrapper>
-        <Schedule/>
+        <Schedule />
       </MainWrapper>
       <Notifier />
     </NotifierProvider>
-  )
+  );
 };
 
 export default withRoutesRules(withAuthSecurity(SchedulePage));

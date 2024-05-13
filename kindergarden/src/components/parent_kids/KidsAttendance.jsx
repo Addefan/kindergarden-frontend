@@ -22,7 +22,6 @@ const KidsAttendance = () => {
       <div className="container">
         <div className="btn-toolbar mb-3 mt-2">
           <div className="input-group me-2" role="group" aria-label="First group">
-            {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
             <label className="input-group-text btn-group-header" htmlFor="child">
               Ребенок
             </label>

@@ -5,11 +5,12 @@ import { getProfileApi } from "@/api/state/profile.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { useNavigate } from "react-router-dom";
-import { HOME } from "@/router/index.jsx";
+import { HOME, LOGIN } from "@/router/index.jsx";
 
 const AuthContext = createContext({});
 
 export const AuthContextProvider = ({ children }) => {
+  const navigate = useNavigate();
   const [token, setToken] = useState(getToken);
   const [role, setRole] = useState(null);
   const [profile, setProfile] = useState(null);
@@ -33,7 +34,6 @@ export const AuthContextProvider = ({ children }) => {
       lastName: userData.last_name,
     });
 
-    const navigate = useNavigate()
     const redirectPage = new URLSearchParams(window.location.search).get("next");
     if (redirectPage) {
       navigate(redirectPage)
@@ -46,7 +46,7 @@ export const AuthContextProvider = ({ children }) => {
   const invalidTokenHandler = (status) => {
     if (status === 401) {
       clearAuthData();
-      // TODO: Router.push(LOGIN.pattern);
+      navigate(LOGIN.path);
     }
   };
 
@@ -66,7 +66,7 @@ export const AuthContextProvider = ({ children }) => {
   const logout = async () => {
     await logoutOnBackend({});
     clearAuthData();
-    //   TODO: redirect to login
+    navigate(LOGIN.path);
   };
 
   useEffect(() => {

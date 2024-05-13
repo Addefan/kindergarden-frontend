@@ -8,7 +8,7 @@ import withOAuthFinish from "@/hocs/withOAuthFinish.jsx";
 
 const HomePage = () => {
   const { role } = useContext(AuthContext);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   useEffect(() => {
     switch (role) {

@@ -1,8 +1,8 @@
 import moment from "moment";
 import theme from "@/assets/theme.js";
 import { months } from "@/utils/enums.js";
-import DefaultBarChart from "@/components/dashboard/DashboardCharts/DefaultBarChart.jsx";
-import { Chart, registerables} from 'chart.js';
+import DefaultBarChart from "@/components/dashboard/dashboard_charts/DefaultBarChart.jsx";
+import { Chart, registerables } from "chart.js";
 
 Chart.register(...registerables);
 const VisitingBarChart = ({ title, data }) => {

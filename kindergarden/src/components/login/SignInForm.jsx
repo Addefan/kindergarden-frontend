@@ -16,7 +16,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const SignInForm = () => {
-  const [searchParams] = useSearchParams()
+  const [searchParams] = useSearchParams();
   const { login, isLoginLoading } = useContext(AuthContext);
 
   const { setSuccess } = useContext(NotifierContext);

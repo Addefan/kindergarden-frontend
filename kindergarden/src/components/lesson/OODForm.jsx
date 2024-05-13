@@ -21,7 +21,7 @@ const initialValue = () => ({
 const OODForm = ({ lessonId }) => {
   const [createEducationalAreaRaw] = useLoaderAndErrors(createOODApi);
   const createEducationalArea = async (areaData) => {
-    const response = await createEducationalAreaRaw({lessonId, areaData});
+    const response = await createEducationalAreaRaw({ lessonId, areaData });
     if (response.status === 200) {
       window.location.reload();
     }
@@ -103,7 +103,6 @@ const OODForm = ({ lessonId }) => {
                 </div>
               ) : null}
             </Form.Group>
-            {/* eslint-disable-next-line react/button-has-type */}
             <button className="btn btn-primary">Добавить</button>
           </Form>
         )}

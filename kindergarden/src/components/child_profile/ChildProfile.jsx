@@ -6,7 +6,7 @@ import { getFullName } from "@/services/getFullName.js";
 import { createSearchParams, Link, useSearchParams } from "react-router-dom";
 import { CHILD_PROFILE } from "@/router/index.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
-import { getChildByIdApi, getAnamnesisApi, getCertificateApi } from "@/api/state/child.js";
+import { getAnamnesisApi, getCertificateApi, getChildByIdApi } from "@/api/state/child.js";
 import ChildForm from "@/components/child_profile/ChildForm.jsx";
 import CertificateForm from "@/components/child_profile/certificate_form/CertificateForm.jsx";
 import AnamnesisForm from "@/components/child_profile/anamnesis_form/AnamnesisForm.jsx";
@@ -41,7 +41,6 @@ const ChildProfile = () => {
       setAnamnesis(response || anamnesis);
     })();
   }, [id]);
-
 
   const [certificate, setCertificate] = useState({});
   const [getCertificate] = useLoaderAndErrors(getCertificateApi);
@@ -92,14 +91,21 @@ const ChildProfile = () => {
           </Link>
         </li>
         <li className="nav-item">
-          <Link to={{ pathname: CHILD_PROFILE.path, search: `?${createSearchParams({ id, view: childTabs.CERTIFICATE })}` }}>
+          <Link
+            to={{
+              pathname: CHILD_PROFILE.path,
+              search: `?${createSearchParams({ id, view: childTabs.CERTIFICATE })}`,
+            }}
+          >
             <a className={clsx("nav-link", view === childTabs.CERTIFICATE && "active primary")}>
               Свидетельство о рождении
             </a>
           </Link>
         </li>
         <li className="nav-item">
-          <Link to={{ pathname: CHILD_PROFILE.path, search: `?${createSearchParams({ id, view: childTabs.ANAMNESIS })}` }}>
+          <Link
+            to={{ pathname: CHILD_PROFILE.path, search: `?${createSearchParams({ id, view: childTabs.ANAMNESIS })}` }}
+          >
             <a className={clsx("nav-link", view === childTabs.ANAMNESIS && "active primary")}>Анамнез</a>
           </Link>
         </li>

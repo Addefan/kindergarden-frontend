@@ -24,24 +24,26 @@ export const ReportTable = ({ reportData }) => {
   return (
     <Table hover>
       <thead>
-      {ReportTableHeaders.map((header) => (
-        <TableHeader className="border-bottom" $width={header.width}>{header.title}</TableHeader>
-      ))}
+        {ReportTableHeaders.map((header) => (
+          <TableHeader className="border-bottom" $width={header.width}>
+            {header.title}
+          </TableHeader>
+        ))}
       </thead>
       <tbody>
-      {reportData.map((reportItem) => (
-        <BaseTableRow>
-          <td>{reportItem.date}</td>
-          <td>{reportItem.visits_count}</td>
-          <td>{reportItem.missing_count}</td>
-          <td>
-            <ReportSubTable data={reportItem.menu} getRowMethod={getMenuRow} />
-          </td>
-          <td>
-            <ReportSubTable data={reportItem.events} getRowMethod={getEventRow} />
-          </td>
-        </BaseTableRow>
-      ))}
+        {reportData.map((reportItem) => (
+          <BaseTableRow>
+            <td>{reportItem.date}</td>
+            <td>{reportItem.visits_count}</td>
+            <td>{reportItem.missing_count}</td>
+            <td>
+              <ReportSubTable data={reportItem.menu} getRowMethod={getMenuRow} />
+            </td>
+            <td>
+              <ReportSubTable data={reportItem.events} getRowMethod={getEventRow} />
+            </td>
+          </BaseTableRow>
+        ))}
       </tbody>
     </Table>
   );

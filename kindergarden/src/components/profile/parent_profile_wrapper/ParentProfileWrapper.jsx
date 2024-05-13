@@ -19,14 +19,14 @@ const ParentProfileWrapper = () => {
       <LogoutButton />
       <h2 className="mt-3">Анкеты дети</h2>
       {profile?.child_set?.map((child) => (
-        <Link to={{pathname: CHILD_PROFILE.path, search:`?id=${child.id}`}}>
+        <Link to={{ pathname: CHILD_PROFILE.path, search: `?id=${child.id}` }}>
           <div style={{ marginBottom: "0.5rem" }} className="list-group">
             <a className="list-group-item-action list-group-item">{getFullName(child)}</a>
           </div>
         </Link>
       ))}
       <h2 className="mt-3">Родители</h2>
-      <Link to={{pathname: PARENTS_EDIT.path, search:`?parent=мать`}}>
+      <Link to={{ pathname: PARENTS_EDIT.path, search: `?parent=мать` }}>
         <a className="btn btn-outline-secondary">Изменить информацию о родителях</a>
       </Link>
     </>;

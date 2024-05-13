@@ -4,6 +4,7 @@ import { VbmappLink } from "@/components/vbmapp/styled.js";
 
 const Mod = ({ element }) => {
   const [show, setShow] = useState(false);
+
   return (
     <div>
       <VbmappLink

@@ -29,8 +29,8 @@ const ParentsEdit = () => {
     (async () => {
       const response = await getParent({ id: userId });
       setParents(response);
-    })()
-  }, [])
+    })();
+  }, []);
 
   useEffect(() => {
     setIsChanging(true);

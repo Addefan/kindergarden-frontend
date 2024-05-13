@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import moment from "moment";
 import { ButtonGroup, OverlayTrigger } from "react-bootstrap";
-import { LevelButton, Wrapper, Tooltip } from "@/components/vbmapp/level_switcher/styled.js";
+import { LevelButton, Tooltip, Wrapper } from "@/components/vbmapp/level_switcher/styled.js";
 
 const levelButtons = [
   { name: 0, label: "Уровень 1" },
@@ -57,7 +57,11 @@ const LevelSwitcher = ({ activeLevel, setActiveLevel, vbmapps, setCurrentDate, i
           <option value={undefined}>Выберите дату</option>
           {Object.values(vbmapps).map(({ test_date, id }) => {
             const date = moment(new Date(test_date)).format("DD.MM.YYYY");
-            return <option value={id} key={id}>{date}</option>;
+            return (
+              <option value={id} key={id}>
+                {date}
+              </option>
+            );
           })}
         </select>
       </div>

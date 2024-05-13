@@ -2,7 +2,7 @@ import { useState } from "react";
 import moment from "moment";
 import { DateSelect } from "@/components/shared/form_components/DateSelect.jsx";
 import { FormSelect } from "@/components/shared/form_components/FormSelect.jsx";
-import { GroupAttendanceFormButton } from "@/components/dashboard/GroupAttendance/styled.js";
+import { GroupAttendanceFormButton } from "@/components/dashboard/group_attendance/styled.js";
 
 export const GroupAttendanceFilterPanel = ({ fetchGroupAttendanceData, groupAttendanceUrl, groups }) => {
   const getGroupAttendanceUrl = (group) => (group ? `${groupAttendanceUrl}/${group.id}` : groupAttendanceUrl);

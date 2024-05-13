@@ -6,12 +6,14 @@ import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
 import withRoutesRules from "@/hocs/withRoutesRules.jsx";
 
 const PrimaryDiagnosticsPage = () => {
-  return (<NotifierProvider>
-    <MainWrapper>
-      <PrimaryDiagnostics />
-    </MainWrapper>
-    <Notifier />
-  </NotifierProvider>)
-}
+  return (
+    <NotifierProvider>
+      <MainWrapper>
+        <PrimaryDiagnostics />
+      </MainWrapper>
+      <Notifier />
+    </NotifierProvider>
+  );
+};
 
 export default withRoutesRules(withAuthSecurity(PrimaryDiagnosticsPage));

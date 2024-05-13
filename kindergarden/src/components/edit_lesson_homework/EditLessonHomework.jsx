@@ -2,7 +2,7 @@ import Breadcrumbs from "@/components/shared/breadcrumbs/Breadcrumbs.jsx";
 import { SHOW_LESSON } from "@/router/index.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import HomeworkForm from "@/components/edit_lesson_homework/HomeworkForm.jsx";
-import { useNavigate } from "react-router-dom";
+import { generatePath, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getHomeworkApi } from "@/api/state/homework.js";
@@ -16,12 +16,10 @@ const EditLessonHomework = ({ query }) => {
   const [fetchHomework, isHomeworkLoading] = useLoaderAndErrors(getHomeworkApi);
 
   useEffect(() => {
-    (
-      async () => {
-        const data = await fetchHomework({ id });
-        setHomework(data);
-      }
-    )();
+    (async () => {
+      const data = await fetchHomework({ id });
+      setHomework(data);
+    })();
   }, []);
 
   const breadcrumbs = [
@@ -33,7 +31,7 @@ const EditLessonHomework = ({ query }) => {
   ];
 
   const onSubmit = () => {
-    navigate(SHOW_LESSON.path.replace(":id", lessonId));
+    navigate(generatePath(SHOW_LESSON.path, {id: lessonId}));
   };
 
   const [submit] =

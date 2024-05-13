@@ -6,15 +6,17 @@ import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getLessonsApi } from "@/api/state/lessons.js";
 
 const SpecialistsLessonsCheckButton = ({ allLessons, setShowLessons }) => {
+  const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false);
+
   const [fetchLessons, specialistsLessonsIsLoading] = useLoaderAndErrors(getLessonsApi);
   const [specialistsLessons, setSpecialistsLessons] = useState([]);
-  const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false);
   useEffect(() => {
     (async () => {
       const data = await fetchLessons();
       setSpecialistsLessons(data);
-    })()
-  }, [])
+    })();
+  }, []);
+
   const changeLessons = () => {
     if (flagSpecialistLessons) {
       setShowLessons(allLessons);
@@ -23,11 +25,11 @@ const SpecialistsLessonsCheckButton = ({ allLessons, setShowLessons }) => {
     }
     setFlagSpecialistLessons(!flagSpecialistLessons);
   };
-  return specialistsLessonsIsLoading ? (
+
+  return specialistsLessonsIsLoading ?
     <div className="ms-3">
       <Loader />
-    </div>
-  ) : (
+    </div> :
     <Form>
       <CheckBox className="ms-3">
         <Form.Check
@@ -37,8 +39,7 @@ const SpecialistsLessonsCheckButton = ({ allLessons, setShowLessons }) => {
           onChange={changeLessons}
         />
       </CheckBox>
-    </Form>
-  );
+    </Form>;
 };
 
 export default SpecialistsLessonsCheckButton;

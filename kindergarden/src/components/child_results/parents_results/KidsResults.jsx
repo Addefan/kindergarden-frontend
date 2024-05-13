@@ -9,9 +9,9 @@ import { ModalContent } from "@/components/child_results/modal/styled.js";
 import { getCurrentPeriodMonth } from "@/services/date.js";
 import api from "@/services/axios.config.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
-import { Title, ChildInfoContainer, Polar } from "@/components/child_results/parents_results/styled.js";
+import { ChildInfoContainer, Polar, Title } from "@/components/child_results/parents_results/styled.js";
 import FeedbackFeed from "@/components/shared/feedback_feed/FeedbackFeed.jsx";
-import { ArcElement, Chart as ChartJS, Legend, RadialLinearScale, Tooltip, PointElement, LineElement } from "chart.js";
+import { ArcElement, Chart as ChartJS, Legend, LineElement, PointElement, RadialLinearScale, Tooltip } from "chart.js";
 import { apiUrl } from "@/services/consts.js";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend, PointElement, LineElement);
@@ -93,7 +93,7 @@ const KidsResults = () => {
     const findChild = child_set.find((childEl) => childEl.id === +event.target.value);
     if (findChild) {
       setSelectedChild(findChild);
-      const resultVbmapp = await api.get(`${apiUrl}/vbmapps/`, {params: { child: findChild.id, id: null }});
+      const resultVbmapp = await api.get(`${apiUrl}/vbmapps/`, { params: { child: findChild.id, id: null } });
       setVbmapps({
         ...resultVbmapp?.data?.results,
       });

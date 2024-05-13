@@ -6,11 +6,14 @@ import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
 
 const KidPage = () => {
   const { id } = useParams();
-  return <MainWrapper>
-    <MainContent>
-      <KidInfo query={id} />
-    </MainContent>
-  </MainWrapper>
+
+  return (
+    <MainWrapper>
+      <MainContent>
+        <KidInfo query={id} />
+      </MainContent>
+    </MainWrapper>
+  );
 };
 
 export default withAuthSecurity(KidPage);

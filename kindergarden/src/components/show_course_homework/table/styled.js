@@ -6,6 +6,7 @@ export const SmallColumn = styled.th`
 
 export const TableWrapper = styled.div`
   margin-top: 0.5rem;
+
   td {
     padding: 0.6rem;
   }

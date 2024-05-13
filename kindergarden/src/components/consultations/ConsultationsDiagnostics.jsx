@@ -7,7 +7,7 @@ import { CalendarStyle, EditButton } from "@/components/consultations/styled.js"
 import EventsFilter from "@/components/consultations/EventsFilter.jsx";
 import EditEventModal from "@/components/consultations/EditEventModal.jsx";
 import theme from "@/assets/theme.js";
-import { PARENT, EMPLOYEE } from "@/router/rules/rolesMap.js";
+import { EMPLOYEE, PARENT } from "@/router/rules/rolesMap.js";
 import { PRIMARY_DIAGNOSTICS } from "@/router/index.jsx";
 import InfoModal from "@/components/shared/info_modal/InfoModal.jsx";
 import AuthContext from "@/contexts/AuthContext.jsx";
@@ -22,7 +22,9 @@ const ConsultationsDiagnostics = () => {
 
   const [data, setData] = useState([]);
   const [currentDate, setCurrentDate] = useState(moment().format("YYYY-MM-DD"));
-  const [fetchAllConsultationsDiagnostics, allConsultationsDiagnosticsIsLoading] = useLoaderAndErrors(getAllConsultationsDiagnosticsApi);
+  const [fetchAllConsultationsDiagnostics, allConsultationsDiagnosticsIsLoading] = useLoaderAndErrors(
+    getAllConsultationsDiagnosticsApi
+  );
   const [consultationsDiagnosticsToShow, setConsultationsDiagnosticsToShow] = useState([]);
   const [filter, setFilter] = useState("all");
   const [showModalForm, setShowModalForm] = useState(false);
@@ -30,12 +32,10 @@ const ConsultationsDiagnostics = () => {
   const sortedEvents = useFilterConsultationsDiagnostics(consultationsDiagnosticsToShow, filter);
 
   useEffect(() => {
-    (
-      async () => {
-        const data = await fetchAllConsultationsDiagnostics();
-        setData(data);
-      }
-    )();
+    (async () => {
+      const data = await fetchAllConsultationsDiagnostics();
+      setData(data);
+    })();
   }, []);
 
   useEffect(() => {
@@ -132,7 +132,7 @@ const ConsultationsDiagnostics = () => {
         </div>
       )}
     </>
-  )
+  );
 };
 
-export default ConsultationsDiagnostics
+export default ConsultationsDiagnostics;

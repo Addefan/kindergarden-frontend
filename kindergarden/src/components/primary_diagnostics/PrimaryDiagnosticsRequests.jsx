@@ -12,40 +12,32 @@ const PrimaryDiagnosticsRequests = ({ specialistId }) => {
   const [fetchDataAvailableTimes, isLoadingAvailableTimes] = useLoaderAndErrors(getSpecialistAvailableTimesApi);
 
   useEffect(() => {
-    (
-      async () => {
-        if (specialistId) {
-          const timeData = await fetchDataAvailableTimes({ specialistId });
-          setAvailableTimes(timeData);
-        }
-
-        const primaryDiagnosticsData = await fetchPrimaryDiagnostics();
-        setPrimaryDiagnostics(primaryDiagnosticsData);
+    (async () => {
+      if (specialistId) {
+        const timeData = await fetchDataAvailableTimes({ specialistId });
+        setAvailableTimes(timeData);
       }
-    )();
+
+      const primaryDiagnosticsData = await fetchPrimaryDiagnostics();
+      setPrimaryDiagnostics(primaryDiagnosticsData);
+    })();
   }, []);
 
-  return (
+  return isLoadingAvailableTimes || isLoadingPrimaryDiagnostics ?
+    <Loader /> :
     <div>
-      {isLoadingAvailableTimes || isLoadingPrimaryDiagnostics ? (
-        <Loader />
-      ) : (
+      {primaryDiagnostics.map((diagnostic) => (
         <div>
-          {primaryDiagnostics.map((diagnostic) => (
-            <div>
-              <DiagnosticInfo
-                diagnosticInfo={diagnostic}
-                availableTimes={availableTimes?.available_times}
-                specialistId={specialistId}
-                fetchFunctions={[fetchDataAvailableTimes, fetchPrimaryDiagnostics]}
-                primaryDiagnosticsSetter={setPrimaryDiagnostics}
-                availableTimesSetter={setAvailableTimes}
-              />
-            </div>
-          ))}
+          <DiagnosticInfo
+            diagnosticInfo={diagnostic}
+            availableTimes={availableTimes?.available_times}
+            specialistId={specialistId}
+            fetchFunctions={[fetchDataAvailableTimes, fetchPrimaryDiagnostics]}
+            primaryDiagnosticsSetter={setPrimaryDiagnostics}
+            availableTimesSetter={setAvailableTimes}
+          />
         </div>
-      )}
-    </div>
-  );
+      ))}
+    </div>;
 };
 export default PrimaryDiagnosticsRequests;

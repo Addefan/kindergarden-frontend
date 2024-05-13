@@ -1,12 +1,10 @@
-import { EDIT_LESSON,
-  EDIT_LESSONS_HOMEWORK,
-  SHOW_SCHEDULE } from "@/router/index.jsx";
+import { EDIT_LESSON, EDIT_LESSONS_HOMEWORK, SHOW_SCHEDULE } from "@/router/index.jsx";
 import Alert from "react-bootstrap/Alert";
-import { SubTitle, Text, EditButton, MainText } from "@/components/lesson/styled.js";
+import { EditButton, MainText, SubTitle, Text } from "@/components/lesson/styled.js";
 import ButtonSpinner from "@/components/UI/spinner/ButtonSpinner.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { deleteLessonApi } from "@/api/action/lessons.js";
-import { createSearchParams, Link, useNavigate } from "react-router-dom";
+import { createSearchParams, generatePath, Link, useNavigate } from "react-router-dom";
 
 const LessonComponent = ({ lesson, homework, role, OOD }) => {
   const lessonId = lesson.id;
@@ -91,19 +89,20 @@ const LessonComponent = ({ lesson, homework, role, OOD }) => {
       {role !== "parent" && (
         <>
           {isDeleteError && <Alert variant="danger">Произошла ошибка при удалении</Alert>}
-          <Link to={
-            {pathname: EDIT_LESSON.path,
-              search: `?${createSearchParams({ id: lessonId })}`
-            }
-          }>
+          <Link
+            to={{
+              pathname: EDIT_LESSON.path,
+              search: `?${createSearchParams({ id: lessonId })}`,
+            }}
+          >
             <EditButton type="button">Редактировать занятие</EditButton>
           </Link>
-          <Link to={
-            {
-              pathname: EDIT_LESSONS_HOMEWORK.path.replace(":id", homeworkId),
-              search: `?${createSearchParams({ lessonId })}`
-            }
-          }>
+          <Link
+            to={{
+              pathname: generatePath(EDIT_LESSONS_HOMEWORK.path, { id: homeworkId }),
+              search: `?${createSearchParams({ lessonId })}`,
+            }}
+          >
             <EditButton type="button">Изменить ДЗ</EditButton>
           </Link>
           <EditButton type="button" onClick={onDeleteLesson} disabled={isDeleteLoading}>

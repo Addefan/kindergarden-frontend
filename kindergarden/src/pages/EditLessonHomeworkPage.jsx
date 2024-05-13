@@ -11,14 +11,15 @@ const EditLessonHomeworkPage = () => {
   return (
     <MainWrapper>
       <MainContent>
-        <EditLessonHomework query={
-          {...params,
-          lessonId: searchParams.get("lessonId")}
-        } />
+        <EditLessonHomework
+          query={{
+            ...params,
+            lessonId: searchParams.get("lessonId"),
+          }}
+        />
       </MainContent>
     </MainWrapper>
-  )
-
-}
+  );
+};
 
 export default withAuthSecurity(withRoutesRules(EditLessonHomeworkPage));

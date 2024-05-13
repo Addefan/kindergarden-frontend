@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { SmallColumn, TableWrapper } from "@/components/show_homework/table/styled.js";
+import { generatePath, Link } from "react-router-dom";
+import { KID } from "@/router/index.jsx";
 
 const Table = ({ data, searchChild, marks }) => {
   const { child_set } = data;
@@ -37,12 +39,11 @@ const Table = ({ data, searchChild, marks }) => {
             <tr key={id}>
               <td>{index + 1}</td>
               <td className="table-name">
-                {/*TODO: KID link*/}
-                {/*<Link route={KID.name} passHref params={{ id }} target="_blank">*/}
+                <Link to={generatePath(KID.path, { id })}>
                   <a style={{ color: "rgb(17, 85, 144)" }}>
                     {first_name} {last_name}
                   </a>
-                {/*</Link>*/}
+                </Link>
               </td>
               <td className="table-name">не сдано</td>
               <td className="table-name"> {mark?.mark || ""} </td>

@@ -20,7 +20,7 @@ const Table = ({ course, month, searchChild }) => {
     (async () => {
       const response = await getCourseEvents(course.id, startDate, finishDate);
       setEvents(response);
-    })()
+    })();
   }, [course.id, startDate, finishDate]);
 
   const { attenders } = course;
@@ -44,7 +44,7 @@ const Table = ({ course, month, searchChild }) => {
     (async () => {
       const response = await getVisits();
       setVisits(response);
-    })()
+    })();
   }, []);
 
   if (isCourseEventsLoading || isVisitsLoading) return <Loader />;
@@ -66,54 +66,55 @@ const Table = ({ course, month, searchChild }) => {
   return (
     <table className="table table-light table-bordered">
       <thead>
-      <tr>
-        <th>№</th>
-        <th>Фамилия, имя ребенка</th>
-        {events.map((event) => {
-          const { start } = event;
-          const day = moment(start).date();
-          return (
-            <LinkTh>
-              <Link
-                key={event.id}
-                to={{
-                  pathname: SHOW_COURSE_HOMEWORK.path,
-                  search: `?${createSearchParams({ course: course.id, event: event.id, date: getDate(day) })}`,
-                }}
-              >{day}
-              </Link>
-            </LinkTh>
-          );
-        })}
-        <th style={{ writingMode: "vertical-rl" }}>Пропуск</th>
-        <th style={{ writingMode: "vertical-rl" }}>Посещение</th>
-      </tr>
-      </thead>
-
-      <tbody>
-      {filterChildren.map((child, index) => (
-        <tr key={child.id}>
-          <td>{index + 1}</td>
-          <td className="table-name">
-            <Link to={generatePath(KID.path, { id: child.id })}>
-              <a style={{ color: "rgb(17, 85, 144)" }}>
-                {child.first_name} {child.last_name}
-              </a>
-            </Link>
-          </td>
+        <tr>
+          <th>№</th>
+          <th>Фамилия, имя ребенка</th>
           {events.map((event) => {
             const { start } = event;
             const day = moment(start).date();
-            const newDate = new Date(date.getFullYear(), date.getMonth(), day);
-            const cellDate = moment(newDate).format("YYYY-MM-DD");
-            const cellStatus = getStatus(event.id, child.id);
-
-            return <Cell key={event.id} childId={child.id} courseEvent={event.id} date={cellDate} status={cellStatus} />;
+            return (
+              <LinkTh>
+                <Link
+                  key={event.id}
+                  to={{
+                    pathname: SHOW_COURSE_HOMEWORK.path,
+                    search: `?${createSearchParams({ course: course.id, event: event.id, date: getDate(day) })}`,
+                  }}
+                >
+                  {day}
+                </Link>
+              </LinkTh>
+            );
           })}
-          <td>27</td>
-          <td>4</td>
+          <th style={{ writingMode: "vertical-rl" }}>Пропуск</th>
+          <th style={{ writingMode: "vertical-rl" }}>Посещение</th>
         </tr>
-      ))}
+      </thead>
+
+      <tbody>
+        {filterChildren.map((child, index) => (
+          <tr key={child.id}>
+            <td>{index + 1}</td>
+            <td className="table-name">
+              <Link to={generatePath(KID.path, { id: child.id })}>
+                <a style={{ color: "rgb(17, 85, 144)" }}>
+                  {child.first_name} {child.last_name}
+                </a>
+              </Link>
+            </td>
+            {events.map((event) => {
+              const { start } = event;
+              const day = moment(start).date();
+              const newDate = new Date(date.getFullYear(), date.getMonth(), day);
+              const cellDate = moment(newDate).format("YYYY-MM-DD");
+              const cellStatus = getStatus(event.id, child.id);
+
+              return <Cell key={event.id} childId={child.id} courseEvent={event.id} date={cellDate} status={cellStatus} />;
+            })}
+            <td>27</td>
+            <td>4</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );

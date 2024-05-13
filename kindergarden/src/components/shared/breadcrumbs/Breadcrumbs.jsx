@@ -8,12 +8,14 @@ const Breadcrumbs = ({ links }) =>
         const search = item.query && `?${createSearchParams(item.query)}`;
         const pathname = generatePath(item.url, item.params);
 
-        return <Link key={item.name} to={{ pathname, search }}>
-          <BreadcrumbLink data-cy="breadcrumbs-link" data-testid="breadcrumbs-link">
-            {item.name}
-          </BreadcrumbLink>
-        </Link>
-        })}
+        return (
+          <Link key={item.name} to={{ pathname, search }}>
+            <BreadcrumbLink data-cy="breadcrumbs-link" data-testid="breadcrumbs-link">
+              {item.name}
+            </BreadcrumbLink>
+          </Link>
+        );
+      })}
     </BreadcrumbsNav>
   );
 

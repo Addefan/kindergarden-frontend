@@ -1,4 +1,4 @@
-import { Wrapper, Column, ColumnItem } from "@/components/vbmapp/vbmapp_table/styled.js";
+import { Column, ColumnItem, Wrapper } from "@/components/vbmapp/vbmapp_table/styled.js";
 import TableItem from "@/components/vbmapp/vbmapp_table/table_item/TableItem.jsx";
 import { CircleItems } from "@/components/vbmapp/vbmapp_table/table_item/styled.js";
 import CircleItem from "@/components/vbmapp/vbmapp_table/circle_item/CircleItem.jsx";
@@ -11,9 +11,13 @@ const VbmappTable = ({ level, data, setData, levelNumber, color, setColor, vbmap
       <ColumnItem> </ColumnItem>
       {level.id === 4
         ? [3, 2, 1].map((i) =>
-            count.map((item, index) => <ColumnItem key={index}> {item === " " ? " " : `${(i - 1) * 5 + item}-M`} </ColumnItem>)
+            count.map((item, index) => (
+              <ColumnItem key={index}> {item === " " ? " " : `${(i - 1) * 5 + item}-M`} </ColumnItem>
+            ))
           )
-        : count.map((item, index) => <ColumnItem key={index}> {item === " " ? " " : `${(level.id - 1) * 5 + item}-M`} </ColumnItem>)}
+        : count.map((item, index) => (
+            <ColumnItem key={index}> {item === " " ? " " : `${(level.id - 1) * 5 + item}-M`} </ColumnItem>
+          ))}
     </Column>
     {Object.keys(level.columns).map((item) => (
       <Column key={item}>

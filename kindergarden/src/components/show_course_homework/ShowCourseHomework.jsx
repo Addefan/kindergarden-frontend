@@ -21,7 +21,7 @@ const ShowCourseHomework = () => {
     (async () => {
       const response = await getCourses();
       setCourses(response);
-    })()
+    })();
   }, []);
 
   const [events, setEvents] = useState([]);
@@ -30,7 +30,7 @@ const ShowCourseHomework = () => {
     (async () => {
       const response = await getCourseEventsByCourseId(course);
       setEvents(response);
-    })()
+    })();
   }, []);
 
   const [selectedCourse, setSelectedCourse] = useState(null);
@@ -42,7 +42,7 @@ const ShowCourseHomework = () => {
     (async () => {
       const response = await getCourseTask({ event });
       setTasks(response);
-    })()
+    })();
   }, [event]);
 
   const breadcrumbs = [

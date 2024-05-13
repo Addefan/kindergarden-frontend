@@ -6,11 +6,7 @@ import AuthContext from "@/contexts/AuthContext.jsx";
 const LogoutButton = () => {
   const { logout } = useContext(AuthContext);
 
-  return (
-    <Logout onClick={logout}>
-      Выйти
-    </Logout>
-  );
+  return <Logout onClick={logout}>Выйти</Logout>;
 };
 
 export default LogoutButton;

@@ -27,6 +27,7 @@ export const DeleteVBmappButton = styled.button(
     &:hover {
       background: ${colors.darkBlue};
     }
+
     &:disabled {
       background: grey;
     }

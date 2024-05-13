@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { DiagnosticBlock, MyBtnActive, MyHref } from "@/components/primary_diagnostics/styled.js";
 import CustomCalendar from "@/components/primary_diagnostics/CustomCalendar.jsx";
 import UserInfoForm from "@/components/primary_diagnostics/UserInfoForm.jsx";
@@ -6,9 +6,14 @@ import { EMPLOYEE } from "@/router/rules/rolesMap.js";
 import InfoModal from "@/components/shared/info_modal/InfoModal.jsx";
 import AuthContext from "@/contexts/AuthContext.jsx";
 
-const DiagnosticInfo = ({ diagnosticInfo, availableTimes, specialistId, fetchFunctions,
-                          availableTimesSetter,
-                          primaryDiagnosticsSetter }) => {
+const DiagnosticInfo = ({
+  diagnosticInfo,
+  availableTimes,
+  specialistId,
+  fetchFunctions,
+  availableTimesSetter,
+  primaryDiagnosticsSetter,
+}) => {
   const { role } = useContext(AuthContext);
   const [showCustomCalendar, setShowCustomCalendar] = useState(false);
   const [showPatientInfo, setShowPatientInfo] = useState(false);

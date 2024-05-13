@@ -36,7 +36,7 @@ const LessonHistory = () => {
     (async () => {
       const data = await getLessonHistory();
       setLesson(data);
-    })()
+    })();
   }, []);
 
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
@@ -125,18 +125,23 @@ const LessonHistory = () => {
     const end = moment(start_date).endOf("month").format("YYYY-MM-DD");
     const url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
 
-    api.get(url, { responseType: "blob", headers: { Accept: "application/json, text/plain, */*" } }).then((response) => {
-      const href = URL.createObjectURL(response.data);
+    api
+      .get(url, {
+        responseType: "blob",
+        headers: { Accept: "application/json, text/plain, */*" },
+      })
+      .then((response) => {
+        const href = URL.createObjectURL(response.data);
 
-      const link = document.createElement("a");
-      link.href = href;
-      link.setAttribute("download", `export_${start}.xlsx`);
-      document.body.appendChild(link);
-      link.click();
+        const link = document.createElement("a");
+        link.href = href;
+        link.setAttribute("download", `export_${start}.xlsx`);
+        document.body.appendChild(link);
+        link.click();
 
-      document.body.removeChild(link);
-      URL.revokeObjectURL(href);
-    });
+        document.body.removeChild(link);
+        URL.revokeObjectURL(href);
+      });
   });
 
   const onDeleteElement = () => {
@@ -240,12 +245,7 @@ const LessonHistory = () => {
             </p>
           </div>
         ))}
-        <Button
-          type="button"
-          className="btn btn-primary"
-          style={{ marginRight: "2rem" }}
-          onClick={onChangeElement}
-        >
+        <Button type="button" className="btn btn-primary" style={{ marginRight: "2rem" }} onClick={onChangeElement}>
           Применить
         </Button>
         <Button className="btn btn-primary" onClick={onDeleteElement}>
@@ -256,30 +256,36 @@ const LessonHistory = () => {
         <div id="scroll" style={{ overflowX: "auto" }}>
           <table className="table table-light table-bordered">
             <thead>
-            <tr>
-              {Array.from({ length: resultTable.labels.length }, (_, index) => {
-                return <th key={index}>{tableLabels[resultTable.labels[index]]}</th>;
-              })}
-            </tr>
+              <tr>
+                {Array.from({ length: resultTable.labels.length }, (_, index) => {
+                  return <th key={index}>{tableLabels[resultTable.labels[index]]}</th>;
+                })}
+              </tr>
             </thead>
             <tbody>
-            {Array.from({ length: daysCount }, (_, index) =>
-              Array.from({ length: lesson?.length }, (_array, element) => {
-                const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
-                const cellDate = moment(newDate).format("YYYY-MM-DD");
+              {Array.from({ length: daysCount }, (_, index) =>
+                Array.from({ length: lesson?.length }, (_array, element) => {
+                  const newDate = new Date(date.getFullYear(), date.getMonth(), index + 1);
+                  const cellDate = moment(newDate).format("YYYY-MM-DD");
 
-                if (moment(cellDate).isSame(moment(lesson[element]?.start_date))) {
-                  return (
-                    <tr key={`${index}-${element}`}>
-                      {Array.from({ length: resultTable.labels.length }, (_title, title_index) => {
-                        return <ElementTable key={title_index} element={lesson[element]} type={resultTable.labels[title_index]} />;
-                      })}
-                    </tr>
-                  );
-                }
-                return null;
-              })
-            )}
+                  if (moment(cellDate).isSame(moment(lesson[element]?.start_date))) {
+                    return (
+                      <tr key={`${index}-${element}`}>
+                        {Array.from({ length: resultTable.labels.length }, (_title, title_index) => {
+                          return (
+                            <ElementTable
+                              key={title_index}
+                              element={lesson[element]}
+                              type={resultTable.labels[title_index]}
+                            />
+                          );
+                        })}
+                      </tr>
+                    );
+                  }
+                  return null;
+                })
+              )}
             </tbody>
           </table>
         </div> : !hasLessonInCurrentMonth ?

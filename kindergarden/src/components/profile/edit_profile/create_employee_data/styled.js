@@ -10,9 +10,9 @@ export const FormWrapper = styled.div(
       padding: 2rem;
 
       @media screen and (max-width: 520px) {
-        margin-right: 0rem;
+        margin-right: 0;
         max-width: 60rem;
-        padding: 0rem;
+        padding: 0;
       }
       @media screen and (min-width: 520px) {
         padding: 2rem;

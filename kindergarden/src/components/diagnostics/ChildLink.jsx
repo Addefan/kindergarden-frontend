@@ -1,19 +1,12 @@
-import { Link } from "react-router-dom";
+import { generatePath, Link } from "react-router-dom";
 import { BlueLink } from "@/components/diagnostics/styled.js";
+import { KID } from "@/router/index.jsx";
 
 const ChildLink = ({ childId, fullName }) => (
   <td>
-    {/* TODO: add kid page*/}
-    {/*<Link*/}
-    {/*  to={{*/}
-    {/*    pathname: KID.name,*/}
-    {/*    state: {*/}
-    {/*      id: childId,*/}
-    {/*    },*/}
-    {/*  }}*/}
-    {/*>*/}
+    <Link to={generatePath(KID.path, { id: childId })}>
       <BlueLink>{fullName}</BlueLink>
-    {/*</Link>*/}
+    </Link>
   </td>
 );
 

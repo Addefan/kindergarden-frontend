@@ -51,9 +51,7 @@ const Groups = () => {
 
     range = getMonthsByRange(created_at, graduated_at).reverse();
 
-    specStr = specialists
-      .map((spec) => getFullName(spec.user))
-      .join(", ");
+    specStr = specialists.map((spec) => getFullName(spec.user)).join(", ");
   }
 
   const [searchChild, setSearchChild] = useState("");
@@ -131,11 +129,7 @@ const Groups = () => {
           >
             {!range.length && <option value={currentDate}>{dateToMonthAndYearString(currentDate)}</option>}
             {range.map((date) => (
-              <option
-                key={date.getTime()}
-                value={date}
-                selected={checkDateYearAndMonthEqual(date, selectedMonth)}
-              >
+              <option key={date.getTime()} value={date} selected={checkDateYearAndMonthEqual(date, selectedMonth)}>
                 {dateToMonthAndYearString(date)}
               </option>
             ))}

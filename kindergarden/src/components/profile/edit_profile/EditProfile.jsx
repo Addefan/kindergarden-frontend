@@ -7,7 +7,6 @@ import { getSpecialistApi } from "@/api/state/specialist.js";
 import CreateEmployeeData from "@/components/profile/edit_profile/create_employee_data/CreateEmployeeData.jsx";
 
 const EditProfile = () => {
-  // const { specialist, isLoading, hasData } = useSpecialist();
   const [specialist, setSpecialist] = useState({});
   const [fetchSpecialist, isSpecialistLoading, isSpecialistError] = useLoaderAndErrors(getSpecialistApi);
 
@@ -21,7 +20,9 @@ const EditProfile = () => {
     <>
       <LogoutButton />
       {isSpecialistLoading && <Loader />}
-      {!isSpecialistLoading && specialist && <CreateEmployeeData hasData={isSpecialistError == null} specialist={specialist} />}
+      {!isSpecialistLoading && specialist && (
+        <CreateEmployeeData hasData={isSpecialistError == null} specialist={specialist} />
+      )}
       <Notifier />
     </>
   );

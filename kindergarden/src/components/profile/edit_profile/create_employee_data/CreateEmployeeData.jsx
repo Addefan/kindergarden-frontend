@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import * as Yup from "yup";
 import { Formik } from "formik";
 import { Button, Col, Form, Row } from "react-bootstrap";
@@ -31,57 +30,57 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
   const onSubmit = async (values) => {
     await createSpecialist({ hasData: hasData, data: values }).then(
       setTimeout(async () => {
-        navigate(PROFILE.path)
+        navigate(PROFILE.path);
       }, 500)
     );
   };
 
   const initialValues = !specialist
     ? {
-      university_organization: "",
-      university_year: undefined,
-      university_degree: "",
-      date_of_birth: "",
-      employee_category: "",
-      position: "",
-      pedagogical_certifications: [{ category: "", year: "" }],
-    }
+        university_organization: "",
+        university_year: undefined,
+        university_degree: "",
+        date_of_birth: "",
+        employee_category: "",
+        position: "",
+        pedagogical_certifications: [{ category: "", year: "" }],
+      }
     : {
-      university_organization: specialist.university_organization,
-      university_year: specialist.university_year,
-      university_degree: specialist.university_degree,
-      date_of_birth: specialist.date_of_birth,
-      employee_category: specialist.employee_category,
-      position: specialist.position,
-      university_speciality: specialist.university_speciality,
-      university_qualification: specialist.university_qualification,
-      additional_organization: specialist.additional_organization,
-      additional_year: specialist.additional_year,
-      additional_speciality: specialist.additional_speciality,
-      additional_qualification: specialist.additional_qualification,
-      retraining_organization: specialist.retraining_organization,
-      additional_degree: specialist.additional_degree,
-      start_of_training: specialist.start_of_training,
-      completion_of_training: specialist.completion_of_training,
-      retraining_year: specialist.retraining_year,
-      retraining_program: specialist.retraining_program,
-      retraining_hours: specialist.retraining_hours,
-      category_category: specialist.category_category,
-      category_year: specialist.category_year,
-      category_proof: specialist.category_proof,
-      overall_exp_date_from: specialist.overall_exp_date_from,
-      overall_exp_years_count: specialist.overall_exp_years_count,
-      profile_exp_date_from: specialist.profile_exp_date_from,
-      profile_exp_years_count: specialist.profile_exp_years_count,
-      current_position_exp_date_from: specialist.current_position_exp_date_from,
-      current_position_exp_years_count: specialist.current_position_exp_years_count,
-      kpfu_exp_date_from: specialist.kpfu_exp_date_from,
-      kpfu_exp_years_count: specialist.kpfu_exp_years_count,
-      science_exp_date_from: specialist.science_exp_date_from,
-      science_exp_years_count: specialist.science_exp_years_count,
-      current_organization_exp_years_count: specialist.current_organization_exp_years_count,
-      pedagogical_certifications: specialist.pedagogical_certifications,
-    };
+        university_organization: specialist.university_organization,
+        university_year: specialist.university_year,
+        university_degree: specialist.university_degree,
+        date_of_birth: specialist.date_of_birth,
+        employee_category: specialist.employee_category,
+        position: specialist.position,
+        university_speciality: specialist.university_speciality,
+        university_qualification: specialist.university_qualification,
+        additional_organization: specialist.additional_organization,
+        additional_year: specialist.additional_year,
+        additional_speciality: specialist.additional_speciality,
+        additional_qualification: specialist.additional_qualification,
+        retraining_organization: specialist.retraining_organization,
+        additional_degree: specialist.additional_degree,
+        start_of_training: specialist.start_of_training,
+        completion_of_training: specialist.completion_of_training,
+        retraining_year: specialist.retraining_year,
+        retraining_program: specialist.retraining_program,
+        retraining_hours: specialist.retraining_hours,
+        category_category: specialist.category_category,
+        category_year: specialist.category_year,
+        category_proof: specialist.category_proof,
+        overall_exp_date_from: specialist.overall_exp_date_from,
+        overall_exp_years_count: specialist.overall_exp_years_count,
+        profile_exp_date_from: specialist.profile_exp_date_from,
+        profile_exp_years_count: specialist.profile_exp_years_count,
+        current_position_exp_date_from: specialist.current_position_exp_date_from,
+        current_position_exp_years_count: specialist.current_position_exp_years_count,
+        kpfu_exp_date_from: specialist.kpfu_exp_date_from,
+        kpfu_exp_years_count: specialist.kpfu_exp_years_count,
+        science_exp_date_from: specialist.science_exp_date_from,
+        science_exp_years_count: specialist.science_exp_years_count,
+        current_organization_exp_years_count: specialist.current_organization_exp_years_count,
+        pedagogical_certifications: specialist.pedagogical_certifications,
+      };
   const createCertification = (values, setValues) => {
     const newCertification = {
       id: Date.now(),
@@ -107,7 +106,12 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
       const certificationValues = values.pedagogical_certifications.filter((obj) => obj.id !== certification.id);
       setValues({ ...values, pedagogical_certifications: [...certificationValues] });
     } else {
-      const data = await deleteCert({certificationData: certification, values: values, setValues: setValues, specialistId: specialist.id});
+      const data = await deleteCert({
+        certificationData: certification,
+        values: values,
+        setValues: setValues,
+        specialistId: specialist.id,
+      });
     }
   };
 
@@ -725,11 +729,10 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                 <div className="error-message">{errors.current_organization_exp_years_count}</div>
               ) : null}
             </Form.Group>
-            {(addEditCertLoading || deleteCertLoading) ? (
+            {addEditCertLoading || deleteCertLoading ?
               <div style={{ marginBottom: "10px" }}>
                 <Spinner customStyles={customSpinnerStyles} />
-              </div>
-            ) : (
+              </div> :
               <div>
                 {values?.pedagogical_certifications && (
                   <>
@@ -819,7 +822,15 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                                         values.pedagogical_certifications[index].year
                                       )
                                     }
-                                    onClick={async () => await addEditCert({certificationData: values.pedagogical_certifications[index],values: values, setValues: setValues, index: index, specialistId: specialist.id})}
+                                    onClick={async () =>
+                                      await addEditCert({
+                                        certificationData: values.pedagogical_certifications[index],
+                                        values: values,
+                                        setValues: setValues,
+                                        index: index,
+                                        specialistId: specialist.id,
+                                      })
+                                    }
                                   >
                                     Добавить
                                   </Button>
@@ -835,9 +846,14 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                                       )
                                     }
                                     onClick={async () =>
-                                      await addEditCert(
-                                        {certificationData: values.pedagogical_certifications[index], values: values, setValues: setValues, index: index, specialistId: specialist.id, edit: true}
-                                      )
+                                      await addEditCert({
+                                        certificationData: values.pedagogical_certifications[index],
+                                        values: values,
+                                        setValues: setValues,
+                                        index: index,
+                                        specialistId: specialist.id,
+                                        edit: true,
+                                      })
                                     }
                                   >
                                     Подтвердить
@@ -855,7 +871,7 @@ const CreateEmployeeData = ({ specialist, hasData }) => {
                   </>
                 )}
               </div>
-            )}
+            }
             <Button disabled={checkFormSubmit(values)} variant="primary" type="submit">
               Сохранить
             </Button>

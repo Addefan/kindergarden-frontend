@@ -1,6 +1,5 @@
 import {
   VBMAPP,
-  // DASHBOARD,
   PARENTS_KIDS,
   PARENTS_RESULTS,
   GROUPS,
@@ -22,8 +21,6 @@ import {
   PRIMARY_DIAGNOSTICS,
 } from "@/router/index.jsx";
 import * as pages from "@/router/index.jsx";
-
-// const defaultPage = DASHBOARD.pattern;
 
 const getVisitRuleFromPattern = (pagePath) => {
   const pageName = Object.values(pages).find(({ path }) => pagePath === path).name;
@@ -111,10 +108,4 @@ const superUserVisitRules = [
   VISIT_PRIMARY_DIAGNOSTICS,
 ];
 
-export {
-  employeeVisitRules,
-  // defaultPage,
-  getVisitRuleFromPattern,
-  parentVisitRules,
-  superUserVisitRules,
-};
+export { employeeVisitRules, getVisitRuleFromPattern, parentVisitRules, superUserVisitRules };

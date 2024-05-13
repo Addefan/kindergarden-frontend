@@ -1,5 +1,5 @@
 import moment from "moment";
-import { capitalize } from "../../../utils/strings.js";
+import { capitalize } from "@/services/strings.js";
 
 export const getCurrentPeriodMonth = () => {
   // TODO убрать отсюда и всегда испоьзовать с бекенда

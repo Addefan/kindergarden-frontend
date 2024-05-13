@@ -5,9 +5,8 @@ import { getChildApi } from "@/api/state/child.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
 import { Wrapper } from "@/components/kid_info/styled.js";
-import LeftUserInfo from "@/components/kid_info/LeftUserInfo/LeftUserInfo.jsx";
-import RightUserInfo from "@/components/kid_info/RightUserInfo/RightUserInfo.jsx";
-// import RightUserInfo from "@/components/kid_info/RightUserInfo/RightUserInfo.jsx";
+import LeftUserInfo from "@/components/kid_info/left_user_info/LeftUserInfo.jsx";
+import RightUserInfo from "@/components/kid_info/right_user_info/RightUserInfo.jsx";
 
 const KidInfo = ({ query: id }) => {
   const { profile: user } = useContext(AuthContext);
@@ -18,21 +17,19 @@ const KidInfo = ({ query: id }) => {
   const fullName = patronymic ? `${last_name} ${first_name} ${patronymic}` : `${first_name} ${last_name}`;
   useEffect(() => {
     (async () => {
-      const data = await getChild({id: id});
+      const data = await getChild({ id: id });
       setChild(data);
     })();
   }, []);
-  return isChildLoading || !last_name ? (
-      <Loader />
-    ) : (
-      <>
-        <UserInfoCard fullName={fullName} birthdate={birthdate} />
-        <Wrapper>
-          <LeftUserInfo child={child} />
-          <RightUserInfo child={child} userId={user.id} />
-        </Wrapper>
-      </>
-    )
+  return isChildLoading || !last_name ?
+    <Loader /> :
+    <>
+      <UserInfoCard fullName={fullName} birthdate={birthdate} />
+      <Wrapper>
+        <LeftUserInfo child={child} />
+        <RightUserInfo child={child} userId={user.id} />
+      </Wrapper>
+    </>;
 };
 
-export default KidInfo
+export default KidInfo;

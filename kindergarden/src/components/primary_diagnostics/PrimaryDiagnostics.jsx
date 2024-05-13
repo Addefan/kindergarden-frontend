@@ -19,13 +19,13 @@ const PrimaryDiagnostics = () => {
   }, []);
 
   return (
-        <div className="container-fluid">
-          <Link to={CONSULTATIONS.path}>
-            <MyBtnActive type="button">Календарь консультаций и диагностик</MyBtnActive>
-          </Link>
+    <div className="container-fluid">
+      <Link to={CONSULTATIONS.path}>
+        <MyBtnActive type="button">Календарь консультаций и диагностик</MyBtnActive>
+      </Link>
 
-          {specialistIsLoading ? <Loader /> : <PrimaryDiagnosticsRequests specialistId={specialist.id} />}
-        </div>
+      {specialistIsLoading ? <Loader /> : <PrimaryDiagnosticsRequests specialistId={specialist.id} />}
+    </div>
   );
 };
 export default PrimaryDiagnostics;

@@ -6,9 +6,13 @@ import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getEventsApi } from "@/api/state/courses.js";
 import { getChildGroupVisitsApi } from "@/api/state/groups.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
-import dayGridPlugin from "@fullcalendar/daygrid"
+import dayGridPlugin from "@fullcalendar/daygrid";
+import { createSearchParams, generatePath, useNavigate } from "react-router-dom";
+import { PARENT_HOMEWORK } from "@/router/index.jsx";
 
 const VisitCalendar = ({ child, group }) => {
+  const navigate = useNavigate();
+
   const [visits, setVisits] = useState({});
   const [tasks, setTasks] = useState([]);
   const [courseEvents, setCourseEvents] = useState([]);
@@ -32,7 +36,11 @@ const VisitCalendar = ({ child, group }) => {
 
   useEffect(() => {
     (async () => {
-      const data = await fetchTasks({ group: group.id, year: formatDate.getFullYear(), month: formatDate.getMonth() + 1 });
+      const data = await fetchTasks({
+        group: group.id,
+        year: formatDate.getFullYear(),
+        month: formatDate.getMonth() + 1,
+      });
       setTasks(data);
     })();
   }, [group.id, formatDate.getFullYear(), formatDate.getMonth() + 1]);
@@ -89,21 +97,25 @@ const VisitCalendar = ({ child, group }) => {
   };
 
   const getTasks = () => {
-    return tasks?.map(({ title, date, id }) => ({
-      title: `ДЗ: ${title}`,
-      start: date,
-      taskId: id,
-    })) || [];
+    return (
+      tasks?.map(({ title, date, id }) => ({
+        title: `ДЗ: ${title}`,
+        start: date,
+        taskId: id,
+      })) || []
+    );
   };
 
   const events = [...getEvents(), ...getTasks()];
 
   const onEventClick = (event) => {
     event.jsEvent.preventDefault();
-    // eslint-disable-next-line no-underscore-dangle
     const currentEventProps = event.event._def.extendedProps;
     if (currentEventProps.taskId) {
-      // TODO: Router.pushRoute(PARENT_HOMEWORK.name, { id: currentEventProps.taskId, childId: child?.id });
+      navigate({
+        pathname: generatePath(PARENT_HOMEWORK.path, { id: currentEventProps.taskId }),
+        search: `?${createSearchParams({ childId: child?.id })}`,
+      });
     }
   };
 

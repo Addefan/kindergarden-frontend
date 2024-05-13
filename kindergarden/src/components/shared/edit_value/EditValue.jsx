@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { StyledInput, StyledTextarea } from "@/components/shared/edit_value/styled.js";
 
 const EditValue = ({ initialValue, isEdit, isTextArea, setState, state, valueKey, action }) => {
@@ -19,15 +19,11 @@ const EditValue = ({ initialValue, isEdit, isTextArea, setState, state, valueKey
     })();
   }, [action, currentValue, initialValue, isEdit, setState, state, valueKey]);
 
-  return isEdit ? (
-    isTextArea ? (
-      <StyledTextarea defaultValue={currentValue} onChange={handleChange} />
-    ) : (
-      <StyledInput defaultValue={currentValue} onChange={handleChange} />
-    )
-  ) : (
-    <>{currentValue}</>
-  );
+  return !isEdit ?
+    <>{currentValue}</> :
+    isTextArea ?
+      <StyledTextarea defaultValue={currentValue} onChange={handleChange} /> :
+      <StyledInput defaultValue={currentValue} onChange={handleChange} />;
 };
 
 export default EditValue;

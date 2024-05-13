@@ -17,7 +17,7 @@ const DiagnosticsPage = () => {
         <Diagnostics defaultDiagnostic={defaultDiagnostic} defaultGroup={defaultGroup} defaultChild={defaultChild} />
       </div>
     </MainWrapper>
-);
+  );
 };
 
 export default withRoutesRules(withAuthSecurity(DiagnosticsPage));

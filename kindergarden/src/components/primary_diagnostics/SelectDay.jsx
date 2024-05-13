@@ -1,6 +1,6 @@
 import moment from "moment";
 import { MyBtnDay, MyBtnDayActive } from "@/components/primary_diagnostics/styled.js";
-import { capitalize } from "@/utils/strings.js";
+import { capitalize } from "@/services/strings.js";
 
 const SelectDay = ({ availableDates, activeDate, changeActiveDate }) => (
   <div className="d-flex mb-3 justify-content-center align-items-center">

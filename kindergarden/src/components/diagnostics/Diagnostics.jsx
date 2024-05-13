@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getDiagnosticsApi } from "@/api/state/diagnostics.js";
 import { getGroupsApi } from "@/api/state/groups.js";
-import { specialDiagnosticsChoices } from "@/services/diagnostics.js";
+import { specialDiagnosticsChoices } from "@/utils/vbmapp.js";
 import { SelectContainer } from "@/components/diagnostics/styled.js";
 import { Button } from "react-bootstrap";
 import ChildDiagnosticTable from "@/components/diagnostics/ChildDiagnosticTable.jsx";
@@ -131,12 +131,7 @@ const Diagnostics = ({ defaultDiagnostic, defaultGroup, defaultChild }) => {
               <label className="input-group-text btn-group-header" htmlFor="child">
                 Ребенок
               </label>
-              <select
-                className="form-select"
-                id="child"
-                defaultValue={defaultChild}
-                onChange={handleChangeChild}
-              >
+              <select className="form-select" id="child" defaultValue={defaultChild} onChange={handleChangeChild}>
                 <option value="">Не выбрано</option>
                 {childrenList.map((child) => (
                   <option key={child.id} value={child.id}>
@@ -158,9 +153,7 @@ const Diagnostics = ({ defaultDiagnostic, defaultGroup, defaultChild }) => {
         !specialDiagnosticsChoices.includes(searchingItems.diagnostic) &&
         searchingItems.group &&
         searchingItems.child &&
-        searchActivated && (
-          <ChildDiagnosticTable child={searchingItems.child} diagnostic={searchingItems.diagnostic} />
-        )}
+        searchActivated && <ChildDiagnosticTable child={searchingItems.child} diagnostic={searchingItems.diagnostic} />}
       {searchingItems.diagnostic &&
         !specialDiagnosticsChoices.includes(searchingItems.diagnostic) &&
         searchingItems.group &&
@@ -168,24 +161,18 @@ const Diagnostics = ({ defaultDiagnostic, defaultGroup, defaultChild }) => {
         searchActivated && (
           <ChildrenDiagnosticTable group={searchingItems.group} diagnostic={searchingItems.diagnostic} />
         )}
-      {searchingItems.diagnostic === "vbmapp" &&
-        searchingItems.group &&
-        searchingItems.child &&
-        searchActivated && <ChildVbmappTable child={searchingItems.child} />}
-      {searchingItems.diagnostic === "vbmapp" &&
-        searchingItems.group &&
-        !searchingItems.child &&
-        searchActivated && <ChildrenVbmappTable group={searchingItems.group} />}
-      {searchingItems.diagnostic === "all" &&
-        searchingItems.group &&
-        searchingItems.child &&
-        searchActivated && <ChildDiagnosticsTable child={searchingItems.child} diagnostics={diagnostics} />}
-      {searchingItems.diagnostic === "all" &&
-        searchingItems.group &&
-        !searchingItems.child &&
-        searchActivated && (
-          <ChildrenDiagnosticsMatrixTable group={searchingItems.group} diagnostics={diagnostics} />
-        )}
+      {searchingItems.diagnostic === "vbmapp" && searchingItems.group && searchingItems.child && searchActivated && (
+        <ChildVbmappTable child={searchingItems.child} />
+      )}
+      {searchingItems.diagnostic === "vbmapp" && searchingItems.group && !searchingItems.child && searchActivated && (
+        <ChildrenVbmappTable group={searchingItems.group} />
+      )}
+      {searchingItems.diagnostic === "all" && searchingItems.group && searchingItems.child && searchActivated && (
+        <ChildDiagnosticsTable child={searchingItems.child} diagnostics={diagnostics} />
+      )}
+      {searchingItems.diagnostic === "all" && searchingItems.group && !searchingItems.child && searchActivated && (
+        <ChildrenDiagnosticsMatrixTable group={searchingItems.group} diagnostics={diagnostics} />
+      )}
     </>
 };
 

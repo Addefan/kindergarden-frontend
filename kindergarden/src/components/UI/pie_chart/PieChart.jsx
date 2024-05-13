@@ -2,31 +2,31 @@ import { Pie } from "react-chartjs-2";
 import theme from "@/assets/theme.js";
 import { PieWrapper } from "@/components/UI/pie_chart/styled.js";
 import {
-  Chart,
   ArcElement,
-  LineElement,
-  BarElement,
-  PointElement,
   BarController,
+  BarElement,
   BubbleController,
-  DoughnutController,
-  LineController,
-  PieController,
-  PolarAreaController,
-  RadarController,
-  ScatterController,
   CategoryScale,
-  LinearScale,
-  LogarithmicScale,
-  RadialLinearScale,
-  TimeScale,
-  TimeSeriesScale,
+  Chart,
   Decimation,
+  DoughnutController,
   Filler,
   Legend,
+  LinearScale,
+  LineController,
+  LineElement,
+  LogarithmicScale,
+  PieController,
+  PointElement,
+  PolarAreaController,
+  RadarController,
+  RadialLinearScale,
+  ScatterController,
+  TimeScale,
+  TimeSeriesScale,
   Title,
-  Tooltip
-} from 'chart.js';
+  Tooltip,
+} from "chart.js";
 
 Chart.register(
   ArcElement,

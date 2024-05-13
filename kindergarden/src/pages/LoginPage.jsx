@@ -5,7 +5,7 @@ import withoutAuthSecurity from "@/hocs/withoutAuthSecurity.jsx";
 
 const LoginPage = () => (
   <NotifierProvider>
-    <Login/>
+    <Login />
     <Notifier />
   </NotifierProvider>
 );

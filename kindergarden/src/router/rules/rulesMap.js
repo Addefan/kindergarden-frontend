@@ -1,24 +1,24 @@
-import { EMPLOYEE, HEAD, PARENT, ADMIN, SUPER_USER } from "@/router/rules/rolesMap";
+import { ADMIN, EMPLOYEE, HEAD, PARENT, SUPER_USER } from "@/router/rules/rolesMap";
 import { employeeVisitRules, parentVisitRules, superUserVisitRules } from "@/router/rules/routesRules";
 
 import {
-  showVbmappButton,
+  clickMenuSlot,
   showAdministrationButton,
   showAnalyticsButton,
+  showConsultationsButton,
+  showCoursesButton,
+  showDeleteAndUpdateMenuButtons,
+  showEmailButton,
+  showExploreDataButton,
   showKidsPage,
   showKidsResultsPage,
-  showParentVisitingButton,
-  showCoursesButton,
-  showScheduleButton,
   showLessonHistoryButton,
-  showExploreDataButton,
-  showConsultationsButton,
-  showPrimaryDiagnosticsButton,
-  showEmailButton,
   showManagementButton,
-  showDeleteAndUpdateMenuButtons,
-  clickMenuSlot,
   showMenusButton,
+  showParentVisitingButton,
+  showPrimaryDiagnosticsButton,
+  showScheduleButton,
+  showVbmappButton,
 } from "@/router/rules/elements.js";
 
 export default {

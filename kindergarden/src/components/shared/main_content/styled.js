@@ -28,16 +28,19 @@ export const MainContent = styled.div`
     table {
       width: 100%;
     }
+
     td {
       width: 25px;
       height: 25px;
       text-align: center;
       align-items: center;
     }
+
     .cell {
       width: 25px;
       height: 25px;
       border: 1px solid black;
+
       :hover {
         cursor: pointer;
         background-color: gray;

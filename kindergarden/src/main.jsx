@@ -16,16 +16,16 @@ import Loader from "@/components/UI/loader/Loader.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BootstrapProvider theme={customTheme}>
     <ThemeProvider theme={theme}>
-      <AuthContextProvider>
-        <AxiosWrapper>
-          <BrowserRouter>
+      <BrowserRouter>
+        <AuthContextProvider>
+          <AxiosWrapper>
             <GlobalStyle />
             <Suspense fallback={<Loader />}>
               <App />
             </Suspense>
-          </BrowserRouter>
-        </AxiosWrapper>
-      </AuthContextProvider>
+          </AxiosWrapper>
+        </AuthContextProvider>
+      </BrowserRouter>
     </ThemeProvider>
-  </BootstrapProvider>,
+  </BootstrapProvider>
 );

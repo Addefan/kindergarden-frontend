@@ -5,13 +5,11 @@ import KidsGroups from "@/components/kids_groups/KidsGroups.jsx";
 
 const GroupsPage = () => {
   return (
-    <>
-      <MainWrapper>
-        <MainContent>
-          <KidsGroups />
-        </MainContent>
-      </MainWrapper>
-    </>
+    <MainWrapper>
+      <MainContent>
+        <KidsGroups />
+      </MainContent>
+    </MainWrapper>
   );
 };
 

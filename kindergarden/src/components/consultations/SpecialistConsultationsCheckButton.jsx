@@ -10,17 +10,19 @@ const SpecialistConsultationsCheckButton = ({ allConsultationsDiagnostics, setSh
   const [specialistsConsultationsDiagnostics, setSpecialistsConsultationsDiagnostics] = useState({});
 
   const [fetchSpecialist, specialistIsLoading] = useLoaderAndErrors(getSpecialistApi);
-  const [fetchSpecialistsConsultationsDiagnostics, isSpecialistsConsultationsDiagnosticsLoading] = useLoaderAndErrors(getSpecialistsConsultationsDiagnosticsApi);
+  const [fetchSpecialistsConsultationsDiagnostics, isSpecialistsConsultationsDiagnosticsLoading] = useLoaderAndErrors(
+    getSpecialistsConsultationsDiagnosticsApi
+  );
 
   useEffect(() => {
-    (
-      async () => {
-        const specialistData = await fetchSpecialist();
-        const specialistsConsultationsDiagnosticsData = await fetchSpecialistsConsultationsDiagnostics({ specialistId: specialistData?.id });
+    (async () => {
+      const specialistData = await fetchSpecialist();
+      const specialistsConsultationsDiagnosticsData = await fetchSpecialistsConsultationsDiagnostics({
+        specialistId: specialistData?.id,
+      });
 
-        setSpecialistsConsultationsDiagnostics(specialistsConsultationsDiagnosticsData);
-      }
-    )();
+      setSpecialistsConsultationsDiagnostics(specialistsConsultationsDiagnosticsData);
+    })();
   }, []);
 
   const [flagSpecialistLessons, setFlagSpecialistLessons] = useState(false);

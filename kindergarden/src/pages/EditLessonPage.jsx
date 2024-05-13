@@ -6,15 +6,15 @@ import withAuthSecurity from "@/hocs/withAuthSecurity.jsx";
 import { useSearchParams } from "react-router-dom";
 
 const EditLessonPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   return (
     <MainWrapper>
       <MainContent>
-        <EditLesson query={{id: searchParams.get("id")}} />
+        <EditLesson query={{ id: searchParams.get("id") }} />
       </MainContent>
     </MainWrapper>
-  )
-}
+  );
+};
 
 export default withAuthSecurity(withRoutesRules(EditLessonPage));

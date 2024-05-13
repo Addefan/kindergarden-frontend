@@ -13,21 +13,19 @@ const SelectTime = ({ availableDates, activeDate, sendData, setSendData, special
   return (
     <div className="d-flex mb-3 flex-wrap justify-content-center">
       {availableDates.map((availableDate) =>
-        availableDate?.date === activeDate ? (
+        availableDate?.date !== activeDate ?
+          null :
           <>
             {availableDate.timeslots.map((time, index) =>
-              sendData?.start_time === time.start ? (
+              sendData?.start_time === time.start ?
                 <MyBtnTimeActive key={index} value={JSON.stringify(time)} onClick={(e) => clickedButton(e)}>
                   {moment(time.start).format("HH:mm")}
-                </MyBtnTimeActive>
-              ) : (
+                </MyBtnTimeActive> :
                 <MyBtnTime key={index} value={JSON.stringify(time)} onClick={(e) => clickedButton(e)}>
                   {moment(time.start).format("HH:mm")}
                 </MyBtnTime>
-              )
             )}
           </>
-        ) : null
       )}
     </div>
   );

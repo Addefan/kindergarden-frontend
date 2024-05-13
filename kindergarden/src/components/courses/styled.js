@@ -14,7 +14,6 @@ export const StyledCell = styled.td`
     background-color: gray !important;
     cursor: default;
   `}
-
   :hover {
     background-color: #94e8ff;
   }

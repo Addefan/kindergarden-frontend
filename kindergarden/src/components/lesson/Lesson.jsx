@@ -6,7 +6,7 @@ import OODForm from "@/components/lesson/OODForm.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { getLessonApi, getOODApi } from "@/api/state/lessons.js";
 import { useContext, useEffect, useState } from "react";
-import authContext from "@/contexts/AuthContext.jsx";
+import AuthContext from "@/contexts/AuthContext.jsx";
 import { getHomeworksApi } from "@/api/state/homework.js";
 
 const Lesson = ({ query }) => {
@@ -15,11 +15,11 @@ const Lesson = ({ query }) => {
   const [homeworks, setHomeworks] = useState([]);
   const [OOD, setOOD] = useState([]);
 
-  const [ fetchLesson, isLessonLoading ] = useLoaderAndErrors(getLessonApi);
+  const [fetchLesson, isLessonLoading] = useLoaderAndErrors(getLessonApi);
   const [fetchHomeworks, isHomeworkLoading] = useLoaderAndErrors(getHomeworksApi);
   const [fetchOOD, isAreasLoading] = useLoaderAndErrors(getOODApi);
 
-  const { role } = useContext(authContext);
+  const { role } = useContext(AuthContext);
 
   const breadcrumbs = [
     {
@@ -29,35 +29,26 @@ const Lesson = ({ query }) => {
   ];
 
   useEffect(() => {
-    (
-      async () => {
-        const data = await Promise.all([
-          fetchLesson({ id }),
-          fetchHomeworks(),
-          fetchOOD({ lessonId: id })
-        ])
+    (async () => {
+      const data = await Promise.all([fetchLesson({ id }), fetchHomeworks(), fetchOOD({ lessonId: id })]);
 
-        setLesson(data[0]);
-        setHomeworks(data[1]);
-        setOOD(data[2]);
-      }
-    )();
+      setLesson(data[0]);
+      setHomeworks(data[1]);
+      setOOD(data[2]);
+    })();
   }, []);
 
   return (
-    <>
-          <div className="container-fluid">
-            <Breadcrumbs links={breadcrumbs} />
-            {!isLessonLoading && !isHomeworkLoading && !isAreasLoading ? (
-              <>
-                <LessonComponent lesson={lesson} homework={homeworks} role={role} OOD={OOD} />
-                {role !== "parent" && <OODForm lessonId={id} />}
-              </>
-            ) : (
-              <Loader />
-            )}
-          </div>
-    </>
+    <div className="container-fluid">
+      <Breadcrumbs links={breadcrumbs} />
+      {isLessonLoading || isHomeworkLoading || isAreasLoading ?
+        <Loader /> :
+        <>
+          <LessonComponent lesson={lesson} homework={homeworks} role={role} OOD={OOD} />
+          {role !== "parent" && <OODForm lessonId={id} />}
+        </>
+      }
+    </div>
   );
 };
 

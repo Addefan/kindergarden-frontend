@@ -1,10 +1,10 @@
 import {
-  KidInfoWrapper,
-  StyledImageWrapper,
-  StyledImage,
   InfoWrapper,
   KidDate,
+  KidInfoWrapper,
   KidName,
+  StyledImage,
+  StyledImageWrapper,
 } from "@/components/shared/user_info_card/styled.js";
 
 const defaultPhotoSrc = `/image/avatar-temporary.svg`;

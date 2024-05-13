@@ -8,14 +8,18 @@ import Loader from "@/components/UI/loader/Loader.jsx";
 import { getEmployeesInfo } from "@/services/employeesInfo.js";
 import { getFullName } from "@/services/getFullName.js";
 import { useLoaderAndErrors } from "@/hooks/api.js";
+import { Link, useNavigate } from "react-router-dom";
+import { PROFILE_EDIT } from "@/router/index.jsx";
+import { EditButton } from "@/components/profile/employee_profile_wrapper/styled.js";
 
 const EmployeeProfileWrapper = ({ role }) => {
+  const navigate = useNavigate();
   const [specialist, setSpecialist] = useState({});
-  const [fetchSpecialist, isSpecialistLoading] = useLoaderAndErrors(getSpecialistApi);
+  const [fetchSpecialist, isSpecialistLoading, specialistErrors] = useLoaderAndErrors(getSpecialistApi);
   const { user } = specialist;
   const fullName = getFullName(user || {});
-  // TODO: redirect to profile edit
-  // if (specialistError) Router.push(PROFILE_EDIT.pattern);
+
+  if (specialistErrors) navigate(PROFILE_EDIT.path);
 
   useEffect(() => {
     (async () => {
@@ -27,10 +31,9 @@ const EmployeeProfileWrapper = ({ role }) => {
   return isSpecialistLoading ?
     <Loader /> :
     <>
-      {/*TODO: Router Link via button to edit page */}
-      {/*<Link passHref route={PROFILE_EDIT.name}>*/}
-      {/*  <EditButton> Редактировать </EditButton>*/}
-      {/*</Link>*/}
+      <Link to={PROFILE_EDIT.path}>
+        <EditButton> Редактировать </EditButton>
+      </Link>
       <UserInfoCard
         email={user?.email}
         roleName={role === "specialist" ? "Специалист" : "Администратор"}

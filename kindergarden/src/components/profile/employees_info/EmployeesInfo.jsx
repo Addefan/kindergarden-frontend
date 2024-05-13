@@ -4,11 +4,9 @@ import BlockInfoCard from "@/components/shared/info_card/block_info_card/BlockIn
 const EmployeesInfo = ({ data }) => (
   <>
     {data.map(({ values, title, type }) =>
-      type === "block" ? (
-        <BlockInfoCard key={title} canEdit={false} title={title} data={values} />
-      ) : (
+      type === "block" ?
+        <BlockInfoCard key={title} canEdit={false} title={title} data={values} /> :
         <LineInfoCard key={title} isNotEdit title={title} data={values} />
-      )
     )}
   </>
 );

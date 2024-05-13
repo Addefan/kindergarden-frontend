@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
-import { Dropdown, ButtonGroup } from "react-bootstrap";
+import { ButtonGroup, Dropdown } from "react-bootstrap";
 import theme from "@/assets/theme";
-import { ColumnItem, menuItemStyle, menuStyle, menuDeleteColorStyle } from "@/components/vbmapp/vbmapp_table/table_item/styled.js";
+import {
+  ColumnItem,
+  menuDeleteColorStyle,
+  menuItemStyle,
+  menuStyle,
+} from "@/components/vbmapp/vbmapp_table/table_item/styled.js";
 
 const TableItem = ({
   i,
@@ -52,7 +57,11 @@ const TableItem = ({
             X
           </Dropdown.Item>
           {[theme.colors.color1, theme.colors.color2, theme.colors.color3, theme.colors.color4].map((themeColor) => (
-            <Dropdown.Item key={themeColor} onClick={() => handleTableItemClick(themeColor)} style={menuItemStyle(themeColor)} />
+            <Dropdown.Item
+              key={themeColor}
+              onClick={() => handleTableItemClick(themeColor)}
+              style={menuItemStyle(themeColor)}
+            />
           ))}
         </Dropdown.Menu>
       </Dropdown>

@@ -6,19 +6,25 @@ import Loader from "@/components/UI/loader/Loader.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { updatePrimaryDiagnosticsTimeSelectApi } from "@/api/action/primaryDiagnostics.js";
 
-const CustomCalendar = ({ availableTimes, diagnosticInfo, closeFunction, specialistId, fetchFunctions,
-                          availableTimesSetter,
-                          primaryDiagnosticsSetter }) => {
+const CustomCalendar = ({
+  availableTimes,
+  diagnosticInfo,
+  closeFunction,
+  specialistId,
+  fetchFunctions,
+  availableTimesSetter,
+  primaryDiagnosticsSetter,
+}) => {
   const [activeDate, setActiveDate] = useState(availableTimes[0]?.date);
   const [sendData, setSendData] = useState(diagnosticInfo);
-  const [ updateDataSetTime, isLoadingSetTime ] = useLoaderAndErrors(updatePrimaryDiagnosticsTimeSelectApi);
+  const [updateDataSetTime, isLoadingSetTime] = useLoaderAndErrors(updatePrimaryDiagnosticsTimeSelectApi);
 
   const changeActiveDate = (currentActiveDate) => {
     setActiveDate(currentActiveDate);
   };
   const submitCalendar = async () => {
     try {
-      await updateDataSetTime({diagnosticId: diagnosticInfo.id, data: sendData});
+      await updateDataSetTime({ diagnosticId: diagnosticInfo.id, data: sendData });
       availableTimesSetter(await fetchFunctions[0]({ specialistId }));
       primaryDiagnosticsSetter(await fetchFunctions[1]());
     } catch (error) {

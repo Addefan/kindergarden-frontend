@@ -4,17 +4,14 @@ import { MainContent } from "@/components/shared/main_content/styled.js";
 import { MainWrapper } from "@/components/shared/main_wrapper/styled.js";
 
 const EditProfilePage = () => {
-
   return (
-    <>
-      <NotifierProvider>
-        <MainWrapper>
-          <MainContent>
-            <EditProfile/>
-          </MainContent>
-        </MainWrapper>
-      </NotifierProvider>
-    </>
+    <NotifierProvider>
+      <MainWrapper>
+        <MainContent>
+          <EditProfile />
+        </MainContent>
+      </MainWrapper>
+    </NotifierProvider>
   );
 };
 

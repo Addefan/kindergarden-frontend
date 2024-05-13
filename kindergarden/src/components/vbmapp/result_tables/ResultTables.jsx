@@ -2,15 +2,15 @@ import moment from "moment";
 import Mod from "@/components/vbmapp/modal/Modal.jsx";
 
 import {
+  HeaderItem,
+  HeaderItemTest,
+  SmallHeaderItem,
+  Table,
+  TableContainer,
+  TableData,
+  TableRow,
   Title,
   Wrapper,
-  TableContainer,
-  Table,
-  TableRow,
-  HeaderItem,
-  TableData,
-  SmallHeaderItem,
-  HeaderItemTest,
 } from "@/components/vbmapp/result_tables/styled.js";
 import { apiUrl } from "@/services/consts.js";
 import api from "@/services/axios.config.js";
@@ -32,10 +32,10 @@ const ResultTables = ({ child, vbmapps }) => {
   const deleteVbmapp = async (id, number) => {
     const response = await api.delete(`${apiUrl}/vbmapps/${id}/`);
     if (response.status === 200) {
-        const buttonElement = document.getElementById(number);
-        buttonElement.innerText = "Удалено";
-        buttonElement.disabled = true;
-      }
+      const buttonElement = document.getElementById(number);
+      buttonElement.innerText = "Удалено";
+      buttonElement.disabled = true;
+    }
   };
 
   return (

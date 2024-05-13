@@ -1,16 +1,11 @@
 import { Vega } from "react-vega";
-import { spec, Title } from "./styled";
+import { spec, Title } from "@/components/kid_info/left_user_info/dashboard/styled.js";
 
 const VisitGardenChart = ({ data, title }) => (
   <>
     <Title>{title}</Title>
     <Vega
       spec={{
-        // title: {
-        //   text: title,
-        //   fontSize: 18,
-        //   subtitlePadding: 10,
-        // },
         ...spec(),
         data: { values: data },
       }}

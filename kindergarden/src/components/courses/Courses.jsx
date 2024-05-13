@@ -20,7 +20,7 @@ const Courses = () => {
     (async () => {
       const response = await getCourses();
       setCourses(response);
-    })()
+    })();
   }, []);
 
   const [selectedCourse, setSelectedCourse] = useState(undefined);

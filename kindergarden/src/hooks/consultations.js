@@ -64,11 +64,10 @@ export const useConsultationDiagnosticEdit = ({ calendarEventId, calendarEventTy
           return [key, combinedDateTime];
         })
     );
-    const ans = {
+    return {
       ...valuesForSend,
       diagnosis: valuesForSend.diagnosis_aut_spec_dis ? "aut_spec_dis" : valuesForSend.diagnosis_other ? "other" : null,
     };
-    return ans;
   };
 
   const updateEvent = async (dataToSend) => {

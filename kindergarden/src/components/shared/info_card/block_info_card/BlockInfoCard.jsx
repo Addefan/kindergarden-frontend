@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import EditLink from "@/components/shared/edit_link/EditLink.jsx";
 import EditValue from "@/components/shared/edit_value/EditValue.jsx";
-import { Title, StyledButton, FlexItem, FlexWrapper, SmallFlexItem } from "@/components/shared/info_card/block_info_card/styled.js";
+import {
+  FlexItem,
+  FlexWrapper,
+  SmallFlexItem,
+  StyledButton,
+  Title,
+} from "@/components/shared/info_card/block_info_card/styled.js";
 
 const BlockInfoCard = ({ data, title, canEdit = true }) => {
   const [isEditState, setIsEditState] = useState(false);

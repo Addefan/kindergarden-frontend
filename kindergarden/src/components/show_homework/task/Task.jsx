@@ -3,6 +3,8 @@ import { Button, FileName, FileWrapper, TaskBody, TaskTitle } from "@/components
 import { Pen } from "@styled-icons/bootstrap";
 import ChildrenSearch from "@/components/shared/children_search/ChildrenSearch.jsx";
 import Table from "@/components/show_homework/table/Table.jsx";
+import { createSearchParams, Link } from "react-router-dom";
+import { EDIT_HOMEWORK } from "@/router/index.jsx";
 
 const Task = ({ selectedGroup, task, searchParams }) => {
   const [searchChild, setSearchChild] = useState("");
@@ -15,12 +17,16 @@ const Task = ({ selectedGroup, task, searchParams }) => {
   return (
     <div className="container-fluid">
       <TaskTitle> {title} </TaskTitle>
-      {/*TODO: EDIT_HOMEWORK*/}
-      {/*<Link passHref route={EDIT_HOMEWORK.name} params={searchParams}>*/}
+      <Link
+        to={{
+          pathname: EDIT_HOMEWORK.path,
+          search: `?${createSearchParams(searchParams)}`,
+        }}
+      >
         <Button type="button" className="btn btn-outline-primary">
           <Pen width={20} height={17} /> Редактировать
         </Button>
-      {/*</Link>*/}
+      </Link>
       <TaskBody> {description} </TaskBody>
       <FileWrapper>
         <FileName> Файлы: </FileName>
@@ -31,7 +37,9 @@ const Task = ({ selectedGroup, task, searchParams }) => {
         ))}
       </FileWrapper>
       <ChildrenSearch handleChangeSearch={handleChangeSearch} />
-      {selectedGroup && <Table data={selectedGroup} marks={grouptaskmarkSet} defaultGroup={2} searchChild={searchChild} />}
+      {selectedGroup && (
+        <Table data={selectedGroup} marks={grouptaskmarkSet} defaultGroup={2} searchChild={searchChild} />
+      )}
     </div>
   );
 };

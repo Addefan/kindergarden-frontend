@@ -5,7 +5,8 @@ import {
   AgeLevel,
   CategoryLevel,
   dataCountInYear,
-  EducationLevel, ExperienceLevel,
+  EducationLevel,
+  ExperienceLevel,
   StaffingLevel,
 } from "@/utils/employeesChartsData.js";
 

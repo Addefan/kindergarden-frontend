@@ -32,7 +32,7 @@ const ShowHomework = () => {
     (async () => {
       const data = await getTask({ group, date });
       setTasks(data);
-    })()
+    })();
   }, [group, date]);
 
   const breadcrumbs = [
@@ -70,8 +70,10 @@ const ShowHomework = () => {
       </div>
       {(isGroupsLoading || isTaskLoading) && <Loader />}
       {!!tasks.length &&
-      !isTaskLoading &&
-      tasks.map((item) => <Task key={item.id} searchParams={searchParams} task={item} selectedGroup={selectedGroup} />)}
+        !isTaskLoading &&
+        tasks.map((item) => (
+          <Task key={item.id} searchParams={searchParams} task={item} selectedGroup={selectedGroup} />
+        ))}
       {selectedGroup && !isTaskLoading && !tasks.length && <EmptyTask searchParams={searchParams} />}
     </>
   );

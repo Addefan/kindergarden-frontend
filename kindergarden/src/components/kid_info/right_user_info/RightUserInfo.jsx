@@ -6,19 +6,17 @@ import { getRadarChartDataApi, getRadarChartVbmappDataApi, getTestingsApi } from
 import { getDiagnosticsApi } from "@/api/state/diagnostics.js";
 import { apiHostTestingSystem } from "@/services/consts.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
-import { ArcElement, Chart as ChartJS, Legend, RadialLinearScale, Tooltip, PointElement, LineElement } from "chart.js";
+import { ArcElement, Chart as ChartJS, Legend, LineElement, PointElement, RadialLinearScale, Tooltip } from "chart.js";
 import { Radar } from "react-chartjs-2";
 import { Button } from "react-bootstrap";
 import { showVbmappButton } from "@/router/rules/elements.js";
 import { VBMAPP } from "@/router/index.jsx";
-import { ModalContent, Polar, VbmappLink } from "@/components/kid_info/RightUserInfo/styled.js";
+import { ModalContent, Polar, VbmappLink } from "@/components/kid_info/right_user_info/styled.js";
 import { LeftColumn, Title } from "@/components/kid_info/styled.js";
 import { getCurrentPeriodMonth } from "@/services/date.js";
 import FeedbackFeed from "@/components/shared/feedback_feed/FeedbackFeed.jsx";
-import FeedbackForm from "@/components/kid_info/RightUserInfo/FeedbackForm/FeedbackForm.jsx";
-import { generatePath, useLocation, useNavigate } from "react-router-dom";
-
-
+import FeedbackForm from "@/components/kid_info/right_user_info/FeedbackForm/FeedbackForm.jsx";
+import { generatePath, Link, useLocation, useNavigate } from "react-router-dom";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend, PointElement, LineElement);
 
@@ -26,19 +24,16 @@ const RightUserInfo = ({ child, userId }) => {
   const { role, token } = useContext(AuthContext);
   const isShowVbmappButton = userHasAccess({ role: role }, showVbmappButton);
   // TODO move to context, duplication (header.js)
-  const accessToken = token
+  const accessToken = token;
   const { id } = child;
   const navigate = useNavigate();
-  let location = useLocation();
-
-
 
   const [testingsData, setTestingsData] = useState([]);
   const [getTestings, isTestingsLoading] = useLoaderAndErrors(getTestingsApi);
 
   useEffect(() => {
     (async () => {
-      const data = await getTestings({id: id});
+      const data = await getTestings({ id: id });
       setTestingsData(data);
     })();
   }, []);
@@ -53,7 +48,6 @@ const RightUserInfo = ({ child, userId }) => {
     })();
   }, []);
 
-
   const [radarChartVbmappData, setRadarChartVbmappData] = useState([]);
   const [getRadarChartVbmappData, isRadarChartVbmappDataLoading] = useLoaderAndErrors(getRadarChartVbmappDataApi);
 
@@ -63,7 +57,6 @@ const RightUserInfo = ({ child, userId }) => {
       setRadarChartVbmappData(data);
     })();
   }, []);
-
 
   const [diagnostics, setDiagnostics] = useState([]);
   const [getDiagnostics] = useLoaderAndErrors(getDiagnosticsApi);
@@ -127,7 +120,7 @@ const RightUserInfo = ({ child, userId }) => {
   // VB-MAPP ends
 
   const emptyDiagnostics = diagnostics.filter(
-    (diagnostic) => !radarChartData.some((testing) => diagnostic.name === testing.test_name),
+    (diagnostic) => !radarChartData.some((testing) => diagnostic.name === testing.test_name)
   );
 
   emptyDiagnostics.forEach((diagnostic) => {
@@ -136,7 +129,7 @@ const RightUserInfo = ({ child, userId }) => {
       <div>
         <h5>{diagnostic.name}</h5>
         <ModalContent>Тестирование еще не пройдено</ModalContent>
-      </div>,
+      </div>
     );
     Object.keys(month).forEach((monthNumber) => month[monthNumber].push({ r: 0, id: null }));
   });
@@ -198,12 +191,11 @@ const RightUserInfo = ({ child, userId }) => {
       }
 
       if (element.isVbmapp) {
-          navigate(generatePath(VBMAPP.path, {id: id}))
+        navigate(generatePath(VBMAPP.path, { id: id }));
         return;
       }
       // TODO: НАЙТИ КАК ПРАВИЛЬНО СОСТАВИТЬ ПУТЬ - не работает сейчас
-      navigate(`${apiHostTestingSystem}/tests/${element.test_id}/sessions/${element.id}`)
-
+      navigate(`${apiHostTestingSystem}/tests/${element.test_id}/sessions/${element.id}`);
     },
     plugins: {
       legend: {
@@ -254,7 +246,7 @@ const RightUserInfo = ({ child, userId }) => {
           </a>
         </form>
       </VbmappLink>
-    ) : null,
+    ) : null
   );
 
   // const [portraitData, setPortraitData] = useState([]);
@@ -284,49 +276,38 @@ const RightUserInfo = ({ child, userId }) => {
     window.open(`${apiHostTestingSystem}/child/${childId}/conclusions/`);
   }, []);
 
-  return (
-    <>
-      {isTestingsLoading ? (
+  return isTestingsLoading ?
+    <Loader /> :
+    <LeftColumn>
+      <Title> Диагностика </Title>
+      {isShowVbmappButton && (
+        <Link to={generatePath(VBMAPP.path, { id })}>
+          <VbmappLink>VB-MAPP</VbmappLink>
+        </Link>
+      )}
+      {listTestings && testingsData ? listTestings : <Loader />}
+      {/*{listPortraitTestings && portraitData ? listPortraitTestings : <Loader />}*/}
+      {isRadarChartDataLoading || isRadarChartVbmappDataLoading ? (
         <Loader />
       ) : (
-        <LeftColumn>
-          <Title> Диагностика </Title>
-          {isShowVbmappButton && (
-            <></>
-            // <Link route={VBMAPP.name} params={{ id }}>
-            //   <VbmappLink>VB-MAPP</VbmappLink>
-            // </Link>
-          )}
-          {listTestings && testingsData ? listTestings : <Loader />}
-          {/*{listPortraitTestings && portraitData ? listPortraitTestings : <Loader />}*/}
-          {isRadarChartDataLoading || isRadarChartVbmappDataLoading ? (
-            <Loader />
-          ) : (
-            <div style={{ overflowX: "auto" }}>
-              <Title> Заключение </Title>
-              <Polar>
-                <Radar data={dataChart} options={lineOptions} />
-              </Polar>
-            </div>
-          )}
-          {/* {firstLevel}/ */}
-          {/* {secondLevel */}
-          {/* {thirdLevel} */}
-          {
-            <>
-              <Button style={{ backgroundColor: "#115590", marginBottom: "12px" }} onClick={() => UploadDOCX(id)}>
-                Скачать заключение
-              </Button>
-            </>
-          }
-          {/* {listPassedTestings} */}
-          <Title>Комментарии</Title>
-          <FeedbackFeed childId={id} />
-          <FeedbackForm childId={id} />
-        </LeftColumn>
+        <div style={{ overflowX: "auto" }}>
+          <Title> Заключение </Title>
+          <Polar>
+            <Radar data={dataChart} options={lineOptions} />
+          </Polar>
+        </div>
       )}
-    </>
-  );
+      {/* {firstLevel}/ */}
+      {/* {secondLevel */}
+      {/* {thirdLevel} */}
+      <Button style={{ backgroundColor: "#115590", marginBottom: "12px" }} onClick={() => UploadDOCX(id)}>
+        Скачать заключение
+      </Button>
+      {/* {listPassedTestings} */}
+      <Title>Комментарии</Title>
+      <FeedbackFeed childId={id} />
+      <FeedbackForm childId={id} />
+    </LeftColumn>
 };
 
 export default RightUserInfo;

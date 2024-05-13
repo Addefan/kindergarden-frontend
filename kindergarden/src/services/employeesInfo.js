@@ -63,7 +63,7 @@ export const getEmployeesInfo = (specialist) =>
           initialValue: specialist.category_year,
         },
         {
-          name: "Подтверждающий документ: ",
+          name: "Подтверждающий документ",
           initialValue: specialist.category_proof,
         },
       ],

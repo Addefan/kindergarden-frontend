@@ -8,8 +8,7 @@ const AxiosWrapper = ({ children }) => {
   const [isAxiosReady, setIsAxiosReady] = useState(false);
 
   useEffect(() => {
-    const requestInterceptor = api.interceptors.request.use(
-      (config) => {
+    const requestInterceptor = api.interceptors.request.use((config) => {
       config.headers.Authorization = `Token ${token}`;
       return config;
     });
@@ -17,22 +16,20 @@ const AxiosWrapper = ({ children }) => {
     const responseInterceptor = api.interceptors.response.use(
       (response) => response,
       (error) => {
-      invalidTokenHandler(error.response.status);
-      return error;
-    })
+        invalidTokenHandler(error.response.status);
+        return error;
+      }
+    );
 
     setIsAxiosReady(true);
 
     return () => {
       api.interceptors.request.eject(requestInterceptor);
       api.interceptors.response.eject(responseInterceptor);
-    }
-
+    };
   }, [token]);
 
-  return isAxiosReady ?
-    children :
-    <Loader />;
+  return isAxiosReady ? children : <Loader />;
 };
 
 export default AxiosWrapper;

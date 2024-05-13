@@ -1,5 +1,5 @@
 import moment from "moment";
-import { Title, TitleInfo } from "./styled";
+import { Title, TitleInfo } from "@/components/kid_info/styled.js";
 
 const Application = ({ application }) => {
   const { status, start_study_at, is_adapted_study, is_special_environ } = application;

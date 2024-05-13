@@ -1,7 +1,7 @@
 import { Pie } from "react-chartjs-2";
 import theme from "@/assets/theme.js";
-import { Title } from "@/components/dashboard/DashboardCharts/styled.js";
-import { Chart, registerables} from 'chart.js';
+import { Title } from "@/components/dashboard/dashboard_charts/styled.js";
+import { Chart, registerables } from "chart.js";
 
 Chart.register(...registerables);
 const GroupsPieChart = ({ groups }) => {
