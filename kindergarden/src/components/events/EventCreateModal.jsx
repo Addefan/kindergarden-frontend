@@ -1,6 +1,6 @@
 import Modal from "react-bootstrap/Modal";
 import Alert from "react-bootstrap/Alert";
-import EventForm from "./EventForm.jsx";
+import EventForm from "@/components/events/EventForm.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { createEventApi } from "@/api/action/events.js";
