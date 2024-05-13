@@ -117,5 +117,9 @@ export const PRIMARY_DIAGNOSTICS = {
   path: "/primaryDiagnostics",
   component: <PrimaryDiagnosticsPage />,
 };
-// EVENTS: { name: "events", path: "/events", component: "events" },
-// MENUS: { name: "menus", path: "/menus", component: "menus" },
+
+const EventsPage = lazy(() => import("@/pages/EventsPage.jsx"));
+export const EVENTS = { name: "events", path: "/events", component: <EventsPage /> };
+
+const MenusPage = lazy(() => import("@/pages/MenusPage.jsx"));
+export const MENUS = { name: "menus", path: "/menus", component: <MenusPage /> };

@@ -65,3 +65,16 @@ export const dateRange = (from, to) => {
 
   return result;
 };
+
+export const iso8601ToDatetimeLocal = (iso8601) => moment(iso8601).format("YYYY-MM-DDTHH:mm");
+
+export const iso8601ToDayMonthYear = (iso8601) => moment(iso8601).format("DD.MM.YYYY");
+
+export const dateToIso8601 = (date) => moment(date).format("YYYY-MM-DD");
+
+export const menuToCalendarEvent = (menu) => ({
+  ...menu,
+  title: `Меню на ${iso8601ToDayMonthYear(menu.date)}`,
+  start: new Date(`${menu.date} 09:00`),
+  end: new Date(`${menu.date} 18:00`),
+});
