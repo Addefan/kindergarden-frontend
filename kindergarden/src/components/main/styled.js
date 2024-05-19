@@ -8,7 +8,7 @@ export const NavigationCol = styled(Col)`
   transition: 0.3s;
 
   :hover {
-    background-color: ${theme.colors.vbBlue} !important;
+    background-color: ${theme.colors.vbBlue};
   }
 `;
 
