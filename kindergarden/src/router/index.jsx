@@ -3,7 +3,8 @@ import { lazy } from "react";
 const HomePage = lazy(() => import("@/pages/HomePage.jsx"));
 export const HOME = { name: "home", path: "/", component: <HomePage /> };
 
-//   MAIN: { name: "main", path: "/main", component: "main" },
+const MainPage = lazy(() => import("@/pages/MainPage.jsx"));
+export const MAIN = { name: "main", path: "/main", component: <MainPage /> };
 
 const LoginPage = lazy(() => import("@/pages/LoginPage.jsx"));
 export const LOGIN = { name: "login", path: "/auth/login", component: <LoginPage /> };
