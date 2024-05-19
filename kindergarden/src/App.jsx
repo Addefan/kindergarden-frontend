@@ -1,10 +1,11 @@
 import "./App.css";
 import AppRouter from "@/components/AppRouter.jsx";
+import Header from "@/components/shared/header/Header.jsx";
 
 function App() {
   return (
     <>
-      {/*  TODO: add header */}
+      <Header />
       <AppRouter />
     </>
   );
