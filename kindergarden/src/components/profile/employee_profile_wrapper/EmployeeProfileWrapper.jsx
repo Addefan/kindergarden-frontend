@@ -24,7 +24,7 @@ const EmployeeProfileWrapper = ({ role }) => {
   useEffect(() => {
     (async () => {
       const data = await fetchSpecialist();
-      setSpecialist(data);
+      setSpecialist(data || specialist);
     })();
   }, []);
 
@@ -37,7 +37,7 @@ const EmployeeProfileWrapper = ({ role }) => {
       <UserInfoCard
         email={user?.email}
         roleName={role === "specialist" ? "Специалист" : "Администратор"}
-        avatar="/image/img.png"
+        avatar={user?.photo_url}
         fullName={fullName}
       />
       <EmployeesInfo specialist={specialist} data={getEmployeesInfo(specialist)} />

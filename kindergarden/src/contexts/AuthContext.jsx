@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { clearToken, getToken, storeToken } from "@/services/localData.js";
 import { loginApi, logoutApi } from "@/api/action/auth.js";
 import { getProfileApi } from "@/api/state/profile.js";
@@ -6,11 +6,13 @@ import Loader from "@/components/UI/loader/Loader.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
 import { useNavigate } from "react-router-dom";
 import { HOME, LOGIN } from "@/router/index.jsx";
+import { NotifierContext } from "@/contexts/NotifierContext.jsx";
 
 const AuthContext = createContext({});
 
 export const AuthContextProvider = ({ children }) => {
   const navigate = useNavigate();
+  const { setError } = useContext(NotifierContext);
   const [token, setToken] = useState(getToken);
   const [role, setRole] = useState(null);
   const [profile, setProfile] = useState(null);
@@ -26,6 +28,11 @@ export const AuthContextProvider = ({ children }) => {
 
   const login = async ({ email, password }) => {
     const userData = await loginOnBackend({ email, password });
+    if (loginErrors) {
+      setError(loginErrors.join("\n"));
+      return;
+    }
+
     saveToken(userData.token);
     setRole(userData.role);
     setProfile({
@@ -52,6 +59,10 @@ export const AuthContextProvider = ({ children }) => {
 
   const getProfile = async () => {
     const profileData = await fetchProfile(token);
+    if (profileErrors) {
+      return;
+    }
+
     setRole(profileData.role);
     setProfile(profileData);
   };

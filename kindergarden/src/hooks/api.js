@@ -14,7 +14,7 @@ export const useLoaderAndErrors = (request) => {
       try {
         response = await request(...args);
       } catch (e) {
-        setErrors(e.response.data || e.message);
+        setErrors(e.message || e.response?.data);
       } finally {
         setIsLoading(false);
       }

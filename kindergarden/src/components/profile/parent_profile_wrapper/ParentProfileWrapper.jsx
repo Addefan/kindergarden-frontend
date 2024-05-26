@@ -15,7 +15,7 @@ const ParentProfileWrapper = () => {
   return isProfileLoading ?
     <Loader /> :
     <>
-      <UserInfoCard roleName="Родитель" avatar="/image/img.png" email={profile?.email} fullName={fullName} />
+      <UserInfoCard roleName="Родитель" avatar={profile?.photo_url} email={profile?.email} fullName={fullName} />
       <LogoutButton />
       <h2 className="mt-3">Анкеты дети</h2>
       {profile?.child_set?.map((child) => (

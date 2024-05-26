@@ -17,7 +17,7 @@ const AxiosWrapper = ({ children }) => {
       (response) => response,
       (error) => {
         invalidTokenHandler(error.response.status);
-        return error;
+        throw error;
       }
     );
 
