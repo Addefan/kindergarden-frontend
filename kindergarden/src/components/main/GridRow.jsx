@@ -15,6 +15,7 @@ const GridRow = ({ row }) => (
               title={title}
               next={next}
               Button={<RedirectButton className="text-white fw-normal">{title}</RedirectButton>}
+              className="w-100 h-100 d-flex align-content-center justify-content-center"
             />
           </Card> :
           <Card key={index}>
