@@ -6,6 +6,7 @@ import { getFullName } from "@/services/getFullName.js";
 import { Link } from "react-router-dom";
 import { apiHost } from "@/services/consts.js";
 import { EditButton } from "@/components/profile/employee_profile_wrapper/styled.js";
+import RedirectForm from "@/components/shared/redirect_form/RedirectForm.jsx";
 
 const SuperadminProfileWrapper = ({ role }) => {
   const { profile, isLoading: isProfileLoading } = useContext(AuthContext);
@@ -14,9 +15,12 @@ const SuperadminProfileWrapper = ({ role }) => {
   return isProfileLoading ?
     <Loader /> :
     <>
-      <Link to={`${apiHost}/admin/users/baseuser/${profile.id}/change/`}>
-        <EditButton type="submit"> Редактировать </EditButton>
-      </Link>
+      <RedirectForm
+        method="post"
+        redirectURL={`${apiHost}/admin/autologin/`}
+        Button={<EditButton style={{ top: "-2.7rem", marginLeft: "6rem" }}> Редактировать </EditButton>}
+        next={`/admin/users/baseuser/${profile.id}/change/`}
+      />
       <UserInfoCard
         email={profile?.email}
         roleName={role === "specialist" ? "Специалист" : "Администратор"}

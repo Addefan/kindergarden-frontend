@@ -60,6 +60,8 @@ const Header = () => {
                     method="post"
                     redirectURL={`${apiHost}/admin/autologin/`}
                     Button={<HeaderButton className="nav-link">Управление</HeaderButton>}
+                    next="/admin"
+                    className="w-100 h-100 d-flex align-content-center justify-content-center"
                   />
                 </li>
               )}
