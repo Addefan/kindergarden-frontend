@@ -41,6 +41,7 @@ const LessonHistory = () => {
 
   const date = useMemo(() => new Date(selectedMonth), [selectedMonth]);
   const queueRef = useRef(0);
+  const [isExportButtonDisabled, setIsExportButtonDisabled] = useState(true);
   const [renderingTable, setRenderingTable] = useState(false);
   const daysCount = useMemo(() => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), [date]);
   const buttonDictRef = useRef([
@@ -123,12 +124,22 @@ const LessonHistory = () => {
   const handleExport = useCallback((start_date) => {
     const start = moment(start_date).format("YYYY-MM-01");
     const end = moment(start_date).endOf("month").format("YYYY-MM-DD");
-    const url = `${apiUrl}/profile/specialist/timetable/export/?start_date=${start}&end_date=${end}`;
+    const queryParams = { start_date: start, end_date: end };
+    const fields = buttonDictRef.current
+      .filter((item) => item.value)
+      .sort((prev, curr) => prev.order - curr.order)
+      .map((item) => item.name);
+    if (fields.length > 0) {
+      queryParams.fields = fields.join(",");
+    }
+
+    const url = `${apiUrl}/profile/specialist/timetable/export`;
 
     api
       .get(url, {
         responseType: "blob",
         headers: { Accept: "application/json, text/plain, */*" },
+        params: queryParams
       })
       .then((response) => {
         const href = URL.createObjectURL(response.data);
@@ -162,6 +173,7 @@ const LessonHistory = () => {
       { label: "Группа или ФИО", value: false, id: "4", order: 0, name: "group_or_child" },
     ];
     queueRef.current = 0;
+    setIsExportButtonDisabled(true);
   };
 
   const onClick = (event) => {
@@ -184,6 +196,7 @@ const LessonHistory = () => {
       checkOrder.innerText = "Столбец №0";
     }
     buttonDictRef.current[event.target.id].value = !buttonDictRef.current[event.target.id].value;
+    setIsExportButtonDisabled(buttonDictRef.current.filter((item) => item.value).length === 0);
   };
 
   const handleChangeMonth = (event) => {
@@ -212,6 +225,7 @@ const LessonHistory = () => {
             id="export-button"
             type="button"
             className="btn btn-outline-secondary"
+            disabled={isExportButtonDisabled}
             onClick={() => handleExport(selectedMonth)}
           >
             <div width={16} height={16} />
