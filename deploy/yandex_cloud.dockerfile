@@ -12,4 +12,4 @@ ARG AWS_SECRET_ACCESS_KEY
 
 # Копирование файлов в бакет и удаление загруженных ранее
 RUN aws --endpoint-url=https://storage.yandexcloud.net s3 rm --recursive s3://kindergarden
-RUN aws --endpoint-url=https://storage.yandexcloud.net s3 cp --recursive out/ s3://kindergarden/
+RUN aws --endpoint-url=https://storage.yandexcloud.net s3 cp --recursive dist/ s3://kindergarden/

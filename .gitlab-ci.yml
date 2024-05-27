@@ -11,7 +11,7 @@ deploy_prod:
       docker run --rm
       -v /srv/ds_frontend:/app/out_on_host
       ds_frontend:latest
-      sh -c "rm -rf /app/out_on_host/* && cp -r /app/out/* /app/out_on_host"
+      sh -c "rm -rf /app/out_on_host/* && cp -r /app/build/* /app/out_on_host"
   tags:
     - docker
     - sel_dis_prod
