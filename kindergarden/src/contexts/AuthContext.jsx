@@ -37,8 +37,9 @@ export const AuthContextProvider = ({ children }) => {
     setRole(userData.role);
     setProfile({
       id: userData.user_id,
-      firstName: userData.first_name,
-      lastName: userData.last_name,
+      first_name: userData.first_name,
+      last_name: userData.last_name,
+      patronymic: "",
     });
 
     const redirectPage = new URLSearchParams(window.location.search).get("next");
