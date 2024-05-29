@@ -60,7 +60,6 @@ export const AuthContextProvider = ({ children }) => {
   const invalidTokenHandler = (status) => {
     if (status === 401) {
       clearAuthData();
-      navigate(LOGIN.path);
     }
   };
 
@@ -88,11 +87,7 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    if (token) {
-      getProfile();
-    } else {
-      clearAuthData();
-    }
+    getProfile();
   }, [token]);
 
   const contextValue = {
