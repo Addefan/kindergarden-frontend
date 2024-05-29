@@ -6,4 +6,4 @@ const AnalyticsPage = () => {
   return <Analytics />;
 };
 
-export default withRoutesRules(withAuthSecurity(AnalyticsPage));
+export default withAuthSecurity(withRoutesRules(AnalyticsPage));

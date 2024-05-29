@@ -41,4 +41,4 @@ const VbmappPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(VbmappPage));
+export default withAuthSecurity(withRoutesRules(VbmappPage));

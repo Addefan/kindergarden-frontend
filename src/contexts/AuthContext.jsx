@@ -4,7 +4,7 @@ import { loginApi, logoutApi } from "@/api/action/auth.js";
 import { getProfileApi } from "@/api/state/profile.js";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { useLoaderAndErrors } from "@/hooks/api.js";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { HOME, LOGIN } from "@/router/index.jsx";
 import { NotifierContext } from "@/contexts/NotifierContext.jsx";
 
@@ -12,6 +12,8 @@ const AuthContext = createContext({});
 
 export const AuthContextProvider = ({ children }) => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
   const { setError } = useContext(NotifierContext);
   const [token, setToken] = useState(getToken);
   const [role, setRole] = useState(null);
@@ -25,6 +27,16 @@ export const AuthContextProvider = ({ children }) => {
     setToken(token);
     storeToken(token);
   };
+
+  const redirectAfterLogin = () => {
+    const redirectPage = searchParams.get("next");
+    if (redirectPage) {
+      navigate(redirectPage)
+    }
+    else {
+      navigate(HOME.path)
+    }
+  }
 
   const login = async ({ email, password }) => {
     const userData = await loginOnBackend({ email, password });
@@ -42,13 +54,7 @@ export const AuthContextProvider = ({ children }) => {
       patronymic: "",
     });
 
-    const redirectPage = new URLSearchParams(window.location.search).get("next");
-    if (redirectPage) {
-      navigate(redirectPage)
-    }
-    else {
-      navigate(HOME.path)
-    }
+    redirectAfterLogin();
   };
 
   const invalidTokenHandler = (status) => {
@@ -76,13 +82,17 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    await logoutOnBackend({});
+    await logoutOnBackend();
     clearAuthData();
     navigate(LOGIN.path);
   };
 
   useEffect(() => {
-    getProfile();
+    if (token) {
+      getProfile();
+    } else {
+      clearAuthData();
+    }
   }, [token]);
 
   const contextValue = {
@@ -96,6 +106,7 @@ export const AuthContextProvider = ({ children }) => {
     login,
     isLoginLoading,
     loginErrors,
+    redirectAfterLogin,
 
     logout,
     isLogoutLoading,

@@ -14,4 +14,4 @@ const LessonHistoryPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(LessonHistoryPage));
+export default withAuthSecurity(withRoutesRules(LessonHistoryPage));

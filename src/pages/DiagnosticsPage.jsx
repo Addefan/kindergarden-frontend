@@ -20,4 +20,4 @@ const DiagnosticsPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(DiagnosticsPage));
+export default withAuthSecurity(withRoutesRules(DiagnosticsPage));

@@ -11,4 +11,4 @@ const MainPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(MainPage));
+export default withAuthSecurity(withRoutesRules(MainPage));

@@ -3,7 +3,6 @@ import AuthContext from "@/contexts/AuthContext.jsx";
 import UserInfoCard from "@/components/shared/user_info_card/UserInfoCard.jsx";
 import Loader from "@/components/UI/loader/Loader.jsx";
 import { getFullName } from "@/services/getFullName.js";
-import LogoutButton from "@/components/UI/buttons/LogoutButton/LogoutButton.jsx";
 import { CHILD_PROFILE, PARENTS_EDIT } from "@/router/index.jsx";
 import { Link } from "react-router-dom";
 
@@ -16,7 +15,6 @@ const ParentProfileWrapper = () => {
     <Loader /> :
     <>
       <UserInfoCard roleName="Родитель" avatar={profile?.photo_url} email={profile?.email} fullName={fullName} />
-      <LogoutButton />
       <h2 className="mt-3">Анкеты дети</h2>
       {profile?.child_set?.map((child) => (
         <Link to={{ pathname: CHILD_PROFILE.path, search: `?id=${child.id}` }}>

@@ -16,4 +16,4 @@ const ConsultationsDiagnosticsPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(ConsultationsDiagnosticsPage));
+export default withAuthSecurity(withRoutesRules(ConsultationsDiagnosticsPage));

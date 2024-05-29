@@ -4,6 +4,6 @@ import withRoutesRules from "@/hocs/withRoutesRules.jsx";
 
 const EventsPage = () => {
   return <Events />
-}
+};
 
-export default withRoutesRules(withAuthSecurity(EventsPage))
+export default withAuthSecurity(withRoutesRules(EventsPage));

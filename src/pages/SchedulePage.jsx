@@ -17,4 +17,4 @@ const SchedulePage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(SchedulePage));
+export default withAuthSecurity(withRoutesRules(SchedulePage));

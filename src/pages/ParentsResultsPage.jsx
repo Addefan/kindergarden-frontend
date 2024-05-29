@@ -14,4 +14,4 @@ const ParentsResultsPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(ParentsResultsPage));
+export default withAuthSecurity(withRoutesRules(ParentsResultsPage));

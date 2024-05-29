@@ -14,4 +14,4 @@ const ParentsKidsPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(ParentsKidsPage));
+export default withAuthSecurity(withRoutesRules(ParentsKidsPage));

@@ -19,4 +19,4 @@ const GroupsPage = () => {
   );
 };
 
-export default withRoutesRules(withAuthSecurity(GroupsPage));
+export default withAuthSecurity(withRoutesRules(GroupsPage));

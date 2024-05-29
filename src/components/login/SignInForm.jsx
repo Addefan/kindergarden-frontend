@@ -34,7 +34,7 @@ const SignInForm = () => {
   }, [searchParams]);
 
   return (
-    <FormWrapper isSubmitting={isLoginLoading} className="roles">
+    <FormWrapper $isSubmitting={isLoginLoading} className="roles">
       <Formik
         validationSchema={validationSchema}
         onSubmit={async (values) => {
