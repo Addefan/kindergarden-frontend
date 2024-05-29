@@ -1,9 +1,0 @@
-{
-  "presets": ["@babel/preset-react"],
-  "plugins": [
-    ["styled-components"],
-    ["@babel/plugin-syntax-jsx"],
-    ["module-resolver", { "root": ["./"] }],
-    "inline-react-svg"
-  ]
-}
