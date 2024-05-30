@@ -1,3 +1,5 @@
+image: registry.gitlab.com/unienv/images/atnartur/docker:latest
+
 stages:
   - deploy
 
