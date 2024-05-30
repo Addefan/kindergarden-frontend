@@ -3,6 +3,9 @@ image: registry.gitlab.com/unienv/images/atnartur/docker:latest
 stages:
   - deploy
 
+before_script:
+  - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+
 deploy_prod:
   stage: deploy
   script:
