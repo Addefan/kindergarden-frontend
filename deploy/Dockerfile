@@ -1,4 +1,4 @@
-FROM node:20-alpine as node
+FROM registry.gitlab.com/unienv/images/node:20-alpine as node
 
 WORKDIR /app
 
